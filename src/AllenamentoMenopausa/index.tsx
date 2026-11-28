@@ -83,7 +83,7 @@ const CUES: Cue[] = [
     to: 10.5,
     o: { kind: "image", src: "spesa.png", label: "Autonomia" },
   },
-  { clip: "8124", from: 1.9, to: 4.6, o: { kind: "pillars" } },
+  { clip: "8124", from: 2.3, to: 4.6, o: { kind: "pillars" } },
   {
     clip: "8124",
     from: 4.7,
@@ -112,7 +112,7 @@ const CUES: Cue[] = [
   },
   {
     clip: "8127",
-    from: 1.1,
+    from: 0.3,
     to: 2.5,
     o: { kind: "image", src: "pilates.png", label: "Pilates" },
   },
@@ -130,7 +130,7 @@ const CUES: Cue[] = [
   },
   {
     clip: "8128",
-    from: 2.9,
+    from: 3.5,
     to: 7.4,
     o: { kind: "media", src: "ginocchio.mp4" },
   },
@@ -284,6 +284,11 @@ const RAW = CUES.map((c) => ({
 const chainedRaw = (i: number) => i > 0 && RAW[i].start - RAW[i - 1].end <= 40;
 const TIMED = RAW.map((c, i) => {
   const start = chainedRaw(i) ? c.start : snap(c.start);
+  // The last card stays up to the end of the video: no transition right
+  // before the closing words.
+  if (i === RAW.length - 1) {
+    return { start, end: ALLENAMENTO_DURATION + 60, o: c.o };
+  }
   const lastOfRun = !(i + 1 < RAW.length && chainedRaw(i + 1));
   const end = lastOfRun ? snap(c.end) : c.end;
   return { start, end: end - start >= 30 ? end : c.end, o: c.o };
@@ -954,21 +959,21 @@ const regionEnd = (r: number) =>
 
 const PARTS = (() => {
   const shownAt = (w: Word) => f(w.t - 0.15);
-  const parts: { words: Word[]; region: number }[] = [];
-  for (const ph of PHRASES) {
+  const parts: { words: Word[]; region: number; phrase: number }[] = [];
+  PHRASES.forEach((ph, pi) => {
     for (const w of ph) {
       const region = regionOf(shownAt(w));
       const last = parts[parts.length - 1];
-      if (last && last.region === region && last.words.includes(ph[0])) {
+      if (last && last.region === region && last.phrase === pi) {
         last.words.push(w);
       } else {
-        parts.push({ words: [w], region });
+        parts.push({ words: [w], region, phrase: pi });
       }
     }
-  }
+  });
   // Each part gets at least MIN_PART frames, pushing the next one a little
   // later if needed; the push never crosses into the next transition.
-  const MIN_PART = 16;
+  const MIN_PART = 24;
   const windows = (ps: typeof parts): Part[] => {
     const out: Part[] = [];
     ps.forEach((p, i) => {
@@ -995,11 +1000,16 @@ const PARTS = (() => {
   // short: on the same side of the transitions first; otherwise the piece
   // waits and joins the next one after the transition (a word shown a beat
   // late, never early). Anything else stays as it is.
-  const fits = (x: number, y: number) =>
-    !endsSentence(parts[x].words[parts[x].words.length - 1]) &&
-    textOf([...parts[x].words, ...parts[y].words]).length <= 34;
+  // Same sentence up to 38 characters; across a sentence end only to rescue a
+  // piece that would otherwise flash by, and only if the line stays short.
+  const fits = (x: number, y: number) => {
+    const len = textOf([...parts[x].words, ...parts[y].words]).length;
+    return endsSentence(parts[x].words[parts[x].words.length - 1])
+      ? len <= 34
+      : len <= 38;
+  };
   const tiny = (w: Part) =>
-    w.end - w.start < 15 || (w.words.length === 1 && w.words[0].w.length <= 4);
+    w.end - w.start < 24 || (w.words.length === 1 && w.words[0].w.length <= 4);
   for (let guard = 0; guard < 500; guard++) {
     const w = windows(parts);
     let pair: [number, number] | null = null;
@@ -1024,6 +1034,7 @@ const PARTS = (() => {
     parts.splice(x, 2, {
       words: [...parts[x].words, ...parts[y].words],
       region: parts[y].region,
+      phrase: parts[y].phrase,
     });
   }
   return windows(parts);
