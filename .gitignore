@@ -10,3 +10,4 @@ out
 public/gai/*.mp4
 public/gai/img/
 public/gai/cover/
+public/gai/*_last.jpg

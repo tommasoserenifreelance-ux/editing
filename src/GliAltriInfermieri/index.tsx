@@ -5,7 +5,6 @@ import {
   continueRender,
   delayRender,
   Easing,
-  Freeze,
   Img,
   interpolate,
   OffthreadVideo,
@@ -405,7 +404,6 @@ export const GaiReel: React.FC<{ config: ReelConfig }> = ({ config: c }) => {
   const t = frame / FPS;
   const z = zoomAt(c, frame);
   const flash = c.flashes.find((f) => t >= f.from && t < f.to);
-  const lastFrame = c.videoFrames - 1;
   return (
     <AbsoluteFill style={{ background: INK }}>
       <AbsoluteFill
@@ -415,13 +413,12 @@ export const GaiReel: React.FC<{ config: ReelConfig }> = ({ config: c }) => {
           filter: flash ? "grayscale(1) contrast(1.25) brightness(1.05)" : undefined,
         }}
       >
-        <Sequence durationInFrames={lastFrame} layout="none">
+        <Sequence durationInFrames={c.videoFrames} layout="none">
           <OffthreadVideo src={staticFile(c.video)} style={{ width: W, height: H, objectFit: "cover" }} />
         </Sequence>
-        <Sequence from={lastFrame} layout="none">
-          <Freeze frame={lastFrame - 1}>
-            <OffthreadVideo src={staticFile(c.video)} muted style={{ width: W, height: H, objectFit: "cover" }} />
-          </Freeze>
+        {/* hold on the real last frame (a still extracted from the cut) so the end never jumps */}
+        <Sequence from={c.videoFrames} layout="none">
+          <Img src={staticFile(c.video.replace("_cut.mp4", "_last.jpg"))} style={{ width: W, height: H, objectFit: "cover" }} />
         </Sequence>
       </AbsoluteFill>
       {flash ? <SpeedLines seed={Math.floor(frame / 2)} /> : null}
