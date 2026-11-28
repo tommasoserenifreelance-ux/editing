@@ -10,3 +10,4 @@ out
 photo/input
 photo/input_flash
 photo/input_chat
+__pycache__/
