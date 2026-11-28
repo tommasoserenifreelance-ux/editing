@@ -979,23 +979,39 @@ const PARTS = (() => {
       );
       return { words: p.words, start, end };
     });
-  // Join tiny pieces to a neighbour on the same side of the transitions.
-  // A piece alone between two transitions has nobody to join and stays.
+  // Tiny pieces join a neighbour of the same sentence, if the line stays
+  // short: on the same side of the transitions first; otherwise the piece
+  // waits and joins the next one after the transition (a word shown a beat
+  // late, never early). Anything else stays as it is.
+  const fits = (x: number, y: number) =>
+    !endsSentence(parts[x].words[parts[x].words.length - 1]) &&
+    textOf([...parts[x].words, ...parts[y].words]).length <= 34;
+  const tiny = (w: Part) =>
+    w.end - w.start < 15 || (w.words.length === 1 && w.words[0].w.length <= 4);
   for (let guard = 0; guard < 500; guard++) {
     const w = windows(parts);
-    const i = w.findIndex(
-      (x, k) =>
-        (x.end - x.start < 20 ||
-          (x.words.length === 1 && x.words[0].w.length <= 4)) &&
-        (parts[k + 1]?.region === parts[k].region ||
-          parts[k - 1]?.region === parts[k].region),
-    );
-    if (i < 0) break;
-    const j = parts[i + 1]?.region === parts[i].region ? i + 1 : i - 1;
-    const [x, y] = j > i ? [i, j] : [j, i];
+    let pair: [number, number] | null = null;
+    for (let i = 0; i < parts.length && !pair; i++) {
+      if (!tiny(w[i])) continue;
+      const next = i + 1 < parts.length ? i + 1 : -1;
+      const prev = i - 1;
+      if (next > 0 && parts[next].region === parts[i].region && fits(i, next)) {
+        pair = [i, next];
+      } else if (
+        prev >= 0 &&
+        parts[prev].region === parts[i].region &&
+        fits(prev, i)
+      ) {
+        pair = [prev, i];
+      } else if (next > 0 && fits(i, next)) {
+        pair = [i, next];
+      }
+    }
+    if (!pair) break;
+    const [x, y] = pair;
     parts.splice(x, 2, {
       words: [...parts[x].words, ...parts[y].words],
-      region: parts[x].region,
+      region: parts[y].region,
     });
   }
   return windows(parts);
