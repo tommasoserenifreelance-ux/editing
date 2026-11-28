@@ -471,9 +471,9 @@ export const GaiCover: React.FC<CoverProps> = ({ still, small, lines, y }) => {
 };
 
 export const COVER_CORTISOLO: CoverProps = {
-  still: "gai/cover/shoot_cortisolo.jpg", // shoot photo DSC06658, backdrop extended upward to 9:16
+  still: "gai/cover/mix_cortisolo.jpg", // shoot photos DSC06891 + DSC06957 cut out and combined
   small: "Cortisolo salivare",
-  y: 0.635,
+  y: 0.69,
   lines: [
     { text: "IL TEST CHE", kind: "big" },
     { text: "TUTTI SBAGLIANO", kind: "big", color: "lime", dot: true },
@@ -481,9 +481,9 @@ export const COVER_CORTISOLO: CoverProps = {
 };
 
 export const COVER_AGHI: CoverProps = {
-  still: "gai/cover/shoot_aghi.jpg", // shoot photo DSC06700, backdrop extended upward to 9:16
+  still: "gai/cover/mix_aghi.jpg", // shoot photos DSC07178 + DSC06808 cut out and combined
   small: "Ozonoterapia e IV therapy",
-  y: 0.62,
+  y: 0.69,
   lines: [
     { text: "L'AGO RESTA", kind: "big" },
     { text: "IN VENA?", kind: "big", color: "lime" },
