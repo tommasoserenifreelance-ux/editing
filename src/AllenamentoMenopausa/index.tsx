@@ -265,13 +265,6 @@ const PHRASES = (() => {
   return merged;
 })();
 
-const phraseAt = (t: number) => {
-  for (let i = PHRASES.length - 1; i >= 0; i--) {
-    if (t >= PHRASES[i][0].t - 0.15) return i;
-  }
-  return -1;
-};
-
 // Cue edges snap to the nearest switch between caption phrases, so a
 // transition never cuts through a phrase on screen.
 const PHRASE_SWITCHES = PHRASES.map((p) => f(p[0].t - 0.15));
@@ -935,35 +928,51 @@ const TRANSITIONS: [number, number][] = [
   ),
   ...CUTS.map((c) => [c, c + SLIDE] as [number, number]),
 ];
-const captionVisibility = (frame: number) => {
-  let v = 1;
-  for (const [a, b] of TRANSITIONS) {
-    v = Math.min(
-      v,
-      interpolate(frame, [a - 3, a, b, b + 6], [1, 0, 0, 1], clamp),
-    );
+// Each phrase gets one window on screen and is never shown twice: a
+// transition at its start pushes it to after the transition; a transition
+// later on ends it there.
+const PHRASE_WINDOWS = PHRASES.map((p, i) => {
+  let start = f(p[0].t - 0.15);
+  let end = PHRASES[i + 1]
+    ? f(PHRASES[i + 1][0].t - 0.15)
+    : f(p[p.length - 1].e + 0.6);
+  for (const [a, b] of [...TRANSITIONS].sort((x, y) => x[0] - y[0])) {
+    if (b <= start - 3 || a >= end) continue;
+    if (a <= start + 15) start = Math.max(start, b + 2);
+    else end = Math.min(end, a - 2);
   }
-  return v;
-};
+  return { start, end };
+});
+// At least 0.8 s on screen: a phrase delayed by a transition borrows time
+// from the next one (which still keeps at least 0.8 s).
+const MIN_ON = 24;
+PHRASE_WINDOWS.forEach((w, i) => {
+  const next = PHRASE_WINDOWS[i + 1];
+  if (!next || w.end - w.start >= MIN_ON || w.end !== next.start) return;
+  const want = Math.min(w.start + MIN_ON, next.end - MIN_ON);
+  if (want > w.end) {
+    w.end = want;
+    next.start = want;
+  }
+});
 
 const Captions: React.FC = () => {
   const frame = useCurrentFrame();
-  const visible = captionVisibility(frame);
-  if (visible === 0) return null;
-  const t = frame / ALLENAMENTO_FPS;
-  const i = phraseAt(t);
+  const i = PHRASE_WINDOWS.findIndex(
+    ({ start, end }) => end - start >= 10 && frame >= start && frame < end,
+  );
   if (i < 0) return null;
+  const { start: wStart, end: wEnd } = PHRASE_WINDOWS[i];
   const phrase = PHRASES[i];
-  const end = PHRASES[i + 1]?.[0].t ?? phrase[phrase.length - 1].e + 0.6;
-  if (t >= end) return null;
-  // The whole phrase appears at once and stays until the next one: easy to
-  // read even with the 1.2x speech.
-  const start = phrase[0].t - 0.15;
-  const fadeIn = interpolate(t, [start, start + 0.12], [0, 1], clamp);
+  // The whole phrase appears at once and stays for its window.
+  const fadeIn = Math.min(
+    interpolate(frame, [wStart, wStart + 4], [0, 1], clamp),
+    interpolate(frame, [wEnd - 3, wEnd], [1, 0], clamp),
+  );
   // Colour and place follow the picture as it is right now: plum on the
   // light cards and pictures, white over video; above the corner picture
   // while she is in the corner.
-  const cue = TIMED.find((c) => frame >= c.start && frame < c.end);
+  const cue = OVERLAYS.find((c) => frame >= c.start && frame < c.until);
   const light = cue !== undefined && cue.o.kind !== "media";
   const k = pipAmount(frame);
   // Beside her = full width just above the corner picture.
@@ -992,7 +1001,7 @@ const Captions: React.FC = () => {
         textShadow: light
           ? "none"
           : "0 2px 18px rgba(0,0,0,0.55), 0 1px 4px rgba(0,0,0,0.5)",
-        opacity: fadeIn * visible,
+        opacity: fadeIn,
         transform: `translateY(${(1 - fadeIn) * 12}px)`,
       }}
     >
