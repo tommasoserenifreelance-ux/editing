@@ -928,38 +928,45 @@ const TRANSITIONS: [number, number][] = [
   ),
   ...CUTS.map((c) => [c, c + SLIDE] as [number, number]),
 ];
-// Each phrase gets one window on screen and is never shown twice: a
-// transition at its start pushes it to after the transition; a transition
-// later on ends it there.
-const PHRASE_WINDOWS = PHRASES.map((p, i) => {
-  let start = f(p[0].t - 0.15);
-  let end = PHRASES[i + 1]
-    ? f(PHRASES[i + 1][0].t - 0.15)
-    : f(p[p.length - 1].e + 0.6);
-  for (const [a, b] of [...TRANSITIONS].sort((x, y) => x[0] - y[0])) {
-    if (b <= start - 3 || a >= end) continue;
-    if (a <= start + 15) start = Math.max(start, b + 2);
-    else end = Math.min(end, a - 2);
-  }
-  return { start, end };
-});
-// At least 0.8 s on screen: a phrase delayed by a transition borrows time
-// from the next one (which still keeps at least 0.8 s).
+// Each phrase gets one window on screen, in order, and is never shown twice
+// or skipped. It never overlaps a transition: if one comes at its start it
+// waits until after it; if one comes later it ends there, unless that would
+// leave it under MIN_ON, in which case it moves after the transition too
+// (slightly late is better than missing).
 const MIN_ON = 24;
-PHRASE_WINDOWS.forEach((w, i) => {
-  const next = PHRASE_WINDOWS[i + 1];
-  if (!next || w.end - w.start >= MIN_ON || w.end !== next.start) return;
-  const want = Math.min(w.start + MIN_ON, next.end - MIN_ON);
-  if (want > w.end) {
-    w.end = want;
-    next.start = want;
-  }
-});
+const SORTED_TRANSITIONS = [...TRANSITIONS].sort((x, y) => x[0] - y[0]);
+const PHRASE_WINDOWS = (() => {
+  const out: { start: number; end: number }[] = [];
+  let prevEnd = 0;
+  PHRASES.forEach((p, i) => {
+    const nominalNext = PHRASES[i + 1]
+      ? f(PHRASES[i + 1][0].t - 0.15)
+      : f(p[p.length - 1].e + 0.6);
+    let start = Math.max(f(p[0].t - 0.15), prevEnd);
+    let end = start;
+    for (let guard = 0; guard < 10; guard++) {
+      const blocking = SORTED_TRANSITIONS.find(
+        ([a, b]) => a <= start + MIN_ON && b > start - 3,
+      );
+      if (blocking) {
+        start = blocking[1] + 2;
+        continue;
+      }
+      end = Math.max(nominalNext, start + MIN_ON);
+      const later = SORTED_TRANSITIONS.find(([a]) => a > start && a < end);
+      if (later) end = later[0] - 2;
+      break;
+    }
+    out.push({ start, end });
+    prevEnd = end;
+  });
+  return out;
+})();
 
 const Captions: React.FC = () => {
   const frame = useCurrentFrame();
   const i = PHRASE_WINDOWS.findIndex(
-    ({ start, end }) => end - start >= 10 && frame >= start && frame < end,
+    ({ start, end }) => frame >= start && frame < end,
   );
   if (i < 0) return null;
   const { start: wStart, end: wEnd } = PHRASE_WINDOWS[i];
