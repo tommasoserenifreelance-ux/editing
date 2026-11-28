@@ -178,11 +178,123 @@ const CUES: Cue[] = [
   },
 ];
 
-const TIMED = CUES.map((c) => ({
+// ---------- Caption phrases (also used to time the transitions) ----------
+
+type Word = (typeof data.words)[number];
+
+// One-line phrases of about three words, broken at punctuation.
+const MAX_CHARS = 30;
+const textOf = (ws: Word[]) => ws.map((w) => w.w).join(" ");
+// "3." at the start of a sentence numbers a point; "10." at the end ends one.
+const isNumbering = (i: number) =>
+  /^\d+\.$/.test(data.words[i].w) &&
+  (i === 0 || /[.?!]$/.test(data.words[i - 1].w));
+const endsSentence = (w: Word) =>
+  /[.?!]$/.test(w.w) && !isNumbering(data.words.indexOf(w));
+
+const PHRASES = (() => {
+  // 1. Clauses: split at sentence ends and commas.
+  const clauses: Word[][] = [];
+  let cur: Word[] = [];
+  data.words.forEach((w, i) => {
+    cur.push(w);
+    if (/[.?!,]$/.test(w.w) && !isNumbering(i)) {
+      clauses.push(cur);
+      cur = [];
+    }
+  });
+  if (cur.length) clauses.push(cur);
+  // 2. Long clauses: split into chunks of similar length, no lone words.
+  const chunks: Word[][] = [];
+  for (const c of clauses) {
+    const len = textOf(c).length;
+    const n = Math.ceil(len / MAX_CHARS);
+    if (n <= 1) {
+      chunks.push(c);
+      continue;
+    }
+    const target = len / n;
+    let part: Word[] = [];
+    c.forEach((w, k) => {
+      const before = textOf(part).length;
+      const after = textOf([...part, w]).length;
+      const left = c.length - k; // words not yet placed, w included
+      // Close the chunk before w when that lands closer to the target, but
+      // never leave a single word behind.
+      if (
+        part.length &&
+        after > target &&
+        after - target > target - before &&
+        left > 1
+      ) {
+        chunks.push(part);
+        part = [];
+      }
+      part.push(w);
+    });
+    if (
+      part.length === 1 &&
+      chunks.length &&
+      chunks[chunks.length - 1] !== undefined
+    ) {
+      chunks[chunks.length - 1] = [...chunks[chunks.length - 1], ...part];
+    } else if (part.length) {
+      chunks.push(part);
+    }
+  }
+  // 3. Phrases on screen for under a second join the next one when they fit,
+  // stay in the same sentence and no picture change sits between them.
+  const merged: Word[][] = [];
+  for (const ph of chunks) {
+    const prev = merged[merged.length - 1];
+    if (prev) {
+      const sentenceEnd = endsSentence(prev[prev.length - 1]);
+      const short = ph[0].t - prev[0].t < 1.1 || ph.length === 1;
+      if (
+        short &&
+        !sentenceEnd &&
+        textOf([...prev, ...ph]).length <=
+          (prev.length === 1 || ph.length === 1 ? 44 : 38)
+      ) {
+        merged[merged.length - 1] = [...prev, ...ph];
+        continue;
+      }
+    }
+    merged.push(ph);
+  }
+  return merged;
+})();
+
+const phraseAt = (t: number) => {
+  for (let i = PHRASES.length - 1; i >= 0; i--) {
+    if (t >= PHRASES[i][0].t - 0.15) return i;
+  }
+  return -1;
+};
+
+// Cue edges snap to the nearest switch between caption phrases, so a
+// transition never cuts through a phrase on screen.
+const PHRASE_SWITCHES = PHRASES.map((p) => f(p[0].t - 0.15));
+const snap = (frame: number) =>
+  PHRASE_SWITCHES.reduce((best, x) =>
+    Math.abs(x - frame) < Math.abs(best - frame) ? x : best,
+  );
+
+// Only the edges of a run of back-to-back cues snap (where the picture goes
+// from her to b-roll and back); cues inside a run keep their own timing so
+// pictures match the words, and the caption just hides during those slides.
+const RAW = CUES.map((c) => ({
   start: f(at(c.clip, c.from)),
   end: f(at(c.clip, c.to)),
   o: c.o,
 }));
+const chainedRaw = (i: number) => i > 0 && RAW[i].start - RAW[i - 1].end <= 40;
+const TIMED = RAW.map((c, i) => {
+  const start = chainedRaw(i) ? c.start : snap(c.start);
+  const lastOfRun = !(i + 1 < RAW.length && chainedRaw(i + 1));
+  const end = lastOfRun ? snap(c.end) : c.end;
+  return { start, end: end - start >= 30 ? end : c.end, o: c.o };
+});
 
 const smooth = { ...clamp, easing: Easing.inOut(Easing.cubic) };
 
@@ -805,100 +917,39 @@ const Flash: React.FC = () => {
 
 // ---------- Captions ----------
 
-type Word = (typeof data.words)[number];
-
-// One-line phrases of about three words, broken at punctuation.
-const MAX_CHARS = 30;
-const textOf = (ws: Word[]) => ws.map((w) => w.w).join(" ");
-// "3." at the start of a sentence numbers a point; "10." at the end ends one.
-const isNumbering = (i: number) =>
-  /^\d+\.$/.test(data.words[i].w) &&
-  (i === 0 || /[.?!]$/.test(data.words[i - 1].w));
-const endsSentence = (w: Word) =>
-  /[.?!]$/.test(w.w) && !isNumbering(data.words.indexOf(w));
-
-const PHRASES = (() => {
-  // 1. Clauses: split at sentence ends and commas.
-  const clauses: Word[][] = [];
-  let cur: Word[] = [];
-  data.words.forEach((w, i) => {
-    cur.push(w);
-    if (/[.?!,]$/.test(w.w) && !isNumbering(i)) {
-      clauses.push(cur);
-      cur = [];
-    }
-  });
-  if (cur.length) clauses.push(cur);
-  // 2. Long clauses: split into chunks of similar length, no lone words.
-  const chunks: Word[][] = [];
-  for (const c of clauses) {
-    const len = textOf(c).length;
-    const n = Math.ceil(len / MAX_CHARS);
-    if (n <= 1) {
-      chunks.push(c);
-      continue;
-    }
-    const target = len / n;
-    let part: Word[] = [];
-    c.forEach((w, k) => {
-      const before = textOf(part).length;
-      const after = textOf([...part, w]).length;
-      const left = c.length - k; // words not yet placed, w included
-      // Close the chunk before w when that lands closer to the target, but
-      // never leave a single word behind.
-      if (
-        part.length &&
-        after > target &&
-        after - target > target - before &&
-        left > 1
-      ) {
-        chunks.push(part);
-        part = [];
-      }
-      part.push(w);
-    });
-    if (
-      part.length === 1 &&
-      chunks.length &&
-      chunks[chunks.length - 1] !== undefined
-    ) {
-      chunks[chunks.length - 1] = [...chunks[chunks.length - 1], ...part];
-    } else if (part.length) {
-      chunks.push(part);
-    }
+// Frames where something moves on screen (slides, her shrinking or growing):
+// no caption there, it comes back once the picture has settled.
+const TRANSITIONS: [number, number][] = [
+  ...OVERLAYS.flatMap((o) => [
+    ...(o.slideIn ? [[o.start, o.start + SLIDE] as [number, number]] : []),
+    ...(o.outAt !== null
+      ? [[o.outAt, o.outAt + SLIDE] as [number, number]]
+      : []),
+  ]),
+  ...PIP_SPANS.flatMap(
+    (p) =>
+      [
+        [p.start, p.start + FADE],
+        [p.end - FADE, p.end],
+      ] as [number, number][],
+  ),
+  ...CUTS.map((c) => [c, c + SLIDE] as [number, number]),
+];
+const captionVisibility = (frame: number) => {
+  let v = 1;
+  for (const [a, b] of TRANSITIONS) {
+    v = Math.min(
+      v,
+      interpolate(frame, [a - 3, a, b, b + 6], [1, 0, 0, 1], clamp),
+    );
   }
-  // 3. Phrases on screen for under a second join the next one when they fit,
-  // stay in the same sentence and no picture change sits between them.
-  const merged: Word[][] = [];
-  for (const ph of chunks) {
-    const prev = merged[merged.length - 1];
-    if (prev) {
-      const sentenceEnd = endsSentence(prev[prev.length - 1]);
-      const short = ph[0].t - prev[0].t < 1.1 || ph.length === 1;
-      if (
-        short &&
-        !sentenceEnd &&
-        textOf([...prev, ...ph]).length <=
-          (prev.length === 1 || ph.length === 1 ? 44 : 38)
-      ) {
-        merged[merged.length - 1] = [...prev, ...ph];
-        continue;
-      }
-    }
-    merged.push(ph);
-  }
-  return merged;
-})();
-
-const phraseAt = (t: number) => {
-  for (let i = PHRASES.length - 1; i >= 0; i--) {
-    if (t >= PHRASES[i][0].t - 0.15) return i;
-  }
-  return -1;
+  return v;
 };
 
 const Captions: React.FC = () => {
   const frame = useCurrentFrame();
+  const visible = captionVisibility(frame);
+  if (visible === 0) return null;
   const t = frame / ALLENAMENTO_FPS;
   const i = phraseAt(t);
   if (i < 0) return null;
@@ -941,7 +992,7 @@ const Captions: React.FC = () => {
         textShadow: light
           ? "none"
           : "0 2px 18px rgba(0,0,0,0.55), 0 1px 4px rgba(0,0,0,0.5)",
-        opacity: fadeIn,
+        opacity: fadeIn * visible,
         transform: `translateY(${(1 - fadeIn) * 12}px)`,
       }}
     >
