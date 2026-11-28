@@ -395,12 +395,15 @@ const Table: React.FC = () => {
   );
 };
 
-// Music: chorus of the client's "Think I'm going dumb"
-// (public/music/going_dumb.mp3), from 40.2 s: "That's why I love to mess
-// with you…" up to just before the next verse ("But every time", 48.9 s).
+// Music: the iconic part of the client's "Think I'm going dumb"
+// (public/music/going_dumb.mp3): the song stops for half a second at 81.0 s
+// and the "think I'm going dumb" drop hits at 81.65 s. The drop is lined up
+// with the freeze frame / table reveal, so the pause falls at the end of the
+// drinking shot.
 // Sound effects: her pop on the question, a soft water-like bloop when the
 // freeze frame and table dissolve in, her pop again on "Condividilo".
-const SONG_FROM = 40.2;
+const DROP = 81.65;
+const SONG_FROM = DROP - HOOK_LEN;
 
 const Song: React.FC = () => {
   const { durationInFrames } = useVideoConfig();
@@ -434,7 +437,7 @@ export const Acqua: React.FC = () => (
       <Audio src={staticFile("sfx/pop_user.wav")} volume={0.6} />
     </Sequence>
     <Sequence from={s(HOOK_LEN)}>
-      <Audio src={staticFile("sfx/soft_bloop.wav")} volume={0.55} />
+      <Audio src={staticFile("sfx/soft_bloop.wav")} volume={0.4} />
     </Sequence>
     <Sequence from={s(HOOK_LEN) + s(TABLE_LEN - 2.2)}>
       <Audio src={staticFile("sfx/pop_user.wav")} volume={0.6} />
