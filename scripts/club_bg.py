@@ -113,7 +113,7 @@ def process(path, out_dir, session, tint, ref_lum, dark, sat, feather):
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("inputs", nargs="+")
-    p.add_argument("-o", "--out", default=str(ROOT / "photo" / "out"))
+    p.add_argument("-o", "--out", default=str(ROOT / "photo" / "magenta"))
     p.add_argument("--dark", type=float, default=0.75, help="0 = luce sfondo originale, 1 = buio come il riferimento")
     p.add_argument("--sat", type=float, default=1.0, help="intensità del magenta (0-1.3)")
     p.add_argument("--model", default="birefnet-general", help="modello rembg di segmentazione")
