@@ -90,10 +90,10 @@ const CUES: Cue[] = [
     to: 10.2,
     o: { kind: "image", src: "pesi.png", label: "1. Pesi" },
   },
-  { clip: "8124", from: 14.6, to: 24.3, o: { kind: "sets" } },
+  { clip: "8124", from: 14.6, to: 28.5, o: { kind: "sets" } },
   {
     clip: "8124",
-    from: 27.6,
+    from: 28.6,
     to: 32.4,
     o: { kind: "media", src: "manubri.mp4" },
   },
