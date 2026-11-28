@@ -1017,17 +1017,18 @@ const PARTS = (() => {
       if (!tiny(w[i])) continue;
       const next = i + 1 < parts.length ? i + 1 : -1;
       const prev = i - 1;
-      if (next > 0 && parts[next].region === parts[i].region && fits(i, next)) {
-        pair = [i, next];
-      } else if (
-        prev >= 0 &&
-        parts[prev].region === parts[i].region &&
-        fits(prev, i)
-      ) {
+      const samePhrase = (j: number) =>
+        j >= 0 && j < parts.length && parts[j].phrase === parts[i].phrase;
+      const sameRegion = (j: number) =>
+        j >= 0 && j < parts.length && parts[j].region === parts[i].region;
+      // 1. The rest of its own phrase (after a transition is fine: a beat
+      //    late). 2. A neighbour on the same side. 3. The next part.
+      if (samePhrase(next) && fits(i, next)) pair = [i, next];
+      else if (samePhrase(prev) && sameRegion(prev) && fits(prev, i))
         pair = [prev, i];
-      } else if (next > 0 && fits(i, next)) {
-        pair = [i, next];
-      }
+      else if (sameRegion(next) && fits(i, next)) pair = [i, next];
+      else if (sameRegion(prev) && fits(prev, i)) pair = [prev, i];
+      else if (next > 0 && fits(i, next)) pair = [i, next];
     }
     if (!pair) break;
     const [x, y] = pair;
