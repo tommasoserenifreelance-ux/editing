@@ -928,49 +928,85 @@ const TRANSITIONS: [number, number][] = [
   ),
   ...CUTS.map((c) => [c, c + SLIDE] as [number, number]),
 ];
-// Each phrase gets one window on screen, in order, and is never shown twice
-// or skipped. It never overlaps a transition: if one comes at its start it
-// waits until after it; if one comes later it ends there, unless that would
-// leave it under MIN_ON, in which case it moves after the transition too
-// (slightly late is better than missing).
-const MIN_ON = 24;
-const SORTED_TRANSITIONS = [...TRANSITIONS].sort((x, y) => x[0] - y[0]);
-const PHRASE_WINDOWS = (() => {
-  const out: { start: number; end: number }[] = [];
-  let prevEnd = 0;
-  PHRASES.forEach((p, i) => {
-    const nominalNext = PHRASES[i + 1]
-      ? f(PHRASES[i + 1][0].t - 0.15)
-      : f(p[p.length - 1].e + 0.6);
-    let start = Math.max(f(p[0].t - 0.15), prevEnd);
-    let end = start;
-    for (let guard = 0; guard < 10; guard++) {
-      const blocking = SORTED_TRANSITIONS.find(
-        ([a, b]) => a <= start + MIN_ON && b > start - 3,
-      );
-      if (blocking) {
-        start = blocking[1] + 2;
-        continue;
+// Captions never sit on a transition. A phrase that a transition would cut
+// is split there by words: what she says before it shows before, the rest
+// after, each once. Tiny leftovers join the neighbouring phrase on the same
+// side. Windows come straight from the speech timing, so nothing drifts.
+type Part = { words: Word[]; start: number; end: number };
+const GAPS = (() => {
+  const ts = [...TRANSITIONS]
+    .map(([a, b]) => [a - 3, b + 4] as [number, number])
+    .sort((x, y) => x[0] - y[0]);
+  const merged: [number, number][] = [];
+  for (const t of ts) {
+    const last = merged[merged.length - 1];
+    if (last && t[0] <= last[1]) last[1] = Math.max(last[1], t[1]);
+    else merged.push([...t]);
+  }
+  return merged;
+})();
+// Stretch of picture between two transitions a frame belongs to; a frame
+// inside a transition belongs to the stretch after it.
+const regionOf = (fr: number) => GAPS.filter(([a]) => a <= fr).length;
+const regionStart = (r: number) => (r === 0 ? 0 : GAPS[r - 1][1]);
+const regionEnd = (r: number) =>
+  r < GAPS.length ? GAPS[r][0] : ALLENAMENTO_DURATION;
+
+const PARTS = (() => {
+  const shownAt = (w: Word) => f(w.t - 0.15);
+  const parts: { words: Word[]; region: number }[] = [];
+  for (const ph of PHRASES) {
+    for (const w of ph) {
+      const region = regionOf(shownAt(w));
+      const last = parts[parts.length - 1];
+      if (last && last.region === region && last.words.includes(ph[0])) {
+        last.words.push(w);
+      } else {
+        parts.push({ words: [w], region });
       }
-      end = Math.max(nominalNext, start + MIN_ON);
-      const later = SORTED_TRANSITIONS.find(([a]) => a > start && a < end);
-      if (later) end = later[0] - 2;
-      break;
     }
-    out.push({ start, end });
-    prevEnd = end;
-  });
-  return out;
+  }
+  const windows = (ps: typeof parts): Part[] =>
+    ps.map((p, i) => {
+      const start = Math.max(shownAt(p.words[0]), regionStart(p.region));
+      const next = ps[i + 1];
+      const lastWord = p.words[p.words.length - 1];
+      const end = Math.min(
+        next
+          ? Math.max(shownAt(next.words[0]), regionStart(next.region))
+          : f(lastWord.e + 0.6),
+        regionEnd(p.region),
+      );
+      return { words: p.words, start, end };
+    });
+  // Join tiny pieces to a neighbour on the same side of the transitions.
+  // A piece alone between two transitions has nobody to join and stays.
+  for (let guard = 0; guard < 500; guard++) {
+    const w = windows(parts);
+    const i = w.findIndex(
+      (x, k) =>
+        (x.end - x.start < 20 ||
+          (x.words.length === 1 && x.words[0].w.length <= 4)) &&
+        (parts[k + 1]?.region === parts[k].region ||
+          parts[k - 1]?.region === parts[k].region),
+    );
+    if (i < 0) break;
+    const j = parts[i + 1]?.region === parts[i].region ? i + 1 : i - 1;
+    const [x, y] = j > i ? [i, j] : [j, i];
+    parts.splice(x, 2, {
+      words: [...parts[x].words, ...parts[y].words],
+      region: parts[x].region,
+    });
+  }
+  return windows(parts);
 })();
 
 const Captions: React.FC = () => {
   const frame = useCurrentFrame();
-  const i = PHRASE_WINDOWS.findIndex(
-    ({ start, end }) => frame >= start && frame < end,
-  );
-  if (i < 0) return null;
-  const { start: wStart, end: wEnd } = PHRASE_WINDOWS[i];
-  const phrase = PHRASES[i];
+  const part = PARTS.find(({ start, end }) => frame >= start && frame < end);
+  if (!part) return null;
+  const { start: wStart, end: wEnd } = part;
+  const phrase = part.words;
   // The whole phrase appears at once and stays for its window.
   const fadeIn = Math.min(
     interpolate(frame, [wStart, wStart + 4], [0, 1], clamp),
