@@ -395,15 +395,12 @@ const Table: React.FC = () => {
   );
 };
 
-// Music: the iconic part of the client's "Think I'm going dumb"
-// (public/music/going_dumb.mp3): the song stops for half a second at 81.0 s
-// and the "think I'm going dumb" drop hits at 81.65 s. The drop is lined up
-// with the freeze frame / table reveal, so the pause falls at the end of the
-// drinking shot.
+// Music: the client's "Think I'm going dumb" (public/music/going_dumb.mp3)
+// from the attack at 4.73 s (after a short silence the beat and bass come in),
+// so the reel opens straight on it.
 // Sound effects: her pop on the question, a soft water-like bloop when the
 // freeze frame and table dissolve in, her pop again on "Condividilo".
-const DROP = 81.65;
-const SONG_FROM = DROP - HOOK_LEN;
+const SONG_FROM = 4.72;
 
 const Song: React.FC = () => {
   const { durationInFrames } = useVideoConfig();
@@ -415,7 +412,7 @@ const Song: React.FC = () => {
         0.5 *
         interpolate(
           f,
-          [0, 6, durationInFrames - 20, durationInFrames],
+          [0, 1, durationInFrames - 20, durationInFrames],
           [0, 1, 1, 0],
           clamp,
         )
