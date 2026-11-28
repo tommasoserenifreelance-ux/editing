@@ -471,7 +471,7 @@ export const GaiCover: React.FC<CoverProps> = ({ still, small, lines, y }) => {
 };
 
 export const COVER_CORTISOLO: CoverProps = {
-  still: "gai/cover/cortisolo.jpg", // frame at 22.6 s of the cut
+  still: "gai/cover/cortisolo_duo.jpg", // both nurses cut out (45.5 s and 12.2 s) on the blue backdrop
   small: "Cortisolo salivare",
   y: 0.635,
   lines: [
@@ -481,7 +481,7 @@ export const COVER_CORTISOLO: CoverProps = {
 };
 
 export const COVER_AGHI: CoverProps = {
-  still: "gai/cover/aghi.jpg", // frame at 9.0 s of the cut
+  still: "gai/cover/aghi.jpg", // frame at 38.4 s: both looking at camera
   small: "Ozonoterapia e IV therapy",
   y: 0.62,
   lines: [
