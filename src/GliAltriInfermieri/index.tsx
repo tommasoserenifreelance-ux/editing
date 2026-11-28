@@ -471,7 +471,7 @@ export const GaiCover: React.FC<CoverProps> = ({ still, small, lines, y }) => {
 };
 
 export const COVER_CORTISOLO: CoverProps = {
-  still: "gai/cover/mix_cortisolo.jpg", // shoot photos DSC06891 + DSC06957 cut out and combined
+  still: "gai/cover/mix_cortisolo.jpg", // shoot photos DSC06891 + DSC06563 (presentation portrait) cut out and combined
   small: "Cortisolo salivare",
   y: 0.69,
   lines: [
@@ -481,7 +481,7 @@ export const COVER_CORTISOLO: CoverProps = {
 };
 
 export const COVER_AGHI: CoverProps = {
-  still: "gai/cover/mix_aghi.jpg", // shoot photos DSC07178 + DSC06808 cut out and combined
+  still: "gai/cover/mix_aghi.jpg", // shoot photos DSC07178 + DSC06550 (presentation portrait) cut out and combined
   small: "Ozonoterapia e IV therapy",
   y: 0.69,
   lines: [
