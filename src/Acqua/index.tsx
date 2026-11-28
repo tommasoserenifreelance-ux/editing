@@ -24,7 +24,9 @@ import { sans } from "../PilatesReformer/theme";
 export const ACQUA_FPS = 30;
 const s = (sec: number) => Math.round(sec * ACQUA_FPS);
 
-const HOOK_LEN = 2.6; // 4.5 → 7.1 s of the clip
+const ELENA_LEN = 2.6; // 4.5 → 7.1 s of her clip
+const GLASS_LEN = 2.4; // then the glass filling up
+const HOOK_LEN = ELENA_LEN + GLASS_LEN;
 const DISSOLVE = 15; // frames: freeze frame softens, table fades in
 const TABLE_LEN = 6.2;
 export const ACQUA_DURATION = s(HOOK_LEN + TABLE_LEN);
@@ -36,6 +38,11 @@ export const ACQUA_DURATION = s(HOOK_LEN + TABLE_LEN);
 const HOOK_SRC = "acqua/elena_src.mp4";
 const HOOK_FROM = 4.5;
 const FREEZE = "acqua/elena_end.png";
+// After Elena: water poured into a glass (client's clip, 720x1280), from
+// 0.9 s when the pour is already flowing. Then the table comes in on her
+// smile freeze frame.
+const GLASS_SRC = "acqua/hook.mp4";
+const GLASS_FROM = 0.9;
 
 const YELLOW = "#EEF7A3";
 const LILAC = "#D9C4F1";
@@ -99,12 +106,22 @@ const Hook: React.FC = () => {
   const bob = Math.sin(frame / 6) * 6;
   return (
     <AbsoluteFill>
-      <OffthreadVideo
-        src={staticFile(HOOK_SRC)}
-        trimBefore={s(HOOK_FROM)}
-        muted
-        style={{ width: "100%", height: "100%", objectFit: "cover" }}
-      />
+      <Sequence durationInFrames={s(ELENA_LEN)}>
+        <OffthreadVideo
+          src={staticFile(HOOK_SRC)}
+          trimBefore={s(HOOK_FROM)}
+          muted
+          style={{ width: "100%", height: "100%", objectFit: "cover" }}
+        />
+      </Sequence>
+      <Sequence from={s(ELENA_LEN)}>
+        <OffthreadVideo
+          src={staticFile(GLASS_SRC)}
+          trimBefore={s(GLASS_FROM)}
+          muted
+          style={{ width: "100%", height: "100%", objectFit: "cover" }}
+        />
+      </Sequence>
       <AbsoluteFill
         style={{
           background:
@@ -245,7 +262,7 @@ const Table: React.FC = () => {
     config: { damping: 9, mass: 0.6 },
   });
   return (
-    <AbsoluteFill style={{ backgroundColor: "black" }}>
+    <AbsoluteFill style={{ opacity: dis }}>
       <Img
         src={staticFile(FREEZE)}
         style={{
@@ -424,7 +441,7 @@ const Song: React.FC = () => {
 export const Acqua: React.FC = () => (
   <AbsoluteFill style={{ backgroundColor: "black" }}>
     <Song />
-    <Sequence durationInFrames={s(HOOK_LEN) + 1}>
+    <Sequence durationInFrames={s(HOOK_LEN) + DISSOLVE}>
       <Hook />
     </Sequence>
     <Sequence from={s(HOOK_LEN)}>
