@@ -13,6 +13,7 @@ import argparse
 from pathlib import Path
 
 import numpy as np
+import onnxruntime as ort
 from PIL import Image, ImageFilter
 from rembg import new_session, remove
 
@@ -25,17 +26,46 @@ def luma(a):
     return 0.2126 * a[..., 0] + 0.7152 * a[..., 1] + 0.0722 * a[..., 2]
 
 
-def subject_mask(img, session, feather):
+def make_session(model):
+    opts = ort.SessionOptions()
+    opts.enable_cpu_mem_arena = False  # evita picchi di RAM con i modelli grandi
+    opts.enable_mem_pattern = False
+    opts.intra_op_num_threads = 4
+    return new_session(model, sess_opts=opts)
+
+
+def skin_mask(a):
+    """Pixel con tono pelle (YCrCb). Il magenta e i viola hanno Cb alto e restano esclusi."""
+    r, g, b = a[..., 0], a[..., 1], a[..., 2]
+    y = 0.299 * r + 0.587 * g + 0.114 * b
+    cr = 128 + 0.5 * r - 0.4187 * g - 0.0813 * b
+    cb = 128 - 0.1687 * r - 0.3313 * g + 0.5 * b
+    sk = (cr > 133) & (cr < 180) & (cb > 75) & (cb < 132) & (y > 25)
+    m = Image.fromarray((sk * 255).astype(np.uint8))
+    m = m.filter(ImageFilter.MedianFilter(5)).filter(ImageFilter.MaxFilter(7))
+    return m
+
+
+def subject_mask(img, session, feather, protect_skin=True):
     m = remove(img, session=session, only_mask=True, post_process_mask=True)
     # allarga leggermente la maschera verso l'esterno così capelli/bordi restano originali
-    m = m.filter(ImageFilter.MaxFilter(5)).filter(ImageFilter.GaussianBlur(feather))
+    m = m.filter(ImageFilter.MaxFilter(5))
+    if protect_skin:
+        # pelle vicina al soggetto (gambe, braccia, mani) resta sempre originale
+        w = max(img.size)
+        near = m.point(lambda v: 255 if v > 64 else 0)
+        near = near.resize((img.width // 8, img.height // 8)).filter(ImageFilter.MaxFilter(2 * (w // 160) + 1))
+        near = near.resize(img.size)
+        sk = np.minimum(np.asarray(skin_mask(np.asarray(img).astype(np.float32))), np.asarray(near))
+        m = Image.fromarray(np.maximum(np.asarray(m), sk))
+    m = m.filter(ImageFilter.GaussianBlur(feather))
     return np.asarray(m).astype(np.float32) / 255.0
 
 
 def reference_profile(session):
     ref = Image.open(REFERENCE).convert("RGB")
     a = np.asarray(ref).astype(np.float32)
-    mk = subject_mask(ref, session, 2)
+    mk = subject_mask(ref, session, 2, protect_skin=False)
     bg = a[mk < 0.05]
     lum = luma(bg)
     bright = bg[lum > np.percentile(lum, 90)]
@@ -86,10 +116,11 @@ def main():
     p.add_argument("-o", "--out", default=str(ROOT / "photo" / "out"))
     p.add_argument("--dark", type=float, default=0.75, help="0 = luce sfondo originale, 1 = buio come il riferimento")
     p.add_argument("--sat", type=float, default=1.0, help="intensità del magenta (0-1.3)")
+    p.add_argument("--model", default="birefnet-general", help="modello rembg di segmentazione")
     p.add_argument("--feather", type=float, default=3.0, help="sfumatura bordo soggetto in px")
     args = p.parse_args()
 
-    session = new_session("isnet-general-use")
+    session = make_session(args.model)
     tint, ref_lum = reference_profile(session)
     files = []
     for i in args.inputs:
