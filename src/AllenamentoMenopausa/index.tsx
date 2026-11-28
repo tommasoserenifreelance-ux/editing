@@ -966,19 +966,31 @@ const PARTS = (() => {
       }
     }
   }
-  const windows = (ps: typeof parts): Part[] =>
-    ps.map((p, i) => {
-      const start = Math.max(shownAt(p.words[0]), regionStart(p.region));
+  // Each part gets at least MIN_PART frames, pushing the next one a little
+  // later if needed; the push never crosses into the next transition.
+  const MIN_PART = 16;
+  const windows = (ps: typeof parts): Part[] => {
+    const out: Part[] = [];
+    ps.forEach((p, i) => {
+      const prevEnd = i && ps[i - 1].region === p.region ? out[i - 1].end : 0;
+      const start = Math.max(
+        shownAt(p.words[0]),
+        regionStart(p.region),
+        prevEnd,
+      );
       const next = ps[i + 1];
       const lastWord = p.words[p.words.length - 1];
+      const nominal = next
+        ? Math.max(shownAt(next.words[0]), regionStart(next.region))
+        : f(lastWord.e + 0.6);
       const end = Math.min(
-        next
-          ? Math.max(shownAt(next.words[0]), regionStart(next.region))
-          : f(lastWord.e + 0.6),
+        Math.max(nominal, start + MIN_PART),
         regionEnd(p.region),
       );
-      return { words: p.words, start, end };
+      out.push({ words: p.words, start, end });
     });
+    return out;
+  };
   // Tiny pieces join a neighbour of the same sentence, if the line stays
   // short: on the same side of the transitions first; otherwise the piece
   // waits and joins the next one after the transition (a word shown a beat
