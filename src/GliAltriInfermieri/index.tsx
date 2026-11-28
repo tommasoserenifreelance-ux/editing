@@ -436,3 +436,56 @@ export const GaiReel: React.FC<{ config: ReelConfig }> = ({ config: c }) => {
     </AbsoluteFill>
   );
 };
+
+// ---------------------------------------------------------------- covers
+export type CoverProps = { still: string; small: string; lines: HookLine[]; y: number };
+
+/** Reel cover: a frame of the footage + the hook in brand type, kept inside the 3:4 grid crop. */
+export const GaiCover: React.FC<CoverProps> = ({ still, small, lines, y }) => {
+  useFonts();
+  return (
+    <AbsoluteFill style={{ background: INK }}>
+      <Img src={staticFile(still)} style={{ width: W, height: H, objectFit: "cover" }} />
+      <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(0,0,0,0) 40%, rgba(0,0,0,.45) 62%, rgba(0,0,0,.55) 80%, rgba(0,0,0,.2) 100%)" }} />
+      <div style={{ position: "absolute", left: 50, right: 50, top: y * H, transform: "translateY(-50%)", textAlign: "center" }}>
+        <div style={{ fontFamily: SANS, fontWeight: 300, fontSize: 64, color: "#fff", marginBottom: 10, ...outline(8) }}>{small}</div>
+        {lines.map((l, i) => (
+          <div
+            key={i}
+            style={{
+              fontFamily: DISPLAY,
+              fontSize: 178,
+              lineHeight: 0.96,
+              color: l.color === "lime" ? LIME : "#fff",
+              transform: `rotate(${i % 2 ? 1.5 : -1.5}deg)`,
+              ...outline(18),
+            }}
+          >
+            {l.text}
+            {l.dot ? <span style={{ color: RED }}>.</span> : null}
+          </div>
+        ))}
+      </div>
+    </AbsoluteFill>
+  );
+};
+
+export const COVER_CORTISOLO: CoverProps = {
+  still: "gai/cover/cortisolo.jpg", // frame at 22.6 s of the cut
+  small: "Cortisolo salivare",
+  y: 0.635,
+  lines: [
+    { text: "IL TEST CHE", kind: "big" },
+    { text: "TUTTI SBAGLIANO", kind: "big", color: "lime", dot: true },
+  ],
+};
+
+export const COVER_AGHI: CoverProps = {
+  still: "gai/cover/aghi.jpg", // frame at 9.0 s of the cut
+  small: "Ozonoterapia e IV therapy",
+  y: 0.62,
+  lines: [
+    { text: "L'AGO RESTA", kind: "big" },
+    { text: "IN VENA?", kind: "big", color: "lime" },
+  ],
+};
