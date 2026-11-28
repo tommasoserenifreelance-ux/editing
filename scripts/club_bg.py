@@ -1,0 +1,103 @@
+#!/usr/bin/env python3
+"""Ricolora lo sfondo delle foto con il look "club magenta" della foto di riferimento.
+
+Il soggetto (volto, pelle, vestiti) viene isolato con un modello di segmentazione
+e lasciato IDENTICO all'originale: nessun pixel della persona viene modificato.
+Solo lo sfondo prende il colore magenta/nero del riferimento.
+
+Uso:
+    python3 scripts/club_bg.py foto1.jpg foto2.jpg ... -o photo/out
+    python3 scripts/club_bg.py cartella_foto/ -o photo/out --dark 0.7
+"""
+import argparse
+from pathlib import Path
+
+import numpy as np
+from PIL import Image, ImageFilter
+from rembg import new_session, remove
+
+ROOT = Path(__file__).resolve().parent.parent
+REFERENCE = ROOT / "photo" / "reference" / "reference.jpg"
+EXTS = {".jpg", ".jpeg", ".png", ".webp", ".heic"}
+
+
+def luma(a):
+    return 0.2126 * a[..., 0] + 0.7152 * a[..., 1] + 0.0722 * a[..., 2]
+
+
+def subject_mask(img, session, feather):
+    m = remove(img, session=session, only_mask=True, post_process_mask=True)
+    # allarga leggermente la maschera verso l'esterno così capelli/bordi restano originali
+    m = m.filter(ImageFilter.MaxFilter(5)).filter(ImageFilter.GaussianBlur(feather))
+    return np.asarray(m).astype(np.float32) / 255.0
+
+
+def reference_profile(session):
+    ref = Image.open(REFERENCE).convert("RGB")
+    a = np.asarray(ref).astype(np.float32)
+    mk = subject_mask(ref, session, 2)
+    bg = a[mk < 0.05]
+    lum = luma(bg)
+    bright = bg[lum > np.percentile(lum, 90)]
+    tint = bright.mean(0)
+    tint = tint / tint.max()  # colore magenta normalizzato (R≈1, G≈0.1, B≈0.8)
+    return tint, np.sort(lum)
+
+
+def match_luma(src, ref_sorted, strength):
+    """Porta la distribuzione di luminosità dello sfondo verso quella del riferimento."""
+    flat = src.ravel()
+    order = np.argsort(flat)
+    q = np.linspace(0, 1, flat.size)
+    idx = (q * (ref_sorted.size - 1)).astype(np.int64)
+    matched = np.empty_like(flat)
+    matched[order] = ref_sorted[idx]
+    return (1 - strength) * flat.reshape(src.shape) + strength * matched.reshape(src.shape)
+
+
+def process(path, out_dir, session, tint, ref_lum, dark, sat, feather):
+    img = Image.open(path).convert("RGB")
+    a = np.asarray(img).astype(np.float32)
+    mk = subject_mask(img, session, feather)[..., None]
+
+    bg_px = mk[..., 0] < 0.5
+    L = luma(a)
+    Lm = L.copy()
+    if bg_px.any():
+        Lm[bg_px] = match_luma(L[bg_px], ref_lum, dark)
+    # le zone di bordo usano la stessa curva (interpolata) per evitare salti
+    Lm = np.where(bg_px, Lm, L)
+
+    # colorazione magenta: lo sfondo diventa nero -> magenta in base alla luminosità
+    tinted = (Lm[..., None] / max(luma(tint[None])[0], 1e-3)) * tint[None, None, :]
+    gray = np.repeat(Lm[..., None], 3, axis=2)
+    new_bg = np.clip(gray + sat * (tinted - gray), 0, 255)
+
+    out = mk * a + (1 - mk) * new_bg
+    out_dir.mkdir(parents=True, exist_ok=True)
+    dst = out_dir / (Path(path).stem + "_club.jpg")
+    Image.fromarray(np.clip(out + 0.5, 0, 255).astype(np.uint8)).save(dst, quality=95, subsampling=0)
+    return dst
+
+
+def main():
+    p = argparse.ArgumentParser()
+    p.add_argument("inputs", nargs="+")
+    p.add_argument("-o", "--out", default=str(ROOT / "photo" / "out"))
+    p.add_argument("--dark", type=float, default=0.75, help="0 = luce sfondo originale, 1 = buio come il riferimento")
+    p.add_argument("--sat", type=float, default=1.0, help="intensità del magenta (0-1.3)")
+    p.add_argument("--feather", type=float, default=3.0, help="sfumatura bordo soggetto in px")
+    args = p.parse_args()
+
+    session = new_session("isnet-general-use")
+    tint, ref_lum = reference_profile(session)
+    files = []
+    for i in args.inputs:
+        ip = Path(i)
+        files += sorted(f for f in ip.iterdir() if f.suffix.lower() in EXTS) if ip.is_dir() else [ip]
+    for f in files:
+        print("->", process(f, Path(args.out), session, tint, ref_lum, args.dark, args.sat, args.feather))
+
+
+if __name__ == "__main__":
+    main()
