@@ -439,5 +439,79 @@ export const Acqua: React.FC = () => (
     <Sequence from={s(HOOK_LEN) + s(TABLE_LEN - 2.2)}>
       <Audio src={staticFile("sfx/pop_user.wav")} volume={0.6} />
     </Sequence>
+    <FadeOut />
+  </AbsoluteFill>
+);
+
+// Final fade to black over the last frames, with the music fading out.
+const FadeOut: React.FC = () => {
+  const frame = useCurrentFrame();
+  const { durationInFrames } = useVideoConfig();
+  return (
+    <AbsoluteFill
+      style={{
+        backgroundColor: "black",
+        opacity: interpolate(
+          frame,
+          [durationInFrames - 20, durationInFrames - 1],
+          [0, 1],
+          clamp,
+        ),
+      }}
+    />
+  );
+};
+
+// Reel cover: her smile (public/cover/acqua.png, the freeze frame) with the
+// question pills on her dark shirt, clear of her face, inside the 3:4 area.
+export const AcquaCover: React.FC = () => (
+  <AbsoluteFill style={{ backgroundColor: "black" }}>
+    <Img
+      src={staticFile("cover/acqua.png")}
+      style={{ width: "100%", height: "100%", objectFit: "cover" }}
+    />
+    <AbsoluteFill
+      style={{
+        background:
+          "linear-gradient(180deg, rgba(0,0,0,0) 50%, rgba(0,0,0,0.3) 100%)",
+      }}
+    />
+    <AbsoluteFill style={{ alignItems: "center", paddingTop: 1130 }}>
+      <div
+        style={{
+          display: "flex",
+          flexDirection: "column",
+          alignItems: "center",
+          transform: "rotate(-3deg)",
+        }}
+      >
+        <div
+          style={{
+            ...pill,
+            background: YELLOW,
+            fontSize: 92,
+            padding: "14px 58px",
+            display: "flex",
+            alignItems: "center",
+            gap: 22,
+          }}
+        >
+          Quanta acqua
+          <Drop size={56} />
+        </div>
+        <div
+          style={{
+            ...pill,
+            background: LILAC,
+            fontSize: 78,
+            padding: "14px 54px",
+            marginTop: -8,
+            marginLeft: 70,
+          }}
+        >
+          devi bere al giorno?
+        </div>
+      </div>
+    </AbsoluteFill>
   </AbsoluteFill>
 );

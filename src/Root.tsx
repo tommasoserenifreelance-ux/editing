@@ -12,7 +12,7 @@ import {
   ElenaPanorama,
   PANORAMA_W,
 } from "./Elena";
-import { ACQUA_DURATION, ACQUA_FPS, Acqua } from "./Acqua";
+import { ACQUA_DURATION, ACQUA_FPS, Acqua, AcquaCover } from "./Acqua";
 import { COLAZIONE_DURATION, COLAZIONE_FPS, Colazione } from "./Colazione";
 import { ColazioneCover } from "./Colazione/Cover";
 import { HelloWorld } from "./HelloWorld";
@@ -152,6 +152,7 @@ export const RemotionRoot: React.FC = () => {
         width={1080}
         height={1920}
       />
+      <Still id="AcquaCover" component={AcquaCover} width={1080} height={1920} />
       <Composition
         id="TapisVs"
         component={TapisVs}
