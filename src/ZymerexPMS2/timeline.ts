@@ -8,9 +8,9 @@ export type Item = { kind: "seg"; a: number; b: number } | { kind: "card"; q: nu
 
 export const ITEMS: Item[] = [
   { kind: "card", q: 0 },
-  { kind: "seg", a: 6.5, b: 20.52 },
-  { kind: "seg", a: 22.24, b: 33.7 },
-  { kind: "seg", a: 33.92, b: 35.1 },
+  { kind: "seg", a: 6.5, b: 20.97 },
+  { kind: "seg", a: 22.22, b: 33.7 },
+  { kind: "seg", a: 33.92, b: 35.95 },
 ];
 
 export const CARD_SECONDS = 3.0;

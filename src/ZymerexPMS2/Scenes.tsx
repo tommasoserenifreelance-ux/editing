@@ -102,6 +102,6 @@ export const Overlays: React.FC = () => (
     <FloatIcon name="drop" at={30.94} to={33.7} x={330} y={1200} size={190} />
     <FloatIcon name="plate" at={32.64} to={33.7} x={750} y={1200} size={190} />
 
-    <NotPainkiller at={34.2} to={35.1} />
+    <NotPainkiller at={34.2} to={35.6} />
   </div>
 );

@@ -18,7 +18,9 @@ import { CARD_SECONDS, EDIT_END, ITEM_OUT_STARTS, ITEMS, itemAt, TRANSITION_ITEM
 
 export const PMS2_FPS = 25;
 const VIDEO = "zymerex-pms2/video.mp4";
-export const PMS2_DURATION = Math.round((EDIT_END + 3.4) * PMS2_FPS);
+// The end card starts right after the last word and fades over the tail of the shot.
+const OUTRO_LEAD = 0.6;
+export const PMS2_DURATION = Math.round((EDIT_END - OUTRO_LEAD + 3.6) * PMS2_FPS);
 
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 
@@ -216,8 +218,8 @@ const Outro: React.FC = () => {
   const { fps } = useVideoConfig();
   const t = frame / fps;
   const ease = (x: number) => x * x * (3 - 2 * x);
-  const black = interpolate(t, [0, 0.7], [0, 1], { ...clamp, easing: ease });
-  const logo = interpolate(t, [0.55, 1.6], [0, 1], { ...clamp, easing: ease });
+  const black = interpolate(t, [0, 1.0], [0, 1], { ...clamp, easing: ease });
+  const logo = interpolate(t, [0.85, 1.9], [0, 1], { ...clamp, easing: ease });
   return (
     <AbsoluteFill style={{ background: `rgba(0,0,0,${black})`, alignItems: "center", justifyContent: "center" }}>
       <Img
@@ -251,7 +253,7 @@ export const ZymerexPMS2: React.FC = () => {
       <Captions />
       <Pictogram />
       <Sfx />
-      <Sequence from={Math.round(EDIT_END * fps)}>
+      <Sequence from={Math.round((EDIT_END - OUTRO_LEAD) * fps)}>
         <Outro />
       </Sequence>
     </AbsoluteFill>

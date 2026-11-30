@@ -37,5 +37,5 @@ export const CAPTIONS: Cap[] = [
   { s: 33.22, e: 33.86, w: [{ t: "fame", k: true }] },
   { s: 33.86, e: 34.36, w: [{ t: "Ma", k: false }, { t: "non", k: false }, { t: "è", k: false }] },
   { s: 34.36, e: 34.48, w: [{ t: "un", k: false }] },
-  { s: 34.48, e: 35.17, w: [{ t: "antidolorifico", k: true }] },
+  { s: 34.48, e: 35.5, w: [{ t: "antidolorifico", k: true }] },
 ];
