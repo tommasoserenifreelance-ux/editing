@@ -156,7 +156,7 @@ const Captions: React.FC = () => {
   if (!cap) return null;
   const pop = spring({ frame: (t - cap.s) * fps, fps, config: { damping: 20, mass: 0.45, overshootClamping: true } });
   return (
-    <div style={{ position: "absolute", top: 1445, left: 0, right: 0, display: "flex", justifyContent: "center" }}>
+    <div style={{ position: "absolute", top: 1590, left: 0, right: 0, display: "flex", justifyContent: "center" }}>
       <div
         style={{
           background: C.blue,
@@ -201,7 +201,7 @@ const Pictogram: React.FC = () => {
         position: "absolute",
         left: 0,
         right: 0,
-        top: 1572,
+        top: 1712,
         display: "flex",
         justifyContent: "center",
         opacity: vis * out * (onCard ? 0 : 0.95),
