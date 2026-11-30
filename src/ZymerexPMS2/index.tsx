@@ -35,7 +35,8 @@ const outFrame = (i: number, fps: number) => Math.round(ITEM_OUT_STARTS[i] * fps
 // zoom-blur at topic changes and when leaving every question card
 const BLUR_ITEMS = [...TRANSITION_ITEMS, ...ITEMS.flatMap((it, i) => (it.kind === "card" ? [i + 1] : []))];
 
-const VideoLayer: React.FC = () => {
+// Current framing: zoom of the punch-in plus the zoom-blur boost.
+const useFraming = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const idx = itemAt(frame / fps);
@@ -51,6 +52,23 @@ const VideoLayer: React.FC = () => {
     if (d >= -TR && d < 0) boost = Math.max(boost, (d + TR + 1) / (TR + 1));
     if (d >= 0 && d < 2) boost = Math.max(boost, 0.5 - d * 0.25);
   }
+  return { z, boost, scale: z * (1 + boost * 0.28) };
+};
+
+// The gap between two shirt buttons (y ~1472 in the unzoomed frame) is
+// retouched in video.mp4; the captions also sit right over it, following
+// the punch-in so it is always covered.
+const GAP_Y = 1472;
+const ORIGIN_Y = 620;
+const useGapY = () => {
+  const { scale } = useFraming();
+  return ORIGIN_Y + (GAP_Y - ORIGIN_Y) * scale;
+};
+
+const VideoLayer: React.FC = () => {
+  const { fps } = useVideoConfig();
+  const { boost, scale: zoom } = useFraming();
+  const z = zoom / (1 + boost * 0.28);
   return (
     <AbsoluteFill
       style={{
@@ -148,6 +166,7 @@ const QuestionCard: React.FC<{ lines: string[]; product?: boolean }> = ({ lines,
 };
 
 const Captions: React.FC = () => {
+  const gapY = useGapY();
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const t = useSrcSec();
@@ -156,7 +175,7 @@ const Captions: React.FC = () => {
   if (!cap) return null;
   const pop = spring({ frame: (t - cap.s) * fps, fps, config: { damping: 20, mass: 0.45, overshootClamping: true } });
   return (
-    <div style={{ position: "absolute", top: 1590, left: 0, right: 0, display: "flex", justifyContent: "center" }}>
+    <div style={{ position: "absolute", top: gapY - 48, left: 0, right: 0, display: "flex", justifyContent: "center" }}>
       <div
         style={{
           background: C.blue,
@@ -189,6 +208,7 @@ const Captions: React.FC = () => {
 };
 
 const Pictogram: React.FC = () => {
+  const gapY = useGapY();
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const t = frame / fps;
@@ -201,7 +221,7 @@ const Pictogram: React.FC = () => {
         position: "absolute",
         left: 0,
         right: 0,
-        top: 1712,
+        top: gapY + 62,
         display: "flex",
         justifyContent: "center",
         opacity: vis * out * (onCard ? 0 : 0.95),
