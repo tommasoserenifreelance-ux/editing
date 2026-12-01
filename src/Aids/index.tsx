@@ -78,7 +78,7 @@ const SEGS: Seg[] = [
   },
   {
     src: T1,
-    s: 18.7,
+    s: 18.3,
     e: 22.7,
     captions: "E ORA | GLI ALTRI INFERMIERI | VI SPIEGANO | *COME SI FA*",
   },
@@ -102,7 +102,6 @@ const SEGS: Seg[] = [
     src: T1,
     s: 37.85,
     e: 43.2,
-    freeze: { word: 0, n: 1, label: "PUNGIDITO" },
     punches: [{ at: 2.2, scale: 1.5, x: 45, y: 58 }],
     captions:
       "*PUNGEREMO* | IL DITO | DEL PAZIENTE | O IL VOSTRO | NEL CASO | LO FATE | *DA SOLI* | A CASA",
@@ -120,14 +119,12 @@ const SEGS: Seg[] = [
     s: 62.7,
     e: 68.05,
     v: 64.3,
-    freeze: { word: 1, n: 2, label: "PROVETTA" },
     captions: "DOPODICHÉ | AGITARE | *4 VOLTE* | LA PROVETTA | NUMERO 1",
   },
   {
     src: T1,
     s: 71.4,
     e: 75.1,
-    freeze: { word: 0, n: 3, label: "TEST" },
     punches: [{ at: 1.44, scale: 1.6, x: 38, y: 72 }],
     captions:
       "VERSARE | IL CONTENUTO | DELLA PRIMA | PROVETTA | ALL'INTERNO^2 | DEL *TEST*",
@@ -158,7 +155,6 @@ const SEGS: Seg[] = [
     src: T1,
     s: 125.9,
     e: 132.35,
-    freeze: { word: 5, n: 4, label: "RISULTATO" },
     captions:
       "QUESTI QUI SONO | I DUE *RISULTATI* | CHE PUÒ DARE | IL TEST | QUANDO È | !POSITIVO! | O QUANDO È | *NEGATIVO*",
   },
@@ -176,7 +172,6 @@ const LEN = SEGS.map((g) => Math.round((g.e - g.s) * FPS));
 const START = LEN.map((_, i) => LEN.slice(0, i).reduce((a, b) => a + b, 0));
 export const AIDS_DURATION = LEN.reduce((a, b) => a + b, 0);
 const FREEZE = 28;
-const BRAND_FROM = START[15] + Math.round(8.9 * FPS);
 
 type Token = { text: string; color: string };
 type Chunk = { from: number; to: number; tokens: Token[] };
@@ -410,7 +405,7 @@ const Hook: React.FC = () => {
           textShadow: shadow,
         }}
       >
-        IL TEST HIV
+        COME SI FA
       </div>
       <div
         style={{
@@ -423,40 +418,7 @@ const Hook: React.FC = () => {
           textShadow: shadow,
         }}
       >
-        IN FARMACIA?
-      </div>
-    </div>
-  );
-};
-
-// End tag in place of the reference's channel sign-off.
-const Brand: React.FC = () => {
-  const frame = useCurrentFrame();
-  const a = interpolate(frame, [0, 8], [0, 1], {
-    easing: Easing.out(Easing.cubic),
-    extrapolateRight: "clamp",
-  });
-  return (
-    <div
-      style={{
-        position: "absolute",
-        top: 1120,
-        width: "100%",
-        textAlign: "center",
-        opacity: a,
-        transform: `translateY(${(1 - a) * 30}px)`,
-        textShadow: "0 6px 24px rgba(0,0,0,0.55)",
-        color: "white",
-      }}
-    >
-      <div style={{ fontFamily: sans, fontWeight: 600, fontSize: 40 }}>
-        Dr. Michele
-      </div>
-      <div style={{ fontFamily: condensed, fontSize: 120, lineHeight: 1.05 }}>
-        BONACCORSO<span style={{ color: LIME }}>.</span>
-      </div>
-      <div style={{ fontFamily: sans, fontWeight: 700, fontSize: 36 }}>
-        La prevenzione <span style={{ color: LIME }}>parte da te</span>.
+        IL TEST DELL'HIV?
       </div>
     </div>
   );
@@ -473,18 +435,10 @@ export const Aids: React.FC = () => (
       <Hook />
       <Html5Audio src={staticFile("sfx/pop.wav")} volume={0.6} />
     </Sequence>
-    {CHUNKS.filter((c) => c.from < BRAND_FROM).map((c, i) => (
-      <Sequence
-        key={i}
-        from={c.from}
-        durationInFrames={Math.min(c.to, BRAND_FROM) - c.from}
-      >
+    {CHUNKS.map((c, i) => (
+      <Sequence key={i} from={c.from} durationInFrames={c.to - c.from}>
         <Caption chunk={c} />
       </Sequence>
     ))}
-    <Sequence from={BRAND_FROM}>
-      <Brand />
-      <Html5Audio src={staticFile("sfx/ding.wav")} volume={0.45} />
-    </Sequence>
   </AbsoluteFill>
 );
