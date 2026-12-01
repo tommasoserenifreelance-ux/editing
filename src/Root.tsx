@@ -11,6 +11,11 @@ import {
   SLIDE_WIDTH,
 } from "./BoccaMenopausa";
 import { CIBO_DURATION, CIBO_FPS, CiboMedicina } from "./CiboMedicina";
+import {
+  CONGRESSO_DURATION,
+  CONGRESSO_FPS,
+  CongressoMenopausa,
+} from "./CongressoMenopausa";
 import { CORPO_DURATION, CORPO_FPS, CorpoMenopausa } from "./CorpoMenopausa";
 import { ESAMI_DURATION, ESAMI_FPS, EsamiMenopausa } from "./EsamiMenopausa";
 import { HelloWorld } from "./HelloWorld";
@@ -166,6 +171,14 @@ export const RemotionRoot: React.FC = () => {
         component={AllenamentoMenopausa}
         durationInFrames={ALLENAMENTO_DURATION}
         fps={ALLENAMENTO_FPS}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="CongressoMenopausa"
+        component={CongressoMenopausa}
+        durationInFrames={CONGRESSO_DURATION}
+        fps={CONGRESSO_FPS}
         width={1080}
         height={1920}
       />
