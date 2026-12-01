@@ -25,17 +25,18 @@ def txt(i, mode, inner):
 def build():
     o = ""
     o += photo(1, "h_07278.jpg",
-               '<div><span class="tag">1 dicembre · Giornata mondiale contro l\'AIDS</span></div>'
+               '<div class="lite" style="font-size:40px;line-height:1.2">1 dicembre, Giornata mondiale contro l\'AIDS.</div>'
                '<div class="bold" style="font-size:118px;line-height:.98">Come si fa<br>il <span class="l">test HIV?</span></div>')
     o += txt(2, "dark",
              '<div class="lite" style="font-size:96px;line-height:1">Molti non<br>lo fanno.</div>'
              '<div class="lite" style="font-size:48px;line-height:1.25;color:#cfcfcf">Spesso non per paura del risultato,<br>ma perché non sanno <b style="color:#fff">dove andare</b><br>e <b style="color:#fff">cosa aspettarsi.</b></div>')
     o += txt(3, "light",
              '<div class="lite" style="font-size:54px">Le strade sono due:</div>'
-             '<div class="wm" style="font-size:150px;line-height:.98">ospedale<i>.</i><br>farmacia<i>.</i></div>')
+             '<div class="wm" style="font-size:150px;line-height:.98">prelievo<i>.</i><br>pungidito<i>.</i></div>'
+             '<div class="lite sm">E non devi per forza andare in ospedale.</div>')
     o += txt(4, "dark",
-             '<div class="bold" style="font-size:110px;line-height:1">In <span class="l">ospedale.</span></div>'
-             '<div class="lite sm">Centri per le infezioni sessualmente trasmesse,<br>ambulatori di malattie infettive, laboratori pubblici.</div>'
+             '<div class="bold" style="font-size:100px;line-height:1">In ospedale<br><span class="lite">o in qualsiasi</span><br><span class="l">struttura sanitaria.</span></div>'
+             '<div class="lite sm">Ambulatori, centri prelievi, laboratori,<br>centri per le infezioni sessualmente trasmesse.</div>'
              '<div class="bold" style="font-size:54px;line-height:1.15">Nelle strutture pubbliche è gratuito,<br>anonimo e quasi sempre<br>senza ricetta.</div>')
     o += photo(5, "h_07156.jpg",
                '<div class="lite" style="font-size:56px">Basta un</div>'
@@ -45,16 +46,17 @@ def build():
              '<div class="bold" style="font-size:84px;line-height:1.02">Il risultato arriva<br>in pochi giorni.</div>'
              '<div class="lite sm">Se è positivo, si fa sempre<br>un <b style="color:#141414">test di conferma.</b></div>')
     o += photo(7, "h_07032.jpg",
-               '<div class="lite" style="font-size:56px">In farmacia c\'è</div>'
-               '<div class="bold" style="font-size:110px;line-height:1"><span class="l">l\'autotest.</span></div>'
-               '<div class="lite" style="font-size:40px;line-height:1.3">Senza ricetta. Una goccia di sangue dal dito,<br>risultato in circa 15 minuti, a casa tua.</div>')
+               '<div class="lite" style="font-size:56px">Oppure lo compri</div>'
+               '<div class="bold" style="font-size:110px;line-height:1"><span class="l">in farmacia.</span></div>'
+               '<div class="lite" style="font-size:40px;line-height:1.3">Se sei maggiorenne, senza ricetta.<br>Si fa col pungidito, come il test della glicemia.</div>')
     o += txt(8, "dark",
-             '<div class="wm" style="font-size:130px;line-height:.98">Ma attenzione<i>.</i></div>'
-             '<div class="lite" style="font-size:48px;line-height:1.3;color:#cfcfcf">Se è positivo va <b style="color:#fff">sempre confermato</b><br>in ospedale.<br>E un negativo vale solo se è passato<br><b style="color:#fff">abbastanza tempo.</b></div>')
+             '<div class="lite" style="font-size:52px;line-height:1.2;color:#cfcfcf">Pungi il dito, fai cadere<br>una goccia sul test e in circa<br>15 minuti hai il risultato.</div>'
+             '<div class="wm" style="font-size:130px;line-height:.98">Ed è attendibile<i>.</i></div>'
+             '<div class="lite" style="font-size:42px;line-height:1.3;color:#cfcfcf">Se è positivo, lo confermi<br>con un <b style="color:#fff">prelievo.</b></div>')
     o += txt(9, "light",
              '<div class="bold" style="font-size:100px;line-height:1">Quando<br>farlo?</div>'
-             '<div class="lite" style="font-size:48px;line-height:1.3"><b>Test in laboratorio:</b> affidabile dopo circa<br>6 settimane dal rapporto a rischio.</div>'
-             '<div class="lite" style="font-size:48px;line-height:1.3"><b>Autotest:</b> dopo 3 mesi.</div>')
+             '<div class="lite" style="font-size:48px;line-height:1.3"><b>Prelievo:</b> affidabile dopo circa<br>6 settimane dal rapporto a rischio.</div>'
+             '<div class="lite" style="font-size:48px;line-height:1.3"><b>Test in farmacia:</b> dopo 3 mesi.</div>')
     o += txt(10, "dark",
              '<div class="lite" style="font-size:54px;line-height:1.15;color:#cfcfcf">Rapporto a rischio<br>nelle ultime</div>'
              '<div class="wm" style="font-size:190px;line-height:.95"><span class="l">72 ore?</span></div>'
