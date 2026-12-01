@@ -35,9 +35,8 @@ def build():
              '<div class="wm" style="font-size:150px;line-height:.98">prelievo<i>.</i><br>pungidito<i>.</i></div>'
              '<div class="lite sm">E non devi per forza andare in ospedale.</div>')
     o += txt(4, "dark",
-             '<div class="bold" style="font-size:100px;line-height:1">In ospedale<br><span class="lite">o in qualsiasi</span><br><span class="l">struttura sanitaria.</span></div>'
-             '<div class="lite sm">Ambulatori, centri prelievi, laboratori,<br>centri per le infezioni sessualmente trasmesse.</div>'
-             '<div class="bold" style="font-size:54px;line-height:1.15">Nelle strutture pubbliche è gratuito,<br>anonimo e quasi sempre<br>senza ricetta.</div>')
+             '<div class="bold" style="font-size:110px;line-height:1">In ospedale<br><span class="lite">o in</span> <span class="l">farmacia.</span></div>'
+             '<div class="lite" style="font-size:48px;line-height:1.3;color:#cfcfcf">In ospedale è <b style="color:#fff">gratuito, anonimo</b><br>e quasi sempre <b style="color:#fff">senza ricetta.</b></div>')
     o += photo(5, "h_07156.jpg",
                '<div class="lite" style="font-size:56px">Basta un</div>'
                '<div class="bold" style="font-size:96px;line-height:1">prelievo<br><span class="l">di sangue.</span></div>')
