@@ -101,19 +101,7 @@ const CUES: Cue[] = [
       accent: 1,
     },
   },
-  {
-    clip: "8183",
-    from: 32.0,
-    to: 37.2,
-    o: {
-      kind: "list",
-      title: "In menopausa",
-      items: ["Muoversi tanto", "Il più possibile", "Tanti tipi di attività"],
-      delays: [0.1, 1.3, 2.9],
-    },
-  },
   { clip: "8183", from: 39.7, to: 45.3, o: { kind: "muscle" } },
-  { clip: "8183", from: 45.5, to: 51.4, o: { kind: "balance" } },
   {
     clip: "8183",
     from: 52.6,
@@ -127,28 +115,6 @@ const CUES: Cue[] = [
   },
   {
     clip: "8183",
-    from: 64.2,
-    to: 68.2,
-    o: {
-      kind: "list",
-      title: "Equilibrio",
-      items: ["Yoga", "Tai chi", "Pilates"],
-      delays: [1.4, 2.0, 2.9],
-    },
-  },
-  { clip: "8183", from: 69.6, to: 77.2, o: { kind: "heart" } },
-  {
-    clip: "8183",
-    from: 83.8,
-    to: 90.2,
-    o: {
-      kind: "chain",
-      items: ["Più stai ferma", "Articolazioni rigide", "Più dolori"],
-      delays: [1.6, 3.2, 4.8],
-    },
-  },
-  {
-    clip: "8183",
     from: 96.3,
     to: 106.8,
     o: {
@@ -157,7 +123,6 @@ const CUES: Cue[] = [
       delays: [0.5, 4.3, 6.2, 9.0],
     },
   },
-  { clip: "8183", from: 106.8, to: 112, o: { kind: "endorphins" } },
 ];
 
 // ---------- Caption phrases (also used to time the transitions) ----------
@@ -266,11 +231,6 @@ const RAW = CUES.map((c) => ({
 const chainedRaw = (i: number) => i > 0 && RAW[i].start - RAW[i - 1].end <= 40;
 const TIMED = RAW.map((c, i) => {
   const start = chainedRaw(i) ? c.start : snap(c.start);
-  // The last card stays up to the end of the video: no transition right
-  // before the closing words.
-  if (i === RAW.length - 1) {
-    return { start, end: CONGRESSO_DURATION + 60, o: c.o };
-  }
   const lastOfRun = !(i + 1 < RAW.length && chainedRaw(i + 1));
   const end = lastOfRun ? snap(c.end) : c.end;
   return { start, end: end - start >= 30 ? end : c.end, o: c.o };
