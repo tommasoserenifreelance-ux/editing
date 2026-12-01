@@ -27,7 +27,7 @@ const Studio: React.FC<{ bg?: string }> = ({ bg = "#e9e9ec" }) => (
 export const GlycationScene: React.FC<{ stickAt: number; brownAt: number }> = ({ stickAt, brownAt }) => {
   const frame = useCurrentFrame();
   const { width, height, fps } = useVideoConfig();
-  const N = 14;
+  const N = 14; // eslint-disable-line
   const brown = interpolate(frame, [brownAt, brownAt + 45], [0, 1], clamp);
   const wiggle = 1 - brown * 0.85;
   const beadA = new THREE.Color("#f2f2f5");
@@ -48,9 +48,9 @@ export const GlycationScene: React.FC<{ stickAt: number; brownAt: number }> = ({
     return { p, rot: (1 - s) * 3 + k, visible: frame >= stickAt + k * 7 - 1 };
   });
   return (
-    <ThreeCanvas width={width} height={height} shadows camera={{ position: [0, 0.6, 7.2], fov: 38 }}>
+    <ThreeCanvas width={width} height={height} shadows camera={{ position: [0, 0.4, 9.5], fov: 40 }}>
       <Studio />
-      <group rotation={[0.1, frame * 0.004, 0]}>
+      <group rotation={[0.1, frame * 0.004, 0.9]}>
         <mesh castShadow>
           <tubeGeometry args={[curve, 120, 0.07, 12, false]} />
           <meshStandardMaterial color={mix(new THREE.Color("#c8c8cf"), new THREE.Color("#5a2e0c"), brown)} roughness={0.35} metalness={0.1} />
@@ -69,6 +69,53 @@ export const GlycationScene: React.FC<{ stickAt: number; brownAt: number }> = ({
             </mesh>
           ) : null,
         )}
+      </group>
+    </ThreeCanvas>
+  );
+};
+
+/**
+ * Artery: a glossy red tube that pulses and flexes; at `stiffAt` it turns
+ * duller, wrinkles and stops bending (stiff vessel).
+ */
+export const ArteryScene: React.FC<{ stiffAt: number }> = ({ stiffAt }) => {
+  const frame = useCurrentFrame();
+  const { width, height } = useVideoConfig();
+  const stiff = interpolate(frame, [stiffAt, stiffAt + 30], [0, 1], clamp);
+  const flex = 1 - stiff;
+  const pts = Array.from({ length: 9 }).map((_, i) => {
+    const t = i / 8;
+    const y = (t - 0.5) * 6;
+    const x = Math.sin(t * Math.PI * 1.5 + frame * 0.09) * 0.7 * flex + Math.sin(t * 3) * 0.15;
+    return new THREE.Vector3(x, y, Math.cos(t * 4 + frame * 0.05) * 0.3 * flex);
+  });
+  const curve = new THREE.CatmullRomCurve3(pts);
+  const pulse = 1 + 0.06 * Math.sin(frame * 0.35) * flex;
+  return (
+    <ThreeCanvas width={width} height={height} shadows camera={{ position: [0, 0, 9], fov: 40 }}>
+      <Studio />
+      <group rotation={[0.15, frame * 0.006, 0.25]} scale={[pulse, 1, pulse]}>
+        <mesh castShadow>
+          <tubeGeometry args={[curve, 160, 0.55, 48, false]} />
+          <meshPhysicalMaterial
+            color={mix(new THREE.Color("#d8263a"), new THREE.Color("#7b4a3a"), stiff)}
+            roughness={0.25 + stiff * 0.5}
+            clearcoat={1 - stiff * 0.8}
+            clearcoatRoughness={0.2}
+          />
+        </mesh>
+        {/* stiff plaques appear */}
+        {stiff > 0
+          ? [0.2, 0.42, 0.63, 0.85].map((t, i) => {
+              const p = curve.getPoint(t);
+              return (
+                <mesh key={i} position={[p.x + 0.45, p.y, p.z + 0.2]} scale={stiff}>
+                  <sphereGeometry args={[0.22, 24, 24]} />
+                  <meshStandardMaterial color="#e8c9a0" roughness={0.8} />
+                </mesh>
+              );
+            })
+          : null}
       </group>
     </ThreeCanvas>
   );
