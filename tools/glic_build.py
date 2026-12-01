@@ -8,7 +8,7 @@ S = '/tmp/claude-0/-home-user-editing/80a2e44c-55fb-5633-9cd2-a538b271aca0/scrat
 SRC = S + 'glic_src/'; W = S + 'glic/'; WP = S + f'glic/{sys.argv[1]}_parts/'
 MODE, OUT, SPEED = sys.argv[1], sys.argv[2], float(sys.argv[3]); DRY = len(sys.argv) > 4
 db = np.load(SRC + 'db.npy'); SEAM = 70.89
-TH = -42; MIN = 12; KEEP_AFTER = 0.08; KEEP_BEFORE = 0.04  # tight: no leftover silences; -38 dB also drops breaths
+TH = -42; MIN = 14; KEEP_AFTER = 0.12; KEEP_BEFORE = 0.07  # tight: no leftover silences; -38 dB also drops breaths
 # cut: false start 'titolo re- reale', micro-gaps in 'di EPA e di DHA', the 'ehh' before
 # 'E come sempre' and the 'ahh' before 'compensi'
 SECT_YT = json.load(open(W + 'sect_yt.json')) if MODE == 'yt' else None
