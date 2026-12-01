@@ -40,9 +40,10 @@ export const ProductCard: React.FC<{ img: string; title: string; tag?: string; c
   const frame = useCurrentFrame();
   const { fps, width, height } = useVideoConfig();
   const s = spring({ frame: frame - at, fps, config: { damping: 15, mass: 0.6 } });
-  const W = width * 0.72;
+  const vertical = height > width;
+  const W = vertical ? width * 0.72 : height * 0.5;
   return (
-    <div style={{ position: "absolute", left: (width - W) / 2, top: height * 0.24, width: W, transform: `translateY(${(1 - s) * 80}px) scale(${0.92 + 0.08 * s})`, opacity: s }}>
+    <div style={{ position: "absolute", left: (width - W) / 2, top: height * (vertical ? 0.24 : 0.05), width: W, transform: `translateY(${(1 - s) * 80}px) scale(${0.92 + 0.08 * s})`, opacity: s }}>
       <div style={{ background: "#fff", borderRadius: 28, padding: 34, boxShadow: "0 18px 50px rgba(0,0,0,0.10)" }}>
         <Img src={staticFile(img)} style={{ width: "100%", borderRadius: 18, display: "block" }} />
         {tag ? <div style={{ fontFamily: sf, fontSize: 30, color: "#e0662b", fontWeight: 600, marginTop: 24 }}>{tag}</div> : null}
@@ -72,7 +73,7 @@ export const ElasticCard: React.FC<{ label: string; at: number; to: number; cede
   const s = spring({ frame, fps, config: { damping: 15 } });
   const v = interpolate(frame, [at, at + 30], [100, to], { ...clamp, easing: (t) => 1 - Math.pow(1 - t, 3) });
   const col = v > 75 ? "#34c759" : v > 55 ? "#ff9f0a" : "#ff3b30";
-  const W = width * 0.78;
+  const W = height > width ? width * 0.78 : width * 0.5;
   return (
     <div style={{ position: "absolute", left: (width - W) / 2, top: height * 0.36, width: W, opacity: s, transform: `translateY(${(1 - s) * 60}px)` }}>
       <div style={{ background: "#fff", borderRadius: 30, padding: "44px 44px 50px", boxShadow: "0 18px 50px rgba(0,0,0,0.10)" }}>
@@ -131,12 +132,13 @@ export const DocHighlight: React.FC<{ lines: string[]; word: string; at: number 
 export const SearchBar: React.FC<{ query: string; at: number; results: string[] }> = ({ query, at, results }) => {
   const frame = useCurrentFrame();
   const { fps, width, height } = useVideoConfig();
-  const n = Math.floor(interpolate(frame, [at, at + query.length * 1.4], [0, query.length], clamp));
+  const n = Math.floor(interpolate(frame, [at, at + query.length * 0.9], [0, query.length], clamp));
   const typed = query.slice(0, n);
-  const done = frame > at + query.length * 1.4 + 4;
-  const W = width * 0.84;
+  const done = frame > at + query.length * 0.9 + 4;
+  const vertical = height > width;
+  const W = vertical ? width * 0.84 : width * 0.55;
   return (
-    <div style={{ position: "absolute", left: (width - W) / 2, top: height * 0.3, width: W }}>
+    <div style={{ position: "absolute", left: (width - W) / 2, top: height * (vertical ? 0.3 : 0.12), width: W }}>
       <div style={{ textAlign: "center", fontFamily: sf, fontSize: 92, fontWeight: 600, marginBottom: 40 }}>
         <span style={{ color: "#4285F4" }}>G</span><span style={{ color: "#EA4335" }}>o</span><span style={{ color: "#FBBC05" }}>o</span><span style={{ color: "#4285F4" }}>g</span><span style={{ color: "#34A853" }}>l</span><span style={{ color: "#EA4335" }}>e</span>
       </div>
@@ -145,7 +147,7 @@ export const SearchBar: React.FC<{ query: string; at: number; results: string[] 
         <span style={{ opacity: Math.floor(frame / 8) % 2 ? 0 : 1, color: "#4285F4" }}>|</span>
       </div>
       {results.map((r, i) => {
-        const s = spring({ frame: frame - (at + query.length * 1.4 + 6 + i * 5), fps, config: { damping: 15 } });
+        const s = spring({ frame: frame - (at + query.length * 0.9 + 6 + i * 5), fps, config: { damping: 15 } });
         if (!done) return null;
         return (
           <div key={i} style={{ marginTop: 22, background: "#fff", borderRadius: 20, padding: "22px 30px", fontFamily: sf, fontSize: 36, color: "#1a0dab", opacity: s, transform: `translateY(${(1 - s) * 30}px)`, boxShadow: "0 6px 18px rgba(0,0,0,0.06)" }}>
@@ -178,3 +180,82 @@ export const GlitchTitle: React.FC<{ text: string; at: number; top: number; size
 };
 
 export { ref };
+
+/** Three app-style cards in a row that pop in as named (the "trittico"). */
+export const TrioCards: React.FC<{ items: { title: string; sub: string; at: number; color: string }[] }> = ({ items }) => {
+  const frame = useCurrentFrame();
+  const { fps, width, height } = useVideoConfig();
+  const vertical = height > width;
+  const W = vertical ? width * 0.8 : width * 0.24;
+  return (
+    <div style={{ position: "absolute", left: 0, width, top: vertical ? height * 0.2 : height * 0.3, display: "flex", flexDirection: vertical ? "column" : "row", alignItems: "center", justifyContent: "center", gap: 36 }}>
+      {items.map((it, i) => {
+        const s = spring({ frame: frame - it.at, fps, config: { damping: 14, mass: 0.6 } });
+        return (
+          <div key={i} style={{ width: W, background: "#fff", borderRadius: 28, padding: "40px 36px", boxShadow: "0 18px 50px rgba(0,0,0,0.10)", opacity: frame >= it.at ? s : 0, transform: `translateY(${(1 - s) * 60}px)` }}>
+            <div style={{ width: 70, height: 70, borderRadius: 35, background: it.color, marginBottom: 24 }} />
+            <div style={{ fontFamily: sf, fontSize: 50, fontWeight: 700, color: INK, letterSpacing: "-0.01em" }}>{it.title}</div>
+            <div style={{ fontFamily: sf, fontSize: 32, color: "#6e6e73", marginTop: 8 }}>{it.sub}</div>
+          </div>
+        );
+      })}
+      {items.map((it, i) => (
+        <Sfx key={`s${i}`} at={it.at} name="pop2" volume={0.14} />
+      ))}
+    </div>
+  );
+};
+
+/** Vicious circle: "più X" steps light up in a loop with a rising line chart. */
+export const ViciousLoop: React.FC<{ steps: { text: string; at: number }[] }> = ({ steps }) => {
+  const frame = useCurrentFrame();
+  const { width, height } = useVideoConfig();
+  const vertical = height > width;
+  const cx = width / 2;
+  const cy = height * (vertical ? 0.42 : 0.45);
+  const R = vertical ? 300 : 300;
+  const lit = steps.filter((s) => frame >= s.at).length;
+  const spin = interpolate(frame, [0, 300], [0, 360]);
+  // chart
+  const pts = steps.map((s, i) => ({ x: i / (steps.length - 1), y: 0.15 + i * 0.25, on: frame >= s.at }));
+  const CW = vertical ? width * 0.7 : width * 0.3;
+  const CH = vertical ? 260 : 300;
+  const chartX = vertical ? (width - CW) / 2 : width * 0.62;
+  const chartY = vertical ? height * 0.72 : height * 0.3;
+  return (
+    <>
+      <svg width={width} height={height} style={{ position: "absolute", left: 0, top: 0 }}>
+        <g transform={`translate(${vertical ? cx : width * 0.3} ${cy})`}>
+          <circle r={R} fill="none" stroke="#d9d9de" strokeWidth={6} strokeDasharray="14 14" transform={`rotate(${spin})`} />
+        </g>
+        {lit > 0 ? (
+          <g transform={`translate(${chartX} ${chartY})`}>
+            <line x1={0} y1={CH} x2={CW} y2={CH} stroke="#c7c7cc" strokeWidth={3} />
+            <polyline
+              fill="none"
+              stroke="#ff3b30"
+              strokeWidth={8}
+              strokeLinejoin="round"
+              points={pts.filter((p) => p.on).map((p) => `${p.x * CW},${CH - p.y * CH}`).join(" ")}
+            />
+          </g>
+        ) : null}
+      </svg>
+      {steps.map((st, i) => {
+        const a = (i / steps.length) * Math.PI * 2 - Math.PI / 2;
+        const x = (vertical ? cx : width * 0.3) + Math.cos(a) * R;
+        const y = cy + Math.sin(a) * R;
+        const on = frame >= st.at;
+        const k = interpolate(frame - st.at, [0, 6], [0, 1], clamp);
+        return (
+          <div key={i} style={{ position: "absolute", left: x, top: y, transform: `translate(-50%,-50%) scale(${on ? 1 + 0.08 * (1 - k) : 0.9})`, background: on ? "#ff3b30" : "#fff", color: on ? "#fff" : "#b0b0b5", fontFamily: sf, fontWeight: 700, fontSize: 40, borderRadius: 40, padding: "14px 30px", whiteSpace: "nowrap", boxShadow: "0 10px 30px rgba(0,0,0,0.10)" }}>
+            {st.text}
+          </div>
+        );
+      })}
+      {steps.map((st, i) => (
+        <Sfx key={i} at={st.at} name="pop3" volume={0.14} />
+      ))}
+    </>
+  );
+};

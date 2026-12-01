@@ -25,6 +25,7 @@ const Studio: React.FC<{ bg?: string }> = ({ bg = "#e9e9ec" }) => (
  * stick to it and the chain browns like caramel and stops wiggling.
  */
 export const GlycationScene: React.FC<{ stickAt: number; brownAt: number }> = ({ stickAt, brownAt }) => {
+  const vert = useVideoConfig().height > useVideoConfig().width;
   const frame = useCurrentFrame();
   const { width, height, fps } = useVideoConfig();
   const N = 14; // eslint-disable-line
@@ -48,9 +49,9 @@ export const GlycationScene: React.FC<{ stickAt: number; brownAt: number }> = ({
     return { p, rot: (1 - s) * 3 + k, visible: frame >= stickAt + k * 7 - 1 };
   });
   return (
-    <ThreeCanvas width={width} height={height} shadows camera={{ position: [0, 0.4, 9.5], fov: 40 }}>
+    <ThreeCanvas width={width} height={height} shadows camera={{ position: [0, 0.4, vert ? 9.5 : 7.5], fov: 40 }}>
       <Studio />
-      <group rotation={[0.1, frame * 0.004, 0.9]}>
+      <group rotation={[0.1, frame * 0.004, vert ? 0.9 : 0.15]}>
         <mesh castShadow>
           <tubeGeometry args={[curve, 120, 0.07, 12, false]} />
           <meshStandardMaterial color={mix(new THREE.Color("#c8c8cf"), new THREE.Color("#5a2e0c"), brown)} roughness={0.35} metalness={0.1} />
@@ -91,10 +92,11 @@ export const ArteryScene: React.FC<{ stiffAt: number }> = ({ stiffAt }) => {
   });
   const curve = new THREE.CatmullRomCurve3(pts);
   const pulse = 1 + 0.06 * Math.sin(frame * 0.35) * flex;
+  const vert = height > width;
   return (
-    <ThreeCanvas width={width} height={height} shadows camera={{ position: [0, 0, 9], fov: 40 }}>
+    <ThreeCanvas width={width} height={height} shadows camera={{ position: [0, 0, vert ? 9 : 7.5], fov: 40 }}>
       <Studio />
-      <group rotation={[0.15, frame * 0.006, 0.25]} scale={[pulse, 1, pulse]}>
+      <group rotation={[0.15, frame * 0.006, vert ? 0.25 : 1.45]} scale={[pulse, 1, pulse]}>
         <mesh castShadow>
           <tubeGeometry args={[curve, 160, 0.55, 48, false]} />
           <meshPhysicalMaterial

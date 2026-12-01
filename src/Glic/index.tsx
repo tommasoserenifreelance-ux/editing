@@ -26,7 +26,7 @@ const wt = (text: string, after = 0) => {
   return hit.s;
 };
 const at = (t0: number, w: string, after = t0 - 0.3) => sec(wt(w, after) - t0);
-const VOICE_END = 35.55;
+const VOICE_END = 35.61;
 const END = VOICE_END + 1.7;
 export const GLIC_FPS = FPS;
 export const GLIC_IG_DURATION = sec(END);
@@ -145,16 +145,16 @@ const SCENES: Scene[] = [
     from: f("dell'invecchiamento", 25.3),
     render: (t0) => (
       <Canvas>
-        <SearchBar query="glicazione e invecchiamento" at={2} results={["Glicazione: il meccanismo dell'invecchiamento", "AGEs e rigidità dei tessuti", "Zucchero, collagene e arterie"]} />
+        <SearchBar query="glicazione e invecchiamento" at={1} results={["Glicazione: il meccanismo dell'invecchiamento", "AGEs e rigidità dei tessuti", "La reazione di Maillard nel corpo"]} />
+        <Lead words={lead(t0, "È la reazione di")} top={0.74} color={INK} />
+        <Big text="MAILLARD" at={at(t0, "Maillard")} top={0.84} color={INK} size={130} shadow={false} boom />
       </Canvas>
     ),
   },
-  // ---- the key: Maillard
-  { from: f("È", 26.6), speaker: true, render: (t0) => <Speaker start={t0} punch={["Maillard"]} /> },
-  { from: f("la", 28.0), render: (t0) => <BrollWord src="glic/v_pane.mp4" word="CROSTA DORATA" at={at(t0, "crosta")} lead={lead(t0, "la stessa che crea la")} /> },
-  { from: f("In", 31.7), speaker: true, render: (t0) => <Speaker start={t0} punch={["meraviglia"]} /> },
+  { from: f("la", 28.34), render: (t0) => <BrollWord src="glic/v_pane.mp4" word="CROSTA DORATA" at={at(t0, "crosta")} lead={lead(t0, "la stessa che crea la")} /> },
+  { from: f("In", 31.52), speaker: true, render: (t0) => <Speaker start={t0} punch={["meraviglia"]} /> },
   {
-    from: f("nelle", 33.35),
+    from: f("nelle", 33.3),
     render: (t0) => <BrollWord src="glic/v_globuli.mp4" word="UN PO' MENO." at={at(t0, "un")} lead={lead(t0, "nelle tue arterie")} color={ref.red} />,
   },
   { from: VOICE_END + 0.05, bars: true, render: () => <EndCard /> },
