@@ -13,6 +13,7 @@ import {
   PANORAMA_W,
 } from "./Elena";
 import { ACQUA_DURATION, ACQUA_FPS, Acqua, AcquaCover } from "./Acqua";
+import { PROTEINE_DURATION, PROTEINE_FPS, Proteine } from "./Proteine";
 import { COLAZIONE_DURATION, COLAZIONE_FPS, Colazione } from "./Colazione";
 import { ColazioneCover } from "./Colazione/Cover";
 import { HelloWorld } from "./HelloWorld";
@@ -144,6 +145,14 @@ export const RemotionRoot: React.FC = () => {
           />
         ),
       )}
+      <Composition
+        id="Proteine"
+        component={Proteine}
+        durationInFrames={PROTEINE_DURATION}
+        fps={PROTEINE_FPS}
+        width={1080}
+        height={1920}
+      />
       <Composition
         id="Acqua"
         component={Acqua}
