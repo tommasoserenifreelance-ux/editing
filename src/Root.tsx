@@ -1,5 +1,6 @@
 import { Composition, Folder } from "remotion";
 import { Cacao, CACAO_DURATION, CACAO_FPS } from "./Cacao";
+import { Aids, AIDS_DURATION, AIDS_FPS } from "./Aids";
 import { Cena, CENA_DURATION, CENA_FPS } from "./Cena";
 import { Collagene, COLLAGENE_DURATION, COLLAGENE_FPS } from "./Collagene";
 import { Esosomi, ESOSOMI_DURATION, ESOSOMI_FPS } from "./Esosomi";
@@ -115,6 +116,14 @@ export const RemotionRoot: React.FC = () => {
         component={Collagene}
         durationInFrames={COLLAGENE_DURATION}
         fps={COLLAGENE_FPS}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="Aids"
+        component={Aids}
+        durationInFrames={AIDS_DURATION}
+        fps={AIDS_FPS}
         width={1080}
         height={1920}
       />
