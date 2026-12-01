@@ -17,7 +17,9 @@ SECT = SECT_YT if MODE == 'yt' else SECT_IG
 pieces = []
 for k, sec in enumerate(SECT):
     z = k % 2
-    for ri, (a, b) in enumerate(sec):
+    for ri, rng in enumerate(sec):
+        a, b = rng[0], rng[1]
+        lead_keep = rng[2] if len(rng) > 2 else KEEP_BEFORE  # optional: keep a natural pause before this range
         if ri > 0: z ^= 1  # a jump between source ranges also changes framing (no visible jump cut)
         i0, i1 = int(a * 100), int(b * 100); q = db[i0:i1] < TH; s = None; cur = a
         for i in range(len(q) + 1):
@@ -25,7 +27,7 @@ for k, sec in enumerate(SECT):
             if on and s is None: s = i
             if not on and s is not None:
                 if i - s >= MIN and s == 0 and i < len(q):
-                    cur = a + i / 100 - KEEP_BEFORE  # leading silence of a section: drop it
+                    cur = a + i / 100 - lead_keep  # leading silence of a range: keep only lead_keep
                 elif i - s >= MIN and i == len(q) and s > 0:
                     b_trim = a + s / 100 + KEEP_AFTER  # trailing silence: drop it
                     pieces.append([cur, b_trim, z]); cur = None
