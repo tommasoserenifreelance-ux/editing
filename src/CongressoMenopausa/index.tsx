@@ -55,21 +55,15 @@ type Cue = { clip: keyof typeof data.tl; from: number; to: number; o: Overlay };
 // Times are seconds in the sped-up clip (public/congresso/fast), from the
 // word timings in transcript-fixed.json. The first cards cover the opening,
 // where the camera is on the slides.
+// Times are seconds in the sped-up clip (public/congresso/fast), from the
+// word timings in transcript-fixed.json. She is on screen from the start;
+// the first cards only cover 6.6–22 s, where the camera is on the slides.
+// After that, just two animations: the 80-year-old and the positive cycle.
+const SLIDES_END = 22.0;
 const CUES: Cue[] = [
   {
     clip: "8183",
-    from: 0,
-    to: 7.3,
-    o: {
-      kind: "list",
-      title: "3 grandi pilastri",
-      items: ["I primi due:", "subito, per tutte"],
-      delays: [2.2, 3.8],
-    },
-  },
-  {
-    clip: "8183",
-    from: 7.3,
+    from: 6.6,
     to: 13.3,
     o: {
       kind: "card",
@@ -89,19 +83,7 @@ const CUES: Cue[] = [
       lines: ["della medicina del"],
     },
   },
-  { clip: "8183", from: 19.6, to: 22.0, o: { kind: "plate" } },
-  {
-    clip: "8183",
-    from: 22.0,
-    to: 24.5,
-    o: {
-      kind: "card",
-      kicker: "PILASTRO 2",
-      lines: ["Attività", "fisica"],
-      accent: 1,
-    },
-  },
-  { clip: "8183", from: 39.7, to: 45.3, o: { kind: "muscle" } },
+  { clip: "8183", from: 19.6, to: SLIDES_END, o: { kind: "plate" } },
   {
     clip: "8183",
     from: 52.6,
@@ -230,6 +212,8 @@ const RAW = CUES.map((c) => ({
 }));
 const chainedRaw = (i: number) => i > 0 && RAW[i].start - RAW[i - 1].end <= 40;
 const TIMED = RAW.map((c, i) => {
+  // The cards over the slides follow the camera, not the captions.
+  if (c.end <= f(at("8183", SLIDES_END)) + 1) return c;
   const start = chainedRaw(i) ? c.start : snap(c.start);
   const lastOfRun = !(i + 1 < RAW.length && chainedRaw(i + 1));
   const end = lastOfRun ? snap(c.end) : c.end;
@@ -1254,12 +1238,13 @@ const HEAD = (() => {
     x: x as number | null,
     y: y as number | null,
   }));
-  const known = raw.filter((p) => p.x !== null && p.t >= 20);
+  // 6.6–21.5 s the camera is on the slides (covered by cards).
+  const valid = (p: { t: number; x: number | null }) =>
+    p.x !== null && (p.t <= 6.5 || p.t >= 21.5);
+  const known = raw.filter(valid);
   const near = (t: number) =>
     known.reduce((b, p) => (Math.abs(p.t - t) < Math.abs(b.t - t) ? p : b));
-  const filled = raw.map((p) =>
-    p.x !== null && p.t >= 20 ? p : { ...near(p.t), t: p.t },
-  );
+  const filled = raw.map((p) => (valid(p) ? p : { ...near(p.t), t: p.t }));
   return filled.map((p, i) => {
     const win = filled.slice(Math.max(0, i - 3), i + 4);
     return {
