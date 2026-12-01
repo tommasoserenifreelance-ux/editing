@@ -17,7 +17,8 @@ SECT = SECT_YT if MODE == 'yt' else SECT_IG
 pieces = []
 for k, sec in enumerate(SECT):
     z = k % 2
-    for (a, b) in sec:
+    for ri, (a, b) in enumerate(sec):
+        if ri > 0: z ^= 1  # a jump between source ranges also changes framing (no visible jump cut)
         i0, i1 = int(a * 100), int(b * 100); q = db[i0:i1] < TH; s = None; cur = a
         for i in range(len(q) + 1):
             on = i < len(q) and q[i]
