@@ -101,7 +101,7 @@ export const DocHighlight: React.FC<{ lines: string[]; word: string; at: number 
   const hl = interpolate(frame, [at, at + 6], [0, 1], clamp);
   return (
     <AbsoluteFill style={{ background: "#efefec", overflow: "hidden" }}>
-      <div style={{ position: "absolute", left: width * 0.04, top: height * 0.3, width: width * 1.3, transform: `scale(${push})`, transformOrigin: "30% 40%" }}>
+      <div style={{ position: "absolute", left: width * 0.04, top: height * (height > width ? 0.3 : 0.08), width: width * 1.3, transform: `scale(${push})`, transformOrigin: "30% 40%" }}>
         {lines.map((l, i) => {
           const blur = Math.abs(i - 3) * 1.6;
           const parts = l.split(word);
