@@ -62,7 +62,7 @@ const f = (w: string, after: number, pre = 0.04) => wt(w, after) - pre;
 const SCENES: Scene[] = [
   // ---- hook
   { from: 0, speaker: true, render: (t0) => <Speaker start={t0} punch={["caramellare"]} /> },
-  { from: f("fai", 1.3), render: (t0) => <BrollWord src="glic/v_cipolle.mp4" word="CARAMELLARE" at={at(t0, "caramellare")} lead={lead(t0, "quando fai", 0.5)} /> },
+  { from: f("fai", 1.3), render: (t0) => <BrollWord src="glic/v_cipolle.mp4" word="CARAMELLARE" at={at(t0, "caramellare")} lead={lead(t0, "fai")} /> },
   {
     from: f("e", 4.3),
     render: (t0) => (
@@ -164,7 +164,7 @@ const CHUNKS = SCENES.flatMap((sc, i) => {
   if (!sc.speaker) return [];
   const end = SCENES[i + 1]?.from ?? END;
   const ws = W.filter((w) => w.s + 0.01 >= sc.from && w.s + 0.01 < end);
-  return ws.length ? chunksOf(ws, [], { yellow: ["presente", "reazione", "sottovalutati", "maillard", "meraviglia"], red: [] }) : [];
+  return ws.length ? chunksOf(ws, [], { yellow: ["presente", "stessa", "sottovalutati", "maillard", "meraviglia"], red: [] }) : [];
 });
 
 const EndCard: React.FC = () => {

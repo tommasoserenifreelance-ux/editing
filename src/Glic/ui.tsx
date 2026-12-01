@@ -40,7 +40,7 @@ export const ProductCard: React.FC<{ img: string; title: string; tag?: string; c
   const frame = useCurrentFrame();
   const { fps, width, height } = useVideoConfig();
   const s = spring({ frame: frame - at, fps, config: { damping: 15, mass: 0.6 } });
-  const W = width * 0.62;
+  const W = width * 0.72;
   return (
     <div style={{ position: "absolute", left: (width - W) / 2, top: height * 0.24, width: W, transform: `translateY(${(1 - s) * 80}px) scale(${0.92 + 0.08 * s})`, opacity: s }}>
       <div style={{ background: "#fff", borderRadius: 28, padding: 34, boxShadow: "0 18px 50px rgba(0,0,0,0.10)" }}>
