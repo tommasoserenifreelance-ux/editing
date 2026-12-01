@@ -25,7 +25,7 @@ const wt = (text: string, after = 0) => {
   return hit.s;
 };
 const at = (t0: number, w: string, after = t0 - 0.3) => sec(wt(w, after) - t0);
-const VOICE_END = 121.0;
+const VOICE_END = 120.29;
 const END = VOICE_END + 0.3; // the channel outro follows
 export const GLIC_YT_BODY = sec(END);
 
@@ -100,18 +100,18 @@ const SCENES: Scene[] = [
   },
   { from: f("ed", 15.9), speaker: true, render: (t0) => <Speaker start={t0} punch={["sottovalutati"]} /> },
   {
-    from: f("Oggi", 21.3),
+    from: f("Oggi", 20.77),
     render: () => (
       <Canvas>
         <SearchBar query="glicazione" at={2} results={["Glicazione: cos'è e perché invecchia i tessuti", "AGEs, collagene e arterie", "Zucchero e invecchiamento"]} />
       </Canvas>
     ),
   },
-  { from: f("La", 24.3), speaker: true, render: (t0) => <Speaker start={t0} /> },
-  { from: f("Quando", 27.6), render: (t0) => <BW src="glic/h_globuli.mp4" word="TROPPO ZUCCHERO" at={at(t0, "troppo")} lead={lead(t0, "quando c'è")} color={ref.red} /> },
-  { from: f("quello", 30.9), speaker: true, render: (t0) => <Speaker start={t0} punch={["proteine"]} /> },
+  { from: f("La", 23.79), speaker: true, render: (t0) => <Speaker start={t0} /> },
+  { from: f("Quando", 27.1), render: (t0) => <BW src="glic/h_globuli.mp4" word="TROPPO ZUCCHERO" at={at(t0, "troppo")} lead={lead(t0, "quando c'è")} color={ref.red} /> },
+  { from: f("quello", 30.39), speaker: true, render: (t0) => <Speaker start={t0} punch={["proteine"]} /> },
   {
-    from: f("e", 35.7),
+    from: f("e", 35.19),
     render: (t0) => (
       <Card bg="red">
         <Lead words={lead(t0, "e lì")} top={0.34} />
@@ -119,9 +119,9 @@ const SCENES: Scene[] = [
       </Card>
     ),
   },
-  { from: f("Il", 37.0), speaker: true, render: (t0) => <Speaker start={t0} punch={["sigla"]} /> },
+  { from: f("Il", 36.5), speaker: true, render: (t0) => <Speaker start={t0} punch={["sigla"]} /> },
   {
-    from: f("Si", 43.6),
+    from: f("Si", 43.1),
     render: (t0) => (
       <AbsoluteFill>
         <DocHighlight word="AGEs" at={at(t0, "AGEs")} lines={["della glicazione restano nei tessuti", "come prodotti finali stabili: gli", "Advanced Glycation End-products, o", "più semplicemente AGEs, che si legano", "al collagene e lo rendono rigido nel", "tempo, nella pelle e nelle arterie"]} />
@@ -129,11 +129,11 @@ const SCENES: Scene[] = [
       </AbsoluteFill>
     ),
   },
-  { from: f("E", 52.7), speaker: true, render: (t0) => <Speaker start={t0} /> },
-  { from: f("Irrigidiscono", 55.3), render: (t0) => <BW src="glic/h_cavi.mp4" word="IRRIGIDISCONO" at={at(t0, "Irrigidiscono")} /> },
-  { from: f("Pensa", 57.9), speaker: true, render: (t0) => <Speaker start={t0} punch={["collagene"]} /> },
+  { from: f("E", 52.23), speaker: true, render: (t0) => <Speaker start={t0} /> },
+  { from: f("Irrigidiscono", 54.84), render: (t0) => <BW src="glic/h_cavi.mp4" word="IRRIGIDISCONO" at={at(t0, "Irrigidiscono")} /> },
+  { from: f("Pensa", 57.44), speaker: true, render: (t0) => <Speaker start={t0} punch={["collagene"]} /> },
   {
-    from: f("Quando", 64.0),
+    from: f("Quando", 63.53),
     render: (t0) => (
       <Card>
         <Lead words={lead(t0, "quando si riempie di AGEs diventa")} top={0.18} />
@@ -142,10 +142,10 @@ const SCENES: Scene[] = [
       </Card>
     ),
   },
-  { from: f("Il", 69.5), render: (t0) => <Canvas><WordBeat words={lead(t0, "il risultato concreto?")} size={72} /></Canvas> },
-  { from: f("Pelle", 71.0), render: (t0) => <Canvas><ElasticCard label="Elasticità pelle" at={at(t0, "elastica")} to={52} cedeAt={at(t0, "cede")} /></Canvas> },
+  { from: f("Il", 69.03), render: (t0) => <Canvas><WordBeat words={lead(t0, "il risultato concreto?")} size={72} /></Canvas> },
+  { from: f("Pelle", 70.53), render: (t0) => <Canvas><ElasticCard label="Elasticità pelle" at={at(t0, "elastica")} to={52} cedeAt={at(t0, "cede")} /></Canvas> },
   {
-    from: f("arterie", 73.0),
+    from: f("arterie", 72.53),
     render: (t0) => (
       <AbsoluteFill>
         <ArteryScene stiffAt={at(t0, "flessibili") - 6} />
@@ -153,11 +153,11 @@ const SCENES: Scene[] = [
       </AbsoluteFill>
     ),
   },
-  { from: f("e", 75.0), speaker: true, render: (t0) => <Speaker start={t0} punch={["importante"]} /> },
-  { from: f("che", 76.1), render: (t0) => <BW src="glic/h_cuore.mp4" word="IL TUO CUORE" at={at(t0, "cuore")} lead={lead(t0, "quello che non vuoi per")} color={ref.red} /> },
-  { from: f("E", 79.4), speaker: true, render: (t0) => <Speaker start={t0} punch={["sola"]} /> },
+  { from: f("e", 74.53), speaker: true, render: (t0) => <Speaker start={t0} punch={["importante"]} /> },
+  { from: f("che", 75.64), render: (t0) => <BW src="glic/h_cuore.mp4" word="IL TUO CUORE" at={at(t0, "cuore")} lead={lead(t0, "quello che non vuoi per")} color={ref.red} /> },
+  { from: f("E", 78.93), speaker: true, render: (t0) => <Speaker start={t0} punch={["sola"]} /> },
   {
-    from: f("si", 85.0),
+    from: f("si", 84.54),
     render: (t0) => (
       <Canvas>
         <TrioCards items={[{ title: "Glicazione", sub: "zucchero in eccesso", at: 2, color: "#ff9f0a" }, { title: "Infiammazione", sub: "cronica", at: at(t0, "l'infiammazione"), color: "#ff3b30" }, { title: "Stress ossidativo", sub: "radicali liberi", at: at(t0, "stress"), color: "#af52de" }]} />
@@ -166,7 +166,7 @@ const SCENES: Scene[] = [
     ),
   },
   {
-    from: f("Si", 92.2),
+    from: f("Si", 91.73),
     render: (t0) => (
       <Canvas>
         <ViciousLoop steps={[{ text: "+ zucchero", at: at(t0, "zucchero") }, { text: "+ AGEs", at: at(t0, "AGEs") }, { text: "+ infiammazione", at: at(t0, "infiammazione") }, { text: "+ danni", at: at(t0, "danni") }]} />
@@ -174,9 +174,9 @@ const SCENES: Scene[] = [
       </Canvas>
     ),
   },
-  { from: f("È", 100.5), speaker: true, render: (t0) => <Speaker start={t0} punch={["terzetto", "cucina"]} /> },
+  { from: f("È", 100.03), speaker: true, render: (t0) => <Speaker start={t0} punch={["terzetto", "cucina"]} /> },
   {
-    from: f("È", 107.2),
+    from: f("È", 106.73),
     render: (t0) => (
       <Canvas>
         <Lead words={lead(t0, "È la reazione di")} top={0.32} color={INK} />
@@ -184,11 +184,11 @@ const SCENES: Scene[] = [
       </Canvas>
     ),
   },
-  { from: f("la", 108.8), render: (t0) => <BW src="glic/h_pane.mp4" word="CROSTA DORATA" at={at(t0, "crosta")} lead={lead(t0, "la stessa che crea la")} /> },
-  { from: f("o", 113.1), render: (t0) => <BW src="glic/h_bistecca.mp4" word="ALLA GRIGLIA" at={at(t0, "griglia")} lead={lead(t0, "o la doratura della carne")} /> },
-  { from: f("In", 115.9), speaker: true, render: (t0) => <Speaker start={t0} punch={["meraviglia"]} /> },
+  { from: f("la", 108.71), render: (t0) => <BW src="glic/h_pane.mp4" word="CROSTA DORATA" at={at(t0, "crosta")} lead={lead(t0, "la stessa che crea la")} /> },
+  { from: f("o", 112.63), render: (t0) => <BW src="glic/h_bistecca.mp4" word="ALLA GRIGLIA" at={at(t0, "griglia")} lead={lead(t0, "o la doratura della carne")} /> },
+  { from: f("In", 115.43), speaker: true, render: (t0) => <Speaker start={t0} punch={["meraviglia"]} /> },
   {
-    from: f("nelle", 118.6),
+    from: f("nelle", 118.14),
     render: (t0) => (
       <Card bg="red">
         <Lead words={lead(t0, "nelle tue arterie")} top={0.34} />
@@ -253,7 +253,7 @@ const GlicYTBody: React.FC = () => (
   </AbsoluteFill>
 );
 
-const HOOK_END = sec(f("La", 24.3));
+const HOOK_END = sec(f("La", 23.79));
 const INTRO = sec(13.5);
 const OUTRO = sec(5.59);
 const BODY_REST = GLIC_YT_BODY - HOOK_END;
