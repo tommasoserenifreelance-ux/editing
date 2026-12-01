@@ -23,6 +23,7 @@ import { sans } from "../PilatesReformer/theme";
 export const PROTEINE_FPS = 24;
 const s = (sec: number) => Math.round(sec * PROTEINE_FPS);
 export const PROTEINE_DURATION = s(36.25);
+const TILT = 2; // degrees clockwise, measured on the wall panels and frame
 
 const YELLOW = "#EEF7A3";
 const LILAC = "#D9C4F1";
@@ -59,7 +60,7 @@ const BADGE = 62;
 const THUMB_W = 132;
 const THUMB_H = 104;
 const slotY = (rank: number) => TOP + (rank - 1) * ROW;
-const THUMB_X = COL_X + BADGE + 10;
+const THUMB_X = COL_X + BADGE + 22;
 
 // Big pop in the centre (her lap, clear of her face).
 const POP_W = 560;
@@ -67,21 +68,39 @@ const POP_H = 400;
 const POP_CX = 600;
 const POP_CY = 1150;
 
+// Instagram-style text background: tight box, small radius, no shadow.
 const pill: React.CSSProperties = {
   display: "inline-block",
-  borderRadius: 999,
+  borderRadius: 12,
   color: INK,
   fontFamily: sans,
   fontWeight: 700,
   whiteSpace: "nowrap",
-  boxShadow: "0 8px 24px rgba(60,40,90,0.18)",
 };
 
-const Photo: React.FC<{ img: string; secret: boolean; blur?: number }> = ({
-  img,
-  secret,
-  blur = 40,
-}) => (
+// Die-cut sticker look: white outline around the cut-out product.
+const sticker = (o: number) =>
+  [
+    [o, 0],
+    [-o, 0],
+    [0, o],
+    [0, -o],
+    [o * 0.7, o * 0.7],
+    [-o * 0.7, o * 0.7],
+    [o * 0.7, -o * 0.7],
+    [-o * 0.7, -o * 0.7],
+  ]
+    .map(([x, y]) => `drop-shadow(${x}px ${y}px 0 white)`)
+    .join(" ") + " drop-shadow(0 4px 6px rgba(0,0,0,0.25))";
+
+const tilt = (rank: number) => [-5, 4, -3, 6, -4, 3, -6, 5, -2, 4][rank - 1];
+
+const Photo: React.FC<{
+  img: string;
+  secret: boolean;
+  blur?: number;
+  outline?: number;
+}> = ({ img, secret, blur = 40, outline = 6 }) => (
   <Img
     src={staticFile(`proteine/prod/${img}.png`)}
     style={{
@@ -90,7 +109,7 @@ const Photo: React.FC<{ img: string; secret: boolean; blur?: number }> = ({
       objectFit: "contain",
       filter: secret
         ? `blur(${blur}px) saturate(0.35) brightness(1.15)`
-        : "drop-shadow(0 10px 18px rgba(60,40,30,0.25))",
+        : sticker(outline),
     }}
   />
 );
@@ -107,14 +126,15 @@ const Question: React.FC<{ size: number }> = ({ size }) => (
       fontWeight: 700,
       fontSize: size,
       color: "white",
-      textShadow: "0 4px 18px rgba(80,40,120,0.6)",
+      WebkitTextStroke: `${Math.max(3, size / 22)}px ${INK}`,
+      paintOrder: "stroke fill",
     }}
   >
     ?
   </div>
 );
 
-// Empty slots and badges, always there once the countdown starts.
+// Ranking numbers written straight on the video, slots fill as she goes.
 const Column: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -133,42 +153,20 @@ const Column: React.FC = () => {
             style={{
               position: "absolute",
               left: COL_X,
-              top: slotY(rank),
-              display: "flex",
-              alignItems: "center",
-              gap: 10,
+              top: slotY(rank) + (THUMB_H - BADGE) / 2 - 8,
+              width: BADGE,
+              textAlign: "right",
+              fontFamily: sans,
+              fontWeight: 700,
+              fontSize: 46,
+              color: rank <= 3 ? LILAC : YELLOW,
+              WebkitTextStroke: `5px ${INK}`,
+              paintOrder: "stroke fill",
               opacity: p,
-              transform: `translateX(${interpolate(p, [0, 1], [-200, 0])}px)`,
+              transform: `translateX(${interpolate(p, [0, 1], [-120, 0])}px)`,
             }}
           >
-            <div
-              style={{
-                width: BADGE,
-                height: BADGE,
-                borderRadius: "50%",
-                background: rank <= 3 ? LILAC : YELLOW,
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                fontFamily: sans,
-                fontWeight: 700,
-                fontSize: rank === 10 ? 28 : 32,
-                color: INK,
-                boxShadow: "0 6px 16px rgba(60,40,90,0.2)",
-              }}
-            >
-              {rank}°
-            </div>
-            <div
-              style={{
-                width: THUMB_W,
-                height: THUMB_H,
-                borderRadius: 22,
-                background: "rgba(255,255,255,0.55)",
-                border: "3px dashed rgba(255,255,255,0.9)",
-                boxSizing: "border-box",
-              }}
-            />
+            {rank}
           </div>
         );
       })}
@@ -196,15 +194,15 @@ const Product: React.FC<{ item: (typeof ITEMS)[number] }> = ({ item }) => {
 
   // centre box → slot box
   const cx = interpolate(fly, [0, 1], [POP_CX, THUMB_X + THUMB_W / 2]);
-  const cy = interpolate(fly, [0, 1], [POP_CY, slotY(item.rank) + BADGE / 2]);
+  const cy = interpolate(fly, [0, 1], [POP_CY, slotY(item.rank) + THUMB_H / 2]);
   const w = interpolate(fly, [0, 1], [POP_W, THUMB_W]);
   const h = interpolate(fly, [0, 1], [POP_H, THUMB_H]);
-  const scale = fly < 1 ? pop : 1 + 0.08 * Math.sin(landed * Math.PI);
+  const scale = fly < 1 ? pop : 1 + 0.1 * Math.sin(landed * Math.PI);
+  const rot = interpolate(fly, [0, 1], [tilt(item.rank) * 1.5, tilt(item.rank)]);
   const labelOut = interpolate(frame, [hold - 4, hold + 2], [1, 0], clamp);
 
   return (
     <AbsoluteFill>
-      {/* white card behind the thumbnail once it lands */}
       <div
         style={{
           position: "absolute",
@@ -212,23 +210,16 @@ const Product: React.FC<{ item: (typeof ITEMS)[number] }> = ({ item }) => {
           top: cy - h / 2,
           width: w,
           height: h,
-          borderRadius: 22,
-          background: `rgba(255,255,255,${0.95 * fly})`,
-          boxShadow: fly > 0 ? "0 8px 20px rgba(60,40,90,0.18)" : "none",
-          transform: `scale(${scale})`,
-          padding: fly * 8,
-          boxSizing: "border-box",
-          overflow: "hidden",
+          transform: `scale(${scale}) rotate(${rot}deg)`,
         }}
       >
-        <div style={{ position: "relative", width: "100%", height: "100%" }}>
-          <Photo
-            img={item.img}
-            secret={secret}
-            blur={interpolate(fly, [0, 1], [48, 16])}
-          />
-          {secret ? <Question size={interpolate(fly, [0, 1], [220, 60])} /> : null}
-        </div>
+        <Photo
+          img={item.img}
+          secret={secret}
+          blur={interpolate(fly, [0, 1], [48, 16])}
+          outline={interpolate(fly, [0, 1], [9, 4])}
+        />
+        {secret ? <Question size={interpolate(fly, [0, 1], [220, 60])} /> : null}
       </div>
       {/* name label under the big photo */}
       <div
@@ -246,7 +237,7 @@ const Product: React.FC<{ item: (typeof ITEMS)[number] }> = ({ item }) => {
         }}
       >
         <div
-          style={{ ...pill, background: LILAC, fontSize: 38, padding: "8px 30px" }}
+          style={{ ...pill, background: LILAC, fontSize: 36, padding: "6px 18px" }}
         >
           {item.rank}° posto
         </div>
@@ -254,9 +245,9 @@ const Product: React.FC<{ item: (typeof ITEMS)[number] }> = ({ item }) => {
           style={{
             ...pill,
             background: YELLOW,
-            fontSize: 58,
-            padding: "10px 40px",
-            marginTop: -4,
+            fontSize: 56,
+            padding: "6px 22px",
+            marginTop: 4,
           }}
         >
           {secret ? "???" : item.name}
@@ -286,8 +277,8 @@ const Title: React.FC<{ len: number }> = ({ len }) => {
           style={{
             ...pill,
             background: YELLOW,
-            fontSize: 70,
-            padding: "12px 48px",
+            fontSize: 68,
+            padding: "6px 24px",
             transform: `scale(${a})`,
           }}
         >
@@ -297,9 +288,9 @@ const Title: React.FC<{ len: number }> = ({ len }) => {
           style={{
             ...pill,
             background: LILAC,
-            fontSize: 62,
-            padding: "12px 44px",
-            marginTop: -6,
+            fontSize: 60,
+            padding: "6px 22px",
+            marginTop: 6,
             marginLeft: 60,
             transform: `scale(${b})`,
           }}
@@ -324,7 +315,7 @@ const Reveal: React.FC = () => {
           ...pill,
           background: YELLOW,
           fontSize: 44,
-          padding: "14px 38px",
+          padding: "8px 22px",
           opacity: Math.min(1, p * 2),
           transform: `rotate(-3deg) scale(${p})`,
         }}
@@ -337,9 +328,15 @@ const Reveal: React.FC = () => {
 
 export const Proteine: React.FC = () => (
   <AbsoluteFill style={{ backgroundColor: "black" }}>
+    {/* the shot is ~2° anticlockwise: rotate it back, zoomed to hide corners */}
     <OffthreadVideo
       src={staticFile("proteine/proteine.mp4")}
-      style={{ width: "100%", height: "100%", objectFit: "cover" }}
+      style={{
+        width: "100%",
+        height: "100%",
+        objectFit: "cover",
+        transform: `rotate(${TILT}deg) scale(1.065)`,
+      }}
     />
     <Sequence durationInFrames={s(5.2)}>
       <Title len={s(5.2)} />
