@@ -70,17 +70,13 @@ const SEGS: Seg[] = [
       "OLTRE AL TEST | PER !L'HIV^2! | CHE POTETE FARE | IN *OSPEDALE* | CHE È UN TEST | COMUNQUE *ANONIMO*",
   },
   {
+    // One continuous shot from "potete fare" to "come si fa": a cut in
+    // between jumped visibly as the camera pulls back.
     src: T1,
     s: 12.55,
-    e: 17.7,
-    captions:
-      "POTETE FARE ANCHE | UN TEST | ACQUISTANDO UN *KIT* | IN TUTTE | LE *FARMACIE*",
-  },
-  {
-    src: T1,
-    s: 18.3,
     e: 22.7,
-    captions: "E ORA | GLI ALTRI INFERMIERI | VI SPIEGANO | *COME SI FA*",
+    captions:
+      "POTETE FARE ANCHE | UN TEST | ACQUISTANDO UN *KIT* | IN TUTTE | LE *FARMACIE* | D'ITALIA^3 | E ORA | GLI ALTRI INFERMIERI | VI SPIEGANO | *COME SI FA*",
   },
   {
     src: T1,
