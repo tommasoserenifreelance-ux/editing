@@ -150,11 +150,11 @@ const CUES: Cue[] = [
   {
     clip: "8183",
     from: 96.3,
-    to: 105.2,
+    to: 106.8,
     o: {
       kind: "cycle",
       items: ["Allenamento", "Muscoli", "Sonno", "Umore"],
-      delays: [0.5, 4.3, 6.2, 8.6],
+      delays: [0.5, 4.3, 6.2, 9.0],
     },
   },
   { clip: "8183", from: 106.8, to: 112, o: { kind: "endorphins" } },
