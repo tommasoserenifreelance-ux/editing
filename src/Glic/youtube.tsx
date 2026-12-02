@@ -129,6 +129,7 @@ const SCENES: Scene[] = [
       </AbsoluteFill>
     ),
   },
+  { from: f("che", 44.9), speaker: true, render: (t0) => <Speaker start={t0} /> },
   { from: f("E", 52.23), speaker: true, render: (t0) => <Speaker start={t0} /> },
   { from: f("Irrigidiscono", 54.84), render: (t0) => <BW src="glic/h_cavi.mp4" word="IRRIGIDISCONO" at={at(t0, "Irrigidiscono")} /> },
   { from: f("Pensa", 57.44), speaker: true, render: (t0) => <Speaker start={t0} punch={["collagene"]} /> },
@@ -153,7 +154,6 @@ const SCENES: Scene[] = [
       </AbsoluteFill>
     ),
   },
-  { from: f("e", 74.53), speaker: true, render: (t0) => <Speaker start={t0} punch={["importante"]} /> },
   { from: f("che", 75.64), render: (t0) => <BW src="glic/h_cuore.mp4" word="IL TUO CUORE" at={at(t0, "cuore")} lead={lead(t0, "quello che non vuoi per")} color={ref.red} /> },
   { from: f("E", 78.93), speaker: true, render: (t0) => <Speaker start={t0} punch={["sola"]} /> },
   {
