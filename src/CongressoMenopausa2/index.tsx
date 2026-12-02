@@ -50,13 +50,21 @@ type Overlay =
   | { kind: "cycle"; items: string[]; delays: number[] }
   | { kind: "endorphins" };
 
-type Cue = { clip: keyof typeof data.tl; from: number; to: number; o: Overlay };
+// `exact`: keep these times as they are (they hide something in the footage),
+// instead of snapping them to the caption phrase switches.
+type Cue = {
+  clip: keyof typeof data.tl;
+  from: number;
+  to: number;
+  o: Overlay;
+  exact?: boolean;
+};
 
 // Times are seconds in the sped-up clip (public/congresso2/fast), from the
 // word timings in transcript-fixed.json. She is on screen from the start;
 // the first cards cover 9.6–20.6 s, where the camera is on the slides.
 // After that, two animations.
-const SLIDES_END = 20.6;
+const SLIDES_END = 21.0;
 const CUES: Cue[] = [
   {
     clip: "8201",
@@ -92,9 +100,11 @@ const CUES: Cue[] = [
     },
   },
   {
+    // Someone walks in front of the camera at 73.7 s: cover it.
     clip: "8201",
-    from: 77.18,
+    from: 73.55,
     to: 87.72,
+    exact: true,
     o: {
       kind: "list",
       title: "Ormoni locali vaginali",
@@ -103,7 +113,7 @@ const CUES: Cue[] = [
         "Assorbimento minimo",
         "Adatti anche dopo il tumore al seno",
       ],
-      delays: [3.0, 4.7, 7.3],
+      delays: [3.76, 5.48, 8.06],
     },
   },
 ];
@@ -210,11 +220,12 @@ const RAW = CUES.map((c) => ({
   start: f(at(c.clip, c.from)),
   end: f(at(c.clip, c.to)),
   o: c.o,
+  exact: c.exact ?? false,
 }));
 const chainedRaw = (i: number) => i > 0 && RAW[i].start - RAW[i - 1].end <= 40;
 const TIMED = RAW.map((c, i) => {
   // The cards over the slides follow the camera, not the captions.
-  if (c.end <= f(at("8201", SLIDES_END)) + 1) return c;
+  if (c.exact || c.end <= f(at("8201", SLIDES_END)) + 1) return c;
   const start = chainedRaw(i) ? c.start : snap(c.start);
   const lastOfRun = !(i + 1 < RAW.length && chainedRaw(i + 1));
   const end = lastOfRun ? snap(c.end) : c.end;
