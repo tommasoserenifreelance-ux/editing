@@ -12,7 +12,7 @@ export type Sticker = (
   | { kind: "img"; src: string; from: number; to: number; w: number; rot?: number; xAt?: number }
   | { kind: "photo"; src: string; from: number; to: number; w: number; rot?: number }
   | { kind: "badge"; from: number; to: number; big: string }
-) & { y?: number };
+) & { y?: number; h?: number; x?: number };
 
 /** focus keyframe: zoom s onto point (x, y) of the frame at time t */
 export type FocusKey = { t: number; x: number; y: number; s: number };
@@ -146,7 +146,8 @@ export const MOUNJARO: ReelConfig = {
   captionY: 0.4,
   captionWindows: [
     [0, 3.1, 0.625], // between the hook and the pen in his hands
-    [11.79, 18.67, 0.585], // under the pen photo / dose badges, above his hands
+    [11.79, 13.89, 0.585], // chest, under the chin; pen photo is on the side
+    [13.89, 18.67, 0.585], // under the dose badges, above his hands
     [20.02, 43.3, 0.77], // zoomed on the pen: face is out of frame, captions below the hands
     [43.3, 47.58, 0.62], // full figure: between the zone image and the pen on the belly
   ],
@@ -163,7 +164,7 @@ export const MOUNJARO: ReelConfig = {
     ],
   },
   stickers: [
-    { kind: "img", src: "gai/img/penna.png", from: 11.79, to: 13.89, w: 760, rot: -6 },
+    { kind: "img", src: "gai/img/penna.png", from: 11.79, to: 13.89, w: 380, rot: 0, h: 420, x: 0.76, y: 0.4 }, // over his left shoulder, away from the face
     { kind: "badge", from: 13.89, to: 16.53, big: "1 PENNA = 4 DOSI" },
     { kind: "badge", from: 16.53, to: 18.6, big: "1 DOSE A SETTIMANA" },
     { kind: "img", src: "gai/img/zone.png", from: 45.98, to: 47.5, w: 480, rot: 3, y: 0.165 }, // above his head (he leans down)

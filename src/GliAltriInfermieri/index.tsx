@@ -287,13 +287,13 @@ const StickerView: React.FC<{ s: Sticker; t: number; y: number }> = ({ s, t, y }
   const rot = "rot" in s && s.rot ? s.rot : 0;
   const base: React.CSSProperties = {
     position: "absolute",
-    left: W / 2,
+    left: (s.x ?? 0.5) * W,
     top: y * H,
     transform: `translate(-50%,-50%) scale(${inS * outS}) rotate(${rot + (1 - inS) * -12}deg)`,
   };
   let body: React.ReactNode = null;
   if (s.kind === "img") {
-    body = <Img src={staticFile(s.src)} style={{ width: s.w, maxHeight: 340, objectFit: "contain", filter: stickerOutline }} />;
+    body = <Img src={staticFile(s.src)} style={{ width: s.w, maxHeight: s.h ?? 340, objectFit: "contain", filter: stickerOutline }} />;
   } else if (s.kind === "photo") {
     body = (
       <Img
