@@ -1,4 +1,5 @@
 import aghiCaptions from "./aghi.captions.json";
+import mounjaroCaptions from "./mounjaro.captions.json";
 import cortisoloCaptions from "./cortisolo.captions.json";
 import { FPS } from "./brand";
 
@@ -7,10 +8,14 @@ export type CaptionGroup = { start: number; end: number; words: Word[] };
 
 export type HookLine = { text: string; kind: "small" | "big"; color?: "white" | "lime"; dot?: boolean };
 
-export type Sticker =
+export type Sticker = (
   | { kind: "img"; src: string; from: number; to: number; w: number; rot?: number; xAt?: number }
   | { kind: "photo"; src: string; from: number; to: number; w: number; rot?: number }
-  | { kind: "badge"; from: number; to: number; big: string };
+  | { kind: "badge"; from: number; to: number; big: string }
+) & { y?: number };
+
+/** focus keyframe: zoom s onto point (x, y) of the frame at time t */
+export type FocusKey = { t: number; x: number; y: number; s: number };
 
 export type Flash = { from: number; to: number; num?: string; title: string[] };
 
@@ -34,6 +39,11 @@ export type ReelConfig = {
   /** close-up shots (face at the top edge): [firstFrame, endFrame) */
   closeups: [number, number][];
   slogan: { a: number; b: number; y: number };
+  /** [from, to, y]: move captions out of the way (e.g. to the top while zoomed on the hands) */
+  captionWindows?: [number, number, number][];
+  focus?: FocusKey[];
+  /** where the focus point should sit on screen (fraction of height) */
+  focusScreenY?: number;
 };
 
 /**
@@ -124,4 +134,57 @@ export const AGHI: ReelConfig = {
     [694, 802],
   ],
   slogan: { a: 40.53, b: 42.0, y: 0.68 },
+};
+
+// Tirzepatide pen: how to inject. Demonstration parts (no speech) are kept and zoomed.
+const P = 1.9; // zoom on the pen
+export const MOUNJARO: ReelConfig = {
+  video: "gai/mounjaro_cut.mp4",
+  videoFrames: 1252,
+  tail: 0.9,
+  captions: mounjaroCaptions as CaptionGroup[],
+  captionY: 0.4,
+  captionWindows: [
+    [0, 3.1, 0.625], // between the hook and the pen in his hands
+    [11.79, 18.67, 0.585], // under the pen photo / dose badges, above his hands
+    [20.02, 43.3, 0.77], // zoomed on the pen: face is out of frame, captions below the hands
+    [43.3, 47.58, 0.16], // injection low in the frame: captions at the top
+  ],
+  stickerY: 0.43,
+  hook: {
+    from: 0.04,
+    to: 3.04,
+    y: 0.455,
+    hideCaptions: false,
+    lines: [
+      { text: "Tirzepatide:", kind: "small" },
+      { text: "COME SI FA", kind: "big" },
+      { text: "L'INIEZIONE?", kind: "big", color: "lime" },
+    ],
+  },
+  stickers: [
+    { kind: "img", src: "gai/img/penna.png", from: 11.79, to: 13.89, w: 760, rot: -6 },
+    { kind: "badge", from: 13.89, to: 16.53, big: "1 PENNA = 4 DOSI" },
+    { kind: "badge", from: 16.53, to: 18.6, big: "1 DOSE A SETTIMANA" },
+    { kind: "img", src: "gai/img/zone.png", from: 45.98, to: 47.5, w: 560, rot: 3, y: 0.4 },
+  ],
+  flashes: [{ from: 18.67, to: 20.02, title: ["COME SI", "SOMMINISTRA?"] }],
+  zooms: buildZooms([240, 263, 448, 479, 1142, 1180], [3.04, 7.76, 13.89, 16.53]),
+  closeups: [],
+  focus: [
+    { t: 20.02, x: 0.5, y: 0.56, s: 1 },
+    { t: 20.7, x: 0.5, y: 0.56, s: P }, // loading the dose
+    { t: 29.9, x: 0.52, y: 0.56, s: P + 0.08 },
+    { t: 30.8, x: 0.62, y: 0.58, s: P }, // cap off
+    { t: 33.5, x: 0.62, y: 0.57, s: P },
+    { t: 35.0, x: 0.53, y: 0.57, s: P + 0.1 }, // needle on
+    { t: 38.2, x: 0.55, y: 0.58, s: P },
+    { t: 42.3, x: 0.58, y: 0.6, s: P }, // needle cap off, disinfectant
+    { t: 43.4, x: 0.62, y: 0.72, s: 1.95 },
+    { t: 44.4, x: 0.63, y: 0.8, s: 2.05 },
+    { t: 45.4, x: 0.6, y: 0.87, s: 2.2 }, // injection in the abdomen (tighter so it clears the IG UI)
+    { t: 47.54, x: 0.6, y: 0.87, s: 2.25 },
+  ],
+  focusScreenY: 0.42,
+  slogan: { a: 47.76, b: 49.22, y: 0.68 },
 };

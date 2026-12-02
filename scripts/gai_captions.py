@@ -8,7 +8,7 @@ import json, re, sys
 FIX = {
     "dell'avena": "della vena", "saluta": "seduta", "cannolina": "cannulina",
     "canola": "cannula", "controllo": "contrario", "g-therapy": "IV therapy",
-    "cortisolo": "cortisolo", "ozonoterapia": "ozonoterapia",
+    "cortisolo": "cortisolo", "ozonoterapia": "ozonoterapia", "prescitto": "prescritto",
 }
 LIME = {
     "cortisolo": ["cortisolo", "salivare", "casa", "quattro", "provette", "24", "ore",
@@ -18,9 +18,13 @@ LIME = {
              "cannulina", "flessibile", "nessun", "problema", "butterfly", "farfalla",
              "regola", "fissa", "professionista"],
 }
+LIME["mounjaro"] = ["tirzepatide", "diabetici", "obesi", "somministra", "penna", "quattro", "dosi",
+                    "settimana", "mese", "caricata", "dose", "ago", "sottocute", "disinfettante",
+                    "sottocutanea", "addominale"]
 RED = {
     "cortisolo": ["non", "sbagliate"],
     "aghi": ["l'ago", "ago"],
+    "mounjaro": [],
 }
 
 def norm(t):
@@ -59,13 +63,22 @@ def main(path, name):
         if brk:
             groups.append(cur); cur = []
     FUNC = {"il", "la", "lo", "i", "le", "gli", "di", "del", "della", "che", "su", "a", "ad",
-            "e", "al", "alle", "alla", "una", "un", "per", "è", "o", "se", "non", "nella", "nelle", "da", "ci", "vi"}
+            "e", "al", "alle", "alla", "una", "un", "per", "è", "o", "se", "non", "nella", "nelle", "da", "ci", "vi", "fino"}
     for _ in range(3):
         for gi in range(len(groups) - 1):
             g, n = groups[gi], groups[gi + 1]
             while (len(g) > 1 and not g[-1]["punct"] and g[-1]["text"].lower() in FUNC
                    and len(n) < 3 and sum(len(x["text"]) + 1 for x in n) + len(g[-1]["text"]) <= 18):
                 n.insert(0, g.pop())
+    # a group shorter than a quarter of a second would just flicker: join it to the next one
+    gi = 0
+    while gi < len(groups) - 1:
+        g, n = groups[gi], groups[gi + 1]
+        if n[0]["s"] - g[0]["s"] < 0.25 and len(g) + len(n) <= 4:
+            groups[gi] = g + n
+            del groups[gi + 1]
+        else:
+            gi += 1
     out = []
     for gi, g in enumerate(groups):
         start = g[0]["s"]

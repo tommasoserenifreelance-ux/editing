@@ -16,7 +16,7 @@ import {
 import { DISPLAY, FPS, H, INK, LIME, RED, SANS, W } from "./brand";
 import { CaptionGroup, Flash, HookLine, ReelConfig, Sticker } from "./config";
 
-export { AGHI, CORTISOLO } from "./config";
+export { AGHI, CORTISOLO, MOUNJARO } from "./config";
 
 const sec = (s: number) => Math.round(s * FPS);
 export const reelDuration = (c: ReelConfig) => c.videoFrames + sec(c.tail);
@@ -78,7 +78,37 @@ const zoomAt = (c: ReelConfig, frame: number) => {
   return { scale: scale + flashBoost, originY: close ? 0 : 30 };
 };
 
+// ---------------------------------------------------------------- focus
+/**
+ * Slow zoom + pan onto a point of the frame (the hands, the pen, the injection site).
+ * The point is brought towards the screen centre but the view never leaves the footage.
+ */
+const focusAt = (c: ReelConfig, t: number): React.CSSProperties | null => {
+  const k = c.focus;
+  if (!k || k.length < 2 || t < k[0].t || t > k[k.length - 1].t) return null;
+  let i = 0;
+  while (i + 1 < k.length - 1 && k[i + 1].t <= t) i++;
+  const a = k[i];
+  const b = k[i + 1];
+  const p = Easing.inOut(Easing.cubic)(Math.min(1, Math.max(0, (t - a.t) / (b.t - a.t))));
+  const fx = a.x + (b.x - a.x) * p;
+  const fy = a.y + (b.y - a.y) * p;
+  const sc = a.s + (b.s - a.s) * p;
+  const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
+  // screen position of the focus point: ideally centre-ish, limited so the view stays inside the frame
+  const tx = clamp(0.5, 1 - (1 - fx) * sc, fx * sc);
+  const ty = clamp(c.focusScreenY ?? 0.55, 1 - (1 - fy) * sc, fy * sc);
+  return {
+    transformOrigin: "0 0",
+    transform: `translate(${(tx - fx * sc) * W}px, ${(ty - fy * sc) * H}px) scale(${sc})`,
+  };
+};
+
 // ---------------------------------------------------------------- captions
+const captionYAt = (c: ReelConfig, t: number) => {
+  const w = (c.captionWindows ?? []).find(([a, b]) => t >= a && t < b);
+  return w ? w[2] : c.captionY;
+};
 const Captions: React.FC<{ c: ReelConfig; t: number }> = ({ c, t }) => {
   const hidden =
     (c.hook.hideCaptions && t < c.hook.to) ||
@@ -96,7 +126,7 @@ const Captions: React.FC<{ c: ReelConfig; t: number }> = ({ c, t }) => {
         position: "absolute",
         left: 60,
         right: 60,
-        top: c.captionY * H,
+        top: captionYAt(c, t) * H,
         transform: `translateY(-50%) scale(${0.82 + 0.18 * pop})`,
         textAlign: "center",
         fontFamily: SANS,
@@ -237,7 +267,7 @@ const FlashTitle: React.FC<{ fl: Flash; t: number; y: number }> = ({ fl, t, y })
         >
           <span style={spinning ? spin(3 + i * 2, 1) : undefined}>
             {line}
-            {i === fl.title.length - 1 ? <span style={{ color: RED }}>.</span> : null}
+            {i === fl.title.length - 1 && !line.endsWith("?") ? <span style={{ color: RED }}>.</span> : null}
           </span>
         </div>
       ))}
@@ -408,8 +438,7 @@ export const GaiReel: React.FC<{ config: ReelConfig }> = ({ config: c }) => {
     <AbsoluteFill style={{ background: INK }}>
       <AbsoluteFill
         style={{
-          transform: `scale(${z.scale})`,
-          transformOrigin: `50% ${z.originY}%`,
+          ...(focusAt(c, t) ?? { transform: `scale(${z.scale})`, transformOrigin: `50% ${z.originY}%` }),
           filter: flash ? "grayscale(1) contrast(1.25) brightness(1.05)" : undefined,
         }}
       >
@@ -423,7 +452,7 @@ export const GaiReel: React.FC<{ config: ReelConfig }> = ({ config: c }) => {
       </AbsoluteFill>
       {flash ? <SpeedLines seed={Math.floor(frame / 2)} /> : null}
       {c.stickers.map((s, i) => (
-        <StickerView key={i} s={s} t={t} y={c.stickerY} />
+        <StickerView key={i} s={s} t={t} y={s.y ?? c.stickerY} />
       ))}
       <Hook c={c} t={t} />
       {flash ? <FlashTitle fl={flash} t={t} y={c.stickerY + 0.02} /> : null}
@@ -484,5 +513,15 @@ export const COVER_AGHI: CoverProps = {
   lines: [
     { text: "L'AGO RESTA", kind: "big" },
     { text: "IN VENA?", kind: "big", color: "lime" },
+  ],
+};
+
+export const COVER_MOUNJARO: CoverProps = {
+  still: "gai/cover/mix_mounjaro.jpg", // shoot photos DSC06758 (pen) + DSC06565 (presentation portrait)
+  small: "Tirzepatide",
+  y: 0.69,
+  lines: [
+    { text: "COME SI FA", kind: "big" },
+    { text: "L'INIEZIONE?", kind: "big", color: "lime" },
   ],
 };

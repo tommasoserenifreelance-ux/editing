@@ -1,0 +1,831 @@
+[
+{
+"start": 0.0,
+"end": 0.54,
+"words": [
+{
+"t": 0.0,
+"text": "DOPO",
+"style": "white"
+},
+{
+"t": 0.24,
+"text": "CHE",
+"style": "white"
+},
+{
+"t": 0.4,
+"text": "IL",
+"style": "white"
+}
+]
+},
+{
+"start": 0.54,
+"end": 1.06,
+"words": [
+{
+"t": 0.54,
+"text": "MEDICO",
+"style": "white"
+},
+{
+"t": 0.8,
+"text": "VI",
+"style": "white"
+},
+{
+"t": 0.92,
+"text": "HA",
+"style": "white"
+}
+]
+},
+{
+"start": 1.06,
+"end": 1.48,
+"words": [
+{
+"t": 1.06,
+"text": "PRESCRITTO",
+"style": "white"
+}
+]
+},
+{
+"start": 1.48,
+"end": 3.04,
+"words": [
+{
+"t": 1.48,
+"text": "LA",
+"style": "white"
+},
+{
+"t": 1.74,
+"text": "TIRZEPATIDE",
+"style": "lime"
+}
+]
+},
+{
+"start": 3.04,
+"end": 4.22,
+"words": [
+{
+"t": 3.04,
+"text": "FARMACO",
+"style": "white"
+},
+{
+"t": 3.42,
+"text": "UTILIZZATO",
+"style": "white"
+}
+]
+},
+{
+"start": 4.22,
+"end": 4.84,
+"words": [
+{
+"t": 4.22,
+"text": "NEI",
+"style": "white"
+},
+{
+"t": 4.38,
+"text": "PAZIENTI",
+"style": "white"
+}
+]
+},
+{
+"start": 4.84,
+"end": 5.98,
+"words": [
+{
+"t": 4.84,
+"text": "DIABETICI",
+"style": "lime"
+},
+{
+"t": 5.62,
+"text": "E",
+"style": "white"
+},
+{
+"t": 5.88,
+"text": "NEI",
+"style": "white"
+}
+]
+},
+{
+"start": 5.98,
+"end": 7.76,
+"words": [
+{
+"t": 5.98,
+"text": "PAZIENTI",
+"style": "white"
+},
+{
+"t": 6.88,
+"text": "OBESI",
+"style": "lime"
+}
+]
+},
+{
+"start": 7.76,
+"end": 8.84,
+"words": [
+{
+"t": 7.76,
+"text": "SPESSO",
+"style": "white"
+},
+{
+"t": 8.1,
+"text": "CI",
+"style": "white"
+},
+{
+"t": 8.26,
+"text": "CHIEDETE",
+"style": "white"
+}
+]
+},
+{
+"start": 8.84,
+"end": 9.34,
+"words": [
+{
+"t": 8.84,
+"text": "MA",
+"style": "white"
+},
+{
+"t": 9.0,
+"text": "COME",
+"style": "white"
+},
+{
+"t": 9.16,
+"text": "SI",
+"style": "white"
+}
+]
+},
+{
+"start": 9.34,
+"end": 10.05,
+"words": [
+{
+"t": 9.34,
+"text": "SOMMINISTRA",
+"style": "lime"
+}
+]
+},
+{
+"start": 10.05,
+"end": 10.41,
+"words": [
+{
+"t": 10.05,
+"text": "OGGI",
+"style": "white"
+},
+{
+"t": 10.29,
+"text": "VE",
+"style": "white"
+}
+]
+},
+{
+"start": 10.41,
+"end": 11.05,
+"words": [
+{
+"t": 10.41,
+"text": "LO",
+"style": "white"
+},
+{
+"t": 10.59,
+"text": "SPIEGO",
+"style": "white"
+}
+]
+},
+{
+"start": 11.05,
+"end": 11.79,
+"words": [
+{
+"t": 11.05,
+"text": "IL",
+"style": "white"
+},
+{
+"t": 11.25,
+"text": "FARMACO",
+"style": "white"
+}
+]
+},
+{
+"start": 11.79,
+"end": 12.67,
+"words": [
+{
+"t": 11.79,
+"text": "LO",
+"style": "white"
+},
+{
+"t": 11.95,
+"text": "TROVATE",
+"style": "white"
+},
+{
+"t": 12.37,
+"text": "SOTTO",
+"style": "white"
+}
+]
+},
+{
+"start": 12.67,
+"end": 13.89,
+"words": [
+{
+"t": 12.67,
+"text": "FORMA",
+"style": "white"
+},
+{
+"t": 12.95,
+"text": "DI",
+"style": "white"
+},
+{
+"t": 13.25,
+"text": "PENNA",
+"style": "lime"
+}
+]
+},
+{
+"start": 13.89,
+"end": 14.75,
+"words": [
+{
+"t": 13.89,
+"text": "OGNI",
+"style": "white"
+},
+{
+"t": 14.13,
+"text": "PENNA",
+"style": "lime"
+}
+]
+},
+{
+"start": 14.75,
+"end": 15.37,
+"words": [
+{
+"t": 14.75,
+"text": "ALL'INTERNO",
+"style": "white"
+}
+]
+},
+{
+"start": 15.37,
+"end": 16.53,
+"words": [
+{
+"t": 15.37,
+"text": "QUATTRO",
+"style": "lime"
+},
+{
+"t": 15.87,
+"text": "DOSI",
+"style": "lime"
+}
+]
+},
+{
+"start": 16.53,
+"end": 16.87,
+"words": [
+{
+"t": 16.53,
+"text": "UNA",
+"style": "white"
+},
+{
+"t": 16.69,
+"text": "DOSE",
+"style": "lime"
+}
+]
+},
+{
+"start": 16.87,
+"end": 17.65,
+"words": [
+{
+"t": 16.87,
+"text": "A",
+"style": "white"
+},
+{
+"t": 17.05,
+"text": "SETTIMANA",
+"style": "lime"
+}
+]
+},
+{
+"start": 17.65,
+"end": 18.73,
+"words": [
+{
+"t": 17.65,
+"text": "PER",
+"style": "white"
+},
+{
+"t": 17.99,
+"text": "UN",
+"style": "white"
+},
+{
+"t": 18.19,
+"text": "MESE",
+"style": "lime"
+}
+]
+},
+{
+"start": 18.73,
+"end": 19.21,
+"words": [
+{
+"t": 18.73,
+"text": "MA",
+"style": "white"
+},
+{
+"t": 18.87,
+"text": "COME",
+"style": "white"
+},
+{
+"t": 19.05,
+"text": "SI",
+"style": "white"
+}
+]
+},
+{
+"start": 19.21,
+"end": 20.015,
+"words": [
+{
+"t": 19.21,
+"text": "SOMMINISTRA",
+"style": "lime"
+}
+]
+},
+{
+"start": 20.015,
+"end": 20.855,
+"words": [
+{
+"t": 20.015,
+"text": "LA",
+"style": "white"
+},
+{
+"t": 20.175,
+"text": "PENNA",
+"style": "lime"
+},
+{
+"t": 20.655,
+"text": "VA",
+"style": "white"
+}
+]
+},
+{
+"start": 20.855,
+"end": 21.815,
+"words": [
+{
+"t": 20.855,
+"text": "CARICATA",
+"style": "lime"
+}
+]
+},
+{
+"start": 21.815,
+"end": 22.535,
+"words": [
+{
+"t": 21.815,
+"text": "INDIPENDENTEMENTE",
+"style": "white"
+}
+]
+},
+{
+"start": 22.535,
+"end": 23.675,
+"words": [
+{
+"t": 22.535,
+"text": "DAL",
+"style": "white"
+},
+{
+"t": 22.755,
+"text": "DOSAGGIO",
+"style": "white"
+}
+]
+},
+{
+"start": 23.675,
+"end": 25.055,
+"words": [
+{
+"t": 23.675,
+"text": "FINO",
+"style": "white"
+},
+{
+"t": 23.775,
+"text": "A",
+"style": "white"
+},
+{
+"t": 24.115,
+"text": "UNA",
+"style": "white"
+},
+{
+"t": 24.235,
+"text": "DOSE",
+"style": "lime"
+}
+]
+},
+{
+"start": 30.075,
+"end": 30.815,
+"words": [
+{
+"t": 30.075,
+"text": "DOPODICHÉ",
+"style": "white"
+}
+]
+},
+{
+"start": 30.815,
+"end": 32.195,
+"words": [
+{
+"t": 30.815,
+"text": "RIMOSSO",
+"style": "white"
+},
+{
+"t": 31.135,
+"text": "IL",
+"style": "white"
+},
+{
+"t": 31.355,
+"text": "TAPPO",
+"style": "white"
+}
+]
+},
+{
+"start": 32.195,
+"end": 33.015,
+"words": [
+{
+"t": 32.195,
+"text": "SI",
+"style": "white"
+},
+{
+"t": 32.355,
+"text": "APPLICA",
+"style": "white"
+},
+{
+"t": 32.815,
+"text": "UN",
+"style": "white"
+}
+]
+},
+{
+"start": 33.015,
+"end": 34.875,
+"words": [
+{
+"t": 33.015,
+"text": "AGO",
+"style": "lime"
+},
+{
+"t": 33.295,
+"text": "DA",
+"style": "white"
+},
+{
+"t": 33.595,
+"text": "SOTTOCUTE",
+"style": "lime"
+}
+]
+},
+{
+"start": 37.915,
+"end": 38.535,
+"words": [
+{
+"t": 37.915,
+"text": "ARRIVATE",
+"style": "white"
+},
+{
+"t": 38.195,
+"text": "A",
+"style": "white"
+},
+{
+"t": 38.335,
+"text": "QUESTO",
+"style": "white"
+}
+]
+},
+{
+"start": 38.535,
+"end": 39.055,
+"words": [
+{
+"t": 38.535,
+"text": "PUNTO",
+"style": "white"
+}
+]
+},
+{
+"start": 39.055,
+"end": 41.655,
+"words": [
+{
+"t": 39.055,
+"text": "RIMUOVETE",
+"style": "white"
+},
+{
+"t": 39.575,
+"text": "IL",
+"style": "white"
+},
+{
+"t": 39.855,
+"text": "TAPPO",
+"style": "white"
+}
+]
+},
+{
+"start": 41.655,
+"end": 42.315,
+"words": [
+{
+"t": 41.655,
+"text": "APPLICATE",
+"style": "white"
+}
+]
+},
+{
+"start": 42.315,
+"end": 43.295,
+"words": [
+{
+"t": 42.315,
+"text": "DISINFETTANTE",
+"style": "lime"
+}
+]
+},
+{
+"start": 43.295,
+"end": 44.355,
+"words": [
+{
+"t": 43.295,
+"text": "E",
+"style": "white"
+},
+{
+"t": 43.835,
+"text": "ESEGUITE",
+"style": "white"
+}
+]
+},
+{
+"start": 44.355,
+"end": 44.975,
+"words": [
+{
+"t": 44.355,
+"text": "UN'INIEZIONE",
+"style": "white"
+}
+]
+},
+{
+"start": 44.975,
+"end": 45.975,
+"words": [
+{
+"t": 44.975,
+"text": "SOTTOCUTANEA",
+"style": "lime"
+}
+]
+},
+{
+"start": 45.975,
+"end": 46.755,
+"words": [
+{
+"t": 45.975,
+"text": "AD",
+"style": "white"
+},
+{
+"t": 46.135,
+"text": "ESEMPIO",
+"style": "white"
+},
+{
+"t": 46.495,
+"text": "A",
+"style": "white"
+}
+]
+},
+{
+"start": 46.755,
+"end": 47.755,
+"words": [
+{
+"t": 46.755,
+"text": "LIVELLO",
+"style": "white"
+},
+{
+"t": 46.995,
+"text": "ADDOMINALE",
+"style": "lime"
+}
+]
+},
+{
+"start": 47.755,
+"end": 48.435,
+"words": [
+{
+"t": 47.755,
+"text": "NOI",
+"style": "white"
+},
+{
+"t": 47.975,
+"text": "SIAMO",
+"style": "white"
+},
+{
+"t": 48.155,
+"text": "GLI",
+"style": "white"
+}
+]
+},
+{
+"start": 48.435,
+"end": 49.215,
+"words": [
+{
+"t": 48.435,
+"text": "ALTRI",
+"style": "white"
+},
+{
+"t": 48.615,
+"text": "INFERMIERI",
+"style": "white"
+}
+]
+},
+{
+"start": 49.215,
+"end": 50.355,
+"words": [
+{
+"t": 49.215,
+"text": "E",
+"style": "white"
+},
+{
+"t": 49.555,
+"text": "VI",
+"style": "white"
+},
+{
+"t": 49.835,
+"text": "SPIEGHIAMO",
+"style": "white"
+}
+]
+},
+{
+"start": 50.355,
+"end": 50.635,
+"words": [
+{
+"t": 50.355,
+"text": "QUELLO",
+"style": "white"
+}
+]
+},
+{
+"start": 50.635,
+"end": 51.255,
+"words": [
+{
+"t": 50.635,
+"text": "CHE",
+"style": "white"
+},
+{
+"t": 50.795,
+"text": "GLI",
+"style": "white"
+},
+{
+"t": 51.035,
+"text": "ALTRI",
+"style": "white"
+}
+]
+},
+{
+"start": 51.255,
+"end": 52.515,
+"words": [
+{
+"t": 51.255,
+"text": "NON",
+"style": "white"
+},
+{
+"t": 51.475,
+"text": "VI",
+"style": "white"
+},
+{
+"t": 51.695,
+"text": "SPIEGANO",
+"style": "white"
+}
+]
+}
+]
