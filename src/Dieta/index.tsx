@@ -1,0 +1,122 @@
+import {
+  BRollCue,
+  CardCue,
+  ExtraCue,
+  SentenceReel,
+  StickerCue,
+} from "../Bonaccorso/SentenceReel";
+import { Regain, TargetBars, TwoPaths } from "./Animations";
+import { CLIPS, phrases, SEGMENTS, wordFrame } from "./script";
+
+export { DURATION as DIETA_DURATION, FPS as DIETA_FPS } from "./script";
+
+const w = (word: string, nth = 0) => wordFrame(0, word, nth);
+const broll = (file: string) => `dieta/broll/${file}`;
+
+// Each clip is used once. The doctor wants no shots of women, so the scale
+// and salad clips are punched in on the scale and the bowl only; the jogging
+// and other clips with people were left out.
+const BROLLS: BRollCue[] = [
+  // Feet on the scale for "dimagrire lentamente", then fat cells for "il
+  // recupero del peso", running into the study.
+  {
+    src: broll("scale.mp4"),
+    from: w("dimagrire"),
+    to: w("recupero"),
+    crop: { zoom: 1.7, origin: "50% 88%" },
+  },
+  { src: broll("cells.mp4"), from: w("recupero"), to: w("studio") },
+  // A bowl of salad for "cosa mi aiuta a mantenere il risultato".
+  {
+    src: broll("salad.mp4"),
+    from: w("cosa"),
+    to: w("nel", 1),
+    startFrom: 5.5,
+    crop: { zoom: 2.1, origin: "50% 96%" },
+  },
+];
+
+// The PubMed page of the trial, on "studio clinico … racconta una storia
+// diversa".
+const CARDS: CardCue[] = [
+  {
+    src: "dieta/img/study.png",
+    crop: { x: 510, y: 1290, w: 1520, h: 470 },
+    from: w("studio"),
+    to: w("200"),
+  },
+];
+
+// Each animation starts exactly where the previous shot ends, so the doctor
+// never flashes on screen for a few frames in between.
+const pathsFrom = w("200");
+const barsFrom = w("chi");
+const regainFrom = w("entrambi");
+const EXTRAS: ExtraCue[] = [
+  {
+    from: pathsFrom,
+    to: barsFrom,
+    node: (
+      <TwoPaths
+        atRapid={w("rapido") - pathsFrom}
+        at12={w("12") - pathsFrom}
+        atGradual={w("graduale") - pathsFrom}
+        at36={w("36") - pathsFrom}
+      />
+    ),
+  },
+  {
+    from: barsFrom,
+    to: w("E"),
+    node: (
+      <TargetBars at81={w("nell'81%") - barsFrom} at50={w("50%") - barsFrom} />
+    ),
+  },
+  {
+    from: regainFrom,
+    to: w("Quindi"),
+    node: (
+      <Regain
+        atSimilar={w("simile") - regainFrom}
+        at70={w("70%") - regainFrom}
+      />
+    ),
+  },
+];
+
+const STICKERS: StickerCue[] = [
+  { chars: ["🤔"], delays: [w("domanda")], to: w("ma", 1) },
+  { chars: ["🏁"], delays: [w("termine")], to: w("cosa") },
+];
+
+// Sound effects on each beat of the animations, matched to what he says.
+const pop = (at: number, volume = 0.8) => ({ at, file: "pop", volume });
+const tick = (at: number) => ({ at, file: "tick", volume: 0.55 });
+const SOUNDS = [
+  pop(pathsFrom + 2, 0.6),
+  tick(w("rapido")),
+  pop(w("12") - 4),
+  tick(w("graduale")),
+  pop(w("36") - 4),
+  pop(w("nell'81%") - 4),
+  pop(w("50%") - 4),
+  tick(w("simile")),
+  { at: w("70%"), file: "ding", volume: 0.4 },
+];
+
+export const Dieta: React.FC = () => (
+  <SentenceReel
+    source="dieta/doctor/take.mp4"
+    segments={SEGMENTS}
+    clips={CLIPS}
+    phrases={phrases}
+    brolls={BROLLS}
+    stickers={STICKERS}
+    cards={CARDS}
+    extras={EXTRAS}
+    sounds={SOUNDS}
+    zoom={[1, 1]}
+    drift={0}
+    slideFrames={6}
+  />
+);

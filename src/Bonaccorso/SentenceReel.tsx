@@ -33,6 +33,9 @@ export type BRollCue = {
   startFrom?: number;
   // Speed-up, to fit a whole process into a short line.
   playbackRate?: number;
+  // Punch into part of a vertical clip (e.g. only the scale, not the person
+  // on it): extra scale and the point it grows from.
+  crop?: { zoom: number; origin: string };
 };
 // A study screenshot on a blue cutaway; `crop` is the region of the image
 // (in its own pixels) that shows the title block.
@@ -93,6 +96,7 @@ const BRoll: React.FC<Omit<BRollCue, "from" | "to">> = ({
   fit = "cover",
   startFrom = 0,
   playbackRate = 1,
+  crop,
 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -109,7 +113,13 @@ const BRoll: React.FC<Omit<BRollCue, "from" | "to">> = ({
   return (
     <AbsoluteFill style={{ backgroundColor: "black" }}>
       {fit === "cover" ? (
-        video({ objectFit: "cover", transform: push })
+        video({
+          objectFit: "cover",
+          transform: crop
+            ? `scale(${crop.zoom * (1.02 + frame * 0.0006)})`
+            : push,
+          transformOrigin: crop?.origin,
+        })
       ) : (
         <>
           {video({
@@ -479,6 +489,7 @@ export const SentenceReel: React.FC<{
             fit={b.fit}
             startFrom={b.startFrom}
             playbackRate={b.playbackRate}
+            crop={b.crop}
           />
         </Shot>
       ))}
