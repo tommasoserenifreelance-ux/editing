@@ -13,6 +13,8 @@ import {
   PianoAccumulo,
 } from "./PianoAccumulo";
 import { PianoAccumuloCover } from "./PianoAccumulo/Cover";
+import { RC_DURATION, RC_FPS, RcCapofamiglia } from "./RcCapofamiglia";
+import { RcCapofamigliaCover } from "./RcCapofamiglia/Cover";
 import { HelloWorld } from "./HelloWorld";
 import { Logo } from "./HelloWorld/Logo";
 import { Title } from "./HelloWorld/Title";
@@ -107,6 +109,20 @@ export const RemotionRoot: React.FC = () => {
         component={PianoAccumulo}
         durationInFrames={ACCUMULO_DURATION}
         fps={ACCUMULO_FPS}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="RcCapofamiglia"
+        component={RcCapofamiglia}
+        durationInFrames={RC_DURATION}
+        fps={RC_FPS}
+        width={1080}
+        height={1920}
+      />
+      <Still
+        id="RcCapofamigliaCover"
+        component={RcCapofamigliaCover}
         width={1080}
         height={1920}
       />
