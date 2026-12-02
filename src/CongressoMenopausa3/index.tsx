@@ -62,8 +62,7 @@ type Cue = {
 
 // Times are seconds in the sped-up clip (public/congresso2/fast, same
 // footage as CongressoMenopausa2), from transcript-fixed.json. The camera is
-// on the slides 114.5–126.5 s: the first two cards cover it. Then one card
-// for the New York Times headline; the rest is her.
+// on the slides 114.5–126.5 s: the two cards cover it. The rest is her.
 const SLIDES_END = 126.5;
 const CUES: Cue[] = [
   {
@@ -88,17 +87,6 @@ const CUES: Cue[] = [
       to: 2002,
       kicker: "STUDIO WHI",
       lines: ["La paura nasce", "dopo lo studio del"],
-    },
-  },
-  {
-    clip: "8201",
-    from: 132.4,
-    to: 138.95,
-    o: {
-      kind: "card",
-      kicker: "NEW YORK TIMES, 2002",
-      lines: ["«La terapia ormonale", "fa venire il cancro", "al seno»"],
-      accent: 1,
     },
   },
 ];
