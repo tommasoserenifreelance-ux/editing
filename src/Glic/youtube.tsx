@@ -25,7 +25,7 @@ const wt = (text: string, after = 0) => {
   return hit.s;
 };
 const at = (t0: number, w: string, after = t0 - 0.3) => sec(wt(w, after) - t0);
-const VOICE_END = 120.29;
+const VOICE_END = 118.54;
 const END = VOICE_END + 0.3; // the channel outro follows
 export const GLIC_YT_BODY = sec(END);
 
@@ -154,10 +154,10 @@ const SCENES: Scene[] = [
       </AbsoluteFill>
     ),
   },
-  { from: f("che", 75.64), render: (t0) => <BW src="glic/h_cuore.mp4" word="IL TUO CUORE" at={at(t0, "cuore")} lead={lead(t0, "quello che non vuoi per")} color={ref.red} /> },
-  { from: f("E", 78.93), speaker: true, render: (t0) => <Speaker start={t0} punch={["sola"]} /> },
+  { from: f("che", 74.35), render: (t0) => <BW src="glic/h_cuore.mp4" word="IL TUO CUORE" at={at(t0, "cuore")} lead={lead(t0, "quello che non vuoi per")} color={ref.red} /> },
+  { from: f("E", 77.44), speaker: true, render: (t0) => <Speaker start={t0} punch={["sola"]} /> },
   {
-    from: f("si", 84.54),
+    from: f("si", 82.71),
     render: (t0) => (
       <Canvas>
         <TrioCards items={[{ title: "Glicazione", sub: "zucchero in eccesso", at: 2, color: "#ff9f0a" }, { title: "Infiammazione", sub: "cronica", at: at(t0, "l'infiammazione"), color: "#ff3b30" }, { title: "Stress ossidativo", sub: "radicali liberi", at: at(t0, "stress"), color: "#af52de" }]} />
@@ -166,7 +166,7 @@ const SCENES: Scene[] = [
     ),
   },
   {
-    from: f("Si", 91.73),
+    from: f("Si", 89.9),
     render: (t0) => (
       <Canvas>
         <ViciousLoop steps={[{ text: "+ zucchero", at: at(t0, "zucchero") }, { text: "+ AGEs", at: at(t0, "AGEs") }, { text: "+ infiammazione", at: at(t0, "infiammazione") }, { text: "+ danni", at: at(t0, "danni") }]} />
@@ -174,9 +174,9 @@ const SCENES: Scene[] = [
       </Canvas>
     ),
   },
-  { from: f("È", 100.03), speaker: true, render: (t0) => <Speaker start={t0} punch={["terzetto", "cucina"]} /> },
+  { from: f("È", 98.19), speaker: true, render: (t0) => <Speaker start={t0} punch={["terzetto", "cucina"]} /> },
   {
-    from: f("È", 106.73),
+    from: f("È", 104.91),
     render: (t0) => (
       <Canvas>
         <Lead words={lead(t0, "È la reazione di")} top={0.32} color={INK} />
@@ -184,11 +184,11 @@ const SCENES: Scene[] = [
       </Canvas>
     ),
   },
-  { from: f("la", 108.71), render: (t0) => <BW src="glic/h_pane.mp4" word="CROSTA DORATA" at={at(t0, "crosta")} lead={lead(t0, "la stessa che crea la")} /> },
-  { from: f("o", 112.63), render: (t0) => <BW src="glic/h_bistecca.mp4" word="ALLA GRIGLIA" at={at(t0, "griglia")} lead={lead(t0, "o la doratura della carne")} /> },
-  { from: f("In", 115.43), speaker: true, render: (t0) => <Speaker start={t0} punch={["meraviglia"]} /> },
+  { from: f("la", 106.87), render: (t0) => <BW src="glic/h_pane.mp4" word="CROSTA DORATA" at={at(t0, "crosta")} lead={lead(t0, "la stessa che crea la")} /> },
+  { from: f("o", 110.78), render: (t0) => <BW src="glic/h_bistecca.mp4" word="ALLA GRIGLIA" at={at(t0, "griglia")} lead={lead(t0, "o la doratura della carne")} /> },
+  { from: f("In", 113.7), speaker: true, render: (t0) => <Speaker start={t0} punch={["meraviglia"]} /> },
   {
-    from: f("nelle", 118.14),
+    from: f("nelle", 116.41),
     render: (t0) => (
       <Card bg="red">
         <Lead words={lead(t0, "nelle tue arterie")} top={0.34} />
