@@ -19,7 +19,7 @@ import {
 // are spoken. Proxies come from scripts/posh_cuts.sh.
 
 export const POSH_FPS = 25;
-export const POSH_DURATION = 645; // reference minus 2 bars (23.6 s) + end logo
+export const POSH_DURATION = 600; // music faded at 21-22.4 s + end logo
 
 // Drop the Posh logo at public/posh/logo.png and set this to true.
 const HAS_LOGO = true;
@@ -62,13 +62,11 @@ const SOURCE_FPS: Record<string, number> = {
 };
 
 // Start frames follow the reference's cut points. Story order: Florence ->
-// dinner -> band -> party. Two bars of the music groove (18.58-22.41 s of the
-// reference) are cut out, so reference cuts after frame 465 sit 96 frames
-// earlier. No clip is used twice.
+// dinner -> band -> party. The reference music plays untouched and is faded
+// out from frame 523 under the Duomo, then the logo. No clip is used twice.
 const SLOTS: Slot[] = [
   // cold open: flash montage
   [0, "night", 36.5], // gold singer close-up
-  [3, "night", 70.9], // golden dress with drink
   [6, "night", 97.2], // blonde smiling
   [9, "night", 29.4], // turban laughing
   [15, "night", 46.2], // two girls dancing
@@ -79,9 +77,9 @@ const SLOTS: Slot[] = [
   [68, "black", 0],
   [81, "ponte", 6.0],
   [93, "night", 0.3], // Daisy's sign
-  [105, "night", 108.3], // pool
+  [105, "night", 108.5], // pool, steady 10 frames between the bumps
   // dinner
-  [126, "night", 2.7], // dinner table
+  [115, "night", 2.64], // dinner table
   [139, "night", 10.1], // tux guys at the table - "Let the games begin."
   [170, "night", 12.2], // dining room
   [188, "night", 15.05], // toast, short
@@ -101,18 +99,16 @@ const SLOTS: Slot[] = [
   [347, "night", 63.7], // bar
   [356, "night", 51.3], // girls dancing
   [379, "night", 101.2], // tux guys purple - "Careful what you wish for."
-  [407, "night", 73.0], // strainer
-  [428, "night", 65.6], // girl drinking
-  [451, "night", 85.3], // purple room (music splice at 465 underneath)
-  [475, "night", 54.8], // girl dancing
-  [499, "night", 82.3], // crowd
-  [511, "night", 56.25], // arm up
-  [523, "white", 0],
-  [525, "night", 99.2], // grey sweater
-  [536, "night", 106.7], // black dress
-  // outro on the Duomo, dissolves to black, then the Posh logo
-  [560, "duomo", 2.0],
-  [588, "black", 0],
+  [415, "night", 85.3], // purple room
+  [451, "night", 54.8], // girl dancing
+  [475, "night", 82.3], // crowd
+  [487, "night", 56.25], // arm up
+  [499, "night", 99.2], // grey sweater
+  [508, "white", 0],
+  [509, "night", 106.7], // black dress
+  // outro on the Duomo, quick dissolve to black, then the Posh logo
+  [523, "duomo", 2.0],
+  [548, "black", 0],
 ];
 
 // Same lines, same frames as the reference (they're spoken in its audio).
@@ -263,11 +259,11 @@ const Clip: React.FC<{ src: Src; at: number; frames: number; rate?: number }> = 
 // after the Duomo dissolves to black: Posh logo fades in on the low hit
 const EndLogo: React.FC = () => {
   const f = useCurrentFrame();
-  const o = interpolate(f, [0, 14, 42, 54], [0, 1, 1, 0], {
+  const o = interpolate(f, [0, 8, 40, 48], [0, 1, 1, 0], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
   });
-  const z = interpolate(f, [0, 54], [0.97, 1.02]);
+  const z = interpolate(f, [0, 50], [0.98, 1.01]);
   return (
     <AbsoluteFill
       style={{ alignItems: "center", justifyContent: "center", opacity: o, transform: `scale(${z})` }}
@@ -279,7 +275,7 @@ const EndLogo: React.FC = () => {
 
 export const PoshRecap: React.FC = () => {
   const frame = useCurrentFrame();
-  const endFade = interpolate(frame, [572, 588], [0, 1], {
+  const endFade = interpolate(frame, [540, 548], [0, 1], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
   });
@@ -296,7 +292,7 @@ export const PoshRecap: React.FC = () => {
       <Grain />
       {/* one-frame flashes sit above the vignette, like the reference */}
       {SLOTS.filter(([, src]) => src === "white").map(([from]) => (
-        <Sequence key={`w${from}`} from={from} durationInFrames={from === 523 ? 2 : 1}>
+        <Sequence key={`w${from}`} from={from} durationInFrames={1}>
           <AbsoluteFill style={{ background: "#fff8ee" }} />
         </Sequence>
       ))}
@@ -312,7 +308,7 @@ export const PoshRecap: React.FC = () => {
         </Sequence>
       ))}
       <AbsoluteFill style={{ background: "black", opacity: endFade }} />
-      <Sequence from={590} durationInFrames={POSH_DURATION - 590}>
+      <Sequence from={550} durationInFrames={POSH_DURATION - 550}>
         <EndLogo />
       </Sequence>
       <Audio src={staticFile("posh/posh_soundtrack.wav")} />
