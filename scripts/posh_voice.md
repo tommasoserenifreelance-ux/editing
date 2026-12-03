@@ -10,5 +10,6 @@ replaced by "Posh" in the narrator's cloned voice:
 4. Mix: original audio up to the end of "on" (1.72 s, before the T of "Tuxedo"), then the instrumental stem
    until 2.66 s (20/30 ms crossfades); "Posh" placed at 1.84 s, loudness-matched to the
    original "Tuxedo Society".
-5. `posh_soundtrack.wav` = that mix padded to 29.6 s, plus a low boom at
-   27.36 s under the end logo.
+5. `posh_soundtrack.wav` = that mix with two bars of the groove removed
+   (18.58 -> 22.41 s, downbeat to downbeat at ~125 BPM, 15 ms crossfade),
+   padded with silence to 25.8 s for the end logo.

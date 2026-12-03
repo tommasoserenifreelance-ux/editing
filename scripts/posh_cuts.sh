@@ -5,11 +5,14 @@
 set -euo pipefail
 cd "$(dirname "$0")/../public/posh"
 mkdir -p proxy
-enc="-an -r 25 -c:v libx264 -preset fast -crf 18 -pix_fmt yuv420p -g 5"
-stock() { # out file crop_x_fraction
-  ffmpeg -v error -y -i "$2" -vf "scale=-2:1920:flags=lanczos,crop=1080:1920:(iw-1080)*$3:0,setsar=1" $enc "proxy/$1.mp4"; }
-ffmpeg -v error -y -i posh_2811.mov -vf "scale=1080:1920,setsar=1" $enc proxy/night.mp4
-stock arno 0_Florence_Tuscany_1280x720.mp4 0.45
-stock ponte 0_Florence_Italy_1280x720.mp4 0.5
-stock duomo 636973_Ancient_Architecture_1280x720.mp4 0.87
-ffmpeg -v error -y -i reference.mp4 -vn -ac 2 -ar 48000 ref_audio.wav
+enc="-an -r 25 -fps_mode cfr -c:v libx264 -preset fast -crf 18 -pix_fmt yuv420p -g 5"
+# Every source frame becomes exactly one 25fps frame (setpts conform, no
+# duplicated or dropped frames = no stutter). Source second s sits at
+# s * fps / 25 in the proxy; src/PoshRecap converts with the same factors.
+stock() { # out file crop_x_fraction source_fps
+  ffmpeg -v error -y -i "$2" -vf "setpts=PTS*$4/25,scale=-2:1920:flags=lanczos,crop=1080:1920:(iw-1080)*$3:0,setsar=1" $enc "proxy/$1.mp4"; }
+ffmpeg -v error -y -i posh_2811.mov -vf "setpts=PTS*24/25,scale=1080:1920,setsar=1" $enc proxy/night.mp4
+stock arno 0_Florence_Tuscany_1280x720.mp4 0.45 30000/1001
+stock ponte 0_Florence_Italy_1280x720.mp4 0.5 25
+stock duomo 636973_Ancient_Architecture_1280x720.mp4 0.87 2997/125
+[ -f ref_audio.wav ] || ffmpeg -v error -y -i reference.mp4 -vn -ac 2 -ar 48000 ref_audio.wav
