@@ -45,76 +45,63 @@ type Src = "night" | "arno" | "ponte" | "duomo" | "black" | "white";
 type Slot = [number, Src, number, { blur?: boolean }?];
 
 // Start frames are the reference's cut points; each slot runs to the next one.
+// Every one of the 43 clips in Posh 28.11 and each stock shot is used exactly
+// once; where there are more reference cuts than clips, a clip spans two cuts.
 const SLOTS: Slot[] = [
   // cold open: 3-frame flash montage
-  [0, "night", 36.4],
-  [3, "arno", 1.0],
-  [6, "night", 97.1],
-  [9, "night", 29.3],
-  [12, "night", 15.3],
-  [15, "night", 46.2],
-  [18, "night", 65.7],
-  [20, "night", 91.6, { blur: true }],
+  [0, "night", 36.5], // gold singer close-up
+  [3, "night", 69.2], // golden dress with drink
+  [6, "night", 97.2], // blonde smiling
+  [9, "night", 29.4], // turban laughing
+  [12, "night", 15.4], // toast
+  [15, "night", 46.2], // two girls dancing
+  [18, "night", 80.0], // girl with choker
+  [20, "night", 91.6, { blur: true }], // DJ
   [24, "black", 0],
-  // "Previously on" + brand over the aerial, then the black card
+  // "Previously on" + logo over the aerial, then the black card
   [26, "arno", 1.6],
   [68, "black", 0],
-  // Florence + venue
   [81, "ponte", 6.0],
-  [93, "duomo", 4.0],
-  [105, "night", 0.3],
-  [116, "night", 32.0],
-  [126, "night", 4.3],
-  [139, "night", 10.1], // "Let the games begin."
-  [170, "night", 8.0],
-  [188, "night", 43.3],
-  [200, "night", 85.3],
+  [93, "night", 0.3], // Daisy's sign
+  [105, "night", 108.0], // pool
+  [126, "night", 4.3], // singer on stage
+  [139, "night", 10.1], // tux guys - "Let the games begin."
+  [170, "night", 20.3], // gold dress + sax
+  [188, "night", 43.3], // silhouettes
+  [200, "night", 85.3], // purple room
   [212, "white", 0],
-  [213, "night", 73.0],
-  [224, "night", 40.4],
-  [235, "night", 101.3],
-  [246, "night", 88.8],
-  [256, "night", 51.2],
-  [268, "night", 61.5], // "Let's make things interesting."
-  [303, "night", 103.9],
-  [315, "night", 94.3],
-  [329, "night", 71.3],
-  [336, "night", 26.3],
-  [343, "night", 16.2],
-  [347, "night", 86.5],
-  [352, "night", 90.0],
-  [356, "night", 58.0],
-  [379, "night", 76.4], // "Careful what you wish for."
-  [407, "night", 97.6],
-  [415, "night", 106.75],
-  [428, "night", 52.6],
-  [439, "night", 66.5],
-  [451, "night", 6.0],
-  [463, "night", 33.0],
-  [475, "night", 82.5],
-  [487, "night", 37.3],
-  [499, "night", 30.5],
+  [213, "night", 73.0], // strainer
+  [224, "night", 40.3], // bass
+  [246, "night", 88.8], // red room
+  [256, "night", 51.3], // girls dancing
+  [268, "night", 61.5], // brunette laughing - "Let's make things interesting."
+  [303, "night", 103.8], // hands up
+  [315, "night", 94.3], // crop top
+  [336, "night", 71.3], // pouring
+  [343, "night", 26.3], // piano hands
+  [352, "night", 57.6], // brunette dancing
+  [379, "night", 101.2], // tux guys purple - "Careful what you wish for."
+  [407, "night", 93.2], // girl smiling
+  [415, "night", 76.4], // two girls with drinks
+  [439, "night", 65.6], // girl drinking
+  [451, "night", 18.0], // stage wide
+  [475, "night", 82.3], // crowd
+  [487, "night", 38.6], // turban at piano wide
+  [499, "night", 23.6], // turban + guitarist
   [508, "white", 0],
-  [509, "night", 11.0],
-  [511, "night", 56.3],
-  [523, "night", 41.5],
-  [536, "night", 92.3],
-  [541, "night", 15.8],
-  [546, "night", 95.3],
-  [553, "night", 100.0],
-  [559, "night", 62.6],
-  [571, "night", 80.0],
-  [584, "night", 87.3],
-  [595, "night", 102.3],
-  [607, "night", 104.5],
-  [618, "night", 89.0],
+  [509, "night", 56.25], // arm up
+  [523, "night", 33.2], // stage from the crowd
+  [536, "night", 2.8], // dinner table
+  [546, "night", 12.2], // dining room
+  [559, "night", 48.4], // blonde dancing
+  [571, "night", 99.0], // grey sweater
+  [584, "night", 54.8], // girl dancing
+  [607, "night", 63.7], // bar
   [619, "white", 0],
-  [621, "night", 89.5],
-  [626, "night", 108.2],
-  [632, "night", 98.0],
-  [644, "night", 109.5],
-  // aerial outro, fades out with the music
-  [656, "arno", 9.0],
+  [621, "night", 105.3], // red crowd
+  [632, "night", 106.7], // black dress
+  // outro on the Duomo, fades out with the music
+  [656, "duomo", 2.0],
 ];
 
 // Same lines, same frames as the reference (they're spoken in its audio).
@@ -298,7 +285,7 @@ export const PoshRecap: React.FC = () => {
         </Sequence>
       ))}
       <AbsoluteFill style={{ background: "black", opacity: endFade }} />
-      <Audio src={staticFile("posh/ref_audio.wav")} />
+      <Audio src={staticFile("posh/ref_audio_posh.wav")} />
     </AbsoluteFill>
   );
 };
