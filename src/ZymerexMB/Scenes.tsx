@@ -115,8 +115,7 @@ const BigNumber: React.FC<{ at: number; to: number; value: number; suffix?: stri
   );
 };
 
-// The vertical cut keeps only the essentials (battery hook, numbers, products,
-// moon); the horizontal one shows every icon.
+// Only the essentials: battery hook, numbers, products, moon.
 export const Overlays: React.FC<{ horizontal?: boolean }> = ({ horizontal }) => (
   <div
     style={{
@@ -126,22 +125,15 @@ export const Overlays: React.FC<{ horizontal?: boolean }> = ({ horizontal }) => 
       width: 1080,
       height: 1920,
       transformOrigin: "540px 1060px",
-      // vertical: on the chest under the face; horizontal: right third of the frame, over the wall
-      transform: horizontal ? "translate(1060px, -580px) scale(0.78)" : "translateY(130px) scale(0.86)",
+      // vertical: on the chest under the face; horizontal: centred between the two, above the captions
+      transform: horizontal ? "translate(420px, -350px) scale(0.6)" : "translateY(130px) scale(0.86)",
     }}
   >
     {/* dormire a lungo ma sentirsi stanchi */}
-    {horizontal && <FloatIcon name="zzz" at={0.94} to={2.6} x={540} y={1060} size={230} />}
     <FloatIcon name="battery" at={2.68} to={4.4} x={540} y={1060} size={250} />
-    {horizontal && <FloatIcon name="molecule" at={5.94} to={7.28} x={540} y={1060} size={240} />}
 
     {/* cos'è il magnesio */}
-    {horizontal && <FloatIcon name="molecule" at={10.66} to={13.9} x={540} y={1060} size={240} />}
-    {horizontal && <FloatIcon name="plate" at={14.38} to={16.4} x={540} y={1060} size={230} />}
-    {horizontal && <FloatIcon name="drop" at={17.38} to={21.8} x={540} y={1060} size={230} />}
     <BigNumber at={24.34} to={28.4} value={300} suffix="+" />
-    {horizontal && <FloatIcon name="molecule" at={28.84} to={32.9} x={480} y={1060} size={220} />}
-    {horizontal && <FloatIcon name="check" at={32.12} to={32.9} x={660} y={1170} size={90} stroke={6} />}
 
     {/* dose */}
     <BigNumber at={40.98} to={43.3} value={375} suffix=" mg" />
@@ -149,14 +141,6 @@ export const Overlays: React.FC<{ horizontal?: boolean }> = ({ horizontal }) => 
 
     {/* bisglicinato */}
     <Product src={BOX} at={50.54} to={53.7} x={540} y={1070} width={520} />
-    {horizontal && <FloatIcon name="intestine" at={55.06} to={57.6} x={480} y={1060} size={230} draw={1.2} />}
-    {horizontal && <FloatIcon name="check" at={56.04} to={57.6} x={680} y={1170} size={90} stroke={6} />}
-    {horizontal && <FloatIcon name="leaf" at={58.66} to={60.1} x={540} y={1060} size={220} />}
-    {horizontal && <FloatIcon name="check" at={60.32} to={64.5} x={540} y={1060} size={200} stroke={5} />}
-    {horizontal && <FloatIcon name="intestine" at={64.82} to={68.6} x={480} y={1060} size={230} draw={1.2} />}
-    {horizontal && <FloatIcon name="cross" at={66.58} to={68.6} x={680} y={1170} size={90} stroke={6} />}
-    {horizontal && <FloatIcon name="intestine" at={70.1} to={74.4} x={480} y={1060} size={230} draw={1.2} />}
-    {horizontal && <FloatIcon name="check" at={71.0} to={74.4} x={680} y={1170} size={90} stroke={6} />}
 
     {/* come si usa */}
     <Product src={BOX} at={77.52} to={81.5} x={420} y={1070} width={430} />
@@ -164,9 +148,5 @@ export const Overlays: React.FC<{ horizontal?: boolean }> = ({ horizontal }) => 
     <BigNumber at={82.18} to={85.5} value={100} suffix="%" />
     <Product src={SACHET} at={86.34} to={89.0} x={540} y={1060} width={250} />
     <FloatIcon name="moon" at={89.28} to={92.0} x={540} y={1060} size={230} />
-    {horizontal && <FloatIcon name="zzz" at={94.36} to={97.2} x={540} y={1060} size={230} />}
-    {horizontal && <FloatIcon name="lotus" at={97.42} to={98.9} x={540} y={1060} size={230} />}
-    {horizontal && <FloatIcon name="moon" at={99.48} to={100.9} x={480} y={1060} size={220} />}
-    {horizontal && <FloatIcon name="check" at={100.1} to={100.9} x={680} y={1170} size={90} stroke={6} />}
   </div>
 );

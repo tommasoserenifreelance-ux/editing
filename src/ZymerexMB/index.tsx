@@ -204,7 +204,7 @@ export const ZymerexMB: React.FC<Props> = ({ horizontal = false }) => {
       </AbsoluteFill>
       <Captions horizontal={horizontal} />
       <Pictogram horizontal={horizontal} />
-      <Sfx horizontal={horizontal} />
+      <Sfx />
       <Sequence from={Math.round((EDIT_END - OUTRO_LEAD) * fps)}>
         <Outro horizontal={horizontal} />
       </Sequence>
