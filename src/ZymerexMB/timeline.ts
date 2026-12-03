@@ -7,19 +7,25 @@ import { useCurrentFrame, useVideoConfig } from "remotion";
 export type Item = { kind: "seg"; a: number; b: number } | { kind: "card"; q: number };
 
 export const ITEMS: Item[] = [
-  { kind: "seg", a: 0.0, b: 7.28 },
-  { kind: "seg", a: 7.62, b: 21.83 },
-  { kind: "seg", a: 22.72, b: 31.77 },
-  { kind: "seg", a: 31.95, b: 32.96 },
-  { kind: "seg", a: 33.27, b: 36.18 },
-  { kind: "seg", a: 36.69, b: 44.62 },
-  { kind: "seg", a: 44.94, b: 57.09 },
-  { kind: "seg", a: 57.32, b: 59.84 },
-  { kind: "seg", a: 60.13, b: 74.37 },
-  { kind: "seg", a: 74.6, b: 77.38 },
-  { kind: "seg", a: 77.54, b: 81.55 },
-  { kind: "seg", a: 82.02, b: 90.65 },
-  { kind: "seg", a: 90.85, b: 100.95 },
+  { kind: "seg", a: 0.0, b: 9.3 },
+  { kind: "seg", a: 9.3, b: 16.84 },
+  { kind: "seg", a: 16.84, b: 21.83 },
+  { kind: "seg", a: 22.72, b: 28.46 },
+  { kind: "seg", a: 28.46, b: 33.3 },
+  { kind: "seg", a: 33.3, b: 36.18 },
+  { kind: "seg", a: 36.69, b: 43.34 },
+  { kind: "seg", a: 43.34, b: 47.1 },
+  { kind: "seg", a: 47.1, b: 50.1 },
+  { kind: "seg", a: 50.1, b: 57.68 },
+  { kind: "seg", a: 57.68, b: 64.62 },
+  { kind: "seg", a: 64.62, b: 68.72 },
+  { kind: "seg", a: 68.72, b: 74.6 },
+  { kind: "seg", a: 74.6, b: 77.4 },
+  { kind: "seg", a: 77.4, b: 81.55 },
+  { kind: "seg", a: 82.02, b: 85.62 },
+  { kind: "seg", a: 85.62, b: 90.34 },
+  { kind: "seg", a: 90.34, b: 97.34 },
+  { kind: "seg", a: 97.34, b: 100.95 },
 ];
 
 export const CARD_SECONDS = 3.0;

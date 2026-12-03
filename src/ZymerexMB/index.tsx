@@ -14,7 +14,7 @@ import { C, font } from "../Zymerex/theme";
 import { CAPTIONS } from "./captions";
 import { Overlays } from "./Scenes";
 import { Sfx } from "./Sfx";
-import { CROPS_H, cropV, interviewerTalks, shotAt } from "./shots";
+import { interviewerTalks } from "./shots";
 import { EDIT_END, ITEM_OUT_STARTS, ITEMS, useSrcSec } from "./timeline";
 
 export const MB_FPS = 24;
@@ -26,23 +26,37 @@ const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 type Props = { horizontal?: boolean };
 const outFrame = (i: number, fps: number) => Math.round(ITEM_OUT_STARTS[i] * fps);
 
-// The 1920x1080 source is moved/scaled so that the current crop window fills
-// the output frame. Shot changes are hard cuts (like a multicam switch); each
-// shot has a very slow push-in.
-const VideoLayer: React.FC<Props> = ({ horizontal }) => {
+// Each segment is one speaker. Horizontal: always the full wide frame (no
+// zoom, native quality). Vertical: crop on whoever is talking, alternating a
+// looser and a tighter framing from one segment to the next. Every cut is a
+// short 4-frame dissolve so jump cuts and reframes read as smooth.
+const XF = 4;
+const V_TIGHTNESS = [1080, 940];
+
+const segCrop = (i: number, horizontal?: boolean) => {
+  if (horizontal) return { cx: 960, cy: 540, ch: 1080 };
+  const it = ITEMS[i] as { a: number; b: number };
+  const interviewer = interviewerTalks(it.a + 0.05);
+  // count earlier segments of the same speaker to alternate tightness
+  const n = ITEMS.slice(0, i).filter((x) => x.kind === "seg" && interviewerTalks(x.a + 0.05) === interviewer).length;
+  const ch = V_TIGHTNESS[n % 2];
+  return { cx: interviewer ? 705 : 1235, cy: ch === 1080 ? 540 : 500, ch };
+};
+
+const Shot: React.FC<{ i: number; horizontal?: boolean }> = ({ i, horizontal }) => {
+  const frame = useCurrentFrame();
   const { fps, width, height } = useVideoConfig();
-  const src = useSrcSec();
-  const { shot, since } = shotAt(src);
-  const crop = horizontal ? CROPS_H[shot] : cropV(shot, interviewerTalks(src));
-  const push = 1 + Math.min(6, Math.max(0, src - since)) * 0.004;
-  const s = (height / crop.ch) * push;
-  // keep the window inside the source
+  const it = ITEMS[i] as { a: number; b: number };
+  const crop = segCrop(i, horizontal);
+  const s = height / crop.ch;
   const halfW = width / s / 2;
-  const halfH = height / s / 2;
   const cx = Math.min(1920 - halfW, Math.max(halfW, crop.cx));
+  const halfH = height / s / 2;
   const cy = Math.min(1080 - halfH, Math.max(halfH, crop.cy));
+  const lead = i === 0 ? 0 : XF;
+  const opacity = i === 0 ? 1 : interpolate(frame, [0, XF], [0, 1], clamp);
   return (
-    <AbsoluteFill style={{ overflow: "hidden" }}>
+    <AbsoluteFill style={{ opacity }}>
       <div
         style={{
           position: "absolute",
@@ -54,17 +68,32 @@ const VideoLayer: React.FC<Props> = ({ horizontal }) => {
           transform: `translate(${width / 2 - cx * s}px, ${height / 2 - cy * s}px) scale(${s})`,
         }}
       >
-        {ITEMS.map((it, i) => {
-          if (it.kind !== "seg") return null;
-          const from = outFrame(i, fps);
-          const end = i + 1 < ITEMS.length ? outFrame(i + 1, fps) : Math.round(EDIT_END * fps);
-          return (
-            <Sequence key={i} from={from} durationInFrames={end - from}>
-              <OffthreadVideo src={staticFile(VIDEO)} startFrom={Math.round(it.a * fps)} style={{ width: 1920, height: 1080 }} />
-            </Sequence>
-          );
-        })}
+        <OffthreadVideo
+          src={staticFile(VIDEO)}
+          startFrom={Math.max(0, Math.round(it.a * fps) - lead)}
+          style={{ width: 1920, height: 1080 }}
+          // the overlapping head of a segment is the cut pause / the same audio: keep it silent
+          volume={(f) => (f < lead ? 0 : 1)}
+        />
       </div>
+    </AbsoluteFill>
+  );
+};
+
+const VideoLayer: React.FC<Props> = ({ horizontal }) => {
+  const { fps } = useVideoConfig();
+  return (
+    <AbsoluteFill style={{ overflow: "hidden" }}>
+      {ITEMS.map((it, i) => {
+        if (it.kind !== "seg") return null;
+        const from = outFrame(i, fps) - (i === 0 ? 0 : XF);
+        const end = i + 1 < ITEMS.length ? outFrame(i + 1, fps) : Math.round(EDIT_END * fps);
+        return (
+          <Sequence key={i} from={from} durationInFrames={end - from}>
+            <Shot i={i} horizontal={horizontal} />
+          </Sequence>
+        );
+      })}
     </AbsoluteFill>
   );
 };
