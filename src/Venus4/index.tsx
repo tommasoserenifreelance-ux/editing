@@ -130,7 +130,7 @@ export const Venus4: React.FC = () => (
     })}
     <Flashes />
     <EndLogo />
-    <Audio src={staticFile("venus4/music.m4a")} />
+    <Audio src={staticFile("venus4/music.m4a")} volume={0.75} />
     {SFX.map((sfx, i) => (
       <Sequence key={i} from={sfx.from} name={`SFX ${sfx.file}`}>
         <Audio

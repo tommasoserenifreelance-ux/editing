@@ -5,7 +5,7 @@
 // fps is our frame round(f * 30 / 23.976) - SKIP); its motion-blur and
 // light-streak passages are its own frames, played where it has them; between
 // them, a crowd shot where it has the crowd, a person where it has a person.
-// Every clip is shown once only; two clips are left out altogether.
+// Every clip is shown once only; some are left out altogether.
 // The build-up is in black & white, colour bursts in on the drop with a white
 // flash, and two more black & white stretches come back later; white flashes
 // mark the big beats. Right after the reference's light streak at 19.6 s a
@@ -73,8 +73,7 @@ export const CUTS: Cut[] = [
   { from: 190, clip: "N", at: 0.3 }, // ref 272: person
   { from: 208, clip: "J", at: 0.3 }, // ref 286: person
   { from: 223, clip: "ref", at: 12.4291 }, // ref 298: reference's motion blur
-  { from: 229, clip: "P", at: 0.3 }, // ref 303: person
-  { from: 249, clip: "R", at: 0.3 }, // ref 319: person
+  { from: 229, clip: "R", at: 0.3 }, // ref 319: person
   { from: 270, clip: "ref", at: 14.014, bw: true }, // ref 336: reference's motion blur
   { from: 277, clip: "I", at: 0.34, bw: true }, // ref 341: person
   { from: 294, clip: "B", at: 0.3, bw: true }, // ref 355: person
@@ -86,7 +85,6 @@ export const CUTS: Cut[] = [
   { from: 339, clip: "V", at: 0.34 }, // ref 391: person
   { from: 353, clip: "ref", at: 16.7668 }, // ref 402: reference's motion blur
   { from: 356, clip: "E", at: 0.8 }, // ref 404: crowd
-  { from: 383, clip: "S", at: 0.34 }, // ref 426: person
   { from: 407, clip: "ref", at: 18.5602 }, // ref 445: reference's motion blur
   { from: 413, clip: "G", at: 0.3 }, // ref 450: person
   { from: 426, clip: "D", at: 0.15 }, // ref 460: person
@@ -116,7 +114,6 @@ export const SFX: { file: string; from: number; volume: number }[] = [
   sfx("riser", 94, 55, 0.45),
   ...FLASHES.map((at) => sfx("shutter", at, 1, 0.4)),
   ...CUTS.filter((cut) => cut.clip === "ref" && cut.from !== 94).map((cut, i) =>
-    sfx(SWOOSHES[i % SWOOSHES.length], cut.from + 2, 14, 0.35),
+    sfx(SWOOSHES[i % SWOOSHES.length], cut.from + 2, 14, 0.85),
   ),
-  sfx("swoosh-10", LOGO, 14, 0.35),
 ];
