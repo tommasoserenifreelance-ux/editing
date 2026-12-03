@@ -72,8 +72,6 @@ export const CUTS: Cut[] = [
   { from: 184, clip: "ref", at: 11.1361 }, // ref 267: reference's motion blur
   { from: 190, clip: "N", at: 0.3 }, // ref 272: person
   { from: 208, clip: "J", at: 0.3 }, // ref 286: person
-  { from: 223, clip: "ref", at: 12.4291 }, // ref 298: reference's motion blur
-  { from: 229, clip: "R", at: 0.3 }, // ref 319: person
   { from: 270, clip: "ref", at: 14.014, bw: true }, // ref 336: reference's motion blur
   { from: 277, clip: "I", at: 0.34, bw: true }, // ref 341: person
   { from: 294, clip: "B", at: 0.3, bw: true }, // ref 355: person
