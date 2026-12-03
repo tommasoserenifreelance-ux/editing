@@ -16,7 +16,6 @@ import {
   FLASHES,
   LOGO,
   SFX,
-  VENUS4_DURATION,
   VENUS4_FPS,
 } from "./timeline";
 
@@ -80,27 +79,13 @@ const EndLogo: React.FC = () => {
     return null;
   }
   const logo = interpolate(frame, [LOGO, END_LOGO.in], [0, 1], clamp);
-  const out = interpolate(
-    frame,
-    [END_LOGO.fadeFrom, VENUS4_DURATION],
-    [0, 1],
-    clamp,
-  );
+  // Crisp white on black, held to the very last frame.
   return (
-    <>
-      <AbsoluteFill
-        style={{
-          justifyContent: "center",
-          alignItems: "center",
-          opacity: logo,
-        }}
-      >
-        <div style={{ filter: "drop-shadow(0 0 18px rgba(255,255,255,0.45))" }}>
-          <VenusLogo />
-        </div>
-      </AbsoluteFill>
-      <AbsoluteFill style={{ background: "black", opacity: out }} />
-    </>
+    <AbsoluteFill
+      style={{ justifyContent: "center", alignItems: "center", opacity: logo }}
+    >
+      <VenusLogo />
+    </AbsoluteFill>
   );
 };
 
