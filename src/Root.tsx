@@ -10,6 +10,7 @@ import {
 import { PILATES_DURATION, PilatesReformer } from "./PilatesReformer";
 import { Venus2, VENUS2_DURATION, VENUS2_FPS, venus2Defaults } from "./Venus2";
 import { Venus3, VENUS3_DURATION, VENUS3_FPS } from "./Venus3";
+import { Venus4, VENUS4_DURATION, VENUS4_FPS } from "./Venus4";
 import {
   Nightlife,
   NIGHTLIFE_DURATION,
@@ -103,6 +104,14 @@ export const RemotionRoot: React.FC = () => {
         component={Venus3}
         durationInFrames={VENUS3_DURATION}
         fps={VENUS3_FPS}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="Venus4"
+        component={Venus4}
+        durationInFrames={VENUS4_DURATION}
+        fps={VENUS4_FPS}
         width={1080}
         height={1920}
       />
