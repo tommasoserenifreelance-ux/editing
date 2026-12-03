@@ -5,3 +5,8 @@ dist
 
 # Ignore the output video from Git but not videos you import into src/.
 out
+
+# Posh raw footage (download from the GitHub release; too big for git)
+public/posh/*.mov
+public/posh/*_1280x720.mp4
+public/posh/reference.mp4

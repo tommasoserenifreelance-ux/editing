@@ -3,6 +3,7 @@ import { XMAS_DURATION, XMAS_FPS, XmasSponsor } from "./XmasSponsor";
 import { ClassReel, REEL_DURATION, REEL_FPS } from "./ClassReel";
 import { DistrettoWall, WALL_DURATION, WALL_FPS } from "./DistrettoWall";
 import { HelloWorld } from "./HelloWorld";
+import { POSH_DURATION, POSH_FPS, PoshRecap } from "./PoshRecap";
 import { Logo } from "./HelloWorld/Logo";
 import { Title } from "./HelloWorld/Title";
 import {
@@ -98,6 +99,14 @@ export const RemotionRoot: React.FC = () => {
         fps={WALL_FPS}
         width={1920}
         height={1080}
+      />
+      <Composition
+        id="PoshRecap"
+        component={PoshRecap}
+        durationInFrames={POSH_DURATION}
+        fps={POSH_FPS}
+        width={1080}
+        height={1920}
       />
       <Composition
         id="XmasSponsor"
