@@ -118,6 +118,8 @@ const Captions: React.FC<{ c: ReelConfig; t: number }> = ({ c, t }) => {
   const LEAD = 2 / FPS;
   const g: CaptionGroup | undefined = c.captions.find((x) => t + LEAD >= x.start && t + LEAD < x.end);
   if (!g) return null;
+  // a caption never survives a hard cut: if the shot changed after it appeared, drop it
+  if (c.zooms.some((z) => z.instant && z.f > 0 && z.f / FPS > g.start && z.f / FPS <= t)) return null;
   const local = (t + LEAD - g.start) * FPS;
   const pop = spring({ frame: local, fps: FPS, config: { damping: 14, stiffness: 260, mass: 0.6 } });
   return (
