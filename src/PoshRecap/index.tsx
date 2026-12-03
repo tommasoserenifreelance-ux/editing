@@ -19,7 +19,7 @@ import {
 // are spoken. Proxies come from scripts/posh_cuts.sh.
 
 export const POSH_FPS = 25;
-export const POSH_DURATION = 689; // = reference length (27.56 s)
+export const POSH_DURATION = 740; // reference (27.56 s) + end logo
 
 // Drop the Posh logo at public/posh/logo.png and set this to true.
 const HAS_LOGO = true;
@@ -50,20 +50,19 @@ type Slot = [number, Src, number, { blur?: boolean }?];
 const SLOTS: Slot[] = [
   // cold open: 3-frame flash montage
   [0, "night", 36.5], // gold singer close-up
-  [3, "night", 69.2], // golden dress with drink
+  [3, "night", 70.9], // golden dress with drink (sharp frames)
   [6, "night", 97.2], // blonde smiling
   [9, "night", 29.4], // turban laughing
-  [12, "night", 15.4], // toast
   [15, "night", 46.2], // two girls dancing
   [18, "night", 80.0], // girl with choker
-  [20, "night", 91.6, { blur: true }], // DJ
+  [20, "night", 91.64], // DJ
   [24, "black", 0],
   // "Previously on" + logo over the aerial, then the black card
   [26, "arno", 1.6],
   [68, "black", 0],
   [81, "ponte", 6.0],
   [93, "night", 0.3], // Daisy's sign
-  [105, "night", 108.0], // pool
+  [105, "night", 108.3], // pool (skips the soft focus at the start)
   [126, "night", 4.3], // singer on stage
   [139, "night", 10.1], // tux guys - "Let the games begin."
   [170, "night", 20.3], // gold dress + sax
@@ -82,7 +81,7 @@ const SLOTS: Slot[] = [
   [352, "night", 57.6], // brunette dancing
   [379, "night", 101.2], // tux guys purple - "Careful what you wish for."
   [407, "night", 93.2], // girl smiling
-  [415, "night", 76.4], // two girls with drinks
+  [415, "night", 15.6], // toast with glasses
   [439, "night", 65.6], // girl drinking
   [451, "night", 18.0], // stage wide
   [475, "night", 82.3], // crowd
@@ -93,15 +92,15 @@ const SLOTS: Slot[] = [
   [523, "night", 33.2], // stage from the crowd
   [536, "night", 2.8], // dinner table
   [546, "night", 12.2], // dining room
-  [559, "night", 48.4], // blonde dancing
-  [571, "night", 99.0], // grey sweater
+  [559, "night", 99.0], // grey sweater
   [584, "night", 54.8], // girl dancing
   [607, "night", 63.7], // bar
   [619, "white", 0],
   [621, "night", 105.3], // red crowd
   [632, "night", 106.7], // black dress
-  // outro on the Duomo, fades out with the music
+  // outro on the Duomo, dissolves to black, then the Posh logo
   [656, "duomo", 2.0],
+  [684, "black", 0],
 ];
 
 // Same lines, same frames as the reference (they're spoken in its audio).
@@ -250,6 +249,23 @@ const Clip: React.FC<{ src: Src; at: number; frames: number; blur?: boolean }> =
   );
 };
 
+// after the Duomo dissolves to black: Posh logo fades in on the low hit
+const EndLogo: React.FC = () => {
+  const f = useCurrentFrame();
+  const o = interpolate(f, [0, 14, 42, 54], [0, 1, 1, 0], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+  });
+  const z = interpolate(f, [0, 54], [0.97, 1.02]);
+  return (
+    <AbsoluteFill
+      style={{ alignItems: "center", justifyContent: "center", opacity: o, transform: `scale(${z})` }}
+    >
+      <Brand size={120} />
+    </AbsoluteFill>
+  );
+};
+
 export const PoshRecap: React.FC = () => {
   const frame = useCurrentFrame();
   const endFade = interpolate(frame, [668, 684], [0, 1], {
@@ -285,7 +301,10 @@ export const PoshRecap: React.FC = () => {
         </Sequence>
       ))}
       <AbsoluteFill style={{ background: "black", opacity: endFade }} />
-      <Audio src={staticFile("posh/ref_audio_posh.wav")} />
+      <Sequence from={686} durationInFrames={POSH_DURATION - 686}>
+        <EndLogo />
+      </Sequence>
+      <Audio src={staticFile("posh/posh_soundtrack.wav")} />
     </AbsoluteFill>
   );
 };
