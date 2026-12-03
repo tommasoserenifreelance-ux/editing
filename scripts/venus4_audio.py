@@ -21,8 +21,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from nightlife_audio import SR, decode, encode  # noqa: E402
 
 START = 150 / 30  # the reference's build-up is cut short: the drop comes sooner
-LOWPASS_AT = 592 / 30  # the logo frame
-LENGTH = 630 / 30
+LOWPASS_AT = 443 / 30  # the logo frame
+LENGTH = 480 / 30
 SWEEP = 1.6  # seconds from fully open to closed
 OPEN, CLOSED = 16000.0, 250.0
 OUT = Path(__file__).resolve().parent.parent / "public" / "venus4"

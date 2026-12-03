@@ -15,6 +15,7 @@ import {
   END_LOGO,
   FLASHES,
   LOGO,
+  SFX,
   VENUS4_DURATION,
   VENUS4_FPS,
 } from "./timeline";
@@ -130,5 +131,13 @@ export const Venus4: React.FC = () => (
     <Flashes />
     <EndLogo />
     <Audio src={staticFile("venus4/music.m4a")} />
+    {SFX.map((sfx, i) => (
+      <Sequence key={i} from={sfx.from} name={`SFX ${sfx.file}`}>
+        <Audio
+          src={staticFile(`venus4/sfx/${sfx.file}.wav`)}
+          volume={sfx.volume}
+        />
+      </Sequence>
+    ))}
   </AbsoluteFill>
 );

@@ -1,20 +1,20 @@
 // Edit decision list for the Venus4 reel (30 fps), traced from the "KOVA
 // club" reference on its own soundtrack. Its build-up is cut short: we start
-// SKIP frames in, so the drop comes after three seconds, and run up to its 25th
+// SKIP frames in, so the drop comes after three seconds, and run up to its 20th
 // second. Every cut lands where the reference cuts (reference frame f at 23.976
 // fps is our frame round(f * 30 / 23.976) - SKIP); its motion-blur and
 // light-streak passages are its own frames, played where it has them; between
 // them, a crowd shot where it has the crowd, a person where it has a person.
-// No clip moment is shown twice, and a clip never comes back within six shots.
+// Every clip is shown once only; two clips are left out altogether.
 // The build-up is in black & white, colour bursts in on the drop with a white
 // flash, and two more black & white stretches come back later; white flashes
-// mark the big beats. Right after the reference's light streak at 24.6 s the
+// mark the big beats. Right after the reference's light streak at 19.6 s the
 // logo comes in over the crowd as the music is low-passed to the end.
 
 export const SKIP = 150; // reference frames skipped, at 30 fps (5 s)
 export const VENUS4_FPS = 30;
-export const LOGO = 592;
-export const VENUS4_DURATION = 630; // public/venus4/music.m4a
+export const LOGO = 443;
+export const VENUS4_DURATION = 480; // public/venus4/music.m4a
 
 export const CLIPS = {
   A: "venus3/clips/A.mp4",
@@ -59,21 +59,16 @@ export type Cut = {
 // Each cut lasts until the next one starts. Reference frames in comments.
 export const CUTS: Cut[] = [
   { from: 0, clip: "W", at: 0.15, bw: true }, // ref 120: person
-  { from: 14, clip: "K", at: 0.3, bw: true }, // ref 131: crowd
   { from: 28, clip: "Y", at: 0.3, bw: true }, // ref 142: crowd
-  { from: 40, clip: "ref", at: 6.3397, bw: true }, // ref 152: reference's motion blur
   { from: 54, clip: "J2", at: 0.15, bw: true }, // ref 163: person
-  { from: 60, clip: "D", at: 0.15, bw: true }, // ref 168: person
   { from: 65, clip: "F", at: 0.3, bw: true }, // ref 172: person
   { from: 94, clip: "ref", at: 8.1331 }, // ref 195: reference's motion blur
   { from: 100, clip: "H", at: 0.3 }, // ref 200: crowd
   { from: 105, clip: "L", at: 0.34 }, // ref 204: crowd
   { from: 115, clip: "A", at: 0.7 }, // ref 212: crowd
-  { from: 135, clip: "T", at: 0.57 }, // ref 228: crowd
   { from: 150, clip: "ref", at: 10.01 }, // ref 240: reference's motion blur
   { from: 165, clip: "X", at: 0.64 }, // ref 252: crowd
-  { from: 170, clip: "K", at: 0.89 }, // ref 256: crowd
-  { from: 175, clip: "Y", at: 1.9 }, // ref 260: crowd
+  { from: 175, clip: "K", at: 1.2 }, // ref 260: crowd
   { from: 184, clip: "ref", at: 11.1361 }, // ref 267: reference's motion blur
   { from: 190, clip: "N", at: 0.3 }, // ref 272: person
   { from: 208, clip: "J", at: 0.3 }, // ref 286: person
@@ -90,36 +85,44 @@ export const CUTS: Cut[] = [
   { from: 328, clip: "U", at: 0.3 }, // ref 382: person
   { from: 339, clip: "V", at: 0.34 }, // ref 391: person
   { from: 353, clip: "ref", at: 16.7668 }, // ref 402: reference's motion blur
-  { from: 356, clip: "A", at: 1.49 }, // ref 404: crowd
-  { from: 366, clip: "H", at: 0.59 }, // ref 412: crowd
+  { from: 356, clip: "E", at: 0.8 }, // ref 404: crowd
   { from: 383, clip: "S", at: 0.34 }, // ref 426: person
-  { from: 391, clip: "B", at: 0.62 }, // ref 432: person
   { from: 407, clip: "ref", at: 18.5602 }, // ref 445: reference's motion blur
-  { from: 413, clip: "X", at: 0.93 }, // ref 450: person
-  { from: 426, clip: "F", at: 1.39 }, // ref 460: person
+  { from: 413, clip: "G", at: 0.3 }, // ref 450: person
+  { from: 426, clip: "D", at: 0.15 }, // ref 460: person
   { from: 437, clip: "ref", at: 19.5612 }, // ref 469: reference's motion blur
-  { from: 443, clip: "T", at: 1.19 }, // ref 474: person
-  { from: 457, clip: "A", at: 1.94 }, // ref 485: person
-  { from: 464, clip: "C", at: 0.59 }, // ref 491: person
-  { from: 466, clip: "ref", at: 20.5205 }, // ref 492: reference's motion blur
-  { from: 471, clip: "L", at: 0.79 }, // ref 496: crowd
-  { from: 498, clip: "X", at: 2.6 }, // ref 518: crowd
-  { from: 511, clip: "ref", at: 22.022 }, // ref 528: reference's motion blur
-  { from: 514, clip: "I", at: 1.03, bw: true }, // ref 531: person
-  { from: 522, clip: "ref", at: 22.3974, bw: true }, // ref 537: reference's motion blur
-  { from: 527, clip: "K", at: 1.18, bw: true }, // ref 541: crowd
-  { from: 541, clip: "Q", at: 0.72, bw: true }, // ref 552: person
-  { from: 554, clip: "ref", at: 23.4818 }, // ref 563: reference's motion blur
-  { from: 557, clip: "A", at: 2.29 }, // ref 565: crowd
-  { from: 563, clip: "ref", at: 23.7738 }, // ref 570: reference's motion blur
-  { from: 578, clip: "E", at: 0.8 }, // ref 582: crowd
-  { from: 589, clip: "ref", at: 24.6496 }, // ref 591: reference's motion blur
-  { from: 592, clip: "T", at: 1.78 }, // ref 593: the logo
+  { from: 443, clip: "T", at: 1.78 }, // ref 474: the logo
 ];
 
 // The logo fades in over the last shot, then the picture fades out.
 // White flashes: a full white frame fading out over three more, on the big
 // beats, the cut into colour and the logo.
-export const FLASHES = [94, 175, 241, 339, 437, 522, 592];
+export const FLASHES = [94, 175, 241, 339, LOGO];
 
 export const END_LOGO = { in: LOGO + 5, fadeFrom: VENUS4_DURATION - 10 };
+
+// Sound effects cut from the earlier Venus reel's own soundtrack
+// (public/venus4/sfx), each lined up so its loudest moment (`peak`, in frames
+// from the start of the file) lands on `at`.
+const sfx = (file: string, at: number, peak: number, volume: number) => ({
+  file,
+  from: at - peak,
+  volume,
+});
+
+// Its rising whoosh into the drop, then a whoosh on each of the reference's
+// motion-blur passages: the long one on the longer passages, the two short
+// swishes in turn on the quick ones.
+export const SFX: { file: string; from: number; volume: number }[] = [
+  sfx("whoosh-riser", 94, 20, 0.5),
+  ...CUTS.flatMap((cut, i) => {
+    if (cut.clip !== "ref" || cut.from === 94) {
+      return [];
+    }
+    const length = (CUTS[i + 1]?.from ?? LOGO) - cut.from;
+    if (length >= 10) {
+      return [sfx("whoosh-short", cut.from + 3, 12, 0.5)];
+    }
+    return [sfx(i % 2 ? "swish" : "swish2", cut.from + 1, 5, 0.5)];
+  }),
+];
