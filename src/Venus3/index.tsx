@@ -1,6 +1,7 @@
 import {
   AbsoluteFill,
   Audio,
+  Img,
   interpolate,
   OffthreadVideo,
   random,
@@ -10,18 +11,18 @@ import {
 } from "remotion";
 import { VenusLogo } from "../Nightlife";
 import {
-  BEATS,
+  BLACK,
   BLACK_AND_WHITE,
   CLIPS,
+  CREAM,
   CUTS,
   Cut,
-  DROP,
+  END_BURN,
   END_CARD,
-  END_LOGO,
-  FLASHES,
   NEGATIVE,
+  OVEREXPOSED,
   SFX,
-  SILHOUETTE,
+  SILHOUETTES,
   VENUS3_FPS,
 } from "./timeline";
 
@@ -38,9 +39,7 @@ const inRange = (frame: number, ranges: [number, number][]) =>
 // The clips' own colour, lightly corrected as in the last Venus reel: mids
 // lifted a touch out of the dark, a little contrast and saturation.
 const NATURAL = "url(#venus3-lift) contrast(1.06) saturate(1.05)";
-const MONO = "grayscale(1) contrast(1.08) brightness(1.08)";
-// White silhouette: everything bright pushed to white, the rest to black.
-const SILHOUETTE_FILTER = "grayscale(1) brightness(1.6) contrast(9)";
+const CREAM_FILL = "#f6ead2";
 
 const Video: React.FC<{ cut: Cut }> = ({ cut }) => (
   <OffthreadVideo
@@ -51,192 +50,128 @@ const Video: React.FC<{ cut: Cut }> = ({ cut }) => (
   />
 );
 
-const Shot: React.FC<{
-  cut: Cut;
-  length: number;
-  whipIn?: "left" | "right";
-}> = ({ cut, length, whipIn }) => {
+const Shot: React.FC<{ cut: Cut; length: number; blurIn: boolean }> = ({
+  cut,
+  length,
+  blurIn,
+}) => {
   const local = useCurrentFrame();
   const frame = cut.from + local;
+  const silhouette = SILHOUETTES.find((s) => s.frame === frame);
 
-  // Punch in on every cut, a slow drift, and a handheld shake that kicks
-  // harder for a moment on the drop.
-  let zoom = interpolate(local, [0, 6], [1.12, 1.04], clamp) + local * 0.001;
-  const kick = interpolate(frame, [DROP, DROP + 14], [3, 1], clamp);
-  let x = (Math.sin(frame * 0.9) * 6 + Math.sin(frame * 2.3) * 3) * kick;
-  const y = (Math.cos(frame * 0.7) * 6 + Math.cos(frame * 1.9) * 3) * kick;
-  const rotate = Math.sin(frame * 0.5) * 0.6 * kick;
+  // Motion-blurred cuts: smeared sideways for two frames either side.
   let blur = 0;
-  let brightness = 1;
-
-  // Bump the zoom on every beat after the drop.
-  const lastBeat = Math.max(...BEATS.filter((b) => b <= frame), -100);
-  zoom += interpolate(frame - lastBeat, [0, 5], [0.05, 0], clamp);
-
-  // Whip pans out of a shot and into the next, smeared and colour-split.
-  let whip = 0;
-  if (cut.whipOut && local >= length - 4) {
-    whip = local - (length - 5);
-    x += (cut.whipOut === "right" ? 1 : -1) * whip * 130;
+  if (cut.blurOut && local >= length - 2) {
+    blur = (local - (length - 3)) * 12;
   }
-  if (whipIn && local < 4) {
-    whip = 4 - local;
-    x += (whipIn === "right" ? -1 : 1) * whip * 130;
+  if (blurIn && local < 2) {
+    blur = (2 - local) * 12;
   }
-  blur += whip * 9;
-  if (cut.fx === "pushIn") {
-    // A slow push through the breath before the drop.
-    zoom += (local / length) * 0.18;
-  }
-  if (cut.fx === "rush") {
-    // Rushing at the lens, burning out into the drop flash.
-    const p = local / length;
-    zoom += p * p * 0.8;
-    blur += p * p * 14;
-    brightness = 1 + p * p * 1.2;
-  }
-
-  const bw = inRange(frame, BLACK_AND_WHITE);
   const filter = [
-    inRange(frame, SILHOUETTE) ? SILHOUETTE_FILTER : bw ? MONO : NATURAL,
-    inRange(frame, NEGATIVE) ? "invert(1)" : "",
+    NATURAL,
+    inRange(frame, BLACK_AND_WHITE) ? "grayscale(1)" : "",
+    inRange(frame, OVEREXPOSED)
+      ? "brightness(2.6) contrast(0.8) blur(8px)"
+      : "",
+    inRange(frame, NEGATIVE) || silhouette?.negative ? "invert(1)" : "",
     blur ? `blur(${blur}px)` : "",
-    brightness !== 1 ? `brightness(${brightness})` : "",
   ].join(" ");
-  const transform = `translate(${x}px, ${y}px) rotate(${rotate}deg) scale(${zoom})`;
-  const split = (cut.fx === "rgb" && local < 6) || whip > 0;
+  const transform = blur ? `scaleX(${1 + blur / 120})` : undefined;
+  // Dissolves fade the new shot in over the old one.
+  const opacity = cut.dissolve
+    ? interpolate(local, [0, 2], [0.5, 1], clamp)
+    : 1;
 
   return (
-    <AbsoluteFill>
-      <AbsoluteFill style={{ transform, filter }}>
+    <AbsoluteFill style={{ opacity }}>
+      <AbsoluteFill style={{ filter, transform }}>
         <Video cut={cut} />
       </AbsoluteFill>
-      {split
-        ? // Colour-shifted copies either side: the reference's chromatic
-          // smear on hits and whips.
-          [-1, 1].map((side) => (
-            <AbsoluteFill
-              key={side}
-              style={{
-                transform: `${transform} translateX(${side * (14 + whip * 10)}px)`,
-                filter: `${filter} hue-rotate(${side * 90}deg) blur(2px)`,
-                mixBlendMode: "screen",
-                opacity: whip > 0 ? 0.55 : 0.6 * (1 - local / 6),
-              }}
-            >
-              <Video cut={cut} />
-            </AbsoluteFill>
-          ))
-        : null}
-    </AbsoluteFill>
-  );
-};
-
-// Film grain over the black & white breath.
-const Grain: React.FC = () => {
-  const frame = useCurrentFrame();
-  if (!inRange(frame, BLACK_AND_WHITE)) {
-    return null;
-  }
-  return (
-    <AbsoluteFill style={{ opacity: 0.18, mixBlendMode: "overlay" }}>
-      <svg width="100%" height="100%">
-        <filter id="venus3-grain">
-          <feTurbulence
-            type="fractalNoise"
-            baseFrequency="0.85"
-            numOctaves={2}
-            seed={Math.floor(random(`grain${frame}`) * 1000)}
+      {silhouette ? (
+        <AbsoluteFill>
+          <Img
+            src={staticFile(`venus3/sil/${silhouette.frame}.png`)}
+            style={{ width: "100%", height: "100%", objectFit: "cover" }}
           />
-        </filter>
-        <rect width="100%" height="100%" filter="url(#venus3-grain)" />
-      </svg>
+        </AbsoluteFill>
+      ) : null}
     </AbsoluteFill>
   );
 };
 
 const Flashes: React.FC = () => {
   const frame = useCurrentFrame();
-  const flash = FLASHES.find((f) => frame >= f.from && frame < f.to);
-  // Fade in from black at the very start.
-  const intro = interpolate(frame, [0, 8], [1, 0], clamp);
-  return (
-    <AbsoluteFill>
-      {intro > 0 ? (
-        <AbsoluteFill style={{ background: "black", opacity: intro }} />
-      ) : null}
-      {flash ? (
-        <AbsoluteFill
-          style={{ background: flash.fill, opacity: flash.opacity }}
-        />
-      ) : null}
-    </AbsoluteFill>
-  );
+  if (inRange(frame, BLACK)) {
+    return <AbsoluteFill style={{ background: "black" }} />;
+  }
+  if (inRange(frame, CREAM)) {
+    return <AbsoluteFill style={{ background: CREAM_FILL }} />;
+  }
+  return null;
 };
 
-// The reference's end card: the logo knocked out of a white blob that
-// swells over black, then the logo white on black, fading away.
-const EndCard: React.FC = () => {
+// A ragged hole, its edge jittering from frame to frame like burning film.
+const burnPath = (radius: number, seed: number) => {
+  const points = Array.from({ length: 28 }, (_, i) => {
+    const angle = (i / 28) * Math.PI * 2;
+    const r = radius * (1 + (random(`burn${seed}-${i}`) - 0.5) * 0.35);
+    return `${540 + Math.cos(angle) * r},${900 + Math.sin(angle) * r}`;
+  });
+  return `M ${points.join(" L ")} Z`;
+};
+
+// The end: the last shot in negative, burnt through by a growing black hole
+// with the logo inside, then the logo white on black, fading away.
+const EndBurn: React.FC = () => {
   const frame = useCurrentFrame();
-  if (frame < END_CARD) {
+  if (frame < END_BURN.from) {
     return null;
   }
-  const local = frame - END_CARD;
+  const radius = interpolate(
+    frame,
+    [END_BURN.from, END_BURN.open, END_BURN.open + 3],
+    [0, 520, 1400],
+    clamp,
+  );
   const fade = interpolate(
     frame,
-    [END_LOGO.fadeFrom, END_LOGO.to],
+    [END_BURN.fadeFrom, END_BURN.to],
     [1, 0],
     clamp,
   );
-  if (local < END_LOGO.blob) {
-    const r = interpolate(local, [0, END_LOGO.blob - 1], [38, 56]);
-    // A slightly wobbly circle, redrawn every frame.
-    const wobble = (i: number) =>
-      1 + (random(`blob${local}-${i}`) - 0.5) * 0.12;
-    const radii = [0, 1, 2, 3].map((i) => `${r * wobble(i)}%`).join(" ");
-    return (
+  return (
+    <AbsoluteFill>
+      <svg
+        width="100%"
+        height="100%"
+        viewBox="0 0 1080 1920"
+        style={{ position: "absolute" }}
+      >
+        <defs>
+          <filter id="venus3-burn-edge">
+            <feGaussianBlur stdDeviation="10" />
+          </filter>
+        </defs>
+        {/* A scorched glow round the hole, then the hole itself. */}
+        <path
+          d={burnPath(radius * 1.12, frame)}
+          fill="#ffb070"
+          opacity={0.75}
+          filter="url(#venus3-burn-edge)"
+        />
+        <path d={burnPath(radius, frame + 1000)} fill="black" />
+      </svg>
       <AbsoluteFill
         style={{
-          background: "black",
           justifyContent: "center",
           alignItems: "center",
+          opacity: fade * interpolate(radius, [180, 320], [0, 1], clamp),
         }}
       >
-        <div
-          style={{
-            width: "100%",
-            aspectRatio: "1",
-            borderRadius: "50%",
-            background: "white",
-            clipPath: `ellipse(${radii.split(" ")[0]} ${radii.split(" ")[1]} at 50% 50%)`,
-            display: "flex",
-            justifyContent: "center",
-            alignItems: "center",
-          }}
-        >
-          <div style={{ filter: "invert(1)", transform: "scale(0.8)" }}>
-            <VenusLogo />
-          </div>
+        <div style={{ marginTop: -120 }}>
+          <VenusLogo />
         </div>
       </AbsoluteFill>
-    );
-  }
-  return (
-    <AbsoluteFill
-      style={{
-        background: "black",
-        justifyContent: "center",
-        alignItems: "center",
-      }}
-    >
-      <div
-        style={{
-          opacity: fade,
-          transform: `scale(${interpolate(local, [END_LOGO.blob, 80], [0.94, 1], clamp)})`,
-        }}
-      >
-        <VenusLogo />
-      </div>
     </AbsoluteFill>
   );
 };
@@ -268,10 +203,14 @@ export const Venus3: React.FC = () => {
           </feComponentTransfer>
         </filter>
       </svg>
-      {frame < END_CARD ? (
+      {frame < END_CARD + 3 ? (
         <AbsoluteFill>
           {CUTS.map((cut, i) => {
-            const to = CUTS[i + 1]?.from ?? END_CARD;
+            const next = CUTS[i + 1];
+            // Held two frames longer under a shot that dissolves in.
+            const to = next
+              ? next.from + (next.dissolve ? 2 : 0)
+              : END_CARD + 3;
             return (
               <Sequence
                 key={cut.from}
@@ -281,17 +220,16 @@ export const Venus3: React.FC = () => {
               >
                 <Shot
                   cut={cut}
-                  length={to - cut.from}
-                  whipIn={CUTS[i - 1]?.whipOut}
+                  length={(next?.from ?? END_CARD + 3) - cut.from}
+                  blurIn={Boolean(CUTS[i - 1]?.blurOut)}
                 />
               </Sequence>
             );
           })}
-          <Grain />
         </AbsoluteFill>
       ) : null}
       <Flashes />
-      <EndCard />
+      <EndBurn />
       <Sound />
     </AbsoluteFill>
   );

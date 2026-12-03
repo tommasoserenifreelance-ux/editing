@@ -1,9 +1,14 @@
-// Edit decision list for the Venus aftermovie (30 fps), modelled on the
-// "Hana." aftermovie reference: a build-up cut every two beats, a cut on every
-// hit of the snare roll, a black & white slow-motion breath in the silence
-// before the drop, then cuts on the beat with whips, negative frames, white
-// silhouettes, overexposed light leaks and speed ramps, and the Venus logo
-// punched out of a white blob before it settles white on black.
+// Edit decision list for the Venus aftermovie (30 fps), using the effects of
+// the "Hana." aftermovie reference frame for frame: person silhouettes
+// flickering in on people, negative frames, black frames between shots, cream
+// and overexposed flashes, two black & white frames at the head of a shot,
+// motion-blurred cuts and short dissolves, and a negative film burn opening
+// onto the logo white on black. The picture itself is never moved: no shake,
+// no zooms. Cuts follow the song: a cut every two beats in the build-up, one
+// on every hit of the snare roll, a slow-motion breath in the silence, then
+// cuts on the beat.
+
+import silhouettes from "./silhouettes.json";
 
 export const VENUS3_FPS = 30;
 
@@ -50,26 +55,25 @@ export const CLIPS = {
   "f-slow": "venus3/ramps/f-slow.mp4",
 } as const;
 
-export type ClipFx = "rgb" | "rush" | "pushIn";
-
 export type Cut = {
   from: number;
   clip: keyof typeof CLIPS;
   // Second of the source clip shown on the first frame of the cut.
   at: number;
-  fx?: ClipFx;
-  // Whip pan out of this shot, into the next one.
-  whipOut?: "left" | "right";
+  // Motion-blurred cut out of this shot into the next.
+  blurOut?: boolean;
+  // Two-frame dissolve from the previous shot into this one.
+  dissolve?: boolean;
 };
 
 // Each cut lasts until the next one starts.
 export const CUTS: Cut[] = [
   // Build-up, a cut every two beats
-  { from: 0, clip: "T", at: 0.0 },
+  { from: 0, clip: "I", at: 0.3 },
   { from: 29, clip: "A", at: 2.0 },
-  { from: 58, clip: "I", at: 0.5 },
+  { from: 58, clip: "T", at: 0.0 },
   { from: 86, clip: "K", at: 0.4 },
-  { from: 114, clip: "N", at: 0.3 },
+  { from: 114, clip: "N", at: 0.3, blurOut: true },
   { from: 142, clip: "H", at: 0.3 },
   // A cut on every hit of the snare roll
   { from: 149, clip: "J", at: 0.4 },
@@ -82,105 +86,100 @@ export const CUTS: Cut[] = [
   { from: 173, clip: "O", at: 0.3 },
   { from: 177, clip: "B", at: 0.3 },
   { from: 180, clip: "G", at: 0.3 },
-  // The silence before the drop, in black & white slow motion
-  { from: 184, clip: "x-pause", at: 0, fx: "pushIn" },
-  // Rushing into the drop
-  { from: 224, clip: "y-rush", at: 0, fx: "rush" },
+  // The silence before the drop, in slow motion
+  { from: 184, clip: "x-pause", at: 0 },
+  { from: 224, clip: "y-rush", at: 0 },
   // Drop: cuts on the beat
-  { from: DROP, clip: "f-drop", at: 0, fx: "rgb" },
+  { from: DROP, clip: "f-drop", at: 0 },
   { from: 268, clip: "P", at: 0.3 },
   { from: 282, clip: "M", at: 0.4 },
-  { from: 296, clip: "E", at: 0.3, whipOut: "right" },
+  { from: 296, clip: "E", at: 0.3, blurOut: true },
   { from: 324, clip: "C", at: 0.15 },
   { from: 351, clip: "a-ramp", at: 0 },
   { from: 379, clip: "V", at: 0.2 },
   { from: 407, clip: "R", at: 0.3 },
   { from: 421, clip: "G", at: 0.8 },
-  { from: 435, clip: "T", at: 2.2, whipOut: "left" },
+  { from: 435, clip: "T", at: 2.2, blurOut: true },
   { from: 463, clip: "J2", at: 0.0 },
-  { from: 477, clip: "J", at: 1.2 },
+  { from: 477, clip: "J", at: 1.2, dissolve: true },
   { from: 491, clip: "F", at: 3.6 },
   { from: 519, clip: "I", at: 2.2 },
-  { from: 533, clip: "K", at: 2.4, whipOut: "right" },
+  { from: 533, clip: "K", at: 2.4, blurOut: true },
   // Quick-fire on the half beats
-  { from: 547, clip: "A", at: 8.6, fx: "rgb" },
-  { from: 554, clip: "N", at: 2.3, fx: "rgb" },
-  { from: 560, clip: "X", at: 2.4, fx: "rgb" },
-  { from: 567, clip: "H", at: 1.3, fx: "rgb" },
+  { from: 547, clip: "A", at: 8.6 },
+  { from: 554, clip: "N", at: 2.3 },
+  { from: 560, clip: "X", at: 2.4 },
+  { from: 567, clip: "H", at: 1.3 },
   { from: 574, clip: "q-ramp", at: 0 },
   { from: 602, clip: "L", at: 1.3 },
-  { from: 630, clip: "A", at: 0.2 },
+  { from: 630, clip: "A", at: 0.2, dissolve: true },
   { from: 658, clip: "N", at: 2.5 },
   { from: 686, clip: "f-slow", at: 0 },
   { from: 714, clip: "T", at: 4.0 },
-  { from: 742, clip: "Y", at: 1.5, whipOut: "left" },
+  { from: 742, clip: "Y", at: 1.5, blurOut: true },
   { from: 770, clip: "X", at: 2.9 },
 ];
 
-// Beats after the drop: each one bumps the zoom.
-export const BEATS = Array.from({ length: 40 }, (_, k) =>
-  Math.round(DROP + k * 13.932),
-);
-
-// Shown in black & white: the breath before the drop and two single frames.
-export const BLACK_AND_WHITE: [number, number][] = [
-  [184, 224],
-  [380, 381],
-  [602, 603],
-];
-
-// Single frames shown in negative, as in the reference.
+// Frames shown in negative.
 export const NEGATIVE: [number, number][] = [
-  [14, 15],
-  [296, 297],
-  [796, 798],
+  [2, 4],
+  [7, 8],
+  [58, 60],
+  [100, 103],
+  [296, 298],
+  [525, 528],
+  [560, 561],
+  [742, 744],
+  // The last shot, as the film burns.
+  [794, 801],
 ];
 
-// White silhouettes: the picture thresholded to white on black for a few
-// frames.
-export const SILHOUETTE: [number, number][] = [
-  [114, 117],
-  [491, 494],
+// Black frames between shots.
+export const BLACK: [number, number][] = [
+  [0, 2],
+  [27, 29],
+  [419, 421],
+  [712, 714],
 ];
 
-export type Flash = {
-  from: number;
-  to: number;
-  // CSS background: a colour, or a gradient for light leaks.
-  fill: string;
-  opacity: number;
+// Two black & white frames at the head of a shot.
+export const BLACK_AND_WHITE: [number, number][] = [
+  [184, 186],
+  [268, 270],
+  [379, 381],
+  [533, 535],
+  [630, 632],
+];
+
+// Overexposed, blurred frames: the picture burning out for a frame or two.
+export const OVEREXPOSED: [number, number][] = [
+  [142, 143],
+  [236, 240],
+  [406, 407],
+  [433, 435],
+  [657, 658],
+];
+
+// Flat cream flashes.
+export const CREAM: [number, number][] = [[85, 86]];
+
+export type Silhouette = {
+  frame: number;
+  color: "cream" | "white";
+  // Shown over the negative of the frame rather than the frame itself.
+  negative: boolean;
 };
 
-const white = (from: number, to: number, opacity = 1): Flash => ({
-  from,
-  to,
-  fill: "#fbfbfd",
-  opacity,
-});
+// People cut out and filled cream or white, flickering in for single frames
+// (public/venus3/sil, rendered by scripts/venus3_silhouettes.py).
+export const SILHOUETTES = silhouettes as (Silhouette & {
+  src: string;
+  t: number;
+})[];
 
-const leak = (from: number, to: number): Flash => ({
-  from,
-  to,
-  fill: "radial-gradient(ellipse at 35% 40%, #fff8e0 0%, #ffd27a 35%, #ff8a2a 70%, rgba(255,90,20,0.4) 100%)",
-  opacity: 0.9,
-});
-
-export const FLASHES: Flash[] = [
-  // Overexposed warm leaks.
-  leak(86, 89),
-  leak(435, 439),
-  leak(686, 689),
-  // White on the drop and on the beat.
-  white(DROP - 2, DROP + 2),
-  white(351, 352, 0.6),
-  white(463, 464, 0.6),
-  white(547, 548, 0.7),
-  white(560, 561, 0.5),
-  white(630, 631, 0.6),
-];
-
-// The logo punched out of a white blob, then white on black.
-export const END_LOGO = { blob: 4, fadeFrom: 860, to: 885 };
+// The last shot in negative, burnt through by a growing black hole that opens
+// onto the logo, white on black; then it fades.
+export const END_BURN = { from: 794, open: END_CARD, fadeFrom: 860, to: 882 };
 
 // Sound effects from public/nightlife/sfx, each lined up so its loudest
 // moment (`peak`, in frames from the start of the file) lands on `at`.
@@ -194,13 +193,14 @@ export const SFX: { file: string; from: number; volume: number }[] = [
   sfx("swoosh-slow", DROP, 41, 0.22),
   sfx("sub-drop", DROP, 28, 0.13),
   sfx("impact", DROP, 22, 0.2),
-  // Fast and slow swooshes on the whips, in turn.
-  sfx("swoosh-fast", 324, 12, 0.4),
-  sfx("swoosh-slow", 463, 41, 0.3),
-  sfx("swoosh-fast", 547, 12, 0.4),
-  sfx("swoosh-slow", 770, 41, 0.3),
-  sfx("camera-flash", 435, 7, 0.35),
+  // Swooshes on the motion-blurred cuts, fast and slow in turn.
+  sfx("swoosh-fast", 142, 12, 0.35),
+  sfx("swoosh-slow", 324, 41, 0.28),
+  sfx("swoosh-fast", 463, 12, 0.4),
+  sfx("swoosh-slow", 547, 41, 0.28),
+  sfx("swoosh-fast", 770, 12, 0.4),
+  sfx("camera-flash", 433, 7, 0.35),
   sfx("impact", 491, 22, 0.3),
-  sfx("camera-flash", 686, 7, 0.35),
+  sfx("camera-flash", 657, 7, 0.3),
   sfx("impact", END_CARD, 22, 0.35),
 ];
