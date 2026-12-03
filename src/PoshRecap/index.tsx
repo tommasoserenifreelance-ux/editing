@@ -125,7 +125,7 @@ const SLOTS: Slot[] = [
 // where they are spoken.
 const SUBS: [number, number, string][] = [
   [146, 188, "- Welcome to the dinner circle."],
-  // [268, 309, "- Black tie. No rules."], // no voice for this line yet
+  [268, 314, "- Black tie. No rules."],
   [381, 412, "- See you at Posh."],
 ];
 
