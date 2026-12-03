@@ -12,6 +12,7 @@ import { IconSheet } from "./Zymerex/IconSheet";
 import { PMS_DURATION, PMS_FPS, ZymerexPMS } from "./ZymerexPMS";
 import { GP_DURATION, GP_FPS, ZymerexGP } from "./ZymerexGP";
 import { PMS2_DURATION, PMS2_FPS, ZymerexPMS2 } from "./ZymerexPMS2";
+import { MB_DURATION, MB_FPS, ZymerexMB } from "./ZymerexMB";
 import { Zymerex, ZYMEREX_DURATION, ZYMEREX_FPS } from "./Zymerex";
 
 // Each <Composition> is an entry in the sidebar!
@@ -116,6 +117,24 @@ export const RemotionRoot: React.FC = () => {
         fps={PMS2_FPS}
         width={1080}
         height={1920}
+      />
+      <Composition
+        id="ZymerexBisglicinatoVerticale"
+        component={ZymerexMB}
+        durationInFrames={MB_DURATION}
+        fps={MB_FPS}
+        width={1080}
+        height={1920}
+        defaultProps={{ horizontal: false }}
+      />
+      <Composition
+        id="ZymerexBisglicinatoOrizzontale"
+        component={ZymerexMB}
+        durationInFrames={MB_DURATION}
+        fps={MB_FPS}
+        width={1920}
+        height={1080}
+        defaultProps={{ horizontal: true }}
       />
     </>
   );
