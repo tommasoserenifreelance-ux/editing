@@ -22,7 +22,7 @@ export const POSH_FPS = 25;
 export const POSH_DURATION = 689; // = reference length (27.56 s)
 
 // Drop the Posh logo at public/posh/logo.png and set this to true.
-const HAS_LOGO = false;
+const HAS_LOGO = true;
 const BRAND = "Posh";
 const serif = "Cinzel";
 
@@ -128,7 +128,11 @@ const Brand: React.FC<{ size: number }> = ({ size }) =>
   HAS_LOGO ? (
     <Img
       src={staticFile("posh/logo.png")}
-      style={{ height: size * 1.1, objectFit: "contain" }}
+      style={{
+        width: size * 4.6,
+        objectFit: "contain",
+        filter: "drop-shadow(0 2px 14px rgba(0,0,0,0.5))",
+      }}
     />
   ) : (
     <div
@@ -158,7 +162,7 @@ const TitleOverAerial: React.FC = () => {
         paddingBottom: 260,
       }}
     >
-      <div style={{ fontSize: 44, letterSpacing: "0.06em", marginBottom: 10 }}>
+      <div style={{ fontSize: 44, letterSpacing: "0.06em", marginBottom: 26 }}>
         Previously on
       </div>
       <div style={{ opacity: f >= 12 ? 1 : 0 }}>
