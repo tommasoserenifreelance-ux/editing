@@ -3,8 +3,8 @@
     python3 scripts/venus3_audio.py SONG.mp3
 
 Writes public/venus3/music.m4a: "I Want Your Soul" (AVH rework) from
-SONG_FROM, faded in over the bass build, so its drop at 2:00.05 lands on
-frame DROP; low-passed into the end card and cut to LENGTH.
+SONG_FROM, starting at once, its drop at 2:00.05 on frame DROP; low-passed
+into the end card and cut to LENGTH.
 
 SONG_FROM, END_CARD and LENGTH must match src/Venus3/timeline.ts.
 """
@@ -17,9 +17,9 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from nightlife_audio import SR, blend, decode, encode, lowpass  # noqa: E402
 
-SONG_FROM = 112.05  # song time at frame 0; the drop at 120.05 s is frame 240
-END_CARD = 798 / 30  # video time of the end card
-LENGTH = 888 / 30  # video length
+SONG_FROM = 119.65  # song time at frame 0; the drop at 120.05 s is frame 12
+END_CARD = 870 / 30  # video time of the end card
+LENGTH = 940 / 30  # video length
 OUT = Path(__file__).resolve().parent.parent / "public" / "venus3"
 
 
@@ -28,12 +28,12 @@ def build_music(song_path):
     song = song[int(SONG_FROM * SR) : int((SONG_FROM + LENGTH) * SR)]
     time = np.arange(len(song)) / SR
 
-    # Fade in over the first two seconds, then a low-pass sweep into the end
-    # card that stays closed to the end.
+    # A low-pass sweep into the end card that stays closed to the end.
     steps = [song] + [lowpass(song, f) for f in (5000, 2200, 1000, 500, 320)]
     closing = np.clip((time - END_CARD) / 0.9, 0, 1)
     out = blend(steps, closing * (len(steps) - 1))
-    out *= (np.clip(time / 2.0, 0, 1) ** 2)[:, None]
+    # A few milliseconds of fade-in so the cut-in does not click.
+    out *= np.clip(time / 0.01, 0, 1)[:, None]
 
     fade = int(1.0 * SR)
     out[-fade:] *= np.linspace(1, 0, fade)[:, None]

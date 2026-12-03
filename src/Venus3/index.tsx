@@ -18,7 +18,6 @@ import {
   CUTS,
   Cut,
   END_BURN,
-  END_CARD,
   NEGATIVE,
   OVEREXPOSED,
   SFX,
@@ -203,14 +202,14 @@ export const Venus3: React.FC = () => {
           </feComponentTransfer>
         </filter>
       </svg>
-      {frame < END_CARD + 3 ? (
+      {frame < END_BURN.open ? (
         <AbsoluteFill>
           {CUTS.map((cut, i) => {
             const next = CUTS[i + 1];
             // Held two frames longer under a shot that dissolves in.
             const to = next
               ? next.from + (next.dissolve ? 2 : 0)
-              : END_CARD + 3;
+              : END_BURN.open;
             return (
               <Sequence
                 key={cut.from}
@@ -220,7 +219,7 @@ export const Venus3: React.FC = () => {
               >
                 <Shot
                   cut={cut}
-                  length={(next?.from ?? END_CARD + 3) - cut.from}
+                  length={(next?.from ?? END_BURN.open) - cut.from}
                   blurIn={Boolean(CUTS[i - 1]?.blurOut)}
                 />
               </Sequence>

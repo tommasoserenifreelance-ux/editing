@@ -1,23 +1,26 @@
-// Edit decision list for the Venus aftermovie (30 fps), using the effects of
-// the "Hana." aftermovie reference frame for frame: person silhouettes
-// flickering in on people, negative frames, black frames between shots, cream
-// and overexposed flashes, two black & white frames at the head of a shot,
-// motion-blurred cuts and short dissolves, and a negative film burn opening
-// onto the logo white on black. The picture itself is never moved: no shake,
-// no zooms. Cuts follow the song: a cut every two beats in the build-up, one
-// on every hit of the snare roll, a slow-motion breath in the silence, then
-// cuts on the beat.
+// Edit decision list for the Venus aftermovie (30 fps), traced from the
+// "Hana." aftermovie reference shot by shot. Every reference shot (24 fps)
+// is placed on the same beat of our song, its tempo scaled from 123 to 129
+// BPM (reference frame f lands on frame
+// 12 + ((f / 24 - 0.488) / 0.4876 - beats skipped) * 13.932), with the same kind of
+// picture (a person where it has a person, the room and its lights where it
+// has lights) and the same effect on the same frame: person silhouettes
+// flickering in, negative frames, black frames, a cream flash, overexposed
+// frames, two black & white frames, motion-blurred cuts, two-frame
+// dissolves, and the negative film burn opening onto the logo. Its seven
+// shots of the venue's signs and screens, which we have no footage for, are
+// left out. The picture itself is never moved. No clip moment is shown twice.
 
 import silhouettes from "./silhouettes.json";
 
 export const VENUS3_FPS = 30;
 
-// Frame 0 is 112.05 s into "I Want Your Soul" (scripts/venus3_audio.py): the
-// bass build, a snare roll at 1:57, a breath of silence, and the drop at
-// 2:00.05 here.
-export const DROP = 240;
-export const END_CARD = 798;
-export const VENUS3_DURATION = 888;
+// Frame 0 is 119.65 s into "I Want Your Soul" (scripts/venus3_audio.py): the
+// music starts at once and its drop at 2:00.05 lands on frame 12, right after
+// the opening flicker, as the reference's beat does.
+export const DROP = 12;
+export const END_CARD = 870;
+export const VENUS3_DURATION = 940;
 
 export const CLIPS = {
   A: "venus3/clips/A.mp4", // two girls dancing, 11 s
@@ -46,13 +49,6 @@ export const CLIPS = {
   W: "venus3/clips/W.mp4", // girl with her hands up, 1.3 s
   X: "venus3/clips/X.mp4", // girl laughing, 4.1 s
   Y: "venus3/clips/Y.mp4", // girl in sequins, 3 s
-  // Speed-ramped shots rendered by scripts/venus3_ramps.py, played from 0.
-  "x-pause": "venus3/ramps/x-pause.mp4",
-  "y-rush": "venus3/ramps/y-rush.mp4",
-  "f-drop": "venus3/ramps/f-drop.mp4",
-  "a-ramp": "venus3/ramps/a-ramp.mp4",
-  "q-ramp": "venus3/ramps/q-ramp.mp4",
-  "f-slow": "venus3/ramps/f-slow.mp4",
 } as const;
 
 export type Cut = {
@@ -68,100 +64,92 @@ export type Cut = {
 
 // Each cut lasts until the next one starts.
 export const CUTS: Cut[] = [
-  // Build-up, a cut every two beats
-  { from: 0, clip: "I", at: 0.3 },
-  { from: 29, clip: "A", at: 2.0 },
-  { from: 58, clip: "T", at: 0.0 },
-  { from: 86, clip: "K", at: 0.4 },
-  { from: 114, clip: "N", at: 0.3, blurOut: true },
-  { from: 142, clip: "H", at: 0.3 },
-  // A cut on every hit of the snare roll
-  { from: 149, clip: "J", at: 0.4 },
-  { from: 152, clip: "L", at: 0.3 },
-  { from: 156, clip: "Q", at: 0.3 },
-  { from: 159, clip: "S", at: 0.2 },
-  { from: 163, clip: "U", at: 0.1 },
-  { from: 166, clip: "W", at: 0.3 },
-  { from: 170, clip: "D", at: 0.1 },
-  { from: 173, clip: "O", at: 0.3 },
-  { from: 177, clip: "B", at: 0.3 },
-  { from: 180, clip: "G", at: 0.3 },
-  // The silence before the drop, in slow motion
-  { from: 184, clip: "x-pause", at: 0 },
-  { from: 224, clip: "y-rush", at: 0 },
-  // Drop: cuts on the beat
-  { from: DROP, clip: "f-drop", at: 0 },
-  { from: 268, clip: "P", at: 0.3 },
-  { from: 282, clip: "M", at: 0.4 },
-  { from: 296, clip: "E", at: 0.3, blurOut: true },
-  { from: 324, clip: "C", at: 0.15 },
-  { from: 351, clip: "a-ramp", at: 0 },
-  { from: 379, clip: "V", at: 0.2 },
-  { from: 407, clip: "R", at: 0.3 },
-  { from: 421, clip: "G", at: 0.8 },
-  { from: 435, clip: "T", at: 2.2, blurOut: true },
-  { from: 463, clip: "J2", at: 0.0 },
-  { from: 477, clip: "J", at: 1.2, dissolve: true },
-  { from: 491, clip: "F", at: 3.6 },
-  { from: 519, clip: "I", at: 2.2 },
-  { from: 533, clip: "K", at: 2.4, blurOut: true },
-  // Quick-fire on the half beats
-  { from: 547, clip: "A", at: 8.6 },
-  { from: 554, clip: "N", at: 2.3 },
-  { from: 560, clip: "X", at: 2.4 },
-  { from: 567, clip: "H", at: 1.3 },
-  { from: 574, clip: "q-ramp", at: 0 },
-  { from: 602, clip: "L", at: 1.3 },
-  { from: 630, clip: "A", at: 0.2, dissolve: true },
-  { from: 658, clip: "N", at: 2.5 },
-  { from: 686, clip: "f-slow", at: 0 },
-  { from: 714, clip: "T", at: 4.0 },
-  { from: 742, clip: "Y", at: 1.5, blurOut: true },
-  { from: 770, clip: "X", at: 2.9 },
+  { from: 0, clip: "I", at: 0.3 }, // ref 0: selfie
+  { from: 27, clip: "I", at: 1.5 }, // ref 24: selfie2
+  { from: 65, clip: "T", at: 2.2, blurOut: true }, // ref 56: lights
+  { from: 74, clip: "T", at: 2.55 }, // ref 64: wide
+  { from: 84, clip: "N", at: 0.3, blurOut: true }, // ref 86: girl
+  { from: 114, clip: "A", at: 3.4 }, // ref 111: lights
+  { from: 119, clip: "P", at: 0.2, dissolve: true }, // ref 116: girl
+  { from: 140, clip: "X", at: 0.5 }, // ref 133: girl
+  { from: 161, clip: "U", at: 0.1 }, // ref 151: girl
+  { from: 175, clip: "M", at: 0.3, blurOut: true }, // ref 163: two
+  { from: 197, clip: "T", at: 2.95 }, // ref 181: lasers
+  { from: 209, clip: "C", at: 0.15 }, // ref 191: girl
+  { from: 225, clip: "T", at: 3.4 }, // ref 205: wide
+  { from: 237, clip: "D", at: 0.0 }, // ref 215: group
+  { from: 249, clip: "Y", at: 0.0 }, // ref 225: spots
+  { from: 258, clip: "O", at: 0.2 }, // ref 232: group
+  { from: 264, clip: "A", at: 0.3 }, // ref 237: girls
+  { from: 277, clip: "Q", at: 0.2, blurOut: true }, // ref 248: person
+  { from: 298, clip: "J2", at: 0.0 }, // ref 272: blonde
+  { from: 317, clip: "V", at: 0.2 }, // ref 288: close
+  { from: 333, clip: "T", at: 3.85 }, // ref 301: wide
+  { from: 340, clip: "R", at: 0.3, dissolve: true }, // ref 319: girl
+  { from: 354, clip: "F", at: 2.3 }, // ref 346: lights
+  { from: 367, clip: "W", at: 0.3 }, // ref 357: crowd
+  { from: 384, clip: "A", at: 5.0, dissolve: true }, // ref 376: two
+  { from: 404, clip: "H", at: 0.3, blurOut: true, dissolve: true }, // ref 393: selfie
+  { from: 424, clip: "E", at: 0.0 }, // ref 410: lights
+  { from: 431, clip: "K", at: 2.4 }, // ref 424: lights
+  { from: 443, clip: "L", at: 0.2 }, // ref 434: girl
+  { from: 464, clip: "A", at: 7.5 }, // ref 451: group
+  { from: 481, clip: "S", at: 0.2 }, // ref 466: two
+  { from: 496, clip: "T", at: 4.15 }, // ref 478: wide
+  { from: 512, clip: "G", at: 0.4 }, // ref 492: beam
+  { from: 522, clip: "J", at: 0.4 }, // ref 500: girl
+  { from: 541, clip: "K", at: 0.3 }, // ref 516: girl
+  { from: 556, clip: "A", at: 9.5 }, // ref 529: girls
+  { from: 570, clip: "F", at: 0.5, blurOut: true }, // ref 540: girl
+  { from: 604, clip: "A", at: 1.0 }, // ref 569: girls
+  { from: 614, clip: "T", at: 0.0 }, // ref 577: wide
+  { from: 679, clip: "G", at: 1.25 }, // ref 632: lights
+  { from: 686, clip: "A", at: 4.0 }, // ref 638: two
+  { from: 704, clip: "Y", at: 1.2, blurOut: true }, // ref 653: girl
+  { from: 723, clip: "N", at: 2.0 }, // ref 669: close
+  { from: 742, clip: "V", at: 1.2 }, // ref 685: close
+  { from: 760, clip: "B", at: 0.5 }, // ref 700: girl
+  { from: 771, clip: "A", at: 6.5 }, // ref 709: two
+  { from: 779, clip: "H", at: 1.2 }, // ref 716: girl
+  { from: 787, clip: "F", at: 4.5, blurOut: true, dissolve: true }, // ref 736: lights
+  { from: 802, clip: "E", at: 1.2, blurOut: true }, // ref 748: lights
+  { from: 816, clip: "K", at: 3.0 }, // ref 760: lights
+  { from: 831, clip: "Y", at: 2.3 }, // ref 773: lights
+  { from: 842, clip: "F", at: 5.5 }, // ref 782: wide
 ];
 
 // Frames shown in negative.
 export const NEGATIVE: [number, number][] = [
-  [2, 4],
-  [7, 8],
-  [58, 60],
-  [100, 103],
-  [296, 298],
-  [525, 528],
-  [560, 561],
-  [742, 744],
-  // The last shot, as the film burns.
-  [794, 801],
+  [2, 3],
+  [63, 65],
+  [870, 876],
 ];
 
 // Black frames between shots.
 export const BLACK: [number, number][] = [
   [0, 2],
-  [27, 29],
-  [419, 421],
-  [712, 714],
+  [25, 27],
 ];
 
 // Two black & white frames at the head of a shot.
 export const BLACK_AND_WHITE: [number, number][] = [
-  [184, 186],
-  [268, 270],
-  [379, 381],
-  [533, 535],
-  [630, 632],
+  [264, 266],
+  [277, 279],
 ];
 
 // Overexposed, blurred frames: the picture burning out for a frame or two.
 export const OVEREXPOSED: [number, number][] = [
-  [142, 143],
-  [236, 240],
-  [406, 407],
-  [433, 435],
-  [657, 658],
+  [139, 140],
+  [174, 175],
+  [236, 237],
+  [365, 367],
+  [441, 443],
+  [539, 541],
+  [759, 760],
 ];
 
 // Flat cream flashes.
-export const CREAM: [number, number][] = [[85, 86]];
+export const CREAM: [number, number][] = [[73, 74]];
 
 export type Silhouette = {
   frame: number;
@@ -179,7 +167,12 @@ export const SILHOUETTES = silhouettes as (Silhouette & {
 
 // The last shot in negative, burnt through by a growing black hole that opens
 // onto the logo, white on black; then it fades.
-export const END_BURN = { from: 794, open: END_CARD, fadeFrom: 860, to: 882 };
+export const END_BURN = {
+  from: END_CARD,
+  open: END_CARD + 6,
+  fadeFrom: 912,
+  to: 935,
+};
 
 // Sound effects from public/nightlife/sfx, each lined up so its loudest
 // moment (`peak`, in frames from the start of the file) lands on `at`.
@@ -190,17 +183,15 @@ const sfx = (file: string, at: number, peak: number, volume: number) => ({
 });
 
 export const SFX: { file: string; from: number; volume: number }[] = [
-  sfx("swoosh-slow", DROP, 41, 0.22),
   sfx("sub-drop", DROP, 28, 0.13),
   sfx("impact", DROP, 22, 0.2),
   // Swooshes on the motion-blurred cuts, fast and slow in turn.
-  sfx("swoosh-fast", 142, 12, 0.35),
-  sfx("swoosh-slow", 324, 41, 0.28),
-  sfx("swoosh-fast", 463, 12, 0.4),
-  sfx("swoosh-slow", 547, 41, 0.28),
-  sfx("swoosh-fast", 770, 12, 0.4),
-  sfx("camera-flash", 433, 7, 0.35),
-  sfx("impact", 491, 22, 0.3),
-  sfx("camera-flash", 657, 7, 0.3),
+  sfx("swoosh-fast", 74, 12, 0.35),
+  sfx("swoosh-slow", 197, 41, 0.28),
+  sfx("swoosh-fast", 424, 12, 0.35),
+  sfx("swoosh-slow", 604, 41, 0.28),
+  sfx("swoosh-fast", 802, 12, 0.35),
+  sfx("camera-flash", 236, 7, 0.3),
+  sfx("camera-flash", 365, 7, 0.3),
   sfx("impact", END_CARD, 22, 0.35),
 ];

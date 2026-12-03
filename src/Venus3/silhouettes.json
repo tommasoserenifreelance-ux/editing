@@ -21,108 +21,73 @@
     "negative": true
   },
   {
-    "frame": 114,
+    "frame": 84,
     "src": "venus3/clips/N.mp4",
     "t": 0.3,
     "color": "cream",
     "negative": false
   },
   {
-    "frame": 116,
+    "frame": 86,
     "src": "venus3/clips/N.mp4",
     "t": 0.3667,
     "color": "cream",
     "negative": false
   },
   {
-    "frame": 118,
+    "frame": 88,
     "src": "venus3/clips/N.mp4",
     "t": 0.4333,
     "color": "white",
     "negative": false
   },
   {
-    "frame": 240,
-    "src": "venus3/ramps/f-drop.mp4",
-    "t": 0,
-    "color": "white",
-    "negative": false
-  },
-  {
-    "frame": 242,
-    "src": "venus3/ramps/f-drop.mp4",
-    "t": 0.0667,
-    "color": "white",
-    "negative": false
-  },
-  {
-    "frame": 324,
+    "frame": 224,
     "src": "venus3/clips/C.mp4",
-    "t": 0.15,
-    "color": "cream",
+    "t": 0.65,
+    "color": "white",
     "negative": false
   },
   {
-    "frame": 326,
-    "src": "venus3/clips/C.mp4",
-    "t": 0.2167,
-    "color": "cream",
-    "negative": false
-  },
-  {
-    "frame": 463,
+    "frame": 299,
     "src": "venus3/clips/J2.mp4",
-    "t": 0,
-    "color": "white",
+    "t": 0.0333,
+    "color": "cream",
     "negative": false
   },
   {
-    "frame": 465,
+    "frame": 301,
     "src": "venus3/clips/J2.mp4",
-    "t": 0.0667,
-    "color": "white",
+    "t": 0.1,
+    "color": "cream",
     "negative": false
   },
   {
-    "frame": 491,
+    "frame": 571,
     "src": "venus3/clips/F.mp4",
-    "t": 3.6,
-    "color": "cream",
+    "t": 0.5333,
+    "color": "white",
     "negative": false
   },
   {
-    "frame": 493,
+    "frame": 573,
     "src": "venus3/clips/F.mp4",
-    "t": 3.6667,
-    "color": "cream",
-    "negative": false
-  },
-  {
-    "frame": 574,
-    "src": "venus3/ramps/q-ramp.mp4",
-    "t": 0,
+    "t": 0.6,
     "color": "white",
     "negative": false
   },
   {
-    "frame": 576,
-    "src": "venus3/ramps/q-ramp.mp4",
-    "t": 0.0667,
+    "frame": 687,
+    "src": "venus3/clips/A.mp4",
+    "t": 4.0333,
     "color": "white",
     "negative": false
   },
   {
-    "frame": 686,
-    "src": "venus3/ramps/f-slow.mp4",
-    "t": 0,
-    "color": "cream",
-    "negative": false
-  },
-  {
-    "frame": 688,
-    "src": "venus3/ramps/f-slow.mp4",
-    "t": 0.0667,
-    "color": "cream",
+    "frame": 689,
+    "src": "venus3/clips/A.mp4",
+    "t": 4.1,
+    "color": "white",
     "negative": false
   }
 ]
