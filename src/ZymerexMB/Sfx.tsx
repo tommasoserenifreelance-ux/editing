@@ -9,11 +9,14 @@ const POPS = [
 ];
 const TICKS = [32.12, 56.04, 66.58, 71.0, 100.1];
 
-export const Sfx: React.FC = () => {
+// sounds for the graphics the vertical cut keeps
+const POPS_V = [2.68, 24.34, 40.98, 45.08, 50.54, 77.52, 78.24, 82.18, 86.34, 89.28];
+
+export const Sfx: React.FC<{ horizontal?: boolean }> = ({ horizontal }) => {
   const { fps } = useVideoConfig();
   const cues = [
-    ...POPS.map((at) => ({ src: "pop", out: srcToOut(at), vol: 0.3 })),
-    ...TICKS.map((at) => ({ src: "tick", out: srcToOut(at), vol: 0.35 })),
+    ...(horizontal ? POPS : POPS_V).map((at) => ({ src: "pop", out: srcToOut(at), vol: 0.3 })),
+    ...(horizontal ? TICKS : []).map((at) => ({ src: "tick", out: srcToOut(at), vol: 0.35 })),
   ];
   return (
     <>

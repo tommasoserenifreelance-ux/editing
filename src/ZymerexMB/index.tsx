@@ -43,6 +43,11 @@ const segCrop = (i: number, horizontal?: boolean) => {
   return { cx: interviewer ? 705 : 1235, cy: ch === 1080 ? 540 : 500, ch };
 };
 
+// Dissolve only between two segments of the same speaker; a change of
+// speaker is a clean hard cut (placed in the silence between the two).
+const speakerOf = (i: number) => interviewerTalks((ITEMS[i] as { a: number }).a + 0.05);
+const dissolveIn = (i: number) => i > 0 && speakerOf(i) === speakerOf(i - 1);
+
 const Shot: React.FC<{ i: number; horizontal?: boolean }> = ({ i, horizontal }) => {
   const frame = useCurrentFrame();
   const { fps, width, height } = useVideoConfig();
@@ -53,8 +58,8 @@ const Shot: React.FC<{ i: number; horizontal?: boolean }> = ({ i, horizontal }) 
   const cx = Math.min(1920 - halfW, Math.max(halfW, crop.cx));
   const halfH = height / s / 2;
   const cy = Math.min(1080 - halfH, Math.max(halfH, crop.cy));
-  const lead = i === 0 ? 0 : XF;
-  const opacity = i === 0 ? 1 : interpolate(frame, [0, XF], [0, 1], clamp);
+  const lead = dissolveIn(i) ? XF : 0;
+  const opacity = lead ? interpolate(frame, [0, XF], [0, 1], clamp) : 1;
   return (
     <AbsoluteFill style={{ opacity }}>
       <div
@@ -86,7 +91,7 @@ const VideoLayer: React.FC<Props> = ({ horizontal }) => {
     <AbsoluteFill style={{ overflow: "hidden" }}>
       {ITEMS.map((it, i) => {
         if (it.kind !== "seg") return null;
-        const from = outFrame(i, fps) - (i === 0 ? 0 : XF);
+        const from = outFrame(i, fps) - (dissolveIn(i) ? XF : 0);
         const end = i + 1 < ITEMS.length ? outFrame(i + 1, fps) : Math.round(EDIT_END * fps);
         return (
           <Sequence key={i} from={from} durationInFrames={end - from}>
@@ -199,7 +204,7 @@ export const ZymerexMB: React.FC<Props> = ({ horizontal = false }) => {
       </AbsoluteFill>
       <Captions horizontal={horizontal} />
       <Pictogram horizontal={horizontal} />
-      <Sfx />
+      <Sfx horizontal={horizontal} />
       <Sequence from={Math.round((EDIT_END - OUTRO_LEAD) * fps)}>
         <Outro horizontal={horizontal} />
       </Sequence>
