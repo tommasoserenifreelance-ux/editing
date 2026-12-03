@@ -13,6 +13,7 @@ import {
   CUTS,
   Cut,
   END_LOGO,
+  FLASHES,
   LOGO,
   VENUS4_DURATION,
   VENUS4_FPS,
@@ -27,8 +28,9 @@ const clamp = {
 
 // The clips' own colour, lifted out of the dark and made livelier.
 const COLOUR = "url(#venus4-lift) contrast(1.1) saturate(1.4) brightness(1.04)";
-const BLACK_AND_WHITE =
-  "url(#venus4-lift) grayscale(1) contrast(1.25) brightness(1.04)";
+// Black & white without the lift, pulled down a little so faces and lights
+// keep their detail instead of burning out.
+const BLACK_AND_WHITE = "grayscale(1) contrast(1.08) brightness(0.86)";
 
 const Clip: React.FC<{ clip: keyof typeof CLIPS; at: number }> = ({
   clip,
@@ -46,13 +48,30 @@ const Shot: React.FC<{ cut: Cut }> = ({ cut }) => (
   // The reference's own frames are left as they are.
   <AbsoluteFill
     style={{
-      filter:
-        cut.clip === "ref" ? undefined : cut.bw ? BLACK_AND_WHITE : COLOUR,
+      filter: cut.bw
+        ? cut.clip === "ref"
+          ? "grayscale(1)"
+          : BLACK_AND_WHITE
+        : cut.clip === "ref"
+          ? undefined
+          : COLOUR,
     }}
   >
     <Clip clip={cut.clip} at={cut.at} />
   </AbsoluteFill>
 );
+
+// A full white frame, fading out over the next three.
+const Flashes: React.FC = () => {
+  const frame = useCurrentFrame();
+  const since = Math.min(
+    ...FLASHES.map((f) => (frame >= f ? frame - f : Infinity)),
+  );
+  const opacity = [1, 0.6, 0.3, 0.1][since] ?? 0;
+  return opacity ? (
+    <AbsoluteFill style={{ background: "white", opacity }} />
+  ) : null;
+};
 
 const EndLogo: React.FC = () => {
   const frame = useCurrentFrame();
@@ -108,6 +127,7 @@ export const Venus4: React.FC = () => (
         </Sequence>
       );
     })}
+    <Flashes />
     <EndLogo />
     <Audio src={staticFile("venus4/music.m4a")} />
   </AbsoluteFill>

@@ -1,16 +1,19 @@
 // Edit decision list for the Venus4 reel (30 fps), traced from the "KOVA
-// club" reference on its own soundtrack, its first 20 seconds. Every cut
-// lands where the reference cuts (reference frame f at 23.976 fps is our
-// frame round(f * 30 / 23.976)); its motion-blur and light-streak passages
-// are its own frames, played where it has them; between them, a crowd shot
-// where it has the crowd, a person where it has a person, and a strobe of
-// sixteen faces where it has one. Shots alternate between colour and black
-// & white. No clip moment is shown twice, and a clip
-// never comes back within six shots. Right after its light streak at 19.6 s
-// the logo comes in over the crowd as the music is low-passed to the end.
+// club" reference on its own soundtrack. Its build-up is cut short: we start
+// SKIP frames in, so the drop comes after three seconds, and run up to its 25th
+// second. Every cut lands where the reference cuts (reference frame f at 23.976
+// fps is our frame round(f * 30 / 23.976) - SKIP); its motion-blur and
+// light-streak passages are its own frames, played where it has them; between
+// them, a crowd shot where it has the crowd, a person where it has a person.
+// No clip moment is shown twice, and a clip never comes back within six shots.
+// The build-up is in black & white, colour bursts in on the drop with a white
+// flash, and two more black & white stretches come back later; white flashes
+// mark the big beats. Right after the reference's light streak at 24.6 s the
+// logo comes in over the crowd as the music is low-passed to the end.
 
+export const SKIP = 150; // reference frames skipped, at 30 fps (5 s)
 export const VENUS4_FPS = 30;
-export const LOGO = 593;
+export const LOGO = 592;
 export const VENUS4_DURATION = 630; // public/venus4/music.m4a
 
 export const CLIPS = {
@@ -55,77 +58,68 @@ export type Cut = {
 
 // Each cut lasts until the next one starts. Reference frames in comments.
 export const CUTS: Cut[] = [
-  { from: 0, clip: "T", at: 0.15 }, // ref 0: crowd
-  { from: 9, clip: "ref", at: 0.292 }, // ref 7: reference's motion blur
-  { from: 11, clip: "A", at: 0.15, bw: true }, // ref 9: crowd
-  { from: 24, clip: "W", at: 0.8 }, // ref 19: crowd
-  { from: 35, clip: "ref", at: 1.1678 }, // ref 28: reference's motion blur
-  { from: 45, clip: "X", at: 0.15, bw: true }, // ref 36: crowd
-  { from: 56, clip: "ref", at: 1.8769 }, // ref 45: reference's motion blur
-  { from: 66, clip: "I", at: 0.15 }, // ref 53: strobe
-  { from: 68, clip: "N", at: 0.15, bw: true }, // ref 54: strobe
-  { from: 69, clip: "J", at: 0.15 }, // ref 55: strobe
-  { from: 70, clip: "P", at: 0.15, bw: true }, // ref 56: strobe
-  { from: 71, clip: "V", at: 0.15 }, // ref 57: strobe
-  { from: 73, clip: "B", at: 0.15, bw: true }, // ref 58: strobe
-  { from: 74, clip: "R", at: 0.15 }, // ref 59: strobe
-  { from: 75, clip: "Q", at: 0.15, bw: true }, // ref 60: strobe
-  { from: 76, clip: "S", at: 0.15 }, // ref 61: strobe
-  { from: 78, clip: "C", at: 0.15, bw: true }, // ref 62: strobe
-  { from: 79, clip: "U", at: 0.15 }, // ref 63: strobe
-  { from: 80, clip: "H", at: 0.15, bw: true }, // ref 64: strobe
-  { from: 81, clip: "L", at: 0.15 }, // ref 65: strobe
-  { from: 83, clip: "K", at: 0.15, bw: true }, // ref 66: strobe
-  { from: 84, clip: "Y", at: 0.15 }, // ref 67: strobe
-  { from: 85, clip: "F", at: 0.15, bw: true }, // ref 68: strobe
-  { from: 86, clip: "ref", at: 2.8779 }, // ref 69: reference's motion blur
-  { from: 94, clip: "E", at: 0.15 }, // ref 75: crowd
-  { from: 110, clip: "ref", at: 3.6703 }, // ref 88: reference's motion blur
-  { from: 114, clip: "T", at: 4.2, bw: true }, // ref 91: crowd
-  { from: 130, clip: "ref", at: 4.3377 }, // ref 104: reference's motion blur
-  { from: 134, clip: "G", at: 0.15 }, // ref 107: person
-  { from: 150, clip: "W", at: 0.15, bw: true }, // ref 120: person
-  { from: 164, clip: "K", at: 0.3 }, // ref 131: crowd
-  { from: 178, clip: "Y", at: 0.3, bw: true }, // ref 142: crowd
-  { from: 190, clip: "ref", at: 6.3397 }, // ref 152: reference's motion blur
-  { from: 204, clip: "J2", at: 0.15 }, // ref 163: person
-  { from: 210, clip: "D", at: 0.15, bw: true }, // ref 168: person
-  { from: 215, clip: "F", at: 0.3 }, // ref 172: person
-  { from: 244, clip: "ref", at: 8.1331 }, // ref 195: reference's motion blur
-  { from: 250, clip: "H", at: 0.3, bw: true }, // ref 200: crowd
-  { from: 255, clip: "L", at: 0.34 }, // ref 204: crowd
-  { from: 265, clip: "A", at: 0.7, bw: true }, // ref 212: crowd
-  { from: 285, clip: "T", at: 0.57 }, // ref 228: crowd
-  { from: 300, clip: "ref", at: 10.01 }, // ref 240: reference's motion blur
-  { from: 315, clip: "X", at: 0.64, bw: true }, // ref 252: crowd
-  { from: 320, clip: "K", at: 0.89 }, // ref 256: crowd
-  { from: 325, clip: "Y", at: 1.9, bw: true }, // ref 260: crowd
-  { from: 334, clip: "ref", at: 11.1361 }, // ref 267: reference's motion blur
-  { from: 340, clip: "N", at: 0.3 }, // ref 272: person
-  { from: 358, clip: "J", at: 0.3, bw: true }, // ref 286: person
-  { from: 373, clip: "ref", at: 12.4291 }, // ref 298: reference's motion blur
-  { from: 379, clip: "P", at: 0.3 }, // ref 303: person
-  { from: 399, clip: "R", at: 0.3, bw: true }, // ref 319: person
-  { from: 420, clip: "ref", at: 14.014 }, // ref 336: reference's motion blur
-  { from: 427, clip: "I", at: 0.34 }, // ref 341: person
-  { from: 444, clip: "B", at: 0.3, bw: true }, // ref 355: person
-  { from: 450, clip: "Q", at: 0.3, bw: true }, // ref 360: person
-  { from: 459, clip: "ref", at: 15.307 }, // ref 367: reference's motion blur
-  { from: 468, clip: "C", at: 0.3, bw: true }, // ref 374: person
-  { from: 473, clip: "ref", at: 15.7658 }, // ref 378: reference's motion blur
-  { from: 478, clip: "U", at: 0.3 }, // ref 382: person
-  { from: 489, clip: "V", at: 0.34, bw: true }, // ref 391: person
-  { from: 503, clip: "ref", at: 16.7668 }, // ref 402: reference's motion blur
-  { from: 506, clip: "A", at: 1.49 }, // ref 404: crowd
-  { from: 516, clip: "H", at: 0.59, bw: true }, // ref 412: crowd
-  { from: 533, clip: "S", at: 0.34 }, // ref 426: person
-  { from: 541, clip: "B", at: 0.62, bw: true }, // ref 432: person
-  { from: 557, clip: "ref", at: 18.5602 }, // ref 445: reference's motion blur
-  { from: 563, clip: "X", at: 0.93 }, // ref 450: person
-  { from: 576, clip: "F", at: 1.39, bw: true }, // ref 460: person
-  { from: 587, clip: "ref", at: 19.5612 }, // ref 469: reference's motion blur
-  { from: 593, clip: "T", at: 1.19 }, // the logo
+  { from: 0, clip: "W", at: 0.15, bw: true }, // ref 120: person
+  { from: 14, clip: "K", at: 0.3, bw: true }, // ref 131: crowd
+  { from: 28, clip: "Y", at: 0.3, bw: true }, // ref 142: crowd
+  { from: 40, clip: "ref", at: 6.3397, bw: true }, // ref 152: reference's motion blur
+  { from: 54, clip: "J2", at: 0.15, bw: true }, // ref 163: person
+  { from: 60, clip: "D", at: 0.15, bw: true }, // ref 168: person
+  { from: 65, clip: "F", at: 0.3, bw: true }, // ref 172: person
+  { from: 94, clip: "ref", at: 8.1331 }, // ref 195: reference's motion blur
+  { from: 100, clip: "H", at: 0.3 }, // ref 200: crowd
+  { from: 105, clip: "L", at: 0.34 }, // ref 204: crowd
+  { from: 115, clip: "A", at: 0.7 }, // ref 212: crowd
+  { from: 135, clip: "T", at: 0.57 }, // ref 228: crowd
+  { from: 150, clip: "ref", at: 10.01 }, // ref 240: reference's motion blur
+  { from: 165, clip: "X", at: 0.64 }, // ref 252: crowd
+  { from: 170, clip: "K", at: 0.89 }, // ref 256: crowd
+  { from: 175, clip: "Y", at: 1.9 }, // ref 260: crowd
+  { from: 184, clip: "ref", at: 11.1361 }, // ref 267: reference's motion blur
+  { from: 190, clip: "N", at: 0.3 }, // ref 272: person
+  { from: 208, clip: "J", at: 0.3 }, // ref 286: person
+  { from: 223, clip: "ref", at: 12.4291 }, // ref 298: reference's motion blur
+  { from: 229, clip: "P", at: 0.3 }, // ref 303: person
+  { from: 249, clip: "R", at: 0.3 }, // ref 319: person
+  { from: 270, clip: "ref", at: 14.014, bw: true }, // ref 336: reference's motion blur
+  { from: 277, clip: "I", at: 0.34, bw: true }, // ref 341: person
+  { from: 294, clip: "B", at: 0.3, bw: true }, // ref 355: person
+  { from: 300, clip: "Q", at: 0.3, bw: true }, // ref 360: person
+  { from: 309, clip: "ref", at: 15.307, bw: true }, // ref 367: reference's motion blur
+  { from: 318, clip: "C", at: 0.3 }, // ref 374: person
+  { from: 323, clip: "ref", at: 15.7658 }, // ref 378: reference's motion blur
+  { from: 328, clip: "U", at: 0.3 }, // ref 382: person
+  { from: 339, clip: "V", at: 0.34 }, // ref 391: person
+  { from: 353, clip: "ref", at: 16.7668 }, // ref 402: reference's motion blur
+  { from: 356, clip: "A", at: 1.49 }, // ref 404: crowd
+  { from: 366, clip: "H", at: 0.59 }, // ref 412: crowd
+  { from: 383, clip: "S", at: 0.34 }, // ref 426: person
+  { from: 391, clip: "B", at: 0.62 }, // ref 432: person
+  { from: 407, clip: "ref", at: 18.5602 }, // ref 445: reference's motion blur
+  { from: 413, clip: "X", at: 0.93 }, // ref 450: person
+  { from: 426, clip: "F", at: 1.39 }, // ref 460: person
+  { from: 437, clip: "ref", at: 19.5612 }, // ref 469: reference's motion blur
+  { from: 443, clip: "T", at: 1.19 }, // ref 474: person
+  { from: 457, clip: "A", at: 1.94 }, // ref 485: person
+  { from: 464, clip: "C", at: 0.59 }, // ref 491: person
+  { from: 466, clip: "ref", at: 20.5205 }, // ref 492: reference's motion blur
+  { from: 471, clip: "L", at: 0.79 }, // ref 496: crowd
+  { from: 498, clip: "X", at: 2.6 }, // ref 518: crowd
+  { from: 511, clip: "ref", at: 22.022 }, // ref 528: reference's motion blur
+  { from: 514, clip: "I", at: 1.03, bw: true }, // ref 531: person
+  { from: 522, clip: "ref", at: 22.3974, bw: true }, // ref 537: reference's motion blur
+  { from: 527, clip: "K", at: 1.18, bw: true }, // ref 541: crowd
+  { from: 541, clip: "Q", at: 0.72, bw: true }, // ref 552: person
+  { from: 554, clip: "ref", at: 23.4818 }, // ref 563: reference's motion blur
+  { from: 557, clip: "A", at: 2.29 }, // ref 565: crowd
+  { from: 563, clip: "ref", at: 23.7738 }, // ref 570: reference's motion blur
+  { from: 578, clip: "E", at: 0.8 }, // ref 582: crowd
+  { from: 589, clip: "ref", at: 24.6496 }, // ref 591: reference's motion blur
+  { from: 592, clip: "T", at: 1.78 }, // ref 593: the logo
 ];
 
 // The logo fades in over the last shot, then the picture fades out.
+// White flashes: a full white frame fading out over three more, on the big
+// beats, the cut into colour and the logo.
+export const FLASHES = [94, 175, 241, 339, 437, 522, 592];
+
 export const END_LOGO = { in: LOGO + 5, fadeFrom: VENUS4_DURATION - 10 };
