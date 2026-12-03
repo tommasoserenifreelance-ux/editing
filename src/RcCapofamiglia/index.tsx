@@ -114,6 +114,9 @@ const ITEMS: Item[] = [];
         k += n;
         return line;
       });
+      if (block.prefix) {
+        lines.unshift({ text: block.prefix[0], style: block.prefix[1], at: 0 });
+      }
       ITEMS.push({
         kind: "block",
         lines,

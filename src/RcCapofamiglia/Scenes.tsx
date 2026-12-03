@@ -469,6 +469,7 @@ export const AgencyScene: React.FC = () => {
     easing: Easing.out(Easing.bounce),
   });
   const ring = (frame % 30) / 30;
+  const label = usePop(14, 10);
   return (
     <Stage>
       <g
@@ -515,6 +516,23 @@ export const AgencyScene: React.FC = () => {
             strokeWidth={8}
           />
           <circle cx={0} cy={-130} r={26} fill="#fff" />
+        </g>
+        {/* town name: the speaker only says "Piazza Roma 13" */}
+        <g
+          transform={`translate(0 -320) scale(${label})`}
+          opacity={Math.min(1, label * 2)}
+        >
+          <rect
+            x={-230}
+            y={-56}
+            width={460}
+            height={112}
+            rx={24}
+            fill={colors.red}
+          />
+          <Label x={0} y={26} size={76} spacing={8}>
+            FRASCATI
+          </Label>
         </g>
       </g>
     </Stage>

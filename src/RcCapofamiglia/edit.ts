@@ -8,6 +8,8 @@ export type Block = {
   // [number of words, style] per line, consumed in order from `at`
   lines: [number, LineStyle][];
   icon?: "pin";
+  // a line not spoken in the audio, shown first (e.g. the town name)
+  prefix?: [string, LineStyle];
 };
 
 export type Scene =
@@ -163,8 +165,9 @@ export const BLOCKS: Block[] = [
   },
   {
     at: 120,
+    prefix: ["Frascati", "big"],
     lines: [
-      [2, "big"],
+      [2, "plain"],
       [2, "red"],
     ],
     icon: "pin",
