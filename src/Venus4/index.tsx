@@ -12,10 +12,8 @@ import {
   CLIPS,
   CUTS,
   Cut,
-  DARK,
-  END_CARD,
   END_LOGO,
-  OVERLAYS,
+  LOGO,
   VENUS4_DURATION,
   VENUS4_FPS,
 } from "./timeline";
@@ -42,57 +40,19 @@ const Clip: React.FC<{ clip: keyof typeof CLIPS; at: number }> = ({
   />
 );
 
-const Shot: React.FC<{ cut: Cut; length: number; blurIn: boolean }> = ({
-  cut,
-  length,
-  blurIn,
-}) => {
-  const local = useCurrentFrame();
-  // Whips: smeared sideways for a couple of frames either side of the cut.
-  let blur = 0;
-  if (cut.blurOut && local >= length - 2) {
-    blur = (local - (length - 3)) * 14;
-  }
-  if (blurIn && local < 2) {
-    blur = (2 - local) * 14;
-  }
-  return (
-    <AbsoluteFill
-      style={{
-        filter: `${NATURAL}${blur ? ` blur(${blur}px)` : ""}`,
-        transform: blur ? `scaleX(${1 + blur / 100})` : undefined,
-      }}
-    >
-      <Clip clip={cut.clip} at={cut.at} />
-    </AbsoluteFill>
-  );
-};
-
-const Overlays: React.FC = () => (
-  <>
-    {OVERLAYS.map(([from, to, at]) => (
-      <Sequence key={from} from={from} durationInFrames={to - from}>
-        <AbsoluteFill style={{ mixBlendMode: "screen", opacity: 0.85 }}>
-          <Clip clip="streaks" at={at} />
-        </AbsoluteFill>
-      </Sequence>
-    ))}
-  </>
+const Shot: React.FC<{ cut: Cut }> = ({ cut }) => (
+  // The reference's own frames are left as they are.
+  <AbsoluteFill style={{ filter: cut.clip === "ref" ? undefined : NATURAL }}>
+    <Clip clip={cut.clip} at={cut.at} />
+  </AbsoluteFill>
 );
-
-const Dark: React.FC = () => {
-  const frame = useCurrentFrame();
-  return DARK.some(([a, b]) => frame >= a && frame < b) ? (
-    <AbsoluteFill style={{ background: "black", opacity: 0.92 }} />
-  ) : null;
-};
 
 const EndLogo: React.FC = () => {
   const frame = useCurrentFrame();
-  if (frame < END_CARD) {
+  if (frame < LOGO) {
     return null;
   }
-  const logo = interpolate(frame, [END_CARD, END_LOGO.in], [0, 1], clamp);
+  const logo = interpolate(frame, [LOGO, END_LOGO.in], [0, 1], clamp);
   const out = interpolate(
     frame,
     [END_LOGO.fadeFrom, VENUS4_DURATION],
@@ -137,16 +97,10 @@ export const Venus4: React.FC = () => (
           durationInFrames={to - cut.from}
           premountFor={30}
         >
-          <Shot
-            cut={cut}
-            length={to - cut.from}
-            blurIn={Boolean(CUTS[i - 1]?.blurOut)}
-          />
+          <Shot cut={cut} />
         </Sequence>
       );
     })}
-    <Overlays />
-    <Dark />
     <EndLogo />
     <Audio src={staticFile("venus4/music.m4a")} />
   </AbsoluteFill>
