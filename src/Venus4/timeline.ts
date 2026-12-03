@@ -100,29 +100,23 @@ export const FLASHES = [94, 175, 241, 339, LOGO];
 
 export const END_LOGO = { in: LOGO + 5, fadeFrom: VENUS4_DURATION - 10 };
 
-// Sound effects cut from the client's sound-effects reference
-// (public/venus4/sfx), each lined up so its loudest moment (`peak`, in frames
-// from the start of the file) lands on `at`.
+// The client's sound effects (public/venus4/sfx), each lined up so its
+// loudest moment (`peak`, in frames from the start of the file) lands on `at`.
 const sfx = (file: string, at: number, peak: number, volume: number) => ({
   file,
   from: at - peak,
   volume,
 });
 
-// Its big whoosh into the drop and into the logo, the same whoosh on the
-// longer motion-blur passages, and its two short swishes in turn on the quick
-// ones.
+const SWOOSHES = ["swoosh-7", "swoosh-15", "swoosh-10"];
+
+// The riser climbing into the drop, a camera shutter on each white flash, and
+// a swoosh on each of the reference's motion-blur passages, the three in turn.
 export const SFX: { file: string; from: number; volume: number }[] = [
-  sfx("whoosh", 94, 18, 0.5),
-  sfx("whoosh", LOGO, 18, 0.45),
-  ...CUTS.flatMap((cut, i) => {
-    if (cut.clip !== "ref" || cut.from === 94) {
-      return [];
-    }
-    const length = (CUTS[i + 1]?.from ?? LOGO) - cut.from;
-    if (length >= 12) {
-      return [sfx("whoosh", cut.from + 4, 18, 0.4)];
-    }
-    return [sfx(i % 2 ? "swish" : "swish2", cut.from + 2, 6, 0.5)];
-  }),
+  sfx("riser", 94, 55, 0.45),
+  ...FLASHES.map((at) => sfx("shutter", at, 1, 0.4)),
+  ...CUTS.filter((cut) => cut.clip === "ref" && cut.from !== 94).map((cut, i) =>
+    sfx(SWOOSHES[i % SWOOSHES.length], cut.from + 2, 14, 0.35),
+  ),
+  sfx("swoosh-10", LOGO, 14, 0.35),
 ];
