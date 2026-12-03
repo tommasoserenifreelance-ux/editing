@@ -25,8 +25,10 @@ const clamp = {
   extrapolateRight: "clamp",
 } as const;
 
-// The clips' own colour, lightly corrected as in the other Venus reels.
-const NATURAL = "url(#venus4-lift) contrast(1.06) saturate(1.05)";
+// The clips' own colour, lifted out of the dark and made livelier.
+const COLOUR = "url(#venus4-lift) contrast(1.1) saturate(1.4) brightness(1.04)";
+const BLACK_AND_WHITE =
+  "url(#venus4-lift) grayscale(1) contrast(1.25) brightness(1.04)";
 
 const Clip: React.FC<{ clip: keyof typeof CLIPS; at: number }> = ({
   clip,
@@ -42,7 +44,12 @@ const Clip: React.FC<{ clip: keyof typeof CLIPS; at: number }> = ({
 
 const Shot: React.FC<{ cut: Cut }> = ({ cut }) => (
   // The reference's own frames are left as they are.
-  <AbsoluteFill style={{ filter: cut.clip === "ref" ? undefined : NATURAL }}>
+  <AbsoluteFill
+    style={{
+      filter:
+        cut.clip === "ref" ? undefined : cut.bw ? BLACK_AND_WHITE : COLOUR,
+    }}
+  >
     <Clip clip={cut.clip} at={cut.at} />
   </AbsoluteFill>
 );
@@ -82,9 +89,9 @@ export const Venus4: React.FC = () => (
     <svg width={0} height={0} style={{ position: "absolute" }}>
       <filter id="venus4-lift" colorInterpolationFilters="sRGB">
         <feComponentTransfer>
-          <feFuncR type="gamma" amplitude={1} exponent={0.85} offset={0} />
-          <feFuncG type="gamma" amplitude={1} exponent={0.85} offset={0} />
-          <feFuncB type="gamma" amplitude={1} exponent={0.85} offset={0} />
+          <feFuncR type="gamma" amplitude={1} exponent={0.8} offset={0} />
+          <feFuncG type="gamma" amplitude={1} exponent={0.8} offset={0} />
+          <feFuncB type="gamma" amplitude={1} exponent={0.8} offset={0} />
         </feComponentTransfer>
       </filter>
     </svg>
