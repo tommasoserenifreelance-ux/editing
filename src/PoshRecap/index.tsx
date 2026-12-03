@@ -4,6 +4,7 @@ import {
   Audio,
   continueRender,
   delayRender,
+  Img,
   interpolate,
   OffthreadVideo,
   Sequence,
@@ -11,15 +12,17 @@ import {
   useCurrentFrame,
 } from "remotion";
 
-// "Previously on" recap of the Posh 28.11 night, cut vertical in the style of the
-// series-trailer reference: cold open, title over an aerial, black title card,
-// Florence establishing shots, then fast party cuts on a 125 BPM grid (12 frames
-// per beat), subtitle-style lines on the held shots, and an aerial outro.
-// Shots come from scripts/posh_cuts.sh, music from scripts/make_posh_music.py.
+// "Previously on" recap of the Posh 28.11 night, cut vertical frame-for-frame on
+// the series-trailer reference: its own soundtrack, its cut points, the 3-frame
+// flash montage cold open, hard-cut "Previously on" title over an aerial, black
+// title card, one-frame white flashes and the dialogue subtitles where the lines
+// are spoken. Proxies come from scripts/posh_cuts.sh.
 
 export const POSH_FPS = 25;
-export const POSH_DURATION = 675;
+export const POSH_DURATION = 689; // = reference length (27.56 s)
 
+// Drop the Posh logo at public/posh/logo.png and set this to true.
+const HAS_LOGO = false;
 const BRAND = "Posh";
 const serif = "Cinzel";
 
@@ -37,79 +40,113 @@ Promise.all(
   ),
 ).then(() => continueRender(fontHandle));
 
-type Shot = { src: string | null; frames: number; sub?: string };
+type Src = "night" | "arno" | "ponte" | "duomo" | "black" | "white";
+// [start frame, source, source second, options]
+type Slot = [number, Src, number, { blur?: boolean }?];
 
-const SHOTS: Shot[] = [
-  // cold open
-  { src: "face_blonde", frames: 12 },
-  { src: "face_turban", frames: 12 },
-  // title over aerial, then black card
-  { src: "arno_aerial", frames: 48 },
-  { src: null, frames: 24 },
+// Start frames are the reference's cut points; each slot runs to the next one.
+const SLOTS: Slot[] = [
+  // cold open: 3-frame flash montage
+  [0, "night", 36.4],
+  [3, "arno", 1.0],
+  [6, "night", 97.1],
+  [9, "night", 29.3],
+  [12, "night", 15.3],
+  [15, "night", 46.2],
+  [18, "night", 65.7],
+  [20, "night", 91.6, { blur: true }],
+  [24, "black", 0],
+  // "Previously on" + brand over the aerial, then the black card
+  [26, "arno", 1.6],
+  [68, "black", 0],
   // Florence + venue
-  { src: "ponte_vecchio", frames: 24 },
-  { src: "duomo", frames: 24 },
-  { src: "sign", frames: 24 },
-  // the night
-  { src: "singer_wide", frames: 12 },
-  { src: "singer_angle", frames: 12 },
-  { src: "tux_guys", frames: 36, sub: "- Welcome back." },
-  { src: "toast", frames: 12 },
-  { src: "piano", frames: 12 },
-  { src: "turban", frames: 12 },
-  { src: "gold_singer", frames: 12 },
-  { src: "bass", frames: 12 },
-  { src: "silhouettes", frames: 12 },
-  { src: "girls_dance", frames: 12 },
-  { src: "arm_up", frames: 12 },
-  { src: "brunette", frames: 36, sub: "- Tonight, anything can happen." },
-  { src: "drinking", frames: 12 },
-  { src: "pouring", frames: 12 },
-  { src: "strainer", frames: 12 },
-  { src: "girl_drink", frames: 12 },
-  { src: "red_crowd", frames: 12 },
-  { src: "purple_crowd", frames: 12 },
-  { src: "dj", frames: 24 },
-  { src: "crop_top", frames: 12 },
-  { src: "grey_sweater", frames: 12 },
-  { src: "tux_purple", frames: 12 },
-  { src: "hands_up", frames: 12 },
-  { src: "black_dress", frames: 12 },
-  { src: "dancing_two", frames: 12 },
-  { src: "crowd_dance", frames: 12 },
-  { src: "pool", frames: 48, sub: "- See you Friday." },
-  // outro
-  { src: "arno_end", frames: 87 },
+  [81, "ponte", 6.0],
+  [93, "duomo", 4.0],
+  [105, "night", 0.3],
+  [116, "night", 32.0],
+  [126, "night", 4.3],
+  [139, "night", 10.1], // "Let the games begin."
+  [170, "night", 8.0],
+  [188, "night", 43.3],
+  [200, "night", 85.3],
+  [212, "white", 0],
+  [213, "night", 73.0],
+  [224, "night", 40.4],
+  [235, "night", 101.3],
+  [246, "night", 88.8],
+  [256, "night", 51.2],
+  [268, "night", 61.5], // "Let's make things interesting."
+  [303, "night", 103.9],
+  [315, "night", 94.3],
+  [329, "night", 71.3],
+  [336, "night", 26.3],
+  [343, "night", 16.2],
+  [347, "night", 86.5],
+  [352, "night", 90.0],
+  [356, "night", 58.0],
+  [379, "night", 76.4], // "Careful what you wish for."
+  [407, "night", 97.6],
+  [415, "night", 106.75],
+  [428, "night", 52.6],
+  [439, "night", 66.5],
+  [451, "night", 6.0],
+  [463, "night", 33.0],
+  [475, "night", 82.5],
+  [487, "night", 37.3],
+  [499, "night", 30.5],
+  [508, "white", 0],
+  [509, "night", 11.0],
+  [511, "night", 56.3],
+  [523, "night", 41.5],
+  [536, "night", 92.3],
+  [541, "night", 15.8],
+  [546, "night", 95.3],
+  [553, "night", 100.0],
+  [559, "night", 62.6],
+  [571, "night", 80.0],
+  [584, "night", 87.3],
+  [595, "night", 102.3],
+  [607, "night", 104.5],
+  [618, "night", 89.0],
+  [619, "white", 0],
+  [621, "night", 89.5],
+  [626, "night", 108.2],
+  [632, "night", 98.0],
+  [644, "night", 109.5],
+  // aerial outro, fades out with the music
+  [656, "arno", 9.0],
 ];
 
-const Subtitle: React.FC<{ text: string }> = ({ text }) => (
-  <div
-    style={{
-      position: "absolute",
-      bottom: 430,
-      width: "100%",
-      textAlign: "center",
-      fontFamily: "Helvetica, Arial, sans-serif",
-      fontSize: 38,
-      color: "white",
-      textShadow: "0 2px 6px rgba(0,0,0,0.85)",
-    }}
-  >
-    {text}
-  </div>
-);
+// Same lines, same frames as the reference (they're spoken in its audio).
+const SUBS: [number, number, string][] = [
+  [144, 170, "- Let the games begin."],
+  [271, 303, "- Let's make things interesting."],
+  [379, 407, "- Careful what you wish for."],
+];
 
-const Title: React.FC<{
-  kicker?: string;
-  start: number;
-  kickerAt?: number;
-  out?: number;
-}> = ({ kicker, start, kickerAt = 0, out }) => {
+const Brand: React.FC<{ size: number }> = ({ size }) =>
+  HAS_LOGO ? (
+    <Img
+      src={staticFile("posh/logo.png")}
+      style={{ height: size * 1.1, objectFit: "contain" }}
+    />
+  ) : (
+    <div
+      style={{
+        fontSize: size,
+        letterSpacing: "0.16em",
+        paddingLeft: "0.16em",
+        lineHeight: 1,
+      }}
+    >
+      {BRAND}
+    </div>
+  );
+
+// Reference: "Previously on" pops in, the brand pops in under it ~0.5 s later,
+// no fades. On the black card the brand sits alone.
+const TitleOverAerial: React.FC = () => {
   const f = useCurrentFrame();
-  const fadeOut = out ? interpolate(f, [out - 8, out], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) : 1;
-  const k = interpolate(f, [kickerAt, kickerAt + 8], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
-  const main = interpolate(f, [start, start + 10], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
-  const spread = interpolate(f, [start, start + 60], [0.18, 0.26], { extrapolateRight: "clamp" });
   return (
     <AbsoluteFill
       style={{
@@ -117,44 +154,64 @@ const Title: React.FC<{
         justifyContent: "center",
         color: "white",
         fontFamily: serif,
-        textShadow: "0 2px 18px rgba(0,0,0,0.55)",
-        opacity: fadeOut,
+        textShadow: "0 2px 16px rgba(0,0,0,0.5)",
+        paddingBottom: 260,
       }}
     >
-      {kicker ? (
-        <div style={{ fontSize: 46, letterSpacing: "0.12em", opacity: k, marginBottom: 6 }}>
-          {kicker}
-        </div>
-      ) : null}
-      <div
-        style={{
-          fontSize: 132,
-          fontWeight: 400,
-          letterSpacing: `${spread}em`,
-          paddingLeft: `${spread}em`,
-          opacity: main,
-        }}
-      >
-        {BRAND}
+      <div style={{ fontSize: 44, letterSpacing: "0.06em", marginBottom: 10 }}>
+        Previously on
+      </div>
+      <div style={{ opacity: f >= 12 ? 1 : 0 }}>
+        <Brand size={112} />
       </div>
     </AbsoluteFill>
   );
 };
 
-// warm, slightly crushed "series" grade + vignette + grain
-const Grade: React.FC = () => {
+const TitleCard: React.FC = () => (
+  <AbsoluteFill
+    style={{
+      background: "black",
+      alignItems: "center",
+      justifyContent: "center",
+      color: "white",
+      fontFamily: serif,
+    }}
+  >
+    <Brand size={104} />
+  </AbsoluteFill>
+);
+
+const Subtitle: React.FC<{ text: string }> = ({ text }) => (
+  <div
+    style={{
+      position: "absolute",
+      bottom: 420,
+      width: "100%",
+      textAlign: "center",
+      fontFamily: "Helvetica, Arial, sans-serif",
+      fontSize: 36,
+      color: "white",
+      textShadow: "0 1px 4px rgba(0,0,0,0.9)",
+    }}
+  >
+    {text}
+  </div>
+);
+
+const Grain: React.FC = () => {
   const f = useCurrentFrame();
   return (
     <>
       <AbsoluteFill
         style={{
           background:
-            "radial-gradient(ellipse at center, rgba(0,0,0,0) 45%, rgba(0,0,0,0.55) 100%)",
+            "radial-gradient(ellipse at center, rgba(0,0,0,0) 50%, rgba(0,0,0,0.5) 100%)",
         }}
       />
       <AbsoluteFill
         style={{
-          opacity: 0.07,
+          opacity: 0.08,
           mixBlendMode: "overlay",
           backgroundImage: `url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' seed='${f % 12}'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")`,
         }}
@@ -163,67 +220,81 @@ const Grade: React.FC = () => {
   );
 };
 
-const Shot: React.FC<{ shot: Shot; index: number }> = ({ shot, index }) => {
+const Clip: React.FC<{ src: Src; at: number; frames: number; blur?: boolean }> = ({
+  src,
+  at,
+  frames,
+  blur,
+}) => {
   const f = useCurrentFrame();
-  // slow push-in on held shots, a touch of drift on fast ones
-  const zoom = interpolate(f, [0, shot.frames], [1.0, shot.frames > 24 ? 1.06 : 1.03]);
-  if (!shot.src) return <AbsoluteFill style={{ background: "black" }} />;
+  if (src === "black") return <AbsoluteFill style={{ background: "black" }} />;
+  if (src === "white") return <AbsoluteFill style={{ background: "#fff8ee" }} />;
+  const stock = src !== "night";
+  // slow drone push on the aerials, slight drift on the party shots
+  const zoom = interpolate(f, [0, frames], [1, stock ? 1.08 : 1.03]);
+  const smear = blur ? interpolate(f, [0, frames - 1], [14, 2]) : 0;
   return (
     <AbsoluteFill style={{ background: "black" }}>
-      <AbsoluteFill style={{ transform: `scale(${zoom})` }}>
+      <AbsoluteFill
+        style={{
+          transform: `scale(${zoom + (blur ? 0.06 : 0)}) translateX(${smear * 2}px)`,
+          filter: blur ? `blur(${smear}px)` : undefined,
+        }}
+      >
         <OffthreadVideo
           muted
-          src={staticFile(`posh/cuts/${shot.src}.mp4`)}
+          src={staticFile(`posh/proxy/${src}.mp4`)}
+          startFrom={Math.round(at * POSH_FPS)}
           style={{
             width: "100%",
             height: "100%",
             objectFit: "cover",
-            filter:
-              index < 6 && index > 1
-                ? "contrast(1.08) saturate(0.95) brightness(0.95)"
-                : "contrast(1.1) saturate(1.06) sepia(0.12) brightness(0.97)",
+            filter: stock
+              ? "contrast(1.08) saturate(0.9) sepia(0.15) brightness(0.92)"
+              : "contrast(1.12) saturate(1.05) sepia(0.14) brightness(0.96)",
           }}
         />
       </AbsoluteFill>
-      {shot.sub ? <Subtitle text={shot.sub} /> : null}
     </AbsoluteFill>
   );
 };
 
 export const PoshRecap: React.FC = () => {
   const frame = useCurrentFrame();
-  let at = 0;
-  const seqs = SHOTS.map((s, i) => {
-    const from = at;
-    at += s.frames;
-    return (
-      <Sequence key={i} from={from} durationInFrames={s.frames}>
-        <Shot shot={s} index={i} />
-      </Sequence>
-    );
-  });
-  const endFade = interpolate(frame, [POSH_DURATION - 30, POSH_DURATION - 4], [0, 1], {
+  const endFade = interpolate(frame, [668, 684], [0, 1], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
   });
   return (
     <AbsoluteFill style={{ background: "black" }}>
-      {seqs}
-      <Grade />
-      {/* "Previously on / Posh" over the aerial (frames 24-72) */}
-      <Sequence from={24} durationInFrames={48}>
-        <Title kicker="Previously on" kickerAt={2} start={14} />
+      {SLOTS.map(([from, src, at, opt], i) => {
+        const to = i + 1 < SLOTS.length ? SLOTS[i + 1][0] : POSH_DURATION;
+        return (
+          <Sequence key={i} from={from} durationInFrames={to - from}>
+            <Clip src={src} at={at} frames={to - from} blur={opt?.blur} />
+          </Sequence>
+        );
+      })}
+      <Grain />
+      {/* one-frame flashes sit above the vignette, like the reference */}
+      {SLOTS.filter(([, src]) => src === "white").map(([from]) => (
+        <Sequence key={`w${from}`} from={from} durationInFrames={from === 619 ? 2 : 1}>
+          <AbsoluteFill style={{ background: "#fff8ee" }} />
+        </Sequence>
+      ))}
+      <Sequence from={26} durationInFrames={42}>
+        <TitleOverAerial />
       </Sequence>
-      {/* black title card */}
-      <Sequence from={72} durationInFrames={24}>
-        <Title start={0} />
+      <Sequence from={68} durationInFrames={13}>
+        <TitleCard />
       </Sequence>
-      {/* outro title */}
-      <Sequence from={600} durationInFrames={75}>
-        <Title start={4} />
-      </Sequence>
+      {SUBS.map(([a, b, text]) => (
+        <Sequence key={a} from={a} durationInFrames={b - a}>
+          <Subtitle text={text} />
+        </Sequence>
+      ))}
       <AbsoluteFill style={{ background: "black", opacity: endFade }} />
-      <Audio src={staticFile("posh/posh_music.wav")} />
+      <Audio src={staticFile("posh/ref_audio.wav")} />
     </AbsoluteFill>
   );
 };

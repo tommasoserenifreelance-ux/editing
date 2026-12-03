@@ -10,3 +10,5 @@ out
 public/posh/*.mov
 public/posh/*_1280x720.mp4
 public/posh/reference.mp4
+public/posh/proxy/
+public/posh/ref_audio.wav
