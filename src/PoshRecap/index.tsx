@@ -77,7 +77,7 @@ const SOURCE_FPS: Record<string, number> = {
 const SLOTS: Slot[] = [
   // cold open: flash montage
   [0, "night", 36.5], // gold singer close-up
-  [6, "night", 97.2], // blonde smiling
+  [6, "night", 77.0], // blonde at the bar (smiling blonde is now at 451)
   [9, "night", 29.4], // turban laughing
   [15, "night", 46.2], // two girls dancing
   [18, "night", 91.62, { rate: 0.5 }], // DJ, sharpest frames, slowed
@@ -110,7 +110,7 @@ const SLOTS: Slot[] = [
   [356, "night", 51.3], // girls dancing
   [379, "night", 101.2], // tux guys purple - "See you at Posh."
   [415, "billiard_close", 1.04], // billiard close-up
-  [451, "night", 93.15], // brunette, black top and pinstripes
+  [451, "night", 97.5, { rate: 0.5 }], // blonde smiling, 97.5-98 s slowed
   [475, "night", 82.3], // crowd
   [487, "night", 56.25], // arm up
   [499, "night", 99.2], // grey sweater
