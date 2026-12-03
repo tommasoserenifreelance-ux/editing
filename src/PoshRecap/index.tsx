@@ -49,7 +49,15 @@ logoImg
   .then(() => continueRender(logoHandle))
   .catch(() => continueRender(logoHandle));
 
-type Src = "night" | "arno" | "ponte" | "duomo" | "black" | "white";
+type Src =
+  | "night"
+  | "arno"
+  | "ponte"
+  | "duomo"
+  | "billiard_room"
+  | "billiard_close"
+  | "black"
+  | "white";
 // [start frame, source, source second, options]
 type Slot = [number, Src, number, { rate?: number }?];
 
@@ -59,6 +67,8 @@ const SOURCE_FPS: Record<string, number> = {
   arno: 30000 / 1001,
   ponte: 25,
   duomo: 2997 / 125,
+  billiard_room: 60, // 2.4x slow motion
+  billiard_close: 25, // proxy starts at 29 s of the Daisy's Dining video
 };
 
 // Start frames follow the reference's cut points. Story order: Florence ->
@@ -77,10 +87,10 @@ const SLOTS: Slot[] = [
   [68, "black", 0],
   [81, "ponte", 6.0],
   [93, "night", 0.3], // Daisy's sign
-  [105, "night", 108.5], // pool, steady 10 frames between the bumps
+  [105, "billiard_room", 0.8], // billiard room, slow motion
   // dinner
-  [115, "night", 2.64], // dinner table
-  [139, "night", 10.1], // tux guys at the table - "Let the games begin."
+  [121, "night", 2.64], // dinner table
+  [139, "night", 10.1], // tux guys at the table - "Welcome to the dinner circle."
   [170, "night", 12.2], // dining room
   [188, "night", 15.05], // toast, short
   // band
@@ -92,14 +102,14 @@ const SLOTS: Slot[] = [
   [246, "night", 38.6], // turban at the piano
   [256, "night", 23.6], // turban + guitarist
   // party
-  [268, "night", 61.5], // brunette laughing - "Let's make things interesting."
+  [268, "night", 61.5], // brunette laughing - "Black tie. No rules."
   [303, "night", 103.8], // hands up
   [315, "night", 94.3], // crop top
   [336, "night", 71.3], // pouring
   [347, "night", 63.7], // bar
   [356, "night", 51.3], // girls dancing
-  [379, "night", 101.2], // tux guys purple - "Careful what you wish for."
-  [415, "night", 85.3], // purple room
+  [379, "night", 101.2], // tux guys purple - "See you at Posh."
+  [415, "billiard_close", 1.04], // billiard close-up
   [451, "night", 54.8], // girl dancing
   [475, "night", 82.3], // crowd
   [487, "night", 56.25], // arm up
@@ -111,11 +121,12 @@ const SLOTS: Slot[] = [
   [548, "black", 0],
 ];
 
-// Same lines, same frames as the reference (they're spoken in its audio).
+// New lines in the cloned voices (scripts/make_posh_voice.py), on the frames
+// where they are spoken.
 const SUBS: [number, number, string][] = [
-  [144, 170, "- Let the games begin."],
-  [271, 303, "- Let's make things interesting."],
-  [379, 407, "- Careful what you wish for."],
+  [146, 188, "- Welcome to the dinner circle."],
+  [268, 309, "- Black tie. No rules."],
+  [381, 412, "- See you at Posh."],
 ];
 
 const Brand: React.FC<{ size: number }> = ({ size }) =>
@@ -218,6 +229,18 @@ const Grain: React.FC = () => {
   );
 };
 
+// per-source grade; the phone-shot billiard room is pulled down to match the
+// camera footage: darker, crushed blacks, warmer, less green, a touch softer
+const GRADE: Record<string, string> = {
+  night: "contrast(1.12) saturate(1.05) sepia(0.14) brightness(0.96)",
+  arno: "contrast(1.08) saturate(0.9) sepia(0.15) brightness(0.92)",
+  ponte: "contrast(1.08) saturate(0.9) sepia(0.15) brightness(0.92)",
+  duomo: "contrast(1.08) saturate(0.9) sepia(0.15) brightness(0.92)",
+  billiard_close: "contrast(1.1) saturate(1.0) sepia(0.12) brightness(0.94)",
+  billiard_room:
+    "brightness(0.72) contrast(1.42) sepia(0.3) saturate(1.12) hue-rotate(-6deg) blur(0.6px)",
+};
+
 const Clip: React.FC<{ src: Src; at: number; frames: number; rate?: number }> = ({
   src,
   at,
@@ -246,9 +269,7 @@ const Clip: React.FC<{ src: Src; at: number; frames: number; rate?: number }> = 
             width: "100%",
             height: "100%",
             objectFit: "cover",
-            filter: stock
-              ? "contrast(1.08) saturate(0.9) sepia(0.15) brightness(0.92)"
-              : "contrast(1.12) saturate(1.05) sepia(0.14) brightness(0.96)",
+            filter: GRADE[src] ?? GRADE.night,
           }}
         />
       </AbsoluteFill>

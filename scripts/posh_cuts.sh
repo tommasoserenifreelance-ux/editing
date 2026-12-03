@@ -16,3 +16,7 @@ stock arno 0_Florence_Tuscany_1280x720.mp4 0.45 30000/1001
 stock ponte 0_Florence_Italy_1280x720.mp4 0.5 25
 stock duomo 636973_Ancient_Architecture_1280x720.mp4 0.87 2997/125
 [ -f ref_audio.wav ] || ffmpeg -v error -y -i reference.mp4 -vn -ac 2 -ar 48000 ref_audio.wav
+# billiard room (IMG_4375, 4K 60fps portrait) as 2.4x slow motion, and the
+# billiard close-up from the Daisy's Dining video (25fps)
+ffmpeg -v error -y -i billiard_room.mov -vf "setpts=PTS*60/25,scale=1080:1920,setsar=1" $enc proxy/billiard_room.mp4
+ffmpeg -v error -y -ss 29 -t 4 -i billiard_close.mp4 -vf "scale=1080:1920:flags=lanczos,setsar=1" $enc proxy/billiard_close.mp4
