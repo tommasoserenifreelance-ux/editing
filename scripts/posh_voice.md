@@ -12,3 +12,12 @@ replaced by "Posh" in the narrator's cloned voice:
    original "Tuxedo Society".
 5. `posh_soundtrack.wav` = that mix untouched, faded out (cos^2) from
    20.92 s to 22.44 s under the Duomo, then silence to 24 s for the end logo.
+
+## Render
+
+```bash
+npx remotion render PoshRecap out/PoshRecap.mp4 --browser-executable=/opt/pw-browsers/chromium --crf=16 --concurrency=1
+```
+
+`--concurrency=1` + intra-only proxies: with parallel tabs OffthreadVideo
+occasionally returned a wrong/garbled frame (one-frame jerks).

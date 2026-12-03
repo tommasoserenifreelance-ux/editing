@@ -5,7 +5,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/../public/posh"
 mkdir -p proxy
-enc="-an -r 25 -fps_mode cfr -c:v libx264 -preset fast -crf 18 -pix_fmt yuv420p -g 5"
+enc="-an -r 25 -fps_mode cfr -c:v libx264 -preset fast -crf 18 -pix_fmt yuv420p -g 1 -bf 0"  # intra-only: exact seeks in Remotion
 # Every source frame becomes exactly one 25fps frame (setpts conform, no
 # duplicated or dropped frames = no stutter). Source second s sits at
 # s * fps / 25 in the proxy; src/PoshRecap converts with the same factors.
