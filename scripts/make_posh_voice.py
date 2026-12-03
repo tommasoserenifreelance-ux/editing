@@ -66,6 +66,7 @@ def line(path, place, ref_lo, ref_hi, gain=1.0, cut=None):
     t[-int(0.05 * sr) :] *= np.linspace(1, 0, int(0.05 * sr))
     target = np.sqrt(np.mean(voc[int(ref_lo * sr) : int(ref_hi * sr)] ** 2))
     t *= target / np.sqrt(np.mean(t[np.abs(t) > 0.01 * np.abs(t).max()] ** 2)) * 0.95 * gain
+    t = np.tanh(t / 0.5) * 0.5  # soft-limit peaks so the master gain stays put
     adds.append((int(place * sr), t))
     return place + len(t) / sr
 
@@ -82,6 +83,7 @@ print("line ends", round(e0, 2), round(e1, 2), round(e2, 2), round(e3, 2))
 out = mix * w[:, None] + inst * (1 - w)[:, None]
 for st, t in adds:
     out[st : st + len(t)] += t[:, None]
+print("master gain", round(min(1, 0.98 / np.abs(out).max()), 3))
 out *= min(1, 0.98 / np.abs(out).max())
 sf.write("public/posh/ref_audio_posh.wav", out, sr)
 L = int(600 / 25 * sr)

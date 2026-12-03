@@ -1,7 +1,7 @@
 # Posh voice-over in the reference soundtrack
 
 `public/posh/ref_audio_posh.wav` (intermediate) = reference soundtrack with "Tuxedo Society"
-replaced by "Posh" in the narrator's cloned voice:
+replaced by new lines in the cloned voices ("Last night at Posh.", "Welcome to the dinner circle.",
 
 1. `python3 -m demucs --two-stems=vocals -n htdemucs public/posh/ref_audio.wav`
 2. Narrator prompt = vocals 0.84–2.66 s ("Previously on Tuxedo Society").
@@ -21,3 +21,15 @@ npx remotion render PoshRecap out/PoshRecap.mp4 --browser-executable=/opt/pw-bro
 
 `--concurrency=1` + intra-only proxies: with parallel tabs OffthreadVideo
 occasionally returned a wrong/garbled frame (one-frame jerks).
+
+## v10 voices
+
+Takes from 12 Chatterbox settings per line (exaggeration 0.3/0.5/0.7 x cfg 0.3/0.6 x
+temperature 0.6/0.9), each also passed through ChatterboxVC with the original
+speaker as target; picked by speaker-embedding similarity to the original line
+(Chatterbox VoiceEncoder) among takes Whisper transcribes correctly. Chosen:
+`public/posh/voice/` n_9, l1_7, l2_2v, l3_8, mixed with
+
+```bash
+python3 scripts/make_posh_voice.py <scratch> public/posh/voice n_9 l1_7 l2_2v l3_8 1.5 2.0 2.0 1.6
+```
