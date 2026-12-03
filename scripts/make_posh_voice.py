@@ -3,7 +3,11 @@
 cloned voices (see scripts/posh_voice.md). Needs the demucs stems and the
 chosen Chatterbox takes in the scratch dir passed as argv[1].
 
-Usage: python3 scripts/make_posh_voice.py <scratch> [gain_l1 gain_l2 gain_l3]
+Usage: python3 scripts/make_posh_voice.py <scratch> <takes_dir> \
+           take_n take_l1 take_l2 take_l3 [gain_n gain_l1 gain_l2 gain_l3]
+The opener "Previously on Tuxedo Society" is replaced whole by "Last night at
+Posh." in the narrator's voice. Each new line is EQ-matched to the original
+line it replaces so it sits in the film mix.
 """
 import sys
 import numpy as np
@@ -11,8 +15,9 @@ import soundfile as sf
 from scipy.signal import resample_poly
 
 S = sys.argv[1]
-G = [float(x) for x in sys.argv[2:5]] if len(sys.argv) > 4 else [1.0, 1.0, 1.0]
-TAKES = sys.argv[5:8] if len(sys.argv) > 7 else ["l1_3", "l2_0", "l3_1"]
+D = sys.argv[2]
+TAKES = sys.argv[3:7]
+G = [float(x) for x in sys.argv[7:11]] if len(sys.argv) > 10 else [1.0] * 4
 mix, sr = sf.read("public/posh/ref_audio.wav")
 inst, _ = sf.read(f"{S}/sep/htdemucs/ref_audio/no_vocals.wav")
 voc, _ = sf.read(f"{S}/sep/htdemucs/ref_audio/vocals.wav")
@@ -37,10 +42,26 @@ def speech(path):
     return max(on[0] / tsr - 0.03, 0), min((on[-1] + h) / tsr + 0.08, len(t) / tsr)
 
 
+def eq_match(t, ref):
+    """Shape the take's long-term spectrum toward the original line's."""
+    from scipy.signal import stft, istft, welch
+
+    f, pr = welch(ref, sr, nperseg=2048)
+    _, pt = welch(t, sr, nperseg=2048)
+    g = np.sqrt((pr + 1e-12) / (pt + 1e-12))
+    k = np.ones(15) / 15
+    g = np.convolve(g, k, mode="same")
+    g = np.clip(g / np.median(g[(f > 300) & (f < 3000)]), 10 ** (-9 / 20), 10 ** (9 / 20))
+    _, _, Z = stft(t, sr, nperseg=2048)
+    _, y = istft(Z * g[:, None], sr, nperseg=2048)
+    return y[: len(t)]
+
+
 def line(path, place, ref_lo, ref_hi, gain=1.0, cut=None):
     c0, c1 = cut or speech(path)
-    t, _ = sf.read(path)
-    t = resample_poly(t, 2, 1)[int(c0 * 48000) : int(c1 * 48000)]
+    t, tsr = sf.read(path)
+    t = resample_poly(t, sr, tsr)[int(c0 * sr) : int(c1 * sr)]
+    t = eq_match(t, voc[int(ref_lo * sr) : int(ref_hi * sr)].mean(1))
     t[: int(0.01 * sr)] *= np.linspace(0, 1, int(0.01 * sr))
     t[-int(0.05 * sr) :] *= np.linspace(1, 0, int(0.05 * sr))
     target = np.sqrt(np.mean(voc[int(ref_lo * sr) : int(ref_hi * sr)] ** 2))
@@ -49,15 +70,15 @@ def line(path, place, ref_lo, ref_hi, gain=1.0, cut=None):
     return place + len(t) / sr
 
 
-window(1.72, 2.66, 0.015)
-line(f"{S}/tts/take5.wav", 1.84, 1.80, 2.60, cut=(0.89, 1.42))
+window(0.84, 2.66)
+e0 = line(f"{D}/{TAKES[0]}.wav", 0.90, 0.90, 2.56, G[0])
 window(5.70, 7.70)
-e1 = line(f"{S}/tts/{TAKES[0]}.wav", 5.82, 5.84, 6.68, G[0])
+e1 = line(f"{D}/{TAKES[1]}.wav", 5.82, 5.84, 6.68, G[1])
 window(10.55, 12.70)
-e2 = line(f"{S}/tts/{TAKES[1]}.wav", 10.64, 10.66, 12.26, G[1])
+e2 = line(f"{D}/{TAKES[2]}.wav", 10.64, 10.66, 12.26, G[2])
 window(15.10, 16.60)
-e3 = line(f"{S}/tts/{TAKES[2]}.wav", 15.22, 15.24, 16.22, G[2])
-print("line ends", round(e1, 2), round(e2, 2), round(e3, 2))
+e3 = line(f"{D}/{TAKES[3]}.wav", 15.22, 15.24, 16.22, G[3])
+print("line ends", round(e0, 2), round(e1, 2), round(e2, 2), round(e3, 2))
 out = mix * w[:, None] + inst * (1 - w)[:, None]
 for st, t in adds:
     out[st : st + len(t)] += t[:, None]

@@ -82,7 +82,7 @@ const SLOTS: Slot[] = [
   [15, "night", 46.2], // two girls dancing
   [18, "night", 91.62, { rate: 0.5 }], // DJ, sharpest frames, slowed
   [24, "black", 0],
-  // "Previously on" + logo over the aerial, then the black card
+  // "Last night at" + logo over the aerial, then the black card
   [26, "arno", 1.6],
   [68, "black", 0],
   [81, "ponte", 6.0],
@@ -168,7 +168,7 @@ const TitleOverAerial: React.FC = () => {
       }}
     >
       <div style={{ fontSize: 44, letterSpacing: "0.06em", marginBottom: 26 }}>
-        Previously on
+        Last night at
       </div>
       <div style={{ opacity: f >= 12 ? 1 : 0 }}>
         <Brand size={112} />
