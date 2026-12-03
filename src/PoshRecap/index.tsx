@@ -110,7 +110,7 @@ const SLOTS: Slot[] = [
   [356, "night", 51.3], // girls dancing
   [379, "night", 101.2], // tux guys purple - "See you at Posh."
   [415, "billiard_close", 1.04], // billiard close-up
-  [451, "night", 54.8], // girl dancing
+  [451, "night", 93.15], // brunette, black top and pinstripes
   [475, "night", 82.3], // crowd
   [487, "night", 56.25], // arm up
   [499, "night", 99.2], // grey sweater
