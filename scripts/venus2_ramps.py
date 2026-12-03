@@ -33,7 +33,8 @@ RAMPS = {
 EXTRA = 6
 
 
-def render(name, clip, at, frames, r0, r1, raw_dir):
+def render(name, src, at, frames, r0, r1, src_fps=SRC_FPS, out=OUT):
+    """Writes out/<name>.mp4 from the video file `src` shot at `src_fps`."""
     total = frames + EXTRA
     # Source seconds after `at` for each output frame; past the cut the speed
     # stays at r1.
@@ -44,7 +45,7 @@ def render(name, clip, at, frames, r0, r1, raw_dir):
     offset = np.where(i <= frames, within, tail) / FPS
 
     decoder = subprocess.Popen(
-        ["ffmpeg", "-v", "error", "-ss", str(at), "-i", str(raw_dir / f"n_{clip}.mp4"),
+        ["ffmpeg", "-v", "error", "-ss", str(at), "-i", str(src),
          "-vf", f"scale={W}:{H}", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"],
         stdout=subprocess.PIPE,
     )
@@ -52,11 +53,10 @@ def render(name, clip, at, frames, r0, r1, raw_dir):
         ["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24",
          "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-c:v", "libx264",
          "-preset", "fast", "-crf", "18", "-g", "15", "-pix_fmt", "yuv420p",
-         str(OUT / f"{name}.mp4")],
+         str(out / f"{name}.mp4")],
         stdin=subprocess.PIPE,
     )
     size = W * H * 3
-    frames_read = []  # (index, frame) of the last two source frames
 
     def read():
         raw = decoder.stdout.read(size)
@@ -67,7 +67,7 @@ def render(name, clip, at, frames, r0, r1, raw_dir):
     index = -1
     prev = cur = None
     for t in offset:
-        q = t * SRC_FPS
+        q = t * src_fps
         lo = int(np.floor(q))
         while index < lo + 1:
             nxt = read()
@@ -85,13 +85,13 @@ def render(name, clip, at, frames, r0, r1, raw_dir):
     encoder.wait()
     decoder.kill()
     end = at + offset[frames]
-    print(f"{name}: {clip} {at:.2f}-{end:.2f} s")
+    print(f"{name}: {Path(src).stem} {at:.2f}-{end:.2f} s")
 
 
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
     raw_dir = Path(sys.argv[1])
     only = sys.argv[2:]
-    for name, spec in RAMPS.items():
+    for name, (clip, *spec) in RAMPS.items():
         if not only or name in only:
-            render(name, *spec, raw_dir)
+            render(name, raw_dir / f"n_{clip}.mp4", *spec)
