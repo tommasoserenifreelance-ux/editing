@@ -8,8 +8,8 @@
 // Every clip is shown once only; two clips are left out altogether.
 // The build-up is in black & white, colour bursts in on the drop with a white
 // flash, and two more black & white stretches come back later; white flashes
-// mark the big beats. Right after the reference's light streak at 19.6 s the
-// logo comes in over the crowd as the music is low-passed to the end.
+// mark the big beats. Right after the reference's light streak at 19.6 s a
+// white flash opens onto the logo on black as the music is low-passed to the end.
 
 export const SKIP = 150; // reference frames skipped, at 30 fps (5 s)
 export const VENUS4_FPS = 30;
@@ -91,10 +91,9 @@ export const CUTS: Cut[] = [
   { from: 413, clip: "G", at: 0.3 }, // ref 450: person
   { from: 426, clip: "D", at: 0.15 }, // ref 460: person
   { from: 437, clip: "ref", at: 19.5612 }, // ref 469: reference's motion blur
-  { from: 443, clip: "T", at: 1.78 }, // ref 474: the logo
 ];
 
-// The logo fades in over the last shot, then the picture fades out.
+// The logo fades in on black after the last shot, then fades out.
 // White flashes: a full white frame fading out over three more, on the big
 // beats, the cut into colour and the logo.
 export const FLASHES = [94, 175, 241, 339, LOGO];

@@ -116,7 +116,7 @@ export const Venus4: React.FC = () => (
       </filter>
     </svg>
     {CUTS.map((cut, i) => {
-      const to = CUTS[i + 1]?.from ?? VENUS4_DURATION;
+      const to = CUTS[i + 1]?.from ?? LOGO;
       return (
         <Sequence
           key={cut.from}
