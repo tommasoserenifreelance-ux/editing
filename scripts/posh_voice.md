@@ -33,3 +33,13 @@ speaker as target; picked by speaker-embedding similarity to the original line
 ```bash
 python3 scripts/make_posh_voice.py <scratch> public/posh/voice n_9 l1_7 l2_2v l3_8 1.5 2.0 2.0 1.6
 ```
+
+## v11 voices (ElevenLabs, from the client)
+
+`public/posh/voice/el_n.wav` (narrator, atempo 1.12 to fit), `el_l1.wav`, `el_l3.wav`;
+"Black tie. No rules." has no voice yet (its subtitle is commented out). EQ-matched to the
+original lines, small synthetic room (wet 0.22), soft-limited:
+
+```bash
+python3 scripts/make_posh_voice.py <scratch> public/posh/voice el_n el_l1 - el_l3 0.8 0.8 0 0.8 0.22
+```

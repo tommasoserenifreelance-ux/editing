@@ -18,6 +18,7 @@ S = sys.argv[1]
 D = sys.argv[2]
 TAKES = sys.argv[3:7]
 G = [float(x) for x in sys.argv[7:11]] if len(sys.argv) > 10 else [1.0] * 4
+REVERB = float(sys.argv[11]) if len(sys.argv) > 11 else 0.0  # wet level
 mix, sr = sf.read("public/posh/ref_audio.wav")
 inst, _ = sf.read(f"{S}/sep/htdemucs/ref_audio/no_vocals.wav")
 voc, _ = sf.read(f"{S}/sep/htdemucs/ref_audio/vocals.wav")
@@ -58,6 +59,8 @@ def eq_match(t, ref):
 
 
 def line(path, place, ref_lo, ref_hi, gain=1.0, cut=None):
+    if gain == 0 or path.endswith("/-.wav"):
+        return place
     c0, c1 = cut or speech(path)
     t, tsr = sf.read(path)
     t = resample_poly(t, sr, tsr)[int(c0 * sr) : int(c1 * sr)]
@@ -66,12 +69,18 @@ def line(path, place, ref_lo, ref_hi, gain=1.0, cut=None):
     t[-int(0.05 * sr) :] *= np.linspace(1, 0, int(0.05 * sr))
     target = np.sqrt(np.mean(voc[int(ref_lo * sr) : int(ref_hi * sr)] ** 2))
     t *= target / np.sqrt(np.mean(t[np.abs(t) > 0.01 * np.abs(t).max()] ** 2)) * 0.95 * gain
+    # a little room so the dry studio take sits in the trailer mix
+    rng = np.random.default_rng(0)
+    ir = rng.standard_normal(int(0.45 * sr)) * np.exp(-np.arange(int(0.45 * sr)) / (0.09 * sr))
+    ir[: int(0.012 * sr)] = 0
+    wet = np.pad(np.convolve(t, ir), (0, 1))
+    t = np.pad(t, (0, len(ir))) + wet / np.sqrt(np.sum(ir**2)) * REVERB
     t = np.tanh(t / 0.5) * 0.5  # soft-limit peaks so the master gain stays put
     adds.append((int(place * sr), t))
     return place + len(t) / sr
 
 
-window(0.84, 2.66)
+window(0.84, 3.00)
 e0 = line(f"{D}/{TAKES[0]}.wav", 0.90, 0.90, 2.56, G[0])
 window(5.70, 7.70)
 e1 = line(f"{D}/{TAKES[1]}.wav", 5.82, 5.84, 6.68, G[1])
