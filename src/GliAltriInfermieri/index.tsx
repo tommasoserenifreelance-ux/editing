@@ -519,7 +519,7 @@ export const COVER_AGHI: CoverProps = {
 };
 
 export const COVER_MOUNJARO: CoverProps = {
-  still: "gai/cover/mix_mounjaro.jpg", // shoot photos DSC06758 (pen) + DSC06565 (presentation portrait)
+  still: "gai/cover/mix_mounjaro.jpg", // shoot photos DSC06758 + DSC06786, both from the pen series
   small: "Tirzepatide",
   y: 0.69,
   lines: [
