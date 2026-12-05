@@ -23,9 +23,10 @@ def backdrop(f):
 def fade_bottom(im,start=0.8):
     a=np.asarray(im).copy();h=a.shape[0];y0=int(h*start)
     r=np.clip((np.arange(h)-y0)/(h-y0),0,1)[:,None];a[...,3]=(a[...,3]*(1-r)).astype(np.uint8);return Image.fromarray(a)
-def compose(out,fa,fb,ha,hb,xa,ya,xb,yb,front):
+def compose(out,fa,fb,ha,hb,xa,ya,xb,yb,front,fade=0.8):
     c=backdrop(fa)
-    A=fade_bottom(cut(fa));B=fade_bottom(cut(fb))
+    A=cut(fa);B=cut(fb)
+    if fade<1: A=fade_bottom(A,fade);B=fade_bottom(B,fade)  # fade=1: bodies stand on the bottom edge
     A=A.resize((round(A.width*ha/A.height),ha),Image.LANCZOS);B=B.resize((round(B.width*hb/B.height),hb),Image.LANCZOS)
     order=[(B,xb,yb),(A,xa,ya)] if front=='a' else [(A,xa,ya),(B,xb,yb)]
     for im,x,y in order: c.alpha_composite(im,(int(x-im.width/2),int(y)))

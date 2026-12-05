@@ -466,15 +466,21 @@ export const GaiReel: React.FC<{ config: ReelConfig }> = ({ config: c }) => {
 };
 
 // ---------------------------------------------------------------- covers
-export type CoverProps = { still: string; small: string; lines: HookLine[]; y: number };
+export type CoverProps = { still: string; small: string; lines: HookLine[]; y: number; titleOnTop?: boolean };
 
 /** Reel cover: a frame of the footage + the hook in brand type, kept inside the 3:4 grid crop. */
-export const GaiCover: React.FC<CoverProps> = ({ still, small, lines, y }) => {
+export const GaiCover: React.FC<CoverProps> = ({ still, small, lines, y, titleOnTop }) => {
   useFonts();
   return (
     <AbsoluteFill style={{ background: INK }}>
       <Img src={staticFile(still)} style={{ width: W, height: H, objectFit: "cover" }} />
-      <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(0,0,0,0) 40%, rgba(0,0,0,.45) 62%, rgba(0,0,0,.55) 80%, rgba(0,0,0,.2) 100%)" }} />
+      <AbsoluteFill
+        style={{
+          background: titleOnTop
+            ? "linear-gradient(180deg, rgba(0,0,0,.35) 0%, rgba(0,0,0,.2) 30%, rgba(0,0,0,0) 45%)"
+            : "linear-gradient(180deg, rgba(0,0,0,0) 40%, rgba(0,0,0,.45) 62%, rgba(0,0,0,.55) 80%, rgba(0,0,0,.2) 100%)",
+        }}
+      />
       <div style={{ position: "absolute", left: 50, right: 50, top: y * H, transform: "translateY(-50%)", textAlign: "center" }}>
         <div style={{ fontFamily: SANS, fontWeight: 300, fontSize: 64, color: "#fff", marginBottom: 10, ...outline(8) }}>{small}</div>
         {lines.map((l, i) => (
@@ -519,9 +525,10 @@ export const COVER_AGHI: CoverProps = {
 };
 
 export const COVER_MOUNJARO: CoverProps = {
-  still: "gai/cover/mix_mounjaro.jpg", // shoot photos DSC06758 + DSC06786, both from the pen series
+  still: "gai/cover/mix_mounjaro.jpg", // shoot photos DSC06508 + DSC06786 (pen), both standing on the bottom edge
   small: "Tirzepatide",
-  y: 0.69,
+  y: 0.237,
+  titleOnTop: true,
   lines: [
     { text: "COME SI FA", kind: "big" },
     { text: "L'INIEZIONE?", kind: "big", color: "lime" },
