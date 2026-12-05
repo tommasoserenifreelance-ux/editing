@@ -525,10 +525,9 @@ export const COVER_AGHI: CoverProps = {
 };
 
 export const COVER_MOUNJARO: CoverProps = {
-  still: "gai/cover/mix_mounjaro.jpg", // shoot photos DSC06508 + DSC06786 (pen), both standing on the bottom edge
+  still: "gai/cover/close_mounjaro.jpg", // shoot close-up DSC06769: just the pen in his hands
   small: "Tirzepatide",
-  y: 0.237,
-  titleOnTop: true,
+  y: 0.7,
   lines: [
     { text: "COME SI FA", kind: "big" },
     { text: "L'INIEZIONE?", kind: "big", color: "lime" },
