@@ -12,7 +12,7 @@ import { sans } from "../PilatesReformer/theme";
 export const BODYPUMP_FPS = 30;
 export const BODYPUMP_DURATION = 260; // 8.67 s, length of the source clip
 
-const pink = "#E0476A";
+const yellow = "#FFD21F";
 const ink = "#141414";
 
 const useEnter = (delay: number) => {
@@ -47,7 +47,7 @@ const Arrow: React.FC = () => {
       <path
         d="M45 8 V92 M12 60 L45 95 L78 60"
         fill="none"
-        stroke={pink}
+        stroke={yellow}
         strokeWidth={16}
         strokeLinecap="round"
         strokeLinejoin="round"
@@ -84,8 +84,8 @@ export const BodyPump: React.FC = () => {
               fontSize: 130,
               letterSpacing: 2,
               padding: "0 36px",
-              background: pink,
-              color: "#fff",
+              background: yellow,
+              color: ink,
             }}
           >
             5 benefici
@@ -116,8 +116,8 @@ export const BodyPump: React.FC = () => {
               fontSize: 50,
               padding: "12px 34px",
               borderRadius: 999,
-              background: "#fff",
-              color: ink,
+              background: ink,
+              color: "#fff",
             }}
           >
             Leggi in descrizione
