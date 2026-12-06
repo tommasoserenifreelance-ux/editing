@@ -1,4 +1,5 @@
 import { Composition, Folder } from "remotion";
+import { BODYPUMP_DURATION, BODYPUMP_FPS, BodyPump } from "./BodyPump";
 import { XMAS_DURATION, XMAS_FPS, XmasSponsor } from "./XmasSponsor";
 import { ClassReel, REEL_DURATION, REEL_FPS } from "./ClassReel";
 import { DistrettoWall, WALL_DURATION, WALL_FPS } from "./DistrettoWall";
@@ -104,6 +105,14 @@ export const RemotionRoot: React.FC = () => {
         component={XmasSponsor}
         durationInFrames={XMAS_DURATION}
         fps={XMAS_FPS}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="BodyPump"
+        component={BodyPump}
+        durationInFrames={BODYPUMP_DURATION}
+        fps={BODYPUMP_FPS}
         width={1080}
         height={1920}
       />
