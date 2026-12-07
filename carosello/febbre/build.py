@@ -108,7 +108,8 @@ SLIDES = [
         '<div class="band"><div class="lite">Fino a 37,5°</div><div class="bold l">normale.</div></div>'
         '<div class="band"><div class="lite">Da 37,5° a 38°</div><div class="bold">febbricola.</div></div>'
         '<div class="band"><div class="lite">Da 38° in su</div><div class="bold r">febbre.</div></div>'),
-    photo("f_06481.jpg",
+    # shoot photo DSC06978: hand under the armpit, as if holding the thermometer
+    photo("f_06978.jpg",
           '<div class="lite" style="font-size:56px">La febbre non è il nemico.</div>'
           '<div class="bold" style="font-size:88px;line-height:1">È il corpo<br>che <span class="l">si difende.</span></div>'),
     txt("light",
