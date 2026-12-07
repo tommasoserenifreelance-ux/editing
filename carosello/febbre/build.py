@@ -44,6 +44,9 @@ b{{font-weight:800}}
 .sub{{color:#cfcfcf}} .light .sub{{color:#555}}
 .sub b{{color:#fff}} .light .sub b{{color:#141414}}
 /* a supplied photo shown whole, as a photo card */
+.bleed{{background:#000;color:#fff}}
+.bleed .top{{position:absolute;left:0;top:0;width:1080px;height:auto;display:block}}
+.bleed .cb{{top:auto;bottom:250px}}
 /* text slides: centre the content in the space above the logo badge */
 .ctr .cb{{top:40px;bottom:230px}}
 .card{{display:block;width:800px;height:auto;border-radius:28px;margin-bottom:46px;box-shadow:0 22px 40px rgba(0,0,0,.5)}}
@@ -93,8 +96,10 @@ SLIDES = [
          "Si misura sulla fronte,<br>anche <b>senza contatto</b>.<br>Rapido: fronte <b>asciutta</b>,<br>senza sudore né capelli."),
     tool("light", "auricolare.png", 380, "Auricolare",
          "Misura nel condotto uditivo<br>con un sensore a infrarossi.<br>Lettura in pochi secondi:<br><b>tira leggermente l'orecchio indietro.</b>"),
-    tool("dark", "mercurio.png", 450, "A mercurio",
-         "Quello di una volta: <b>preciso e affidabile</b>,<br>ma servono alcuni minuti.<br>Oggi non si vende più: se lo hai a casa<br><b>maneggialo con cura</b>, il mercurio è tossico."),
+    f'<div class="s bleed"><img class="top" src="img/mercurio.jpg"><div class="cb">'
+    '<div class="wm" style="font-size:104px;line-height:.98">A mercurio<i>.</i></div>'
+    '<div class="lite sub" style="font-size:44px;line-height:1.32">Quello di una volta: <b>preciso e affidabile</b>,<br>ma servono alcuni minuti.<br>'
+    'Oggi non si vende più: se lo hai a casa<br><b>maneggialo con cura</b>, il mercurio è tossico.</div></div>' + B + '</div>',
     txt("light",
         '<div class="wm" style="font-size:120px;line-height:.98">Come misurarla<br>bene<i>.</i></div>'
         '<div class="lite sub" style="font-size:46px;line-height:1.38"><b>A riposo,</b> non dopo uno sforzo.<br>'
