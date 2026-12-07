@@ -591,3 +591,14 @@ export const COVER_MOUNJARO: CoverProps = {
     { text: "L'INIEZIONE?", kind: "big", color: "lime" },
   ],
 };
+
+export const COVER_FEBBRE: CoverProps = {
+  still: "gai/cover/mix_febbre.jpg", // presentation portraits DSC06508 + DSC06556 (same framing), standing on the bottom edge
+  small: "La febbre:",
+  y: 0.237,
+  titleOnTop: true,
+  lines: [
+    { text: "COME SI", kind: "big" },
+    { text: "MISURA?", kind: "big", color: "lime" },
+  ],
+};
