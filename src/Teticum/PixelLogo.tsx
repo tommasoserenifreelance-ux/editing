@@ -153,8 +153,8 @@ export type PixelLogoProps = {
 export const PixelLogo: React.FC<PixelLogoProps> = ({
   background = "#0A0A0C",
   foreground = "#FFFFFF",
-  accentA = "#00E5FF",
-  accentB = "#7C5CFF",
+  accentA = "#9C9CA3",
+  accentB = "#55555C",
 }) => {
   const frame = useCurrentFrame();
   const { width, height } = useVideoConfig();
@@ -256,7 +256,7 @@ export const PixelLogo: React.FC<PixelLogoProps> = ({
       <polygon
         points={pts.join(" ")}
         fill="none"
-        stroke={start < 50 ? accentA : foreground}
+        stroke={foreground}
         strokeWidth={(1 - p) * 3 * unit + 0.5}
         opacity={(1 - p) * 0.55}
       />
@@ -275,7 +275,7 @@ export const PixelLogo: React.FC<PixelLogoProps> = ({
     <AbsoluteFill style={{ backgroundColor: background }}>
       <AbsoluteFill
         style={{
-          background: `radial-gradient(circle at ${pcx}px ${pcy}px, ${accentB}33 0%, ${accentB}00 ${
+          background: `radial-gradient(circle at ${pcx}px ${pcy}px, ${foreground}14 0%, ${foreground}00 ${
             32 * (cam.M / Mbig)
           }%)`,
           opacity: glow * 1.6,
