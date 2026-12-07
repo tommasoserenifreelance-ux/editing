@@ -96,10 +96,8 @@ SLIDES = [
          "Si misura sulla fronte,<br>anche <b>senza contatto</b>.<br>Rapido: fronte <b>asciutta</b>,<br>senza sudore né capelli."),
     tool("light", "auricolare.png", 380, "Auricolare",
          "Misura nel condotto uditivo<br>con un sensore a infrarossi.<br>Lettura in pochi secondi:<br><b>tira leggermente l'orecchio indietro.</b>"),
-    f'<div class="s bleed"><img class="top" src="img/mercurio.jpg"><div class="cb">'
-    '<div class="wm" style="font-size:104px;line-height:.98">A mercurio<i>.</i></div>'
-    '<div class="lite sub" style="font-size:44px;line-height:1.32">Quello di una volta: <b>preciso e affidabile</b>,<br>ma servono alcuni minuti.<br>'
-    'Oggi non si vende più: se lo hai a casa<br><b>maneggialo con cura</b>, il mercurio è tossico.</div></div>' + B + '</div>',
+    tool("dark", "mercurio.png", 450, "A mercurio",
+         "Quello di una volta: <b>preciso e affidabile</b>,<br>ma servono alcuni minuti.<br>Oggi non si vende più: se lo hai a casa<br><b>maneggialo con cura</b>, il mercurio è tossico."),
     txt("light",
         '<div class="wm" style="font-size:120px;line-height:.98">Come misurarla<br>bene<i>.</i></div>'
         '<div class="lite sub" style="font-size:46px;line-height:1.38"><b>A riposo,</b> non dopo uno sforzo.<br>'
