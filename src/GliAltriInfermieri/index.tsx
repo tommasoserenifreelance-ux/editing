@@ -447,6 +447,8 @@ const Sfx: React.FC<{ c: ReelConfig }> = ({ c }) => {
   const cues: { at: number; src: string; lead: number; v: number }[] = [];
   const swoosh = (at: number, v: number) => cues.push({ at, src: "swoosh_u", lead: SWOOSH_PEAK, v });
   swoosh(c.hook.from + SWOOSH_PEAK, 0.8);
+  c.hook.lines.forEach((_, i) => cues.push({ at: c.hook.from + (i * 3) / FPS + 0.05, src: "pop_u", lead: 0.02, v: 0.9 }));
+  for (const x of c.slides ?? []) swoosh(x + 0.05, 0.9);
   // riser under the hook question, peaking as it lands (riser.wav peaks 2.85 s in)
   if (c.hook.riserPeak !== undefined) cues.push({ at: c.hook.riserPeak, src: "riser", lead: 2.85, v: 0.55 });
   for (const s of c.stickers) {
@@ -484,14 +486,21 @@ export const GaiReel: React.FC<{ config: ReelConfig }> = ({ config: c }) => {
   const t = frame / FPS;
   const z = zoomAt(c, frame);
   const flash = c.flashes.find((f) => t >= f.from && t < f.to);
+  // whip slide: the picture enters from the right in 0.3 s with a bit of motion blur
+  const sl = (c.slides ?? []).find((x) => t >= x && t < x + 0.3);
+  const slideK = sl === undefined ? 1 : Easing.out(Easing.cubic)((t - sl) / 0.3);
+  const slideX = (1 - slideK) * W * 0.12;
+  const slideScale = 1 + (1 - slideK) * 0.26; // enough to always cover the frame edges while it slides
+  const slideBlur = (1 - slideK) * 22;
   return (
     <AbsoluteFill style={{ background: INK }}>
       <AbsoluteFill
         style={{
           ...(focusAt(c, t) ?? { transform: `scale(${z.scale})`, transformOrigin: `50% ${z.originY}%` }),
-          filter: flash ? "grayscale(1) contrast(1.25) brightness(1.05)" : undefined,
+          filter: [flash ? "grayscale(1) contrast(1.25) brightness(1.05)" : "", slideBlur > 0.5 ? `blur(${slideBlur}px)` : ""].join(" ").trim() || undefined,
         }}
       >
+        <AbsoluteFill style={{ transform: slideX ? `translateX(${slideX}px) scale(${slideScale})` : undefined }}>
         <Sequence durationInFrames={c.videoFrames} layout="none">
           <OffthreadVideo src={staticFile(c.video)} style={{ width: W, height: H, objectFit: "cover" }} />
         </Sequence>
@@ -499,6 +508,7 @@ export const GaiReel: React.FC<{ config: ReelConfig }> = ({ config: c }) => {
         <Sequence from={c.videoFrames} layout="none">
           <Img src={staticFile(c.video.replace("_cut.mp4", "_last.jpg"))} style={{ width: W, height: H, objectFit: "cover" }} />
         </Sequence>
+        </AbsoluteFill>
       </AbsoluteFill>
       {flash ? <SpeedLines seed={Math.floor(frame / 2)} /> : null}
       {c.stickers.map((s, i) => (

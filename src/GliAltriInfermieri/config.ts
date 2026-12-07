@@ -44,6 +44,8 @@ export type ReelConfig = {
   /** [from, to, y]: move captions out of the way (e.g. to the top while zoomed on the hands) */
   captionWindows?: [number, number, number][];
   focus?: FocusKey[];
+  /** moments where the picture slides in sideways (whip) with a swoosh */
+  slides?: number[];
   /** where the focus point should sit on screen (fraction of height) */
   focusScreenY?: number;
 };
@@ -207,7 +209,7 @@ export const FEBBRE: ReelConfig = {
     from: 0.04,
     to: 4.2,
     y: 0.5,
-    hideCaptions: false,
+    hideCaptions: true, // no captions under the opening title
     riserPeak: 4.15,
     lines: [
       { text: "La febbre:", kind: "small" },
@@ -235,5 +237,6 @@ export const FEBBRE: ReelConfig = {
   flashes: [{ from: 21.93, to: 24.6, title: ["NON È", "IL NEMICO"] }],
   zooms: buildZooms([102, 526, 814, 852], [2.4, 7.43, 13.21, 24.67, 29.41]),
   closeups: [],
+  slides: [2.4], // "Fermati, partiamo da come la misuri"
   slogan: { a: 34.11, b: 35.77, y: 0.68 },
 };
