@@ -210,9 +210,9 @@ export const FEBBRE: ReelConfig = {
     hideCaptions: false,
     riserPeak: 4.15,
     lines: [
-      { text: "37,2 di temperatura:", kind: "small" },
-      { text: "È DAVVERO", kind: "big" },
-      { text: "FEBBRE?", kind: "big", color: "lime" },
+      { text: "La febbre:", kind: "small" },
+      { text: "COME SI", kind: "big" },
+      { text: "MISURA?", kind: "big", color: "lime" },
     ],
   },
   stickers: [
