@@ -4,6 +4,7 @@ import { XMAS_DURATION, XMAS_FPS, XmasSponsor } from "./XmasSponsor";
 import { ClassReel, REEL_DURATION, REEL_FPS } from "./ClassReel";
 import { DistrettoWall, WALL_DURATION, WALL_FPS } from "./DistrettoWall";
 import { HelloWorld } from "./HelloWorld";
+import { PIXEL_DURATION, PIXEL_FPS, PixelLogo } from "./Teticum/PixelLogo";
 import { Logo } from "./HelloWorld/Logo";
 import { Title } from "./HelloWorld/Title";
 import {
@@ -116,6 +117,24 @@ export const RemotionRoot: React.FC = () => {
         width={1080}
         height={1920}
       />
+      <Folder name="Teticum">
+        <Composition
+          id="Teticum-Logo01-Pixel"
+          component={PixelLogo}
+          durationInFrames={PIXEL_DURATION}
+          fps={PIXEL_FPS}
+          width={1920}
+          height={1080}
+        />
+        <Composition
+          id="Teticum-Logo01-Pixel-Square"
+          component={PixelLogo}
+          durationInFrames={PIXEL_DURATION}
+          fps={PIXEL_FPS}
+          width={1080}
+          height={1080}
+        />
+      </Folder>
     </>
   );
 };
