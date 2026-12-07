@@ -114,7 +114,7 @@ SLIDES = [
           '<div class="bold" style="font-size:88px;line-height:1">È il corpo<br>che <span class="l">si difende.</span></div>'),
     txt("light",
         '<div class="wm" style="font-size:120px;line-height:.98">Cosa fare<i>.</i></div>'
-        '<div class="lite sub" style="font-size:46px;line-height:1.38">Bevi <b>tanta acqua.</b><br>Vestiti <b>leggero.</b><br>Antipiretico <b>solo su prescrizione.</b></div>'
+        '<div class="lite sub" style="font-size:46px;line-height:1.38">Bevi <b>tanta acqua.</b><br>Vestiti <b>leggero.</b><br>Sopra i 38°, antipiretico<br><b>solo su prescrizione.</b></div>'
         '<div class="lite sub" style="font-size:46px;line-height:1.2;margin-top:56px">Sopra i 39° per più giorni?</div>'
         '<div class="wm" style="font-size:88px;line-height:1">Chiama il medico<i>.</i></div>'),
     txt("dark",
