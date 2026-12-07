@@ -207,10 +207,10 @@ export const FEBBRE: ReelConfig = {
   stickerY: 0.66,
   hook: {
     from: 0.04,
-    to: 4.2,
+    to: 102 / FPS, // until the cut, so no caption flashes in the last frame of the sketch
     y: 0.5,
     hideCaptions: true, // no captions under the opening title
-    riserPeak: 4.15,
+    riserPeak: 4.2,
     lines: [
       { text: "La febbre:", kind: "small" },
       { text: "COME SI", kind: "big" },
@@ -237,6 +237,6 @@ export const FEBBRE: ReelConfig = {
   flashes: [{ from: 21.93, to: 24.6, title: ["NON È", "IL NEMICO"] }],
   zooms: buildZooms([102, 526, 814, 852], [2.4, 7.43, 13.21, 24.67, 29.41]),
   closeups: [],
-  slides: [2.4], // "Fermati, partiamo da come la misuri"
+  slides: [2.4, 102 / FPS], // "Fermati, partiamo da come la misuri" and the cut right after "la misuri"
   slogan: { a: 34.11, b: 35.77, y: 0.68 },
 };
