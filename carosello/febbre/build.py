@@ -50,7 +50,8 @@ b{{font-weight:800}}
 /* text slides: centre the content in the space above the logo badge */
 .ctr .cb{{top:40px;bottom:230px}}
 .card{{display:block;width:800px;height:auto;border-radius:28px;margin-bottom:46px;box-shadow:0 22px 40px rgba(0,0,0,.5)}}
-.how{{margin-top:22px;padding-left:24px;border-left:4px solid var(--lime);font-size:38px;line-height:1.3}}
+.how{{margin-top:22px;padding-left:34px;position:relative;font-size:38px;line-height:1.3}}
+.how::before{{content:"";position:absolute;left:4px;top:.68em;width:14px;height:14px;border-radius:50%;background:var(--lime);transform:translateY(-50%)}}
 .band+.band{{margin-top:30px}}
 .band .lite{{font-size:46px;color:#cfcfcf}}
 .band .bold{{font-size:96px;line-height:1}}
