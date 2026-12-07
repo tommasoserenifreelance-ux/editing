@@ -16,7 +16,7 @@ import {
 import { DISPLAY, FPS, H, INK, LIME, RED, SANS, W } from "./brand";
 import { CaptionGroup, Flash, HookLine, ReelConfig, Sticker } from "./config";
 
-export { AGHI, CORTISOLO, MOUNJARO } from "./config";
+export { AGHI, CORTISOLO, FEBBRE, MOUNJARO } from "./config";
 
 const sec = (s: number) => Math.round(s * FPS);
 export const reelDuration = (c: ReelConfig) => c.videoFrames + sec(c.tail);
@@ -303,6 +303,44 @@ const StickerView: React.FC<{ s: Sticker; t: number; y: number }> = ({ s, t, y }
         style={{ width: s.w, borderRadius: 30, border: "10px solid #fff", boxShadow: "0 18px 30px rgba(0,0,0,.4)", display: "block" }}
       />
     );
+  } else if (s.kind === "scale") {
+    // temperature bands: each row slides in as it is said
+    body = (
+      <div
+        style={{
+          background: INK,
+          borderRadius: 30,
+          border: "6px solid #fff",
+          boxShadow: "0 18px 30px rgba(0,0,0,.4)",
+          padding: "22px 34px",
+          width: 820,
+        }}
+      >
+        {s.rows.map((r, i) => {
+          const rf = (t - r.at) * FPS;
+          const k = t >= r.at ? spring({ frame: rf, fps: FPS, config: { damping: 13, stiffness: 240, mass: 0.6 } }) : 0;
+          const col = r.color === "lime" ? LIME : r.color === "red" ? RED : "#fff";
+          return (
+            <div
+              key={i}
+              style={{
+                display: "flex",
+                alignItems: "center",
+                gap: 22,
+                padding: "12px 0",
+                borderTop: i ? "2px solid rgba(255,255,255,.15)" : undefined,
+                opacity: k,
+                transform: `translateX(${(1 - k) * -60}px)`,
+              }}
+            >
+              <div style={{ width: 26, height: 26, borderRadius: 13, background: col, flex: "none" }} />
+              <div style={{ fontFamily: SANS, fontWeight: 800, fontSize: 50, color: "#fff", flex: 1, letterSpacing: "-0.01em" }}>{r.range}</div>
+              <div style={{ fontFamily: DISPLAY, fontSize: 70, lineHeight: 1, color: col }}>{r.label}</div>
+            </div>
+          );
+        })}
+      </div>
+    );
   } else {
     body = (
       <div
@@ -315,7 +353,16 @@ const StickerView: React.FC<{ s: Sticker; t: number; y: number }> = ({ s, t, y }
           boxShadow: "0 18px 30px rgba(0,0,0,.4)",
         }}
       >
-        <div style={{ fontFamily: DISPLAY, fontSize: 118, lineHeight: 0.95, color: "#fff" }}>
+        <div
+          style={{
+            fontFamily: DISPLAY,
+            // long second line: smaller type so the badge stays on two lines
+            fontSize: s.big.split(" ").slice(2).join(" ").length > 10 ? 90 : 118,
+            lineHeight: 0.95,
+            color: "#fff",
+            whiteSpace: "nowrap",
+          }}
+        >
           <span style={{ color: LIME }}>{s.big.split(" ").slice(0, 2).join(" ")}</span>
           <br />
           {s.big.split(" ").slice(2).join(" ")}
@@ -403,7 +450,8 @@ const Sfx: React.FC<{ c: ReelConfig }> = ({ c }) => {
   // riser under the hook question, peaking as it lands (riser.wav peaks 2.85 s in)
   if (c.hook.riserPeak !== undefined) cues.push({ at: c.hook.riserPeak, src: "riser", lead: 2.85, v: 0.55 });
   for (const s of c.stickers) {
-    cues.push({ at: s.from, src: "pop_u", lead: 0.02, v: 1 });
+    if (s.kind === "scale") for (const r of s.rows) cues.push({ at: r.at, src: "pop_u", lead: 0.02, v: 1 });
+    else cues.push({ at: s.from, src: "pop_u", lead: 0.02, v: 1 });
     if (s.kind === "img" && s.xAt !== undefined) cues.push({ at: s.xAt, src: "wrong", lead: 0.05, v: 0.7 });
   }
   // B/W flashes: reverse-cymbal swell into a soft deep timpani hit (peak 0.72 s in)

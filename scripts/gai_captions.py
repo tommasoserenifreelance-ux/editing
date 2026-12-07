@@ -9,6 +9,7 @@ FIX = {
     "dell'avena": "della vena", "saluta": "seduta", "cannolina": "cannulina",
     "canola": "cannula", "controllo": "contrario", "g-therapy": "IV therapy",
     "cortisolo": "cortisolo", "ozonoterapia": "ozonoterapia", "prescitto": "prescritto",
+    "cellare": "ascellare", "contatte": "contatta",
 }
 LIME = {
     "cortisolo": ["cortisolo", "salivare", "casa", "quattro", "provette", "24", "ore",
@@ -21,10 +22,14 @@ LIME = {
 LIME["mounjaro"] = ["tirzepatide", "diabetici", "obesi", "somministra", "penna", "quattro", "dosi",
                     "settimana", "mese", "caricata", "dose", "ago", "sottocute", "disinfettante",
                     "sottocutanea", "addominale"]
+LIME["febbre"] = ["febbre", "temperatura", "infrarossi", "frontale", "ascellare", "digitale", "normale",
+                  "febricola", "febbricola", "nemico", "difende", "acqua", "leggero", "antipiretico",
+                  "prescrizione", "medico", "l'antipiretico"]
 RED = {
     "cortisolo": ["non", "sbagliate"],
     "aghi": ["l'ago", "ago"],
     "mounjaro": [],
+    "febbre": ["persiste", "39"],
 }
 
 def norm(t):
@@ -44,6 +49,9 @@ def main(path, name):
         m = re.match(r"^(.*?)([,.?!]*)$", t["w"])
         core, punct = m.group(1), m.group(2)
         core = FIX.get(core.lower(), core)
+        core = re.sub(r"(\d)\.(\d)", r"\1,\2", core)  # Italian decimal comma: 37.5 -> 37,5
+        if core.lower() == "febricola":
+            core = "febbricola"
         if core.lower() == "farfalla" or core.lower() == "farfalla":
             pass
         t["text"] = core.upper()

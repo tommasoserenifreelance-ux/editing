@@ -1,5 +1,6 @@
 import aghiCaptions from "./aghi.captions.json";
 import mounjaroCaptions from "./mounjaro.captions.json";
+import febbreCaptions from "./febbre.captions.json";
 import cortisoloCaptions from "./cortisolo.captions.json";
 import { FPS } from "./brand";
 
@@ -12,6 +13,7 @@ export type Sticker = (
   | { kind: "img"; src: string; from: number; to: number; w: number; rot?: number; xAt?: number }
   | { kind: "photo"; src: string; from: number; to: number; w: number; rot?: number }
   | { kind: "badge"; from: number; to: number; big: string }
+  | { kind: "scale"; from: number; to: number; rows: { at: number; range: string; label: string; color: "lime" | "white" | "red" }[] }
 ) & { y?: number; h?: number; x?: number };
 
 /** focus keyframe: zoom s onto point (x, y) of the frame at time t */
@@ -187,4 +189,51 @@ export const MOUNJARO: ReelConfig = {
   ],
   focusScreenY: 0.42,
   slogan: { a: 47.76, b: 49.22, y: 0.68 },
+};
+
+// Fever: how to measure it and when it really is a fever.
+export const FEBBRE: ReelConfig = {
+  video: "gai/febbre_cut.mp4",
+  videoFrames: 924,
+  tail: 0.9,
+  captions: febbreCaptions as CaptionGroup[],
+  captionY: 0.6, // chest, under his chin (head sits between 22% and 50%)
+  captionWindows: [
+    [0, 4.25, 0.7], // opening sketch: under the hook
+    [13.21, 21.93, 0.13], // temperature bands panel on the chest: captions above his head
+  ],
+  stickerY: 0.66,
+  hook: {
+    from: 0.04,
+    to: 4.2,
+    y: 0.5,
+    hideCaptions: false,
+    riserPeak: 4.15,
+    lines: [
+      { text: "37,2 di temperatura:", kind: "small" },
+      { text: "È DAVVERO", kind: "big" },
+      { text: "FEBBRE?", kind: "big", color: "lime" },
+    ],
+  },
+  stickers: [
+    // the two thermometers flank his head, where there is only backdrop
+    { kind: "img", src: "gai/img/termometro_ir.png", from: 10.21, to: 13.21, w: 250, h: 360, rot: -8, x: 0.16, y: 0.36 },
+    { kind: "img", src: "gai/img/termometro_dig.png", from: 11.83, to: 13.21, w: 400, rot: -62, x: 0.85, y: 0.36 },
+    {
+      kind: "scale",
+      from: 14.25,
+      to: 21.9,
+      y: 0.69,
+      rows: [
+        { at: 14.25, range: "FINO A 37,5°", label: "NORMALE", color: "lime" },
+        { at: 16.59, range: "37,5° – 38°", label: "FEBBRICOLA", color: "white" },
+        { at: 19.55, range: "OLTRE 38°", label: "FEBBRE", color: "red" },
+      ],
+    },
+    { kind: "badge", from: 31.85, to: 33.9, big: "SOPRA 39° CHIAMA IL MEDICO", y: 0.155 },
+  ],
+  flashes: [{ from: 21.93, to: 24.6, title: ["NON È", "IL NEMICO"] }],
+  zooms: buildZooms([102, 526, 814, 852], [2.4, 7.43, 13.21, 24.67, 29.41]),
+  closeups: [],
+  slogan: { a: 34.11, b: 35.77, y: 0.68 },
 };

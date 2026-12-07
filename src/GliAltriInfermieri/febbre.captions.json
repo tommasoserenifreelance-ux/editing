@@ -1,0 +1,846 @@
+[
+{
+"start": 0.0,
+"end": 1.32,
+"words": [
+{
+"t": 0.0,
+"text": "CON",
+"style": "white"
+},
+{
+"t": 0.4,
+"text": "LA",
+"style": "white"
+},
+{
+"t": 0.58,
+"text": "FEBBRE",
+"style": "lime"
+}
+]
+},
+{
+"start": 1.32,
+"end": 2.4,
+"words": [
+{
+"t": 1.32,
+"text": "37,2",
+"style": "white"
+}
+]
+},
+{
+"start": 2.4,
+"end": 2.98,
+"words": [
+{
+"t": 2.4,
+"text": "FERMATI",
+"style": "white"
+}
+]
+},
+{
+"start": 2.98,
+"end": 3.6,
+"words": [
+{
+"t": 2.98,
+"text": "PARTIAMO",
+"style": "white"
+},
+{
+"t": 3.32,
+"text": "DA",
+"style": "white"
+},
+{
+"t": 3.44,
+"text": "COME",
+"style": "white"
+}
+]
+},
+{
+"start": 3.6,
+"end": 4.293,
+"words": [
+{
+"t": 3.6,
+"text": "LA",
+"style": "white"
+},
+{
+"t": 3.78,
+"text": "MISURI",
+"style": "white"
+}
+]
+},
+{
+"start": 4.293,
+"end": 4.973,
+"words": [
+{
+"t": 4.293,
+"text": "CI",
+"style": "white"
+},
+{
+"t": 4.433,
+"text": "SONO",
+"style": "white"
+},
+{
+"t": 4.673,
+"text": "VARIE",
+"style": "white"
+}
+]
+},
+{
+"start": 4.973,
+"end": 5.433,
+"words": [
+{
+"t": 4.973,
+"text": "TECNICHE",
+"style": "white"
+}
+]
+},
+{
+"start": 5.433,
+"end": 6.033,
+"words": [
+{
+"t": 5.433,
+"text": "PER",
+"style": "white"
+},
+{
+"t": 5.673,
+"text": "MISURARE",
+"style": "white"
+}
+]
+},
+{
+"start": 6.033,
+"end": 6.653,
+"words": [
+{
+"t": 6.033,
+"text": "LA",
+"style": "white"
+},
+{
+"t": 6.193,
+"text": "TEMPERATURA",
+"style": "lime"
+}
+]
+},
+{
+"start": 6.653,
+"end": 7.433,
+"words": [
+{
+"t": 6.653,
+"text": "CORPOREA",
+"style": "white"
+}
+]
+},
+{
+"start": 7.433,
+"end": 8.253,
+"words": [
+{
+"t": 7.433,
+"text": "MA",
+"style": "white"
+},
+{
+"t": 7.533,
+"text": "QUELLE",
+"style": "white"
+},
+{
+"t": 7.793,
+"text": "PIÙ",
+"style": "white"
+}
+]
+},
+{
+"start": 8.253,
+"end": 8.713,
+"words": [
+{
+"t": 8.253,
+"text": "COMUNEMENTE",
+"style": "white"
+}
+]
+},
+{
+"start": 8.713,
+"end": 9.213,
+"words": [
+{
+"t": 8.713,
+"text": "UTILIZZATE",
+"style": "white"
+}
+]
+},
+{
+"start": 9.213,
+"end": 10.213,
+"words": [
+{
+"t": 9.213,
+"text": "A",
+"style": "white"
+},
+{
+"t": 9.373,
+"text": "DOMICILIO",
+"style": "white"
+},
+{
+"t": 9.893,
+"text": "SONO",
+"style": "white"
+}
+]
+},
+{
+"start": 10.213,
+"end": 11.113,
+"words": [
+{
+"t": 10.213,
+"text": "QUELLA",
+"style": "white"
+},
+{
+"t": 10.473,
+"text": "INFRAROSSI",
+"style": "lime"
+}
+]
+},
+{
+"start": 11.113,
+"end": 12.053,
+"words": [
+{
+"t": 11.113,
+"text": "FRONTALE",
+"style": "lime"
+},
+{
+"t": 11.613,
+"text": "E",
+"style": "white"
+},
+{
+"t": 11.833,
+"text": "QUELLA",
+"style": "white"
+}
+]
+},
+{
+"start": 12.053,
+"end": 13.213,
+"words": [
+{
+"t": 12.053,
+"text": "ASCELLARE",
+"style": "lime"
+},
+{
+"t": 12.473,
+"text": "DIGITALE",
+"style": "lime"
+}
+]
+},
+{
+"start": 13.213,
+"end": 13.773,
+"words": [
+{
+"t": 13.213,
+"text": "LA",
+"style": "white"
+},
+{
+"t": 13.333,
+"text": "TEMPERATURA",
+"style": "lime"
+}
+]
+},
+{
+"start": 13.773,
+"end": 14.253,
+"words": [
+{
+"t": 13.773,
+"text": "CORPOREA",
+"style": "white"
+}
+]
+},
+{
+"start": 14.253,
+"end": 15.393,
+"words": [
+{
+"t": 14.253,
+"text": "FINO",
+"style": "white"
+},
+{
+"t": 14.393,
+"text": "AI",
+"style": "white"
+},
+{
+"t": 14.533,
+"text": "37,5",
+"style": "white"
+}
+]
+},
+{
+"start": 15.393,
+"end": 16.093,
+"words": [
+{
+"t": 15.393,
+"text": "È",
+"style": "white"
+},
+{
+"t": 15.653,
+"text": "CONSIDERATA",
+"style": "white"
+}
+]
+},
+{
+"start": 16.093,
+"end": 16.593,
+"words": [
+{
+"t": 16.093,
+"text": "NORMALE",
+"style": "lime"
+}
+]
+},
+{
+"start": 16.593,
+"end": 17.893,
+"words": [
+{
+"t": 16.593,
+"text": "DAI",
+"style": "white"
+},
+{
+"t": 16.673,
+"text": "37,5",
+"style": "white"
+},
+{
+"t": 17.733,
+"text": "AI",
+"style": "white"
+}
+]
+},
+{
+"start": 17.893,
+"end": 19.553,
+"words": [
+{
+"t": 17.893,
+"text": "38",
+"style": "white"
+},
+{
+"t": 18.573,
+"text": "È",
+"style": "white"
+},
+{
+"t": 18.793,
+"text": "FEBBRICOLA",
+"style": "lime"
+}
+]
+},
+{
+"start": 19.553,
+"end": 20.233,
+"words": [
+{
+"t": 19.553,
+"text": "DAI",
+"style": "white"
+},
+{
+"t": 19.613,
+"text": "38",
+"style": "white"
+},
+{
+"t": 20.033,
+"text": "IN",
+"style": "white"
+}
+]
+},
+{
+"start": 20.233,
+"end": 21.093,
+"words": [
+{
+"t": 20.233,
+"text": "SU",
+"style": "white"
+},
+{
+"t": 20.373,
+"text": "È",
+"style": "white"
+},
+{
+"t": 20.713,
+"text": "CONSIDERATA",
+"style": "white"
+}
+]
+},
+{
+"start": 21.093,
+"end": 21.933,
+"words": [
+{
+"t": 21.093,
+"text": "FEBBRE",
+"style": "lime"
+}
+]
+},
+{
+"start": 21.933,
+"end": 22.513,
+"words": [
+{
+"t": 21.933,
+"text": "LA",
+"style": "white"
+},
+{
+"t": 22.113,
+"text": "FEBBRE",
+"style": "lime"
+},
+{
+"t": 22.313,
+"text": "NON",
+"style": "white"
+}
+]
+},
+{
+"start": 22.513,
+"end": 23.213,
+"words": [
+{
+"t": 22.513,
+"text": "È",
+"style": "white"
+},
+{
+"t": 22.673,
+"text": "IL",
+"style": "white"
+},
+{
+"t": 22.733,
+"text": "NEMICO",
+"style": "lime"
+}
+]
+},
+{
+"start": 23.213,
+"end": 23.513,
+"words": [
+{
+"t": 23.213,
+"text": "MA",
+"style": "white"
+},
+{
+"t": 23.273,
+"text": "È",
+"style": "white"
+},
+{
+"t": 23.393,
+"text": "IL",
+"style": "white"
+}
+]
+},
+{
+"start": 23.513,
+"end": 24.093,
+"words": [
+{
+"t": 23.513,
+"text": "CORPO",
+"style": "white"
+},
+{
+"t": 23.693,
+"text": "CHE",
+"style": "white"
+},
+{
+"t": 23.913,
+"text": "SI",
+"style": "white"
+}
+]
+},
+{
+"start": 24.093,
+"end": 24.673,
+"words": [
+{
+"t": 24.093,
+"text": "DIFENDE",
+"style": "lime"
+}
+]
+},
+{
+"start": 24.673,
+"end": 25.533,
+"words": [
+{
+"t": 24.673,
+"text": "MI",
+"style": "white"
+},
+{
+"t": 24.833,
+"text": "RACCOMANDO",
+"style": "white"
+}
+]
+},
+{
+"start": 25.533,
+"end": 26.573,
+"words": [
+{
+"t": 25.533,
+"text": "BEVI",
+"style": "white"
+},
+{
+"t": 25.713,
+"text": "TANTA",
+"style": "white"
+},
+{
+"t": 26.033,
+"text": "ACQUA",
+"style": "lime"
+}
+]
+},
+{
+"start": 26.573,
+"end": 27.333,
+"words": [
+{
+"t": 26.573,
+"text": "VESTITI",
+"style": "white"
+},
+{
+"t": 26.813,
+"text": "LEGGERO",
+"style": "lime"
+}
+]
+},
+{
+"start": 27.333,
+"end": 27.793,
+"words": [
+{
+"t": 27.333,
+"text": "E",
+"style": "white"
+},
+{
+"t": 27.513,
+"text": "PRENDI",
+"style": "white"
+}
+]
+},
+{
+"start": 27.793,
+"end": 28.493,
+"words": [
+{
+"t": 27.793,
+"text": "L'ANTIPIRETICO",
+"style": "lime"
+}
+]
+},
+{
+"start": 28.493,
+"end": 29.413,
+"words": [
+{
+"t": 28.493,
+"text": "SOTTO",
+"style": "white"
+},
+{
+"t": 28.773,
+"text": "PRESCRIZIONE",
+"style": "lime"
+}
+]
+},
+{
+"start": 29.413,
+"end": 30.033,
+"words": [
+{
+"t": 29.413,
+"text": "E",
+"style": "white"
+},
+{
+"t": 29.893,
+"text": "SE",
+"style": "white"
+}
+]
+},
+{
+"start": 30.033,
+"end": 31.013,
+"words": [
+{
+"t": 30.033,
+"text": "LA",
+"style": "white"
+},
+{
+"t": 30.173,
+"text": "FEBBRE",
+"style": "lime"
+},
+{
+"t": 30.413,
+"text": "PERSISTE",
+"style": "red"
+}
+]
+},
+{
+"start": 31.013,
+"end": 31.853,
+"words": [
+{
+"t": 31.013,
+"text": "PER",
+"style": "white"
+},
+{
+"t": 31.293,
+"text": "DIVERSI",
+"style": "white"
+},
+{
+"t": 31.613,
+"text": "GIORNI",
+"style": "white"
+}
+]
+},
+{
+"start": 31.853,
+"end": 32.793,
+"words": [
+{
+"t": 31.853,
+"text": "SOPRA",
+"style": "white"
+},
+{
+"t": 32.093,
+"text": "I",
+"style": "white"
+},
+{
+"t": 32.133,
+"text": "39",
+"style": "red"
+}
+]
+},
+{
+"start": 32.793,
+"end": 34.113,
+"words": [
+{
+"t": 32.793,
+"text": "CONTATTA",
+"style": "white"
+},
+{
+"t": 33.053,
+"text": "IL",
+"style": "white"
+},
+{
+"t": 33.293,
+"text": "MEDICO",
+"style": "lime"
+}
+]
+},
+{
+"start": 34.113,
+"end": 34.773,
+"words": [
+{
+"t": 34.113,
+"text": "NOI",
+"style": "white"
+},
+{
+"t": 34.313,
+"text": "SIAMO",
+"style": "white"
+},
+{
+"t": 34.493,
+"text": "GLI",
+"style": "white"
+}
+]
+},
+{
+"start": 34.773,
+"end": 35.773,
+"words": [
+{
+"t": 34.773,
+"text": "ALTRI",
+"style": "white"
+},
+{
+"t": 34.953,
+"text": "INFERMIERI",
+"style": "white"
+}
+]
+},
+{
+"start": 35.773,
+"end": 36.713,
+"words": [
+{
+"t": 35.773,
+"text": "E",
+"style": "white"
+},
+{
+"t": 35.933,
+"text": "VI",
+"style": "white"
+},
+{
+"t": 36.133,
+"text": "SPIEGHIAMO",
+"style": "white"
+}
+]
+},
+{
+"start": 36.713,
+"end": 36.973,
+"words": [
+{
+"t": 36.713,
+"text": "QUELLO",
+"style": "white"
+}
+]
+},
+{
+"start": 36.973,
+"end": 37.573,
+"words": [
+{
+"t": 36.973,
+"text": "CHE",
+"style": "white"
+},
+{
+"t": 37.113,
+"text": "GLI",
+"style": "white"
+},
+{
+"t": 37.373,
+"text": "ALTRI",
+"style": "white"
+}
+]
+},
+{
+"start": 37.573,
+"end": 38.833,
+"words": [
+{
+"t": 37.573,
+"text": "NON",
+"style": "white"
+},
+{
+"t": 37.793,
+"text": "VI",
+"style": "white"
+},
+{
+"t": 38.033,
+"text": "SPIEGANO",
+"style": "white"
+}
+]
+}
+]
