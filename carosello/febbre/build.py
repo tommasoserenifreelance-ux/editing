@@ -47,6 +47,7 @@ b{{font-weight:800}}
 /* text slides: centre the content in the space above the logo badge */
 .ctr .cb{{top:40px;bottom:230px}}
 .card{{display:block;width:800px;height:auto;border-radius:28px;margin-bottom:46px;box-shadow:0 22px 40px rgba(0,0,0,.5)}}
+.how{{margin-top:22px;padding-left:24px;border-left:4px solid var(--lime);font-size:38px;line-height:1.3}}
 .band+.band{{margin-top:30px}}
 .band .lite{{font-size:46px;color:#cfcfcf}}
 .band .bold{{font-size:96px;line-height:1}}
@@ -83,8 +84,11 @@ SLIDES = [
     txt("dark",
         '<div class="lite" style="font-size:96px;line-height:1">Hai 37,2.<br><b>È febbre?</b></div>'
         '<div class="lite sub" style="font-size:48px;line-height:1.25">Prima di rispondere,<br><b>partiamo da come la misuri.</b></div>'),
-    tool("light", "digitale.png", 170, "Digitale",
-         "Ascellare, orale o rettale.<br>È il più usato a casa:<br><b>ascella asciutta, braccio chiuso,</b><br>aspetta il bip."),
+    tool("light", "digitale.png", 140, "Digitale",
+         "Il più usato a casa. Si usa in tre modi:"
+         '<div class="how"><b>Ascellare</b>: ascella asciutta, punta al centro,<br>braccio stretto al corpo fino al bip.</div>'
+         '<div class="how"><b>Orale</b>: sotto la lingua, bocca chiusa.<br>Mai subito dopo aver mangiato o bevuto.</div>'
+         '<div class="how"><b>Rettale</b>: punta lubrificata, appena inserita.<br>Usata nei neonati, dà circa mezzo grado in più.</div>'),
     tool("dark", "infrarossi.png", 360, "Infrarossi",
          "Si misura sulla fronte,<br>anche <b>senza contatto</b>.<br>Rapido: fronte <b>asciutta</b>,<br>senza sudore né capelli."),
     tool("light", "auricolare.png", 380, "Auricolare",
