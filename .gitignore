@@ -11,3 +11,6 @@ public/gai/*.mp4
 public/gai/img/
 public/gai/cover/
 public/gai/*_last.jpg
+# carousel photos and rendered slides (client photos stay out of git)
+carosello/*/img/f_*
+carosello/*/slides/
