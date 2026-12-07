@@ -43,8 +43,10 @@ b{{font-weight:800}}
 .dark .tool{{filter:drop-shadow(0 22px 34px rgba(0,0,0,.6))}}
 .sub{{color:#cfcfcf}} .light .sub{{color:#555}}
 .sub b{{color:#fff}} .light .sub b{{color:#141414}}
-.asis{{filter:none!important;margin-left:-40px}}
-.pure{{background:#000}}
+/* a supplied photo shown whole, as a photo card */
+/* text slides: centre the content in the space above the logo badge */
+.ctr .cb{{top:40px;bottom:230px}}
+.card{{display:block;width:800px;height:auto;border-radius:28px;margin-bottom:46px;box-shadow:0 22px 40px rgba(0,0,0,.5)}}
 .band+.band{{margin-top:30px}}
 .band .lite{{font-size:46px;color:#cfcfcf}}
 .band .bold{{font-size:96px;line-height:1}}
@@ -62,11 +64,13 @@ def txt(mode, inner):
 
 
 def tool(mode, img, h, name, desc, rot=0):
-    extra = " asis" if img == "mercurio.png" else ""
-    if extra:
-        mode += " pure"  # the photo is on pure black: match it so it sits in the slide untouched
+    if img.endswith(".jpg"):  # a real photo: shown whole, never cut out or masked
+        return txt(mode,
+                   f'<img class="card" src="img/{img}">'
+                   f'<div class="wm" style="font-size:104px;line-height:.98">{name}<i>.</i></div>'
+                   f'<div class="lite sub" style="font-size:44px;line-height:1.32">{desc}</div>')
     return txt(mode,
-               f'<img class="tool{extra}" src="img/{img}" style="height:{h}px;transform:rotate({rot}deg);transform-origin:left center">'
+               f'<img class="tool" src="img/{img}" style="height:{h}px;transform:rotate({rot}deg);transform-origin:left center">'
                f'<div class="wm" style="font-size:104px;line-height:.98">{name}<i>.</i></div>'
                f'<div class="lite sub" style="font-size:44px;line-height:1.32">{desc}</div>')
 
@@ -85,7 +89,7 @@ SLIDES = [
          "Si misura sulla fronte,<br>anche <b>senza contatto</b>.<br>Rapido: fronte <b>asciutta</b>,<br>senza sudore né capelli."),
     tool("light", "auricolare.png", 380, "Auricolare",
          "Misura nel condotto uditivo<br>con un sensore a infrarossi.<br>Lettura in pochi secondi:<br><b>tira leggermente l'orecchio indietro.</b>"),
-    tool("dark", "mercurio.png", 470, "A mercurio",
+    tool("dark", "mercurio.jpg", 0, "A mercurio",
          "Quello di una volta: <b>preciso e affidabile</b>,<br>ma servono alcuni minuti.<br>Oggi non si vende più: se lo hai a casa<br><b>maneggialo con cura</b>, il mercurio è tossico."),
     txt("light",
         '<div class="wm" style="font-size:120px;line-height:.98">Come misurarla<br>bene<i>.</i></div>'
