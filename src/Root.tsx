@@ -14,6 +14,7 @@ import { GP_DURATION, GP_FPS, ZymerexGP } from "./ZymerexGP";
 import { PMS2_DURATION, PMS2_FPS, ZymerexPMS2 } from "./ZymerexPMS2";
 import { MB_DURATION, MB_FPS, ZymerexMB } from "./ZymerexMB";
 import { MBS_DURATION, MBS_FPS, ZymerexMBShort } from "./ZymerexMBShort";
+import { SA_DURATION, SA_FPS, ZymerexSA } from "./ZymerexSA";
 import { Zymerex, ZYMEREX_DURATION, ZYMEREX_FPS } from "./Zymerex";
 
 // Each <Composition> is an entry in the sidebar!
@@ -145,6 +146,15 @@ export const RemotionRoot: React.FC = () => {
         width={1080}
         height={1920}
         defaultProps={{ horizontal: false }}
+      />
+      <Composition
+        id="ZymerexFAQ1SantarelliOrizzontale"
+        component={ZymerexSA}
+        durationInFrames={SA_DURATION}
+        fps={SA_FPS}
+        width={1920}
+        height={1080}
+        defaultProps={{ horizontal: true }}
       />
     </>
   );
