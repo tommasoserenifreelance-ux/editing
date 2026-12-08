@@ -27,6 +27,7 @@ import { Dhea, DHEA_DURATION, DHEA_FPS } from "./Dhea";
 import { DheaUomo, DHEAU_DURATION, DHEAU_FPS } from "./DheaUomo";
 import { GLIC_FPS, GLIC_IG_DURATION, GlicIG } from "./Glic";
 import { GLIC_YT_DURATION, GlicYT } from "./Glic/youtube";
+import { MAG_FPS, MAG_IG_DURATION, MagnesioIG } from "./Magnesio";
 import { OMEGA_FPS, OMEGA_IG_DURATION, OmegaIG } from "./Omega";
 import { OMEGA_YT_DURATION, OmegaYT } from "./Omega/youtube";
 import {
@@ -149,6 +150,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="LongevaOmegaYT" component={OmegaYT} durationInFrames={OMEGA_YT_DURATION} fps={30} width={1920} height={1080} />
       <Composition id="LongevaOmegaIG" component={OmegaIG} durationInFrames={OMEGA_IG_DURATION} fps={OMEGA_FPS} width={1080} height={1920} />
       <Composition id="LongevaGlicazioneYT" component={GlicYT} durationInFrames={GLIC_YT_DURATION} fps={30} width={1920} height={1080} />
+      <Composition id="LongevaMagnesioIG" component={MagnesioIG} durationInFrames={MAG_IG_DURATION} fps={MAG_FPS} width={1080} height={1920} />
       <Composition id="LongevaGlicazioneIG" component={GlicIG} durationInFrames={GLIC_IG_DURATION} fps={GLIC_FPS} width={1080} height={1920} />
       <Composition id="LongevaDheaUomo" component={DheaUomo} durationInFrames={DHEAU_DURATION} fps={DHEAU_FPS} width={1080} height={1920} />
       <Composition id="LongevaDhea" component={Dhea} durationInFrames={DHEA_DURATION} fps={DHEA_FPS} width={1080} height={1920} />
