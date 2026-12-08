@@ -7,13 +7,13 @@ S = '/tmp/claude-0/-home-user-editing/80a2e44c-55fb-5633-9cd2-a538b271aca0/scrat
 WP = S + 'parts/'
 SECT, OUT, SPEED = json.load(open(sys.argv[1])), sys.argv[2], float(sys.argv[3]); DRY = len(sys.argv) > 4
 DB = {f: np.load(S + f + '_db.npy') for f in ('m1', 'm2')}
-TH = -38; MIN = 10; KEEP_AFTER = 0.12; KEEP_BEFORE = 0.07
+TH = -42; MIN = 30; KEEP_AFTER = 0.13; KEEP_BEFORE = 0.09
 pieces = []; z = 0
 for sec in SECT:
+    z ^= 1  # framing changes only at section transitions
     for ri, rng in enumerate(sec):
         f, a, b = rng[0], rng[1], rng[2]
         lead_keep = rng[3] if len(rng) > 3 else KEEP_BEFORE
-        z ^= 1
         db = DB[f]; i0, i1 = int(a * 100), int(b * 100); q = db[i0:i1] < TH; s = None; cur = a
         for i in range(len(q) + 1):
             on = i < len(q) and q[i]
@@ -26,7 +26,7 @@ for sec in SECT:
                 elif i - s >= MIN and s > 0 and i < len(q):
                     ps = a + s / 100 + KEEP_AFTER; pe = a + i / 100 - KEEP_BEFORE
                     if pe > ps:
-                        pieces.append([f, cur, ps, z]); cur = pe; z ^= 1
+                        pieces.append([f, cur, ps, z]); cur = pe
                 s = None
         if cur is not None: pieces.append([f, cur, b, z])
 q24 = lambda t: round(t * 24) / 24
@@ -34,7 +34,7 @@ pieces = [[f, q24(a), q24(b), z] for f, a, b, z in pieces if q24(b) - q24(a) >= 
 tot = sum(b - a for f, a, b, z in pieces); print(len(pieces), 'pieces raw', round(tot, 2), '-> out', round(tot / SPEED, 2))
 json.dump(pieces, open(S + 'pieces.json', 'w'))
 if DRY: sys.exit()
-F = ["crop=608:1080:676:0,scale=1080:1920:flags=lanczos", "crop=540:960:710:0,scale=1080:1920:flags=lanczos"]
+F = ["crop=472:840:744:0,scale=1080:1920:flags=lanczos,unsharp=5:5:0.6", "crop=420:746:770:0,scale=1080:1920:flags=lanczos,unsharp=5:5:0.6"]  # above window sill / curtain hem
 subprocess.run(f'mkdir -p {WP}; rm -f {WP}p*.mp4', shell=True)
 L = open(WP + 'list.txt', 'w')
 for n, (f, a, b, z) in enumerate(pieces):
