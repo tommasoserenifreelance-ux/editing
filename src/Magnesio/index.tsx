@@ -3,7 +3,7 @@ import { AbsoluteFill, Audio, Img, interpolate, Sequence, spring, staticFile, us
 import { TalkingHead } from "../Nad/scenes";
 import { Sfx } from "../Testosterone/primitives";
 import { FPS, sec } from "../Testosterone/theme";
-import { ColorBars, Room, Vignette } from "../IvTherapy/fx";
+import { ColorBars, mont, ref, Room, Vignette } from "../IvTherapy/fx";
 import { chunksOf, Kinetic, Word } from "../IvTherapy/kinetic";
 import words from "./words.json";
 
@@ -30,82 +30,142 @@ export const MAG_IG_DURATION = sec(END);
 /* ------------------------------------------------------------------ */
 
 type StickerProps = {
-  emoji: string;
+  emoji?: string;
+  text: string;
+  sub?: string;
+  subAt?: number; // seconds (absolute)
   at: number; // seconds (absolute)
   until: number; // seconds (absolute)
   x: number;
   y: number;
   rot?: number;
+  tone?: "light" | "yellow" | "red" | "dark";
   size?: number;
 };
 
-/** A bare emoji (no box) that pops in with a little bounce and floats. */
-const Sticker: React.FC<StickerProps> = ({ emoji, at, until, x, y, rot = -6, size = 170 }) => {
+// CapCut-style text boxes: flat colour, tight corners, upright heavy type,
+// each line its own box, emoji stuck on the corner. No glow, no glass.
+const TONES = {
+  light: { bg: "#FFFFFF", fg: "#111111" },
+  yellow: { bg: "#FFD60A", fg: "#111111" },
+  red: { bg: "#FF3B30", fg: "#FFFFFF" },
+  dark: { bg: "#111111", fg: "#FFFFFF" },
+};
+
+const Box: React.FC<{ text: string; bg: string; fg: string; size: number; k: number; rot: number }> = ({ text, bg, fg, size, k, rot }) => (
+  <div
+    style={{
+      display: "inline-block",
+      background: bg,
+      color: fg,
+      fontFamily: mont,
+      fontWeight: 800,
+      fontSize: size,
+      lineHeight: 1.05,
+      letterSpacing: "-0.015em",
+      padding: `${size * 0.1}px ${size * 0.28}px ${size * 0.14}px`,
+      borderRadius: size * 0.16,
+      whiteSpace: "nowrap",
+      transform: `rotate(${rot}deg) scale(${k})`,
+    }}
+  >
+    {text}
+  </div>
+);
+
+const Sticker: React.FC<StickerProps> = ({ emoji, text, sub, subAt, at, until, x, y, rot = -4, tone = "light", size = 64 }) => {
   const frame = useCurrentFrame(); // relative to `at`
   const { fps, width, height } = useVideoConfig();
   const dur = sec(until - at);
-  const s = spring({ frame, fps, config: { damping: 9, mass: 0.5 } });
-  const out = interpolate(frame, [dur - 6, dur], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
-  const bob = Math.sin(frame / 14 + x * 9) * 8;
-  const wob = Math.sin(frame / 20 + y * 7) * 4;
+  // CapCut "pop": quick overshoot, then it just sits there
+  const s = spring({ frame, fps, config: { damping: 8, mass: 0.4, stiffness: 220 } });
+  const out = interpolate(frame, [dur - 4, dur], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  const e = spring({ frame: frame - 3, fps, config: { damping: 7, mass: 0.4, stiffness: 200 } });
+  const subK = subAt !== undefined ? spring({ frame: frame - sec(subAt - at), fps, config: { damping: 8, mass: 0.4, stiffness: 220 } }) : 0;
+  const c = TONES[tone];
   return (
     <div
       style={{
         position: "absolute",
         left: width * x,
-        top: height * y + bob,
-        transform: `translate(-50%,-50%) rotate(${rot + wob}deg) scale(${s * (0.4 + 0.6 * out)})`,
-        opacity: out,
-        fontSize: size,
-        lineHeight: 1,
-        filter: "drop-shadow(0 12px 18px rgba(0,0,0,0.45))",
+        top: height * y,
+        transform: `translate(-50%,-50%) rotate(${rot}deg) scale(${s * out})`,
+        display: "flex",
+        flexDirection: "column",
+        alignItems: "center",
+        gap: size * 0.08,
       }}
     >
-      {emoji}
+      <div style={{ position: "relative" }}>
+        <Box text={text} bg={c.bg} fg={c.fg} size={size} k={1} rot={0} />
+        {emoji ? (
+          <div
+            style={{
+              position: "absolute",
+              left: -size * 1.05,
+              top: -size * 0.62,
+              fontSize: size * 1.15,
+              lineHeight: 1,
+              transform: `rotate(-14deg) scale(${e})`,
+            }}
+          >
+            {emoji}
+          </div>
+        ) : null}
+      </div>
+      {sub && subK > 0.01 ? <Box text={sub} bg="#FFFFFF" fg="#111111" size={size * 0.6} k={subK} rot={-rot * 0.6} /> : null}
     </div>
   );
 };
 
-// emojis sit beside the head / on the shoulders, never on the face or the captions
-const L = 0.17;
-const R = 0.83;
-const STICKERS: StickerProps[] = (() => {
+const STICKERS: (StickerProps & { sfx?: "pop1" | "pop2" | "pop3" })[] = (() => {
   const t = (w: string, after: number) => wt(w, after) - 0.05;
-  const list: StickerProps[] = [];
-  list.push({ emoji: "🤔", at: 0.15, until: t("300", 2), x: R, y: 0.3, rot: 8 });
-  list.push({ emoji: "🧬", at: t("300", 2), until: t("Tradotto", 4), x: L, y: 0.47, rot: -8 });
-  list.push({ emoji: "⚙️", at: t("inceppano", 7), until: t("Per", 8.8), x: R, y: 0.34, rot: 10, size: 150 });
-  // symptoms, one per word
+  const list: (StickerProps & { sfx?: "pop1" | "pop2" | "pop3" })[] = [];
+  // hook
+  list.push({ emoji: "🤔", text: "Quale magnesio?", at: 0.15, until: t("300", 2), x: 0.5, y: 0.505, rot: -3, tone: "yellow", size: 70 });
+  list.push({ emoji: "🧬", text: "300+ reazioni", at: t("300", 2), until: t("Tradotto", 4), x: 0.5, y: 0.505, rot: 3 });
+  // symptoms, one per word, around the chest
   const sy = t("Crampi", 11);
   const end = t("Ma", 15);
-  list.push({ emoji: "🦵", at: sy, until: end, x: R, y: 0.2, rot: -10, size: 140 });
-  list.push({ emoji: "🥱", at: t("stanchezza", sy), until: end, x: R, y: 0.34, rot: 8, size: 140 });
-  list.push({ emoji: "😴", at: t("sonno", sy), until: end, x: L, y: 0.47, rot: 6, size: 140 });
-  list.push({ emoji: "⚡", at: t("tensione", sy), until: end, x: R, y: 0.48, rot: -8, size: 140 });
-  // the forms: one emoji on the use, alternating sides
-  const forms: [string, number, string][] = [
-    ["pigro", 23.5, "🚽"],
-    ["sonno", 29, "😴"],
-    ["energia", 36, "⚡"],
-    ["lassativo", 41, "🧻"],
-    ["cervello", 52, "🧠"],
-    ["cardiovascolare", 63.5, "❤️"],
+  list.push({ emoji: "🦵", text: "Crampi", at: sy, until: end, x: 0.3, y: 0.55, rot: -6, size: 60 });
+  list.push({ emoji: "🥱", text: "Stanchezza", at: t("stanchezza", sy), until: end, x: 0.68, y: 0.6, rot: 5, size: 60 });
+  list.push({ emoji: "🌙", text: "Sonno", at: t("sonno", sy), until: end, x: 0.3, y: 0.67, rot: 4, size: 60 });
+  list.push({ emoji: "⚡", text: "Tensione", at: t("tensione", sy), until: end, x: 0.68, y: 0.72, rot: -5, size: 60 });
+  // the forms
+  const forms: [string, number, string, string, string, number][] = [
+    ["citrato", 19, "🌀", "Citrato", "intestino pigro", 0],
+    ["bisglicinato", 25, "😴", "Bisglicinato", "sonno · stomaco", 0],
+    ["malato", 31, "⚡", "Malato", "energia", 0],
+    ["L'ossido", 37.5, "🚽", "Ossido", "lassativo", 0],
+    ["L-treonato", 47.5, "🧠", "L-treonato", "cervello · memoria", 0],
+    ["taurato", 58.5, "❤️", "Taurato", "cuore", 0],
   ];
-  forms.forEach(([w, after, emoji], i) => {
+  const subWord: Record<string, [string, number]> = {
+    citrato: ["l'intestino", 22],
+    bisglicinato: ["sonno", 29],
+    malato: ["energia", 36],
+    "L'ossido": ["lassativo", 41],
+    "L-treonato": ["cervello", 52],
+    taurato: ["cardiovascolare", 63.5],
+  };
+  forms.forEach(([w, after, emoji, name, sub], i) => {
     const at = t(w, after);
-    const until = Math.min(at + 3.2, i < forms.length - 1 ? t(forms[i + 1][0], forms[i + 1][1]) : 99);
-    list.push({ emoji, at, until, x: i % 2 ? L : R, y: i % 2 ? 0.47 : 0.32, rot: i % 2 ? -8 : 8 });
+    const until = i < forms.length - 1 ? t(forms[i + 1][0], forms[i + 1][1]) : t("E", 65);
+    const [sw, sa] = subWord[w];
+    list.push({ emoji, text: name, sub, subAt: t(sw, sa), at, until, x: 0.5, y: 0.505, rot: i % 2 ? 3 : -3, tone: w === "L'ossido" ? "light" : "yellow", size: 70 });
   });
   // the twist on oxide
-  list.push({ emoji: "❌", at: t("Poco", 43.5), until: t("generale", 46.8) + 0.6, x: L, y: 0.47, rot: -6, size: 150 });
+  list.push({ emoji: "❌", text: "per la carenza", at: t("Poco", 43.5), until: t("L-treonato", 47.5), x: 0.74, y: 0.45, rot: 8, tone: "red", size: 46 });
   // the plate
-  list.push({ emoji: "🥬", at: t("verdura", 68.8), until: t("Non", 70.4), x: R, y: 0.32, rot: 8 });
+  list.push({ emoji: "🥬", text: "Foglia verde", at: t("verdura", 68.8), until: t("Non", 70.4), x: 0.5, y: 0.505, rot: -3, size: 64 });
   // the close
-  list.push({ emoji: "🎯", at: t("forma", 73), until: END - 1.2, x: L, y: 0.47, rot: -8 });
+  list.push({ emoji: "🎯", text: "La forma giusta", at: t("forma", 73), until: END - 1.2, x: 0.5, y: 0.505, rot: 3, tone: "yellow", size: 70 });
   return list;
 })();
 
-/* ------------------------------------------------------------------ */
+// the symptom list lives in the stickers: no captions over it
+const SYM_FROM = wt("Crampi", 11) - 0.05;
+const SYM_TO = wt("Ma", 15) - 0.05;
 
 const CHUNKS = chunksOf(
   W.filter((w) => w.s < VOICE_END),
@@ -141,7 +201,7 @@ export const MagnesioIG: React.FC = () => (
           <Sfx at={0} name={(["pop1", "pop2", "pop3"] as const)[i % 3]} volume={0.16} />
         </Sequence>
       ))}
-      <Kinetic chunks={CHUNKS} visible={() => ({ on: true, end: VOICE_END + 0.05 })} />
+      <Kinetic chunks={CHUNKS} visible={(t) => (t >= SYM_FROM && t < SYM_TO ? { on: false, end: SYM_TO } : { on: true, end: t < SYM_FROM ? SYM_FROM : VOICE_END + 0.05 })} />
     </Sequence>
     <Sequence from={sec(VOICE_END + 0.05)}>
       <EndCard />
