@@ -12,8 +12,6 @@ import {
 } from "remotion";
 import { C, font } from "../Zymerex/theme";
 import { CAPTIONS } from "./captions";
-import { Overlays } from "./Scenes";
-import { Sfx } from "./Sfx";
 import { interviewerTalks } from "./shots";
 import { EDIT_END, ITEM_OUT_STARTS, ITEMS, useSrcSec } from "./timeline";
 
@@ -199,12 +197,8 @@ export const ZymerexSA: React.FC<Props> = ({ horizontal = false }) => {
   return (
     <AbsoluteFill style={{ background: "#000" }}>
       <VideoLayer horizontal={horizontal} />
-      <AbsoluteFill>
-        <Overlays horizontal={horizontal} />
-      </AbsoluteFill>
       <Captions horizontal={horizontal} />
       <Pictogram horizontal={horizontal} />
-      <Sfx />
       <Sequence from={Math.round((EDIT_END - OUTRO_LEAD) * fps)}>
         <Outro horizontal={horizontal} />
       </Sequence>
