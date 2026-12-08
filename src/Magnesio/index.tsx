@@ -3,7 +3,7 @@ import { AbsoluteFill, Audio, Img, interpolate, Sequence, spring, staticFile, us
 import { TalkingHead } from "../Nad/scenes";
 import { Sfx } from "../Testosterone/primitives";
 import { FPS, sec } from "../Testosterone/theme";
-import { ColorBars, Grain, mont, ref, Room, Vignette } from "../IvTherapy/fx";
+import { ColorBars, mont, ref, Room, Vignette } from "../IvTherapy/fx";
 import { chunksOf, Kinetic, Word } from "../IvTherapy/kinetic";
 import words from "./words.json";
 
@@ -180,7 +180,6 @@ export const MagnesioIG: React.FC = () => (
         <TalkingHead start={0} framing="wide" src="mag/clip.mp4" anchor="50% 0%" />
         <AbsoluteFill style={{ background: "linear-gradient(180deg, transparent 50%, rgba(0,0,0,0.5))" }} />
         <Vignette strength={0.4} />
-        <Grain opacity={0.05} />
       </AbsoluteFill>
       {STICKERS.map((s, i) => (
         <Sequence key={i} from={sec(s.at)} durationInFrames={Math.max(2, sec(s.until - s.at))} layout="none">
