@@ -262,16 +262,18 @@ const Title: React.FC<{
       transform: `translateY(${(1 - ease(t, 0)) * 30}px)`,
     }}
   >
-    <div
-      style={{
-        fontSize: 32,
-        fontWeight: 700,
-        letterSpacing: 5,
-        color: colors.rose,
-      }}
-    >
-      {kicker}
-    </div>
+    {kicker ? (
+      <div
+        style={{
+          fontSize: 32,
+          fontWeight: 700,
+          letterSpacing: 5,
+          color: colors.rose,
+        }}
+      >
+        {kicker}
+      </div>
+    ) : null}
     <div
       style={{
         fontSize: 108,
@@ -339,8 +341,8 @@ const Male: React.FC = () => {
   });
   return (
     <Frame>
-      <Title kicker="NELL'UOMO" t={t}>
-        Il testosterone
+      <Title kicker="" t={t}>
+        Nell&apos;uomo
       </Title>
       <div style={{ marginTop: 50, opacity: ease(t, 4) }}>
         <Chart lines={MALE} age={age} id="male" />
@@ -392,8 +394,8 @@ const Female: React.FC = () => {
   const band = ease(t, f(6.5), 10);
   return (
     <Frame>
-      <Title kicker="NELLA DONNA" t={t}>
-        Quattro ormoni
+      <Title kicker="" t={t}>
+        Nella donna
       </Title>
       <div style={{ marginTop: 40, opacity: ease(t, 4), position: "relative" }}>
         {/* Perimenopause band, then menopause line */}
