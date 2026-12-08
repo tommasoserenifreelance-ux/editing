@@ -341,8 +341,8 @@ const Male: React.FC = () => {
   });
   return (
     <Frame>
-      <Title kicker="" t={t}>
-        Nell&apos;uomo
+      <Title kicker="NELL'UOMO" t={t}>
+        Il testosterone
       </Title>
       <div style={{ marginTop: 50, opacity: ease(t, 4) }}>
         <Chart lines={MALE} age={age} id="male" />
