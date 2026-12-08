@@ -26,6 +26,7 @@ import {
   CONGRESSO3_FPS,
   CongressoMenopausa3,
 } from "./CongressoMenopausa3";
+import { ORMONI_DURATION, ORMONI_FPS, OrmoniNelTempo } from "./OrmoniNelTempo";
 import { CORPO_DURATION, CORPO_FPS, CorpoMenopausa } from "./CorpoMenopausa";
 import { ESAMI_DURATION, ESAMI_FPS, EsamiMenopausa } from "./EsamiMenopausa";
 import { HelloWorld } from "./HelloWorld";
@@ -205,6 +206,14 @@ export const RemotionRoot: React.FC = () => {
         component={CongressoMenopausa3}
         durationInFrames={CONGRESSO3_DURATION}
         fps={CONGRESSO3_FPS}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="OrmoniNelTempo"
+        component={OrmoniNelTempo}
+        durationInFrames={ORMONI_DURATION}
+        fps={ORMONI_FPS}
         width={1080}
         height={1920}
       />
