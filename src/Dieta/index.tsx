@@ -7,12 +7,14 @@ import {
 } from "../Bonaccorso/SentenceReel";
 import {
   AbsoluteFill,
-  Freeze,
+  Easing,
   Html5Audio,
-  OffthreadVideo,
+  interpolate,
   Sequence,
   staticFile,
+  useCurrentFrame,
 } from "remotion";
+import { Backdrop } from "../Bonaccorso/Motion";
 import { Captions } from "../Bonaccorso/Captions";
 import { Phrase } from "../Bonaccorso/phrases";
 import { Regain, TargetBars, TwoPaths } from "./Animations";
@@ -20,8 +22,9 @@ import { CLIPS, DURATION, phrases, SEGMENTS, wordFrame } from "./script";
 
 export { FPS as DIETA_FPS } from "./script";
 
-// The closing call to action runs 3.5 s past his last word, on his last
-// frame held still, written word by word in the same captions as the video.
+// The closing call to action runs 3.5 s past his last word: the blue
+// backdrop pushes in from the right like every shot change, and the words
+// land one by one in the same captions as the video (no box).
 const END_CARD = 88;
 export const DIETA_DURATION = DURATION + END_CARD;
 
@@ -123,14 +126,31 @@ const words = (text: string, from: number, step: number) =>
   text.split(" ").map((t, i) => ({ text: t, from: from + i * step }));
 const CTA: Phrase = {
   from: 0,
-  to: END_CARD,
+  to: END_CARD + 4,
   lines: [
-    { style: "s", words: words("Scrivi", 2, 0) },
-    { style: "c", words: words("PERCORSO", 8, 0) },
-    { style: "s", words: words("nei commenti e ti spiego", 16, 4) },
-    { style: "s", words: words("il mio protocollo di", 36, 4) },
-    { style: "i", words: words("Liposcultura alimentare", 52, 6) },
+    { style: "s", words: words("Scrivi", 6, 0) },
+    { style: "b", words: words("PERCORSO", 12, 0) },
+    { style: "s", words: words("nei commenti e ti spiego", 22, 4) },
+    { style: "b", words: words("il mio protocollo", 42, 5) },
   ],
+};
+
+const EndSlide: React.FC = () => {
+  const frame = useCurrentFrame();
+  const x = interpolate(frame, [0, 6], [1080, 0], {
+    easing: Easing.inOut(Easing.cubic),
+    extrapolateRight: "clamp",
+  });
+  return (
+    <AbsoluteFill style={{ transform: `translateX(${x}px)` }}>
+      <Backdrop>
+        <Captions
+          phrases={[CTA]}
+          zones={[{ from: 0, to: END_CARD + 4, top: 700 }]}
+        />
+      </Backdrop>
+    </AbsoluteFill>
+  );
 };
 
 export const Dieta: React.FC = () => (
@@ -149,16 +169,10 @@ export const Dieta: React.FC = () => (
       drift={0}
       slideFrames={6}
     />
-    <Sequence from={DURATION}>
-      <Freeze frame={DURATION - 1}>
-        <OffthreadVideo
-          muted
-          src={staticFile("dieta/doctor/take.mp4")}
-          style={{ width: "100%", height: "100%", objectFit: "cover" }}
-        />
-      </Freeze>
-      <Captions phrases={[CTA]} zones={[]} />
-      <Sequence from={8}>
+    <Sequence from={DURATION - 4}>
+      <EndSlide />
+      <Html5Audio src={staticFile("sfx/whoosh.wav")} volume={0.6} />
+      <Sequence from={12}>
         <Html5Audio src={staticFile("sfx/pop.wav")} volume={0.7} />
       </Sequence>
     </Sequence>
