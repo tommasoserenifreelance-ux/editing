@@ -16,7 +16,7 @@ import {
 import { DISPLAY, FPS, H, INK, LIME, RED, SANS, W } from "./brand";
 import { CaptionGroup, Flash, HookLine, ReelConfig, Sticker } from "./config";
 
-export { AGHI, CORTISOLO, FEBBRE, MOUNJARO } from "./config";
+export { AGHI, CORTISOLO, FEBBRE, MOUNJARO, OZONO } from "./config";
 
 const sec = (s: number) => Math.round(s * FPS);
 export const reelDuration = (c: ReelConfig) => c.videoFrames + sec(c.tail);
@@ -84,7 +84,7 @@ const zoomAt = (c: ReelConfig, frame: number) => {
  * The point is brought towards the screen centre but the view never leaves the footage.
  */
 const focusAt = (c: ReelConfig, t: number): React.CSSProperties | null => {
-  const k = c.focus;
+  const k = [c.focus, ...(c.focusWindows ?? [])].find((w) => w && w.length > 1 && t >= w[0].t && t <= w[w.length - 1].t);
   if (!k || k.length < 2 || t < k[0].t || t > k[k.length - 1].t) return null;
   let i = 0;
   while (i + 1 < k.length - 1 && k[i + 1].t <= t) i++;
@@ -261,7 +261,7 @@ const FlashTitle: React.FC<{ fl: Flash; t: number; y: number }> = ({ fl, t, y })
           key={i}
           style={{
             fontFamily: DISPLAY,
-            fontSize: fl.title.length > 1 ? 180 : 150,
+            fontSize: Math.min(fl.title.length > 1 ? 180 : 150, Math.floor(1000 / (0.47 * Math.max(...fl.title.map((l) => l.length + 1))))),
             lineHeight: 0.95,
             color: i === fl.title.length - 1 ? LIME : "#fff",
             ...outline(20),
@@ -458,8 +458,14 @@ const Sfx: React.FC<{ c: ReelConfig }> = ({ c }) => {
   }
   // B/W flashes: reverse-cymbal swell into a soft deep timpani hit (peak 0.72 s in)
   for (const f of c.flashes) {
-    cues.push({ at: f.from, src: "flash", lead: 0.72, v: 0.9 });
-    if (f.num) cues.push({ at: f.from + 0.2, src: "swoosh_u", lead: SWOOSH_PEAK, v: 0.5 });
+    if (f.bw === false) {
+      // colour question cards: swoosh as they spin in, pop as they land
+      cues.push({ at: f.from + 0.05, src: "swoosh_u", lead: SWOOSH_PEAK, v: 0.85 });
+      cues.push({ at: f.from + 0.3, src: "pop_u", lead: 0.02, v: 1 });
+    } else {
+      cues.push({ at: f.from, src: "flash", lead: 0.72, v: 0.9 });
+      if (f.num) cues.push({ at: f.from + 0.2, src: "swoosh_u", lead: SWOOSH_PEAK, v: 0.5 });
+    }
   }
   // a swoosh on every zoom, unless another effect already lands there
   for (const z of c.zooms) {
@@ -486,6 +492,7 @@ export const GaiReel: React.FC<{ config: ReelConfig }> = ({ config: c }) => {
   const t = frame / FPS;
   const z = zoomAt(c, frame);
   const flash = c.flashes.find((f) => t >= f.from && t < f.to);
+  const bw = flash && flash.bw !== false;
   // whip slide: the picture enters from the right in 0.3 s with a bit of motion blur
   const sl = (c.slides ?? []).find((x) => t >= x && t < x + 0.3);
   const slideK = sl === undefined ? 1 : Easing.out(Easing.cubic)((t - sl) / 0.3);
@@ -497,7 +504,7 @@ export const GaiReel: React.FC<{ config: ReelConfig }> = ({ config: c }) => {
       <AbsoluteFill
         style={{
           ...(focusAt(c, t) ?? { transform: `scale(${z.scale})`, transformOrigin: `50% ${z.originY}%` }),
-          filter: [flash ? "grayscale(1) contrast(1.25) brightness(1.05)" : "", slideBlur > 0.5 ? `blur(${slideBlur}px)` : ""].join(" ").trim() || undefined,
+          filter: [bw ? "grayscale(1) contrast(1.25) brightness(1.05)" : "", slideBlur > 0.5 ? `blur(${slideBlur}px)` : ""].join(" ").trim() || undefined,
         }}
       >
         <AbsoluteFill style={{ transform: slideX ? `translateX(${slideX}px) scale(${slideScale})` : undefined }}>
@@ -510,7 +517,7 @@ export const GaiReel: React.FC<{ config: ReelConfig }> = ({ config: c }) => {
         </Sequence>
         </AbsoluteFill>
       </AbsoluteFill>
-      {flash ? <SpeedLines seed={Math.floor(frame / 2)} /> : null}
+      {bw ? <SpeedLines seed={Math.floor(frame / 2)} /> : null}
       {c.stickers.map((s, i) => (
         <StickerView key={i} s={s} t={t} y={s.y ?? c.stickerY} />
       ))}

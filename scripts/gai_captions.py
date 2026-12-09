@@ -25,11 +25,15 @@ LIME["mounjaro"] = ["tirzepatide", "diabetici", "obesi", "somministra", "penna",
 LIME["febbre"] = ["febbre", "temperatura", "infrarossi", "frontale", "ascellare", "digitale", "normale",
                   "febricola", "febbricola", "nemico", "difende", "acqua", "leggero", "antipiretico",
                   "prescrizione", "medico", "l'antipiretico"]
+LIME["ozono"] = ["ossigeno-ozonoterapia", "ozonoterapia", "sangue", "150", "ml", "palloncino", "ozono", "colore",
+                 "schiarisce", "chiaro", "circuito", "chiuso", "controindicazioni", "medico", "sicura", "esperte",
+                 "competenti", "premuto", "minuto", "mezzo", "livido", "stravaso", "ossigeno-ozono", "assolutamente", "interessi"]
 RED = {
     "cortisolo": ["non", "sbagliate"],
     "aghi": ["l'ago", "ago"],
     "mounjaro": [],
     "febbre": ["persiste", "39"],
+    "ozono": ["ipertiroidismo", "favismo", "gravidanza", "anticoagulanti"],
 }
 
 def norm(t):

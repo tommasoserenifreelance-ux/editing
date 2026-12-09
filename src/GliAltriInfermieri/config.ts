@@ -1,6 +1,7 @@
 import aghiCaptions from "./aghi.captions.json";
 import mounjaroCaptions from "./mounjaro.captions.json";
 import febbreCaptions from "./febbre.captions.json";
+import ozonoCaptions from "./ozono.captions.json";
 import cortisoloCaptions from "./cortisolo.captions.json";
 import { FPS } from "./brand";
 
@@ -19,7 +20,8 @@ export type Sticker = (
 /** focus keyframe: zoom s onto point (x, y) of the frame at time t */
 export type FocusKey = { t: number; x: number; y: number; s: number };
 
-export type Flash = { from: number; to: number; num?: string; title: string[] };
+/** bw: false keeps the footage in colour (no grayscale, no speed lines) */
+export type Flash = { from: number; to: number; num?: string; title: string[]; bw?: boolean };
 
 /** f = first frame of the new framing; instant = lands on a hard cut, so no easing */
 export type Zoom = { f: number; s: number; instant: boolean };
@@ -44,6 +46,8 @@ export type ReelConfig = {
   /** [from, to, y]: move captions out of the way (e.g. to the top while zoomed on the hands) */
   captionWindows?: [number, number, number][];
   focus?: FocusKey[];
+  /** several separate zoom/pan moments */
+  focusWindows?: FocusKey[][];
   /** moments where the picture slides in sideways (whip) with a swoosh */
   slides?: number[];
   /** where the focus point should sit on screen (fraction of height) */
@@ -239,4 +243,77 @@ export const FEBBRE: ReelConfig = {
   closeups: [],
   slides: [2.4, 102 / FPS], // "Fermati, partiamo da come la misuri" and the cut right after "la misuri"
   slogan: { a: 34.11, b: 35.77, y: 0.68 },
+};
+
+// Ozone therapy FAQ: no black-and-white moments, questions are colour cards that spin in.
+const Q = (from: number, num: string, title: string[]): Flash => ({ from, to: from + 1.7, num, title, bw: false });
+const BAG = (a: number, b: number): FocusKey[] => [
+  { t: a, x: 0.5, y: 0.5, s: 1 },
+  { t: a + 0.6, x: 0.22, y: 0.1, s: 1.8 },
+  { t: b, x: 0.22, y: 0.1, s: 1.88 },
+];
+export const OZONO: ReelConfig = {
+  video: "gai/ozono_cut.mp4",
+  videoFrames: 2379,
+  tail: 0.9,
+  captions: ozonoCaptions as CaptionGroup[],
+  captionY: 0.57, // chest of the nurse in the chair, under both faces
+  captionWindows: [
+    [12.14, 15.6, 0.76], // "150 ML" badge on the chest
+    [18.3, 22.21, 0.4], // zoom on the bag
+    [30.5, 33.66, 0.4], // zoom on the bag
+    [63.24, 69.0, 0.5], // contraindications panel on the chest
+    [82.0, 86.17, 0.25], // zoom on the arm
+    [86.17, 90.6, 0.36], // zoom on the arm + "1 minuto e mezzo" badge on top
+    [90.6, 100, 0.25], // zoom on the arm
+  ],
+  stickerY: 0.58,
+  hook: {
+    from: 0.04,
+    to: 5.08,
+    y: 0.58,
+    hideCaptions: true,
+    riserPeak: 5.0,
+    lines: [
+      { text: "Ozonoterapia:", kind: "small" },
+      { text: "LE DOMANDE", kind: "big" },
+      { text: "PIÙ FREQUENTI", kind: "big", color: "lime" },
+    ],
+  },
+  stickers: [
+    { kind: "badge", from: 12.14, to: 15.6, big: "150 ML DI SANGUE", y: 0.6 },
+    {
+      kind: "scale",
+      from: 63.24,
+      to: 69.0,
+      y: 0.67,
+      rows: [
+        { at: 63.87, range: "Ipertiroidismo", label: "", color: "red" },
+        { at: 64.94, range: "Favismo", label: "", color: "red" },
+        { at: 65.83, range: "Gravidanza", label: "", color: "red" },
+        { at: 67.03, range: "Alcuni anticoagulanti", label: "", color: "red" },
+      ],
+    },
+    { kind: "badge", from: 86.17, to: 90.6, big: "1 MINUTO E MEZZO", x: 0.3, y: 0.15 }, // top-left: his colleague's face is top-centre
+  ],
+  flashes: [
+    Q(8.5, "1", ["QUANTO", "SANGUE?"]),
+    Q(24.8, "2", ["PERCHÉ CAMBIA", "COLORE?"]),
+    Q(36.6, "3", ["ME LO RIDATE", "TUTTO?"]),
+    Q(51.85, "4", ["È UN CIRCUITO", "CHIUSO?"]),
+    Q(61.3, "5", ["CI SONO CONTRO-", "INDICAZIONI?"]),
+  ],
+  zooms: buildZooms([290, 356, 533, 808, 948, 1214, 1424, 1718, 1931, 2067], [5.1, 15.7, 38.6, 46.59, 55.38, 69.0, 74.34, 77.5]),
+  closeups: [],
+  focusWindows: [
+    BAG(18.3, 22.2), // "all'interno di quel palloncino e trattati con l'ozono"
+    BAG(30.5, 33.64), // "avremo un colorito molto più chiaro"
+    [
+      { t: 82.0, x: 0.5, y: 0.5, s: 1 },
+      { t: 82.8, x: 0.72, y: 0.62, s: 1.5 },
+      { t: 100.2, x: 0.72, y: 0.62, s: 1.56 }, // held through the end, so the last frame does not jump
+    ], // removing the cannula, pressing on the arm
+  ],
+  // no spoken closing line in this video: no slogan card
+  slogan: { a: 9999, b: 9999, y: 0.68 },
 };
