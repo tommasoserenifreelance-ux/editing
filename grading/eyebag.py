@@ -2,10 +2,13 @@
 import numpy as np, cv2
 # bag area relative to the detected face box (centre cx,cy; size sz)
 OX,OY,AX,AY,ANG=-0.08,0.13,0.18,0.11,30
+# plus the strip right under the lower eyelid (tear trough)
+UX,UY,UAX,UAY,UANG=0.0,0.015,0.10,0.032,8
 def bag_mask(shape,cx,cy,sz,x0,y0):
     m=np.zeros(shape,np.float32)
     cv2.ellipse(m,(int(cx+OX*sz-x0),int(cy+OY*sz-y0)),(int(AX*sz),int(AY*sz)),ANG,0,360,1.0,-1)
-    return cv2.GaussianBlur(m,(0,0),sz*0.04)
+    cv2.ellipse(m,(int(cx+UX*sz-x0),int(cy+UY*sz-y0)),(int(UAX*sz),int(UAY*sz)),UANG,0,360,1.0,-1)
+    return cv2.GaussianBlur(m,(0,0),sz*0.03)
 def fix_bag(img,cx,cy,sz,strength=1.6):
     H,W=img.shape[:2]; r=int(sz*0.45)
     x0,x1=max(0,int(cx+OX*sz-r)),min(W,int(cx+OX*sz+r)); y0,y1=max(0,int(cy+OY*sz-r)),min(H,int(cy+OY*sz+r))
