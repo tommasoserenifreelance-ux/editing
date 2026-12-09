@@ -1,7 +1,7 @@
 [
 {
 "start": 0.0,
-"end": 0.52,
+"end": 0.473,
 "words": [
 {
 "t": 0.0,
@@ -9,1924 +9,1924 @@
 "style": "white"
 },
 {
-"t": 0.26,
+"t": 0.236,
 "text": "STIAMO",
 "style": "white"
 }
 ]
 },
 {
-"start": 0.52,
-"end": 1.1,
+"start": 0.473,
+"end": 1.0,
 "words": [
 {
-"t": 0.52,
+"t": 0.473,
 "text": "ESEGUENDO",
 "style": "white"
 }
 ]
 },
 {
-"start": 1.1,
-"end": 2.22,
+"start": 1.0,
+"end": 2.018,
 "words": [
 {
-"t": 1.1,
+"t": 1.0,
 "text": "UN",
 "style": "white"
 },
 {
-"t": 1.44,
+"t": 1.309,
 "text": "TRATTAMENTO",
 "style": "white"
 },
 {
-"t": 1.92,
+"t": 1.745,
 "text": "DI",
 "style": "white"
 }
 ]
 },
 {
-"start": 2.22,
-"end": 3.92,
+"start": 2.018,
+"end": 3.564,
 "words": [
 {
-"t": 2.22,
+"t": 2.018,
 "text": "OSSIGENO-OZONOTERAPIA",
 "style": "lime"
 }
 ]
 },
 {
-"start": 3.92,
-"end": 5.1,
+"start": 3.564,
+"end": 4.561,
 "words": [
 {
-"t": 3.92,
+"t": 3.564,
 "text": "SISTEMICA",
 "style": "white"
 }
 ]
 },
 {
-"start": 5.1,
-"end": 5.58,
+"start": 4.561,
+"end": 4.997,
 "words": [
 {
-"t": 5.1,
+"t": 4.561,
 "text": "LE",
 "style": "white"
 },
 {
-"t": 5.1,
+"t": 4.561,
 "text": "DOMANDE",
 "style": "white"
 },
 {
-"t": 5.34,
+"t": 4.779,
 "text": "PIÙ",
 "style": "white"
 }
 ]
 },
 {
-"start": 5.58,
-"end": 6.02,
+"start": 4.997,
+"end": 5.397,
 "words": [
 {
-"t": 5.58,
+"t": 4.997,
 "text": "COMUNI",
 "style": "white"
 },
 {
-"t": 5.92,
+"t": 5.306,
 "text": "CHE",
 "style": "white"
 }
 ]
 },
 {
-"start": 6.02,
-"end": 6.68,
+"start": 5.397,
+"end": 5.997,
 "words": [
 {
-"t": 6.02,
+"t": 5.397,
 "text": "CI",
 "style": "white"
 },
 {
-"t": 6.18,
+"t": 5.542,
 "text": "FANNO",
 "style": "white"
 },
 {
-"t": 6.36,
+"t": 5.706,
 "text": "DURANTE",
 "style": "white"
 }
 ]
 },
 {
-"start": 6.68,
-"end": 7.66,
+"start": 5.997,
+"end": 6.888,
 "words": [
 {
-"t": 6.68,
+"t": 5.997,
 "text": "QUESTO",
 "style": "white"
 },
 {
-"t": 6.94,
+"t": 6.233,
 "text": "TRATTAMENTO",
 "style": "white"
 }
 ]
 },
 {
-"start": 7.66,
-"end": 9.46,
+"start": 6.888,
+"end": 8.524,
 "words": [
 {
-"t": 7.66,
+"t": 6.888,
 "text": "È",
 "style": "white"
 },
 {
-"t": 8.52,
+"t": 7.67,
 "text": "QUANTO",
 "style": "white"
 },
 {
-"t": 8.94,
+"t": 8.052,
 "text": "SANGUE",
 "style": "lime"
 }
 ]
 },
 {
-"start": 9.46,
-"end": 10.48,
+"start": 8.524,
+"end": 9.452,
 "words": [
 {
-"t": 9.46,
+"t": 8.524,
 "text": "VIENE",
 "style": "white"
 },
 {
-"t": 9.7,
+"t": 8.742,
 "text": "PRELEVATO",
 "style": "white"
 }
 ]
 },
 {
-"start": 10.48,
-"end": 12.142,
+"start": 9.452,
+"end": 11.038,
 "words": [
 {
-"t": 10.48,
+"t": 9.452,
 "text": "E",
 "style": "white"
 },
 {
-"t": 10.94,
+"t": 9.87,
 "text": "OZONIZZATO",
 "style": "white"
 }
 ]
 },
 {
-"start": 12.142,
-"end": 12.902,
+"start": 11.038,
+"end": 11.729,
 "words": [
 {
-"t": 12.142,
+"t": 11.038,
 "text": "LA",
 "style": "white"
 },
 {
-"t": 12.242,
+"t": 11.129,
 "text": "RISPOSTA",
 "style": "white"
 },
 {
-"t": 12.662,
+"t": 11.511,
 "text": "È",
 "style": "white"
 }
 ]
 },
 {
-"start": 12.902,
-"end": 14.885,
+"start": 11.729,
+"end": 13.532,
 "words": [
 {
-"t": 12.902,
+"t": 11.729,
 "text": "DI",
 "style": "white"
 },
 {
-"t": 13.122,
+"t": 11.929,
 "text": "150",
 "style": "lime"
 },
 {
-"t": 14.102,
+"t": 12.82,
 "text": "ML",
 "style": "lime"
 }
 ]
 },
 {
-"start": 14.885,
-"end": 15.645,
+"start": 13.532,
+"end": 14.223,
 "words": [
 {
-"t": 14.885,
+"t": 13.532,
 "text": "150",
 "style": "lime"
 },
 {
-"t": 15.305,
+"t": 13.914,
 "text": "ML",
 "style": "lime"
 }
 ]
 },
 {
-"start": 15.645,
-"end": 16.425,
+"start": 14.223,
+"end": 14.932,
 "words": [
 {
-"t": 15.645,
+"t": 14.223,
 "text": "DI",
 "style": "white"
 },
 {
-"t": 15.705,
+"t": 14.277,
 "text": "SANGUE",
 "style": "lime"
 },
 {
-"t": 15.985,
+"t": 14.532,
 "text": "VENGONO",
 "style": "white"
 }
 ]
 },
 {
-"start": 16.425,
-"end": 17.005,
+"start": 14.932,
+"end": 15.459,
 "words": [
 {
-"t": 16.425,
+"t": 14.932,
 "text": "PRELEVATI",
 "style": "white"
 }
 ]
 },
 {
-"start": 17.005,
-"end": 17.585,
+"start": 15.459,
+"end": 15.986,
 "words": [
 {
-"t": 17.005,
+"t": 15.459,
 "text": "ATTRAVERSO",
 "style": "white"
 },
 {
-"t": 17.365,
+"t": 15.786,
 "text": "QUESTO",
 "style": "white"
 }
 ]
 },
 {
-"start": 17.585,
-"end": 19.145,
+"start": 15.986,
+"end": 17.405,
 "words": [
 {
-"t": 17.585,
+"t": 15.986,
 "text": "SISTEMA",
 "style": "white"
 },
 {
-"t": 18.085,
+"t": 16.441,
 "text": "E",
 "style": "white"
 },
 {
-"t": 18.485,
+"t": 16.805,
 "text": "PORTATI",
 "style": "white"
 }
 ]
 },
 {
-"start": 19.145,
-"end": 19.885,
+"start": 17.405,
+"end": 18.077,
 "words": [
 {
-"t": 19.145,
+"t": 17.405,
 "text": "ALL'INTERNO",
 "style": "white"
 }
 ]
 },
 {
-"start": 19.885,
-"end": 20.945,
+"start": 18.077,
+"end": 19.041,
 "words": [
 {
-"t": 19.885,
+"t": 18.077,
 "text": "DI",
 "style": "white"
 },
 {
-"t": 20.025,
+"t": 18.205,
 "text": "QUEL",
 "style": "white"
 },
 {
-"t": 20.145,
+"t": 18.314,
 "text": "PALLONCINO",
 "style": "lime"
 }
 ]
 },
 {
-"start": 20.945,
-"end": 21.685,
+"start": 19.041,
+"end": 19.714,
 "words": [
 {
-"t": 20.945,
+"t": 19.041,
 "text": "E",
 "style": "white"
 },
 {
-"t": 21.225,
+"t": 19.295,
 "text": "TRATTATI",
 "style": "white"
 },
 {
-"t": 21.565,
+"t": 19.605,
 "text": "CON",
 "style": "white"
 }
 ]
 },
 {
-"start": 21.685,
-"end": 22.385,
+"start": 19.714,
+"end": 20.274,
 "words": [
 {
-"t": 21.685,
+"t": 19.714,
 "text": "L'OZONO",
 "style": "white"
 }
 ]
 },
 {
-"start": 22.385,
-"end": 23.325,
+"start": 20.274,
+"end": 21.129,
 "words": [
 {
-"t": 22.385,
+"t": 20.274,
 "text": "L'ALTRA",
 "style": "white"
 },
 {
-"t": 22.765,
+"t": 20.62,
 "text": "DOMANDA",
 "style": "white"
 }
 ]
 },
 {
-"start": 23.325,
-"end": 23.825,
+"start": 21.129,
+"end": 21.583,
 "words": [
 {
-"t": 23.325,
+"t": 21.129,
 "text": "È",
 "style": "white"
 },
 {
-"t": 23.585,
+"t": 21.365,
 "text": "SULLA",
 "style": "white"
 }
 ]
 },
 {
-"start": 23.825,
-"end": 24.825,
+"start": 21.583,
+"end": 22.379,
 "words": [
 {
-"t": 23.825,
+"t": 21.583,
 "text": "COLORAZIONE",
 "style": "white"
 }
 ]
 },
 {
-"start": 24.825,
-"end": 25.505,
+"start": 22.379,
+"end": 22.997,
 "words": [
 {
-"t": 24.825,
+"t": 22.379,
 "text": "PERCHÉ",
 "style": "white"
 },
 {
-"t": 25.065,
+"t": 22.597,
 "text": "CAMBIA",
 "style": "white"
 }
 ]
 },
 {
-"start": 25.505,
-"end": 25.925,
+"start": 22.997,
+"end": 23.379,
 "words": [
 {
-"t": 25.505,
+"t": 22.997,
 "text": "COLORE",
 "style": "lime"
 }
 ]
 },
 {
-"start": 25.925,
-"end": 27.785,
+"start": 23.379,
+"end": 25.07,
 "words": [
 {
-"t": 25.925,
+"t": 23.379,
 "text": "PERCHÉ",
 "style": "white"
 },
 {
-"t": 26.745,
+"t": 24.124,
 "text": "IL",
 "style": "white"
 },
 {
-"t": 27.145,
+"t": 24.488,
 "text": "SANGUE",
 "style": "lime"
 }
 ]
 },
 {
-"start": 27.785,
-"end": 28.505,
+"start": 25.07,
+"end": 25.724,
 "words": [
 {
-"t": 27.785,
+"t": 25.07,
 "text": "A",
 "style": "white"
 },
 {
-"t": 27.925,
+"t": 25.197,
 "text": "CONTATTO",
 "style": "white"
 },
 {
-"t": 28.385,
+"t": 25.615,
 "text": "CON",
 "style": "white"
 }
 ]
 },
 {
-"start": 28.505,
-"end": 29.685,
+"start": 25.724,
+"end": 26.797,
 "words": [
 {
-"t": 28.505,
+"t": 25.724,
 "text": "L'OSSIGENO-OZONO",
 "style": "white"
 }
 ]
 },
 {
-"start": 29.685,
-"end": 30.605,
+"start": 26.797,
+"end": 27.558,
 "words": [
 {
-"t": 29.685,
+"t": 26.797,
 "text": "SI",
 "style": "white"
 },
 {
-"t": 29.845,
+"t": 26.942,
 "text": "SCHIARISCE",
 "style": "lime"
 }
 ]
 },
 {
-"start": 30.605,
-"end": 31.145,
+"start": 27.558,
+"end": 28.048,
 "words": [
 {
-"t": 30.605,
+"t": 27.558,
 "text": "ED",
 "style": "white"
 },
 {
-"t": 30.785,
+"t": 27.721,
 "text": "ECCO",
 "style": "white"
 },
 {
-"t": 30.925,
+"t": 27.848,
 "text": "QUI",
 "style": "white"
 }
 ]
 },
 {
-"start": 31.145,
-"end": 31.525,
+"start": 28.048,
+"end": 28.394,
 "words": [
 {
-"t": 31.145,
+"t": 28.048,
 "text": "CHE",
 "style": "white"
 },
 {
-"t": 31.305,
+"t": 28.194,
 "text": "AVREMO",
 "style": "white"
 }
 ]
 },
 {
-"start": 31.525,
-"end": 32.605,
+"start": 28.394,
+"end": 29.376,
 "words": [
 {
-"t": 31.525,
+"t": 28.394,
 "text": "UN",
 "style": "white"
 },
 {
-"t": 31.725,
+"t": 28.576,
 "text": "COLORITO",
 "style": "white"
 },
 {
-"t": 32.265,
+"t": 29.067,
 "text": "MOLTO",
 "style": "white"
 }
 ]
 },
 {
-"start": 32.605,
-"end": 34.045,
+"start": 29.376,
+"end": 30.685,
 "words": [
 {
-"t": 32.605,
+"t": 29.376,
 "text": "PIÙ",
 "style": "white"
 },
 {
-"t": 32.885,
+"t": 29.63,
 "text": "CHIARO",
 "style": "lime"
 }
 ]
 },
 {
-"start": 34.045,
-"end": 34.865,
+"start": 30.685,
+"end": 31.43,
 "words": [
 {
-"t": 34.045,
+"t": 30.685,
 "text": "UN'ALTRA",
 "style": "white"
 },
 {
-"t": 34.345,
+"t": 30.958,
 "text": "DOMANDA",
 "style": "white"
 }
 ]
 },
 {
-"start": 34.865,
-"end": 35.585,
+"start": 31.43,
+"end": 32.085,
 "words": [
 {
-"t": 34.865,
+"t": 31.43,
 "text": "CHE",
 "style": "white"
 },
 {
-"t": 35.045,
+"t": 31.594,
 "text": "CI",
 "style": "white"
 },
 {
-"t": 35.265,
+"t": 31.794,
 "text": "PONETE",
 "style": "white"
 }
 ]
 },
 {
-"start": 35.585,
-"end": 36.905,
+"start": 32.085,
+"end": 33.285,
 "words": [
 {
-"t": 35.585,
+"t": 32.085,
 "text": "SPESSO",
 "style": "white"
 },
 {
-"t": 36.125,
+"t": 32.576,
 "text": "È",
 "style": "white"
 },
 {
-"t": 36.665,
+"t": 33.067,
 "text": "MA",
 "style": "white"
 }
 ]
 },
 {
-"start": 36.905,
-"end": 37.285,
+"start": 33.285,
+"end": 33.63,
 "words": [
 {
-"t": 36.905,
+"t": 33.285,
 "text": "ME",
 "style": "white"
 },
 {
-"t": 37.005,
+"t": 33.376,
 "text": "LO",
 "style": "white"
 },
 {
-"t": 37.085,
+"t": 33.448,
 "text": "RIDAI",
 "style": "white"
 }
 ]
 },
 {
-"start": 37.285,
-"end": 38.645,
+"start": 33.63,
+"end": 34.753,
 "words": [
 {
-"t": 37.285,
+"t": 33.63,
 "text": "TUTTO",
 "style": "white"
 },
 {
-"t": 37.585,
+"t": 33.903,
 "text": "IL",
 "style": "white"
 },
 {
-"t": 37.765,
+"t": 34.067,
 "text": "SANGUE",
 "style": "lime"
 }
 ]
 },
 {
-"start": 38.645,
-"end": 39.552,
+"start": 34.753,
+"end": 35.539,
 "words": [
 {
-"t": 38.645,
+"t": 34.753,
 "text": "OVVIAMENTE",
 "style": "white"
 },
 {
-"t": 39.125,
+"t": 35.189,
 "text": "SÌ",
 "style": "white"
 }
 ]
 },
 {
-"start": 39.552,
-"end": 40.172,
+"start": 35.539,
+"end": 36.103,
 "words": [
 {
-"t": 39.552,
+"t": 35.539,
 "text": "IL",
 "style": "white"
 },
 {
-"t": 39.752,
+"t": 35.721,
 "text": "SISTEMA",
 "style": "white"
 }
 ]
 },
 {
-"start": 40.172,
-"end": 40.872,
+"start": 36.103,
+"end": 36.739,
 "words": [
 {
-"t": 40.172,
+"t": 36.103,
 "text": "È",
 "style": "white"
 },
 {
-"t": 40.612,
+"t": 36.503,
 "text": "FATTO",
 "style": "white"
 }
 ]
 },
 {
-"start": 40.872,
-"end": 41.472,
+"start": 36.739,
+"end": 37.285,
 "words": [
 {
-"t": 40.872,
+"t": 36.739,
 "text": "APPOSITAMENTE",
 "style": "white"
 }
 ]
 },
 {
-"start": 41.472,
-"end": 42.312,
+"start": 37.285,
+"end": 38.048,
 "words": [
 {
-"t": 41.472,
+"t": 37.285,
 "text": "PERCHÉ",
 "style": "white"
 },
 {
-"t": 41.832,
+"t": 37.612,
 "text": "IL",
 "style": "white"
 },
 {
-"t": 42.092,
+"t": 37.848,
 "text": "SANGUE",
 "style": "lime"
 }
 ]
 },
 {
-"start": 42.312,
-"end": 43.512,
+"start": 38.048,
+"end": 39.139,
 "words": [
 {
-"t": 42.312,
+"t": 38.048,
 "text": "VENGA",
 "style": "white"
 },
 {
-"t": 42.652,
+"t": 38.358,
 "text": "PRELEVATO",
 "style": "white"
 }
 ]
 },
 {
-"start": 43.512,
-"end": 45.112,
+"start": 39.139,
+"end": 40.594,
 "words": [
 {
-"t": 43.512,
+"t": 39.139,
 "text": "E",
 "style": "white"
 },
 {
-"t": 43.992,
+"t": 39.576,
 "text": "RINFUSO",
 "style": "white"
 },
 {
-"t": 44.772,
+"t": 40.285,
 "text": "NELLO",
 "style": "white"
 }
 ]
 },
 {
-"start": 45.112,
-"end": 46.672,
+"start": 40.594,
+"end": 41.898,
 "words": [
 {
-"t": 45.112,
+"t": 40.594,
 "text": "STESSO",
 "style": "white"
 },
 {
-"t": 45.712,
+"t": 41.139,
 "text": "CIRCUITO",
 "style": "lime"
 }
 ]
 },
 {
-"start": 46.672,
-"end": 47.472,
+"start": 41.898,
+"end": 42.626,
 "words": [
 {
-"t": 46.672,
+"t": 41.898,
 "text": "QUINDI",
 "style": "white"
 },
 {
-"t": 46.892,
+"t": 42.098,
 "text": "TUTTO",
 "style": "white"
 },
 {
-"t": 47.252,
+"t": 42.426,
 "text": "CIÒ",
 "style": "white"
 }
 ]
 },
 {
-"start": 47.472,
-"end": 48.392,
+"start": 42.626,
+"end": 43.462,
 "words": [
 {
-"t": 47.472,
+"t": 42.626,
 "text": "CHE",
 "style": "white"
 },
 {
-"t": 47.572,
+"t": 42.717,
 "text": "PRENDIAMO",
 "style": "white"
 }
 ]
 },
 {
-"start": 48.392,
-"end": 49.132,
+"start": 43.462,
+"end": 44.135,
 "words": [
 {
-"t": 48.392,
+"t": 43.462,
 "text": "VE",
 "style": "white"
 },
 {
-"t": 48.652,
+"t": 43.698,
 "text": "LO",
 "style": "white"
 },
 {
-"t": 48.732,
+"t": 43.771,
 "text": "RIDIAMO",
 "style": "white"
 }
 ]
 },
 {
-"start": 49.132,
-"end": 50.667,
+"start": 44.135,
+"end": 45.492,
 "words": [
 {
-"t": 49.132,
+"t": 44.135,
 "text": "CON",
 "style": "white"
 },
 {
-"t": 49.312,
+"t": 44.298,
 "text": "GLI",
 "style": "white"
 },
 {
-"t": 49.532,
+"t": 44.498,
 "text": "INTERESSI",
 "style": "lime"
 }
 ]
 },
 {
-"start": 50.667,
-"end": 51.487,
+"start": 45.492,
+"end": 46.238,
 "words": [
 {
-"t": 50.667,
+"t": 45.492,
 "text": "L'ALTRA",
 "style": "white"
 },
 {
-"t": 50.987,
+"t": 45.783,
 "text": "DOMANDA",
 "style": "white"
 }
 ]
 },
 {
-"start": 51.487,
-"end": 52.167,
+"start": 46.238,
+"end": 46.856,
 "words": [
 {
-"t": 51.487,
+"t": 46.238,
 "text": "È",
 "style": "white"
 },
 {
-"t": 51.927,
+"t": 46.638,
 "text": "MA",
 "style": "white"
 },
 {
-"t": 52.087,
+"t": 46.783,
 "text": "È",
 "style": "white"
 }
 ]
 },
 {
-"start": 52.167,
-"end": 53.367,
+"start": 46.856,
+"end": 47.947,
 "words": [
 {
-"t": 52.167,
+"t": 46.856,
 "text": "UN",
 "style": "white"
 },
 {
-"t": 52.347,
+"t": 47.02,
 "text": "CIRCUITO",
 "style": "lime"
 },
 {
-"t": 52.787,
+"t": 47.42,
 "text": "CHIUSO",
 "style": "lime"
 }
 ]
 },
 {
-"start": 53.367,
-"end": 54.087,
+"start": 47.947,
+"end": 48.602,
 "words": [
 {
-"t": 53.367,
+"t": 47.947,
 "text": "SÌ",
 "style": "white"
 }
 ]
 },
 {
-"start": 54.087,
-"end": 55.387,
+"start": 48.602,
+"end": 49.67,
 "words": [
 {
-"t": 54.087,
+"t": 48.602,
 "text": "ASSOLUTAMENTE",
 "style": "lime"
 }
 ]
 },
 {
-"start": 55.387,
-"end": 55.867,
+"start": 49.67,
+"end": 50.106,
 "words": [
 {
-"t": 55.387,
+"t": 49.67,
 "text": "UNA",
 "style": "white"
 },
 {
-"t": 55.567,
+"t": 49.833,
 "text": "VOLTA",
 "style": "white"
 }
 ]
 },
 {
-"start": 55.867,
-"end": 56.627,
+"start": 50.106,
+"end": 50.797,
 "words": [
 {
-"t": 55.867,
+"t": 50.106,
 "text": "COLLEGATO",
 "style": "white"
 }
 ]
 },
 {
-"start": 56.627,
-"end": 57.607,
+"start": 50.797,
+"end": 51.688,
 "words": [
 {
-"t": 56.627,
+"t": 50.797,
 "text": "IL",
 "style": "white"
 },
 {
-"t": 56.927,
+"t": 51.07,
 "text": "RACCORDINO",
 "style": "white"
 },
 {
-"t": 57.387,
+"t": 51.488,
 "text": "ALLA",
 "style": "white"
 }
 ]
 },
 {
-"start": 57.607,
-"end": 58.927,
+"start": 51.688,
+"end": 52.888,
 "words": [
 {
-"t": 57.607,
+"t": 51.688,
 "text": "CANNULA",
 "style": "white"
 },
 {
-"t": 58.387,
+"t": 52.397,
 "text": "È",
 "style": "white"
 },
 {
-"t": 58.707,
+"t": 52.688,
 "text": "TUTTO",
 "style": "white"
 }
 ]
 },
 {
-"start": 58.927,
-"end": 59.66,
+"start": 52.888,
+"end": 53.555,
 "words": [
 {
-"t": 58.927,
+"t": 52.888,
 "text": "UN",
 "style": "white"
 },
 {
-"t": 59.027,
+"t": 52.979,
 "text": "CIRCUITO",
 "style": "lime"
 }
 ]
 },
 {
-"start": 59.66,
-"end": 60.54,
+"start": 53.555,
+"end": 54.241,
 "words": [
 {
-"t": 59.66,
+"t": 53.555,
 "text": "UNICO",
 "style": "white"
 }
 ]
 },
 {
-"start": 60.54,
-"end": 61.34,
+"start": 54.241,
+"end": 54.968,
 "words": [
 {
-"t": 60.54,
+"t": 54.241,
 "text": "FINCHÉ",
 "style": "white"
 },
 {
-"t": 60.82,
+"t": 54.495,
 "text": "NON",
 "style": "white"
 },
 {
-"t": 61.04,
+"t": 54.695,
 "text": "FINISCE",
 "style": "white"
 }
 ]
 },
 {
-"start": 61.34,
-"end": 62.32,
+"start": 54.968,
+"end": 55.859,
 "words": [
 {
-"t": 61.34,
+"t": 54.968,
 "text": "IL",
 "style": "white"
 },
 {
-"t": 61.56,
+"t": 55.168,
 "text": "SANGUE",
 "style": "lime"
 },
 {
-"t": 61.86,
+"t": 55.441,
 "text": "QUESTO",
 "style": "white"
 }
 ]
 },
 {
-"start": 62.32,
-"end": 63.82,
+"start": 55.859,
+"end": 57.147,
 "words": [
 {
-"t": 62.32,
+"t": 55.859,
 "text": "NON",
 "style": "white"
 },
 {
-"t": 62.56,
+"t": 56.077,
 "text": "VERRÀ",
 "style": "white"
 },
 {
-"t": 62.84,
+"t": 56.332,
 "text": "STACCATO",
 "style": "white"
 }
 ]
 },
 {
-"start": 63.82,
-"end": 64.54,
+"start": 57.147,
+"end": 57.802,
 "words": [
 {
-"t": 63.82,
+"t": 57.147,
 "text": "UN'ALTRA",
 "style": "white"
 },
 {
-"t": 64.2,
+"t": 57.492,
 "text": "DOMANDA",
 "style": "white"
 }
 ]
 },
 {
-"start": 64.54,
-"end": 65.12,
+"start": 57.802,
+"end": 58.329,
 "words": [
 {
-"t": 64.54,
+"t": 57.802,
 "text": "CHE",
 "style": "white"
 },
 {
-"t": 64.7,
+"t": 57.947,
 "text": "CI",
 "style": "white"
 },
 {
-"t": 64.9,
+"t": 58.129,
 "text": "FATE",
 "style": "white"
 }
 ]
 },
 {
-"start": 65.12,
-"end": 65.66,
+"start": 58.329,
+"end": 58.82,
 "words": [
 {
-"t": 65.12,
+"t": 58.329,
 "text": "È",
 "style": "white"
 },
 {
-"t": 65.5,
+"t": 58.674,
 "text": "MA",
 "style": "white"
 }
 ]
 },
 {
-"start": 65.66,
-"end": 66.04,
+"start": 58.82,
+"end": 59.165,
 "words": [
 {
-"t": 65.66,
+"t": 58.82,
 "text": "CI",
 "style": "white"
 },
 {
-"t": 65.86,
+"t": 59.002,
 "text": "SONO",
 "style": "white"
 }
 ]
 },
 {
-"start": 66.04,
-"end": 67.09,
+"start": 59.165,
+"end": 60.271,
 "words": [
 {
-"t": 66.04,
+"t": 59.165,
 "text": "CONTROINDICAZIONI",
 "style": "lime"
 }
 ]
 },
 {
-"start": 67.09,
-"end": 67.79,
+"start": 60.271,
+"end": 60.908,
 "words": [
 {
-"t": 67.09,
+"t": 60.271,
 "text": "SÌ",
 "style": "white"
 }
 ]
 },
 {
-"start": 67.79,
-"end": 68.79,
+"start": 60.908,
+"end": 61.665,
 "words": [
 {
-"t": 67.79,
+"t": 60.908,
 "text": "IPERTIROIDISMO",
 "style": "red"
 }
 ]
 },
 {
-"start": 68.79,
-"end": 69.71,
+"start": 61.665,
+"end": 62.502,
 "words": [
 {
-"t": 68.79,
+"t": 61.665,
 "text": "FAVISMO",
 "style": "red"
 }
 ]
 },
 {
-"start": 69.71,
-"end": 70.01,
+"start": 62.502,
+"end": 62.774,
 "words": [
 {
-"t": 69.71,
+"t": 62.502,
 "text": "DONNE",
 "style": "white"
 },
 {
-"t": 69.81,
+"t": 62.592,
 "text": "IN",
 "style": "white"
 }
 ]
 },
 {
-"start": 70.01,
-"end": 70.59,
+"start": 62.774,
+"end": 63.302,
 "words": [
 {
-"t": 70.01,
+"t": 62.774,
 "text": "GRAVIDANZA",
 "style": "red"
 }
 ]
 },
 {
-"start": 70.59,
-"end": 71.79,
+"start": 63.302,
+"end": 64.392,
 "words": [
 {
-"t": 70.59,
+"t": 63.302,
 "text": "E",
 "style": "white"
 },
 {
-"t": 70.91,
+"t": 63.592,
 "text": "DETERMINATI",
 "style": "white"
 },
 {
-"t": 71.47,
+"t": 64.102,
 "text": "TIPI",
 "style": "white"
 }
 ]
 },
 {
-"start": 71.79,
-"end": 72.89,
+"start": 64.392,
+"end": 65.203,
 "words": [
 {
-"t": 71.79,
+"t": 64.392,
 "text": "DI",
 "style": "white"
 },
 {
-"t": 71.95,
+"t": 64.538,
 "text": "ANTICOAGULANTI",
 "style": "red"
 }
 ]
 },
 {
-"start": 72.89,
-"end": 73.53,
+"start": 65.203,
+"end": 65.785,
 "words": [
 {
-"t": 72.89,
+"t": 65.203,
 "text": "MA",
 "style": "white"
 },
 {
-"t": 73.05,
+"t": 65.348,
 "text": "DI",
 "style": "white"
 },
 {
-"t": 73.19,
+"t": 65.476,
 "text": "QUESTO",
 "style": "white"
 }
 ]
 },
 {
-"start": 73.53,
-"end": 74.29,
+"start": 65.785,
+"end": 66.476,
 "words": [
 {
-"t": 73.53,
+"t": 65.785,
 "text": "NE",
 "style": "white"
 },
 {
-"t": 73.73,
+"t": 65.967,
 "text": "DEVI",
 "style": "white"
 },
 {
-"t": 73.93,
+"t": 66.148,
 "text": "PARLARE",
 "style": "white"
 }
 ]
 },
 {
-"start": 74.29,
-"end": 74.75,
+"start": 66.476,
+"end": 66.894,
 "words": [
 {
-"t": 74.29,
+"t": 66.476,
 "text": "CON",
 "style": "white"
 },
 {
-"t": 74.49,
+"t": 66.658,
 "text": "IL",
 "style": "white"
 },
 {
-"t": 74.63,
+"t": 66.785,
 "text": "TUO",
 "style": "white"
 }
 ]
 },
 {
-"start": 74.75,
-"end": 75.67,
+"start": 66.894,
+"end": 67.579,
 "words": [
 {
-"t": 74.75,
+"t": 66.894,
 "text": "MEDICO",
 "style": "lime"
 }
 ]
 },
 {
-"start": 75.67,
-"end": 76.31,
+"start": 67.579,
+"end": 68.161,
 "words": [
 {
-"t": 75.67,
+"t": 67.579,
 "text": "L'OZONOTERAPIA",
 "style": "white"
 }
 ]
 },
 {
-"start": 76.31,
-"end": 76.91,
+"start": 68.161,
+"end": 68.706,
 "words": [
 {
-"t": 76.31,
+"t": 68.161,
 "text": "QUINDI",
 "style": "white"
 },
 {
-"t": 76.65,
+"t": 68.47,
 "text": "È",
 "style": "white"
 }
 ]
 },
 {
-"start": 76.91,
-"end": 78.23,
+"start": 68.706,
+"end": 69.906,
 "words": [
 {
-"t": 76.91,
+"t": 68.706,
 "text": "UNA",
 "style": "white"
 },
 {
-"t": 77.09,
+"t": 68.87,
 "text": "PRATICA",
 "style": "white"
 },
 {
-"t": 77.57,
+"t": 69.306,
 "text": "SICURA",
 "style": "lime"
 }
 ]
 },
 {
-"start": 78.23,
-"end": 79.71,
+"start": 69.906,
+"end": 71.252,
 "words": [
 {
-"t": 78.23,
+"t": 69.906,
 "text": "MA",
 "style": "white"
 },
 {
-"t": 78.45,
+"t": 70.106,
 "text": "VA",
 "style": "white"
 },
 {
-"t": 78.61,
+"t": 70.252,
 "text": "ESEGUITA",
 "style": "white"
 }
 ]
 },
 {
-"start": 79.71,
-"end": 81.13,
+"start": 71.252,
+"end": 72.542,
 "words": [
 {
-"t": 79.71,
+"t": 71.252,
 "text": "DA",
 "style": "white"
 },
 {
-"t": 79.91,
+"t": 71.433,
 "text": "PERSONE",
 "style": "white"
 },
 {
-"t": 80.43,
+"t": 71.906,
 "text": "ESPERTE",
 "style": "lime"
 }
 ]
 },
 {
-"start": 81.13,
-"end": 82.41,
+"start": 72.542,
+"end": 73.706,
 "words": [
 {
-"t": 81.13,
+"t": 72.542,
 "text": "E",
 "style": "white"
 },
 {
-"t": 81.39,
+"t": 72.779,
 "text": "COMPETENTI",
 "style": "lime"
 },
 {
-"t": 81.99,
+"t": 73.324,
 "text": "E",
 "style": "white"
 }
 ]
 },
 {
-"start": 82.41,
-"end": 83.23,
+"start": 73.706,
+"end": 74.452,
 "words": [
 {
-"t": 82.41,
+"t": 73.706,
 "text": "DOPO",
 "style": "white"
 },
 {
-"t": 82.73,
+"t": 73.997,
 "text": "UNA",
 "style": "white"
 },
 {
-"t": 82.97,
+"t": 74.215,
 "text": "ATTENTA",
 "style": "white"
 }
 ]
 },
 {
-"start": 83.23,
-"end": 83.87,
+"start": 74.452,
+"end": 75.033,
 "words": [
 {
-"t": 83.23,
+"t": 74.452,
 "text": "VALUTAZIONE",
 "style": "white"
 }
 ]
 },
 {
-"start": 83.87,
-"end": 84.71,
+"start": 75.033,
+"end": 75.608,
 "words": [
 {
-"t": 83.87,
+"t": 75.033,
 "text": "CLINICA",
 "style": "white"
 }
 ]
 },
 {
-"start": 84.71,
-"end": 85.23,
+"start": 75.608,
+"end": 76.08,
 "words": [
 {
-"t": 84.71,
+"t": 75.608,
 "text": "BENE",
 "style": "white"
 }
 ]
 },
 {
-"start": 85.23,
-"end": 86.27,
+"start": 76.08,
+"end": 76.95,
 "words": [
 {
-"t": 85.23,
+"t": 76.08,
 "text": "ABBIAMO",
 "style": "white"
 },
 {
-"t": 85.35,
+"t": 76.189,
 "text": "FINITO",
 "style": "white"
 }
 ]
 },
 {
-"start": 86.27,
-"end": 87.29,
+"start": 76.95,
+"end": 77.877,
 "words": [
 {
-"t": 86.27,
+"t": 76.95,
 "text": "ADESSO",
 "style": "white"
 },
 {
-"t": 86.47,
+"t": 77.132,
 "text": "TI",
 "style": "white"
 },
 {
-"t": 87.03,
+"t": 77.641,
 "text": "TOLGO",
 "style": "white"
 }
 ]
 },
 {
-"start": 87.29,
-"end": 88.73,
+"start": 77.877,
+"end": 78.867,
 "words": [
 {
-"t": 87.29,
+"t": 77.877,
 "text": "LA",
 "style": "white"
 },
 {
-"t": 87.51,
+"t": 78.077,
 "text": "CANNULA",
 "style": "white"
 }
 ]
 },
 {
-"start": 89.17,
-"end": 90.102,
+"start": 78.867,
+"end": 79.827,
 "words": [
 {
-"t": 89.17,
+"t": 78.867,
 "text": "MI",
 "style": "white"
 },
 {
-"t": 89.23,
+"t": 78.921,
 "text": "RACCOMANDO",
 "style": "white"
 }
 ]
 },
 {
-"start": 90.102,
-"end": 90.782,
+"start": 79.827,
+"end": 80.445,
 "words": [
 {
-"t": 90.102,
+"t": 79.827,
 "text": "TIENI",
 "style": "white"
 },
 {
-"t": 90.422,
+"t": 80.118,
 "text": "PREMUTO",
 "style": "lime"
 }
 ]
 },
 {
-"start": 90.782,
-"end": 92.202,
+"start": 80.445,
+"end": 81.736,
 "words": [
 {
-"t": 90.782,
+"t": 80.445,
 "text": "FORTE",
 "style": "white"
 },
 {
-"t": 91.362,
+"t": 80.973,
 "text": "ALMENO",
 "style": "white"
 }
 ]
 },
 {
-"start": 92.202,
-"end": 92.802,
+"start": 81.736,
+"end": 82.282,
 "words": [
 {
-"t": 92.202,
+"t": 81.736,
 "text": "PER",
 "style": "white"
 },
 {
-"t": 92.422,
+"t": 81.936,
 "text": "UN",
 "style": "white"
 },
 {
-"t": 92.562,
+"t": 82.064,
 "text": "MINUTO",
 "style": "lime"
 }
 ]
 },
 {
-"start": 92.802,
-"end": 93.482,
+"start": 82.282,
+"end": 82.9,
 "words": [
 {
-"t": 92.802,
+"t": 82.282,
 "text": "E",
 "style": "white"
 },
 {
-"t": 92.922,
+"t": 82.391,
 "text": "MEZZO",
 "style": "lime"
 },
 {
-"t": 93.202,
+"t": 82.645,
 "text": "PERCHÉ",
 "style": "white"
 }
 ]
 },
 {
-"start": 93.482,
-"end": 94.122,
+"start": 82.9,
+"end": 83.482,
 "words": [
 {
-"t": 93.482,
+"t": 82.9,
 "text": "ALTRIMENTI",
 "style": "white"
 },
 {
-"t": 93.982,
+"t": 83.355,
 "text": "TI",
 "style": "white"
 }
 ]
 },
 {
-"start": 94.122,
-"end": 95.042,
+"start": 83.482,
+"end": 84.205,
 "words": [
 {
-"t": 94.122,
+"t": 83.482,
 "text": "VIENE",
 "style": "white"
 },
 {
-"t": 94.262,
+"t": 83.609,
 "text": "IL",
 "style": "white"
 },
 {
-"t": 94.482,
+"t": 83.809,
 "text": "LIVIDO",
 "style": "lime"
 }
 ]
 },
 {
-"start": 95.042,
-"end": 95.802,
+"start": 84.205,
+"end": 84.895,
 "words": [
 {
-"t": 95.042,
+"t": 84.205,
 "text": "IN",
 "style": "white"
 },
 {
-"t": 95.262,
+"t": 84.405,
 "text": "QUANTO",
 "style": "white"
 },
 {
-"t": 95.602,
+"t": 84.714,
 "text": "SE",
 "style": "white"
 }
 ]
 },
 {
-"start": 95.802,
-"end": 96.482,
+"start": 84.895,
+"end": 85.514,
 "words": [
 {
-"t": 95.802,
+"t": 84.895,
 "text": "TU",
 "style": "white"
 },
 {
-"t": 95.962,
+"t": 85.041,
 "text": "NON",
 "style": "white"
 },
 {
-"t": 96.162,
+"t": 85.223,
 "text": "ESEGUI",
 "style": "white"
 }
 ]
 },
 {
-"start": 96.482,
-"end": 97.082,
+"start": 85.514,
+"end": 86.059,
 "words": [
 {
-"t": 96.482,
+"t": 85.514,
 "text": "IN",
 "style": "white"
 },
 {
-"t": 96.622,
+"t": 85.641,
 "text": "QUESTA",
 "style": "white"
 },
 {
-"t": 96.862,
+"t": 85.859,
 "text": "FASE",
 "style": "white"
 }
 ]
 },
 {
-"start": 97.082,
-"end": 97.742,
+"start": 86.059,
+"end": 86.659,
 "words": [
 {
-"t": 97.082,
+"t": 86.059,
 "text": "UNA",
 "style": "white"
 },
 {
-"t": 97.322,
+"t": 86.277,
 "text": "CORRETTA",
 "style": "white"
 }
 ]
 },
 {
-"start": 97.742,
-"end": 98.662,
+"start": 86.659,
+"end": 87.541,
 "words": [
 {
-"t": 97.742,
+"t": 86.659,
 "text": "DIGITOPRESSIONE",
 "style": "white"
 }
 ]
 },
 {
-"start": 99.362,
-"end": 99.762,
+"start": 88.132,
+"end": 88.495,
 "words": [
 {
-"t": 99.362,
+"t": 88.132,
 "text": "AVVIENE",
 "style": "white"
 }
 ]
 },
 {
-"start": 99.762,
-"end": 100.522,
+"start": 88.495,
+"end": 89.186,
 "words": [
 {
-"t": 99.762,
+"t": 88.495,
 "text": "LO",
 "style": "white"
 },
 {
-"t": 99.982,
+"t": 88.695,
 "text": "STRAVASO",
 "style": "lime"
 },
 {
-"t": 100.322,
+"t": 89.005,
 "text": "NEL",
 "style": "white"
 }
 ]
 },
 {
-"start": 100.522,
-"end": 101.542,
+"start": 89.186,
+"end": 90.114,
 "words": [
 {
-"t": 100.522,
+"t": 89.186,
 "text": "SOTTOCUTE",
 "style": "white"
 },
 {
-"t": 101.062,
+"t": 89.677,
 "text": "ED",
 "style": "white"
 },
 {
-"t": 101.382,
+"t": 89.968,
 "text": "È",
 "style": "white"
 }
 ]
 },
 {
-"start": 101.542,
-"end": 102.022,
+"start": 90.114,
+"end": 90.55,
 "words": [
 {
-"t": 101.542,
+"t": 90.114,
 "text": "QUI",
 "style": "white"
 },
 {
-"t": 101.702,
+"t": 90.259,
 "text": "CHE",
 "style": "white"
 },
 {
-"t": 101.882,
+"t": 90.423,
 "text": "SI",
 "style": "white"
 }
 ]
 },
 {
-"start": 102.022,
-"end": 103.402,
+"start": 90.55,
+"end": 91.85,
 "words": [
 {
-"t": 102.022,
+"t": 90.55,
 "text": "FORMA",
 "style": "lime"
 },
 {
-"t": 102.462,
+"t": 90.95,
 "text": "IL",
 "style": "white"
 },
 {
-"t": 102.662,
+"t": 91.132,
 "text": "LIVIDO",
 "style": "lime"
 }

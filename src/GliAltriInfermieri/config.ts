@@ -2,6 +2,7 @@ import aghiCaptions from "./aghi.captions.json";
 import mounjaroCaptions from "./mounjaro.captions.json";
 import febbreCaptions from "./febbre.captions.json";
 import ozonoCaptions from "./ozono.captions.json";
+import OT from "./ozono.timing.json";
 import cortisoloCaptions from "./cortisolo.captions.json";
 import { FPS } from "./brand";
 
@@ -252,28 +253,31 @@ const BAG = (a: number, b: number): FocusKey[] => [
   { t: a + 0.6, x: 0.22, y: 0.1, s: 1.8 },
   { t: b, x: 0.22, y: 0.1, s: 1.88 },
 ];
+// Tight, faster cut (pauses shrunk to their quiet core, x1.1 speed): every time below comes from the
+// word timestamps of that cut (ozono.timing.json), so nothing has to be retimed by hand.
+const ARM = OT.arm[0];
 export const OZONO: ReelConfig = {
-  video: "gai/ozono2_cut.mp4", // re-uploaded full version; the stumble before "unico" is cut
-  videoFrames: 2473,
+  video: "gai/ozono3_cut.mp4",
+  videoFrames: OT.frames,
   tail: 0.9,
   captions: ozonoCaptions as CaptionGroup[],
   captionY: 0.57, // chest of the nurse in the chair, under both faces
   captionWindows: [
-    [12.14, 15.6, 0.76], // "150 ML" badge on the chest
-    [18.3, 22.21, 0.4], // zoom on the bag
-    [30.5, 33.66, 0.4], // zoom on the bag
-    [67.09, 72.89, 0.5], // contraindications panel on the chest
-    [86.2, 90.1, 0.25], // zoom on the arm
-    [90.1, 94.5, 0.36], // zoom on the arm + "1 minuto e mezzo" badge on top
-    [94.5, 110, 0.25], // zoom on the arm
+    [OT.ml[0], OT.ml[1] + 0.3, 0.76], // "150 ML" badge on the chest
+    [OT.bag1[0] - 0.2, OT.bag1[1] + 0.15, 0.4], // zoom on the bag
+    [OT.bag2[0] - 0.2, OT.bag2[1] + 0.15, 0.4], // zoom on the bag
+    [OT.contra[0], OT.contra[1], 0.5], // contraindications panel on the chest
+    [ARM - 0.1, OT.minuto[0], 0.25], // zoom on the arm
+    [OT.minuto[0], OT.minuto[1] + 0.2, 0.36], // zoom on the arm + "1 minuto e mezzo" badge on top
+    [OT.minuto[1] + 0.2, 200, 0.25], // zoom on the arm
   ],
   stickerY: 0.58,
   hook: {
     from: 0.04,
-    to: 5.08,
+    to: OT.hookTo - 0.02,
     y: 0.58,
     hideCaptions: true,
-    riserPeak: 5.0,
+    riserPeak: OT.hookTo - 0.1,
     lines: [
       { text: "Ozonoterapia:", kind: "small" },
       { text: "LE DOMANDE", kind: "big" },
@@ -281,40 +285,37 @@ export const OZONO: ReelConfig = {
     ],
   },
   stickers: [
-    { kind: "badge", from: 12.14, to: 15.6, big: "150 ML DI SANGUE", y: 0.6 },
+    { kind: "badge", from: OT.ml[0], to: OT.ml[1] + 0.3, big: "150 ML DI SANGUE", y: 0.6 },
     {
       kind: "scale",
-      from: 67.09,
-      to: 72.89,
+      from: OT.contra[0],
+      to: OT.contra[1],
       y: 0.67,
       rows: [
-        { at: 67.79, range: "Ipertiroidismo", label: "", color: "red" },
-        { at: 68.79, range: "Favismo", label: "", color: "red" },
-        { at: 69.71, range: "Gravidanza", label: "", color: "red" },
-        { at: 70.91, range: "Alcuni anticoagulanti", label: "", color: "red" },
+        { at: OT.rows[0], range: "Ipertiroidismo", label: "", color: "red" },
+        { at: OT.rows[1], range: "Favismo", label: "", color: "red" },
+        { at: OT.rows[2], range: "Gravidanza", label: "", color: "red" },
+        { at: OT.rows[3], range: "Alcuni anticoagulanti", label: "", color: "red" },
       ],
     },
-    { kind: "badge", from: 90.1, to: 94.5, big: "1 MINUTO E MEZZO", x: 0.3, y: 0.15 }, // top-left: his colleague's face is top-centre
+    { kind: "badge", from: OT.minuto[0], to: OT.minuto[1] + 0.2, big: "1 MINUTO E MEZZO", x: 0.3, y: 0.15 },
   ],
   flashes: [
-    Q(8.5, "1", ["QUANTO", "SANGUE?"]),
-    Q(24.8, "2", ["PERCHÉ CAMBIA", "COLORE?"]),
-    Q(36.6, "3", ["ME LO RIDATE", "TUTTO?"]),
-    Q(51.9, "4", ["È UN CIRCUITO", "CHIUSO?"]),
-    Q(65.45, "5", ["CI SONO CONTRO-", "INDICAZIONI?"]),
-  ],
-  zooms: buildZooms(
-    [290, 356, 533, 808, 948, 1215, 1428, 1523, 1609, 1811, 2024, 2161],
-    [5.1, 15.7, 38.65, 46.67, 55.39, 60.54, 72.89, 78.23, 81.99],
-  ),
+    Q(OT.q[0] - 0.05, "1", ["QUANTO", "SANGUE?"]),
+    Q(OT.q[1] - 0.05, "2", ["PERCHÉ CAMBIA", "COLORE?"]),
+    Q(OT.q[2] - 0.05, "3", ["ME LO RIDATE", "TUTTO?"]),
+    Q(OT.q[3] - 0.05, "4", ["È UN CIRCUITO", "CHIUSO?"]),
+    Q(OT.q[4] - 0.05, "5", ["CI SONO CONTRO-", "INDICAZIONI?"]),
+  ].map((f) => ({ ...f, to: f.from + 1.5 })),
+  zooms: buildZooms(OT.cuts, OT.mids),
   closeups: [],
   focusWindows: [
-    BAG(18.3, 22.2), // "all'interno di quel palloncino e trattati con l'ozono"
-    BAG(30.5, 33.64), // "avremo un colorito molto più chiaro"
+    BAG(OT.bag1[0] - 0.2, OT.bag1[1] + 0.15), // "all'interno di quel palloncino e trattati con l'ozono"
+    BAG(OT.bag2[0] - 0.2, OT.bag2[1] + 0.15), // "avremo un colorito molto più chiaro"
     [
-      { t: 86.2, x: 0.5, y: 0.5, s: 1 },
-      { t: 87.0, x: 0.72, y: 0.62, s: 1.5 },
-      { t: 104.2, x: 0.72, y: 0.62, s: 1.56 }, // held through the end, so the last frame does not jump
+      { t: ARM - 0.1, x: 0.5, y: 0.5, s: 1 },
+      { t: ARM + 0.6, x: 0.72, y: 0.62, s: 1.5 },
+      { t: OT.frames / FPS + 2, x: 0.72, y: 0.62, s: 1.56 }, // held through the end
     ], // removing the cannula, pressing on the arm
   ],
   // no spoken closing line in this video: no slogan card
