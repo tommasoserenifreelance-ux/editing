@@ -155,10 +155,10 @@ const EndSlide: React.FC = () => {
 };
 
 // A fixed call to action for the whole video, in the middle of the frame:
-// on his chest, below the beard and above the captions, so it never covers
+// under his chin, below the beard and above the captions, so it never covers
 // the face. The animations shrink into the top part to make room for it.
 const Banner: React.FC = () => (
-  <AbsoluteFill style={{ alignItems: "center", paddingTop: 800 }}>
+  <AbsoluteFill style={{ alignItems: "center", paddingTop: 890 }}>
     <div
       style={{
         background: colors.navy,
@@ -207,7 +207,7 @@ export const Dieta: React.FC = () => (
       zoom={[1, 1]}
       drift={0}
       slideFrames={6}
-      extrasTransform="translateY(130px) scale(0.62)"
+      extrasTransform="translateY(140px) scale(0.67)"
     />
     <Banner />
     <Sequence from={DURATION - 4}>
