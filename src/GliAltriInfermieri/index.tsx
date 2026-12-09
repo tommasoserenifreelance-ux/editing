@@ -609,3 +609,13 @@ export const COVER_FEBBRE: CoverProps = {
     { text: "MISURA?", kind: "big", color: "lime" },
   ],
 };
+
+export const COVER_OZONO: CoverProps = {
+  still: "gai/cover/ozono.jpg", // frame at 28.5 s: pointing at the blood bag during the session
+  small: "Ozonoterapia:",
+  y: 0.67,
+  lines: [
+    { text: "LE DOMANDE", kind: "big" },
+    { text: "PIÙ FREQUENTI", kind: "big", color: "lime" },
+  ],
+};
