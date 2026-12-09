@@ -2,7 +2,8 @@
 # usage: evenvideo.py W H HAAR_DIR < raw bgr24 > raw bgr24
 import sys, os, numpy as np, cv2
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from skinsmooth import even_face
+from skinsmooth import even_face, even_face_strong
+STRONG = len(sys.argv) > 4 and sys.argv[4] == "strong"
 W,H=int(sys.argv[1]),int(sys.argv[2]); haar=sys.argv[3]
 fr=cv2.CascadeClassifier(haar+'/haarcascade_frontalface_alt2.xml'); pr=cv2.CascadeClassifier(haar+'/haarcascade_profileface.xml')
 sc=960/W
@@ -24,6 +25,6 @@ while True:
         if d:
             nb=max(d,key=lambda r:r[2]); seen+=1
             t=nb if t is None else tuple(0.6*a+0.4*b for a,b in zip(t,nb))
-    if t is not None: f=even_face(f,*t)
+    if t is not None: f=(even_face_strong if STRONG else even_face)(f,*t)
     sys.stdout.buffer.write(f.tobytes()); k+=1
 sys.stderr.write(f"frames {k}, detections {seen}\n")
