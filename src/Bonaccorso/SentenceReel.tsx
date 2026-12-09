@@ -14,6 +14,7 @@ import {
   useCurrentFrame,
   useVideoConfig,
 } from "remotion";
+import { BackdropContent } from "./Motion";
 import { Captions } from "./Captions";
 import { Phrase } from "./phrases";
 import { colors } from "./theme";
@@ -381,6 +382,9 @@ export const SentenceReel: React.FC<{
   // Frames of a quick slide between takes (0 = hard cut). The timeline the
   // cue frames come from must use the same overlap.
   slideFrames?: number;
+  // CSS transform for the custom animations, e.g. to make room for a fixed
+  // banner at the top.
+  extrasTransform?: string;
 }> = ({
   source,
   segments,
@@ -395,6 +399,7 @@ export const SentenceReel: React.FC<{
   zoom = [1.06, 1.12],
   drift = 0.02,
   slideFrames = 0,
+  extrasTransform,
 }) => {
   const zones = stickers.map((s) => ({
     from: s.delays[0],
@@ -513,7 +518,9 @@ export const SentenceReel: React.FC<{
       ))}
       {extras.map((x) => (
         <Shot key={x.from} from={x.from} to={x.to} slide={slideFrames}>
-          {x.node}
+          <BackdropContent.Provider value={extrasTransform ?? ""}>
+            {x.node}
+          </BackdropContent.Provider>
         </Shot>
       ))}
       <Captions phrases={phrases} zones={zones} />

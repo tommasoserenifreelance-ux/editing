@@ -17,14 +17,15 @@ import {
 import { Backdrop } from "../Bonaccorso/Motion";
 import { Captions } from "../Bonaccorso/Captions";
 import { Phrase } from "../Bonaccorso/phrases";
+import { colors, sans } from "../Bonaccorso/theme";
 import { Regain, TargetBars, TwoPaths } from "./Animations";
 import { CLIPS, DURATION, phrases, SEGMENTS, wordFrame } from "./script";
 
 export { FPS as DIETA_FPS } from "./script";
 
 // The closing call to action runs 3.5 s past his last word: the blue
-// backdrop pushes in from the right like every shot change, and the words
-// land one by one in the same captions as the video (no box).
+// backdrop pushes in from the right like every shot change and covers the
+// banner, and the words land one by one in the same captions as the video.
 const END_CARD = 88;
 export const DIETA_DURATION = DURATION + END_CARD;
 
@@ -130,7 +131,7 @@ const CTA: Phrase = {
   lines: [
     { style: "s", words: words("Scrivi", 6, 0) },
     { style: "b", words: words("PERCORSO", 12, 0) },
-    { style: "s", words: words("nei commenti e ti spiego", 22, 4) },
+    { style: "s", words: words("nei commenti e ti mando", 22, 4) },
     { style: "b", words: words("il mio protocollo", 42, 5) },
   ],
 };
@@ -153,6 +154,42 @@ const EndSlide: React.FC = () => {
   );
 };
 
+// A fixed call to action at the top for the whole video, above the face and
+// clear of the Instagram header. The animations shrink a little and move down
+// to make room for it.
+const Banner: React.FC = () => (
+  <AbsoluteFill style={{ alignItems: "center", paddingTop: 120 }}>
+    <div
+      style={{
+        background: colors.navy,
+        color: colors.white,
+        fontFamily: sans,
+        fontWeight: 700,
+        fontSize: 34,
+        lineHeight: 1.3,
+        textAlign: "center",
+        padding: "16px 34px",
+        borderRadius: 26,
+        boxShadow: "0 10px 30px rgba(0,0,0,0.25)",
+      }}
+    >
+      Scrivi{" "}
+      <span
+        style={{
+          background: colors.blue,
+          borderRadius: 10,
+          padding: "0 12px",
+          fontWeight: 800,
+        }}
+      >
+        PERCORSO
+      </span>{" "}
+      nei commenti
+      <br />e ti mando il mio protocollo
+    </div>
+  </AbsoluteFill>
+);
+
 export const Dieta: React.FC = () => (
   <AbsoluteFill style={{ background: "black" }}>
     <SentenceReel
@@ -168,7 +205,9 @@ export const Dieta: React.FC = () => (
       zoom={[1, 1]}
       drift={0}
       slideFrames={6}
+      extrasTransform="translateY(120px) scale(0.85)"
     />
+    <Banner />
     <Sequence from={DURATION - 4}>
       <EndSlide />
       <Html5Audio src={staticFile("sfx/whoosh.wav")} volume={0.6} />

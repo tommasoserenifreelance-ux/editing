@@ -1,3 +1,4 @@
+import React from "react";
 import { AbsoluteFill, Easing, interpolate, useCurrentFrame } from "remotion";
 import { colors, sans, serif } from "./theme";
 
@@ -26,10 +27,15 @@ const PARTICLES = Array.from({ length: 18 }, (_, i) => ({
 
 // Blue gradient with slowly rising particles and a gentle push-in, so the
 // cutaway never sits still.
+// Extra transform for what a Backdrop holds, so a reel can move its
+// animations without moving the backdrop itself (e.g. to clear a banner).
+export const BackdropContent = React.createContext<string>("");
+
 export const Backdrop: React.FC<{ children: React.ReactNode }> = ({
   children,
 }) => {
   const frame = useCurrentFrame();
+  const shift = React.useContext(BackdropContent);
   return (
     <AbsoluteFill
       style={{
@@ -48,8 +54,10 @@ export const Backdrop: React.FC<{ children: React.ReactNode }> = ({
           />
         ))}
       </svg>
-      <AbsoluteFill style={{ transform: `scale(${1 + frame * 0.0004})` }}>
-        {children}
+      <AbsoluteFill style={{ transform: shift, transformOrigin: "50% 0" }}>
+        <AbsoluteFill style={{ transform: `scale(${1 + frame * 0.0004})` }}>
+          {children}
+        </AbsoluteFill>
       </AbsoluteFill>
     </AbsoluteFill>
   );
