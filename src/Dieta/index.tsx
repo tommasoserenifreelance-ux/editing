@@ -158,34 +158,36 @@ const EndSlide: React.FC = () => {
 // clear of the Instagram header. The animations shrink a little and move down
 // to make room for it.
 const Banner: React.FC = () => (
-  <AbsoluteFill style={{ alignItems: "center", paddingTop: 120 }}>
+  <AbsoluteFill style={{ alignItems: "center", paddingTop: 110 }}>
     <div
       style={{
         background: colors.navy,
         color: colors.white,
         fontFamily: sans,
         fontWeight: 700,
-        fontSize: 34,
-        lineHeight: 1.3,
         textAlign: "center",
-        padding: "16px 34px",
-        borderRadius: 26,
+        padding: "14px 36px 18px",
+        borderRadius: 28,
         boxShadow: "0 10px 30px rgba(0,0,0,0.25)",
       }}
     >
-      Scrivi{" "}
-      <span
-        style={{
-          background: colors.blue,
-          borderRadius: 10,
-          padding: "0 12px",
-          fontWeight: 800,
-        }}
-      >
-        PERCORSO
-      </span>{" "}
-      nei commenti
-      <br />e ti mando il mio protocollo
+      <div style={{ fontSize: 46, lineHeight: 1.25 }}>
+        Scrivi{" "}
+        <span
+          style={{
+            background: colors.blue,
+            borderRadius: 14,
+            padding: "0 16px",
+            fontWeight: 800,
+            fontSize: 62,
+          }}
+        >
+          PERCORSO
+        </span>
+      </div>
+      <div style={{ fontSize: 31, lineHeight: 1.3, marginTop: 6 }}>
+        nei commenti e ti mando il mio protocollo
+      </div>
     </div>
   </AbsoluteFill>
 );
@@ -205,7 +207,7 @@ export const Dieta: React.FC = () => (
       zoom={[1, 1]}
       drift={0}
       slideFrames={6}
-      extrasTransform="translateY(120px) scale(0.85)"
+      extrasTransform="translateY(160px) scale(0.82)"
     />
     <Banner />
     <Sequence from={DURATION - 4}>
