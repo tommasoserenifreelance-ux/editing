@@ -5,13 +5,23 @@ import {
   SentenceReel,
   StickerCue,
 } from "../Bonaccorso/SentenceReel";
-import { AbsoluteFill, Html5Audio, Sequence, staticFile } from "remotion";
-import { EndCard, Regain, TargetBars, TwoPaths } from "./Animations";
+import {
+  AbsoluteFill,
+  Freeze,
+  Html5Audio,
+  OffthreadVideo,
+  Sequence,
+  staticFile,
+} from "remotion";
+import { Captions } from "../Bonaccorso/Captions";
+import { Phrase } from "../Bonaccorso/phrases";
+import { Regain, TargetBars, TwoPaths } from "./Animations";
 import { CLIPS, DURATION, phrases, SEGMENTS, wordFrame } from "./script";
 
 export { FPS as DIETA_FPS } from "./script";
 
-// The closing call to action runs 3.5 s past his last word.
+// The closing call to action runs 3.5 s past his last word, on his last
+// frame held still, written word by word in the same captions as the video.
 const END_CARD = 88;
 export const DIETA_DURATION = DURATION + END_CARD;
 
@@ -109,6 +119,20 @@ const SOUNDS = [
   { at: w("70%"), file: "ding", volume: 0.4 },
 ];
 
+const words = (text: string, from: number, step: number) =>
+  text.split(" ").map((t, i) => ({ text: t, from: from + i * step }));
+const CTA: Phrase = {
+  from: 0,
+  to: END_CARD,
+  lines: [
+    { style: "s", words: words("Scrivi", 2, 0) },
+    { style: "c", words: words("PERCORSO", 8, 0) },
+    { style: "s", words: words("nei commenti e ti spiego", 16, 4) },
+    { style: "s", words: words("il mio protocollo di", 36, 4) },
+    { style: "i", words: words("Liposcultura alimentare", 52, 6) },
+  ],
+};
+
 export const Dieta: React.FC = () => (
   <AbsoluteFill style={{ background: "black" }}>
     <SentenceReel
@@ -125,11 +149,17 @@ export const Dieta: React.FC = () => (
       drift={0}
       slideFrames={6}
     />
-    <Sequence from={DURATION - 4}>
-      <EndCard />
-      <Html5Audio src={staticFile("sfx/whoosh.wav")} volume={0.6} />
-      <Sequence from={9}>
-        <Html5Audio src={staticFile("sfx/pop.wav")} volume={0.8} />
+    <Sequence from={DURATION}>
+      <Freeze frame={DURATION - 1}>
+        <OffthreadVideo
+          muted
+          src={staticFile("dieta/doctor/take.mp4")}
+          style={{ width: "100%", height: "100%", objectFit: "cover" }}
+        />
+      </Freeze>
+      <Captions phrases={[CTA]} zones={[]} />
+      <Sequence from={8}>
+        <Html5Audio src={staticFile("sfx/pop.wav")} volume={0.7} />
       </Sequence>
     </Sequence>
   </AbsoluteFill>
