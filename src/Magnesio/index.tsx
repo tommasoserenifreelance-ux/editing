@@ -23,8 +23,9 @@ const finder = (W: Word[]) => (text: string, after = 0) => {
 
 type Variant = { words: Word[]; voiceEnd: number; clip: string; voice: string; music: string; long: boolean };
 const LONG: Variant = { words: wordsLong as Word[], voiceEnd: 75.35, clip: "mag/clip.mp4", voice: "mag/voice.m4a", music: "mag/music.m4a", long: true };
-const SHORT: Variant = { words: wordsShort as Word[], voiceEnd: 59.95, clip: "mag/short_clip.mp4", voice: "mag/short_voice.m4a", music: "", long: false };
-const endOf = (v: Variant) => v.voiceEnd + 1.8;
+const SHORT: Variant = { words: wordsShort as Word[], voiceEnd: 61.35, clip: "mag/short_clip.mp4", voice: "mag/short_voice.m4a", music: "", long: false };
+// short cut ends on the speaker, no logo card
+const endOf = (v: Variant) => v.voiceEnd + (v.long ? 1.8 : 0.15);
 export const MAG_FPS = FPS;
 export const MAG_IG_DURATION = sec(endOf(LONG));
 export const MAG_SHORT_DURATION = sec(endOf(SHORT));
@@ -170,7 +171,7 @@ const stickersFor = (v: Variant): StickerProps[] => {
   // the plate
   if (v.long) list.push({ emoji: "🥬", text: "Foglia verde", at: t("verdura", 68.8), until: t("Non", 70.4), x: 0.5, y: 0.505, rot: -3, size: 64 });
   // the close
-  list.push({ emoji: "🎯", text: "La forma giusta", at: t("forma", v.voiceEnd - 3), until: END - 1.2, x: 0.5, y: 0.505, rot: 3, tone: "yellow", size: 70 });
+  list.push({ emoji: "🎯", text: "La forma giusta", at: t("forma", v.voiceEnd - (v.long ? 3 : 4.5)), until: v.long ? END - 1.2 : END, x: 0.5, y: 0.505, rot: 3, tone: "yellow", size: 70 });
   return list;
 };
 
@@ -201,7 +202,7 @@ const Reel: React.FC<{ v: Variant }> = ({ v }) => {
   );
   return (
     <AbsoluteFill style={{ backgroundColor: "#000" }}>
-      <Sequence durationInFrames={sec(VOICE_END + 0.05)}>
+      <Sequence durationInFrames={v.long ? sec(VOICE_END + 0.05) : sec(endOf(v))}>
         <AbsoluteFill>
           {/* steady framing: the pre-edit changes framing only between topics, no punch-ins */}
           <TalkingHead start={0} framing="wide" src={v.clip} anchor="50% 0%" />
@@ -219,11 +220,13 @@ const Reel: React.FC<{ v: Variant }> = ({ v }) => {
           visible={(t) => (t >= SYM_FROM && t < SYM_TO ? { on: false, end: SYM_TO } : { on: true, end: t < SYM_FROM ? SYM_FROM : VOICE_END + 0.05 })}
         />
       </Sequence>
-      <Sequence from={sec(VOICE_END + 0.05)}>
-        <EndCard />
-        <ColorBars at={0} dur={5} />
-      </Sequence>
-      <Sequence durationInFrames={sec(VOICE_END + 0.3)} layout="none">
+      {v.long ? (
+        <Sequence from={sec(VOICE_END + 0.05)}>
+          <EndCard />
+          <ColorBars at={0} dur={5} />
+        </Sequence>
+      ) : null}
+      <Sequence durationInFrames={v.long ? sec(VOICE_END + 0.3) : sec(endOf(v))} layout="none">
         <Audio src={staticFile(v.voice)} volume={0.95} />
       </Sequence>
       {v.music ? <Audio src={staticFile(v.music)} volume={0.55} /> : null}
