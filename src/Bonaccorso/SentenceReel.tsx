@@ -1,3 +1,4 @@
+import { useContext } from "react";
 import { linearTiming, TransitionSeries } from "@remotion/transitions";
 import { slide } from "@remotion/transitions/slide";
 import {
@@ -263,6 +264,7 @@ const StudyCard: React.FC<Omit<CardCue, "from" | "to">> = ({ src, crop }) => {
   const { fps } = useVideoConfig();
   const t = spring({ frame, fps, config: { damping: 12, mass: 0.6 } });
   const scale = CARD_WIDTH / crop.w;
+  const shift = useContext(BackdropContent);
   return (
     // Fades in over the doctor, then hard-cuts to whatever follows.
     <AbsoluteFill>
@@ -274,7 +276,14 @@ const StudyCard: React.FC<Omit<CardCue, "from" | "to">> = ({ src, crop }) => {
           }),
         }}
       />
-      <AbsoluteFill style={{ alignItems: "center", paddingTop: 330 }}>
+      <AbsoluteFill
+        style={{
+          alignItems: "center",
+          paddingTop: 330,
+          transform: shift,
+          transformOrigin: "50% 0",
+        }}
+      >
         <div
           style={{
             width: CARD_WIDTH,
@@ -500,7 +509,9 @@ export const SentenceReel: React.FC<{
       ))}
       {cards.map((c) => (
         <Shot key={c.from} from={c.from} to={c.to} slide={slideFrames}>
-          <StudyCard src={c.src} crop={c.crop} />
+          <BackdropContent.Provider value={extrasTransform ?? ""}>
+            <StudyCard src={c.src} crop={c.crop} />
+          </BackdropContent.Provider>
         </Shot>
       ))}
       {stickers.map((s) => (
