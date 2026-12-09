@@ -26,7 +26,7 @@ LIME["febbre"] = ["febbre", "temperatura", "infrarossi", "frontale", "ascellare"
                   "febricola", "febbricola", "nemico", "difende", "acqua", "leggero", "antipiretico",
                   "prescrizione", "medico", "l'antipiretico"]
 LIME["ozono"] = ["ossigeno-ozonoterapia", "ozonoterapia", "sangue", "150", "ml", "palloncino", "ozono", "colore",
-                 "schiarisce", "chiaro", "circuito", "chiuso", "controindicazioni", "medico", "sicura", "esperte",
+                 "schiarisce", "chiaro", "circuito", "chiuso", "controindicazioni", "forma", "medico", "sicura", "esperte",
                  "competenti", "premuto", "minuto", "mezzo", "livido", "stravaso", "ossigeno-ozono", "assolutamente", "interessi"]
 RED = {
     "cortisolo": ["non", "sbagliate"],

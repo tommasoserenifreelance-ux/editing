@@ -1069,6 +1069,11 @@
 "t": 59.025,
 "text": "CIRCUITO",
 "style": "lime"
+},
+{
+"t": 59.145,
+"text": "CHIUSO",
+"style": "lime"
 }
 ]
 },
@@ -1807,7 +1812,7 @@
 },
 {
 "t": 97.455,
-"text": "ECCO",
+"text": "È",
 "style": "white"
 },
 {
@@ -1819,28 +1824,22 @@
 },
 {
 "start": 97.775,
-"end": 98.315,
-"words": [
-{
-"t": 97.775,
-"text": "SPIEGATO",
-"style": "white"
-}
-]
-},
-{
-"start": 98.315,
 "end": 98.575,
 "words": [
 {
-"t": 98.315,
-"text": "COME",
+"t": 97.775,
+"text": "CHE",
 "style": "white"
 },
 {
-"t": 98.475,
-"text": "MAI",
+"t": 97.955,
+"text": "SI",
 "style": "white"
+},
+{
+"t": 98.115,
+"text": "FORMA",
+"style": "lime"
 }
 ]
 },
