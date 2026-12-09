@@ -2,26 +2,31 @@
 # replace the low/mid-frequency luma there with a smooth fill from the surrounding skin,
 # keep the fine grain, even the chroma. Input/Output raw bgr24 3840x2160.
 import sys, json, numpy as np, cv2
-W,H=3840,2160; T=json.load(open(sys.argv[1])); LID=np.array(T["lid"]); CH=np.array(T["cheek"])
+W,H=3840,2160; BOT=2.0; K=0.9;
+GROOVE=np.array([[0.30,0.15],[0.26,0.6],[0.384,1.18],[0.144,1.645],[-0.095,2.11],[-0.414,2.475],[-0.75,2.75]]); T=json.load(open(sys.argv[1])); LID=np.array(T["lid"]); CH=np.array(T["cheek"])
 def heal(img,lid,cheek):
     # bag polygon: lower lid (pulled 6% down off the lashes) -> cheek row pushed 70% further down
     v=cheek.mean(0)-lid.mean(0)
     top=lid+v*0.12
-    bot=cheek[::-1]+v*1.5
+    bot=cheek[::-1]+v*BOT
     poly=np.vstack([top,bot]).astype(np.int32)
-    x,y,w,h=cv2.boundingRect(poly); pad=int(max(w,h)*0.6)
+    # groove marked by the client: from the inner eye corner diagonally down onto the cheek,
+    # in the landmark frame (u = eye width, v = lid->cheek), so it moves with the face
+    u=lid[-1]-lid[0]; gr=lid[-1]+GROOVE[:,:1]*u+GROOVE[:,1:]*v
+    bw=max(6,int(np.linalg.norm(v)*0.45))
+    x,y,w,h=cv2.boundingRect(np.vstack([poly,gr.astype(np.int32)])); pad=int(max(w,h)*0.6)
     x0,y0,x1,y1=max(0,x-pad),max(0,y-pad),min(W,x+w+pad),min(H,y+h+pad)
     roi=img[y0:y1,x0:x1]; m=np.zeros(roi.shape[:2],np.float32)
-    cv2.fillPoly(m,[poly-[x0,y0]],1.0); feather=max(4,int(np.linalg.norm(v)*0.35)); m=cv2.GaussianBlur(m,(0,0),feather)
+    cv2.fillPoly(m,[poly-[x0,y0]],1.0); cv2.polylines(m,[(gr-[x0,y0]).astype(np.int32)],False,1.0,2*bw,cv2.LINE_AA); feather=max(4,int(np.linalg.norm(v)*0.35)); m=cv2.GaussianBlur(m,(0,0),feather)
+    # never touch the eye / lashes: everything above the lower-lid line is excluded
+    eye=np.zeros_like(m); ep=np.vstack([lid+v*0.08,(lid-v*2.0)[::-1]])-[x0,y0]
+    cv2.fillPoly(eye,[ep.astype(np.int32)],1.0); eye=cv2.GaussianBlur(eye,(0,0),2.0); m=m*(1-eye)
     ycc=cv2.cvtColor(roi,cv2.COLOR_BGR2YCrCb).astype(np.float32); Y=ycc[...,0]
     # smooth fill: large blur of the surrounding skin (excluding the darkest pixels = the line)
     s=max(6,np.linalg.norm(v)*0.6)
-    base=cv2.GaussianBlur(Y,(0,0),s)
-    ring=cv2.GaussianBlur(Y,(0,0),s*0.15)
-    lift=np.clip(base-ring,0,None)                 # where the line is darker than its surroundings
-    grain=Y-cv2.GaussianBlur(Y,(0,0),1.2)           # keep fine skin texture / noise
-    filled=np.maximum(ring+lift*1.0,ring)
-    filled=cv2.GaussianBlur(filled,(0,0),s*0.2)+grain
+    base=cv2.GaussianBlur(Y,(0,0),s)                # large-scale skin shading
+    low=cv2.GaussianBlur(Y,(0,0),1.5)               # everything except the fine grain
+    filled=Y-(low-base)*K                           # flatten groove + bag puff to the surrounding skin, keep grain
     Y2=Y*(1-m)+filled*m
     for ch in (1,2):
         C=ycc[...,ch]; cb=cv2.GaussianBlur(C,(0,0),s); ycc[...,ch]=C+(cb-C)*0.7*m
