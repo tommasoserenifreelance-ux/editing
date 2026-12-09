@@ -9,8 +9,11 @@ import numpy as np
 src, words_p, out_mp4, out_words = sys.argv[1:5]
 SPEED = float(sys.argv[5]) if len(sys.argv) > 5 else 1.0
 FORCE = json.loads(sys.argv[6]) if len(sys.argv) > 6 else []
+PROTECT = json.loads(sys.argv[7]) if len(sys.argv) > 7 else []  # windows never cut (e.g. a fast sentence)
 F = 24
-PAD_BEFORE, PAD_AFTER = 0.04, 0.03  # breath left around every word so nothing gets eaten
+# breath kept around words: between sentences almost none, inside a sentence enough to keep soft consonants
+PAD_SENT = (0.02, 0.03)  # (after the last word, before the next one)
+PAD_WORD = (0.06, 0.08)
 
 w = json.load(open(words_p))
 wav = out_mp4 + ".tmp.wav"
@@ -23,13 +26,15 @@ dur = len(a) / sr
 cuts = []
 for p, n in zip(w, w[1:]):
     s, e = p["e"] - 0.05, n["s"] + 0.05  # search a little inside the word edges (timestamps are loose)
-    if e - s < 0.14:
+    if e - s < 0.14 or any(not (e <= a0 or s >= b0) for a0, b0 in PROTECT):
         continue
+    sentence_end = p["w"].rstrip()[-1:] in ".?!"
+    pad_after, pad_before = PAD_SENT if sentence_end else PAD_WORD
     seg = env[int(s * 100):int(e * 100)]
     if len(seg) == 0:
         continue
     floor = seg.min()
-    quiet = seg < -19  # quiet core of the pause (speech here sits around -5..-12 dB)
+    quiet = seg < (-16 if sentence_end else -19)  # quiet core (speech sits around -5..-12 dB; breaths count as quiet between sentences)
     # longest quiet run
     best, cur, bs = (0, 0), 0, 0
     for i, q in enumerate(quiet):
@@ -40,8 +45,8 @@ for p, n in zip(w, w[1:]):
         else:
             cur = 0
     qs, qe = s + best[0] / 100, s + best[1] / 100
-    cs, ce = qs + PAD_AFTER, qe - PAD_BEFORE
-    if ce - cs >= 0.04:
+    cs, ce = qs + pad_after, qe - pad_before
+    if ce - cs >= (0.03 if sentence_end else 0.06):
         cuts.append((cs, ce))
 for a0, b0 in FORCE:
     cuts.append((a0, b0))

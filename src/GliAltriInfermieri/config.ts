@@ -264,8 +264,8 @@ export const OZONO: ReelConfig = {
   captionY: 0.57, // chest of the nurse in the chair, under both faces
   captionWindows: [
     [OT.ml[0], OT.ml[1] + 0.3, 0.76], // "150 ML" badge on the chest
-    [OT.bag1[0] - 0.2, OT.bag1[1] + 0.15, 0.4], // zoom on the bag
-    [OT.bag2[0] - 0.2, OT.bag2[1] + 0.15, 0.4], // zoom on the bag
+    [OT.bag1[0] - 0.2, OT.bag1[1] - 0.06, 0.4], // zoom on the bag (ends before the next sentence starts)
+    [OT.bag2[0] - 0.2, OT.bag2[1] - 0.06, 0.4], // zoom on the bag (ends before the next sentence starts)
     [OT.contra[0], OT.contra[1], 0.5], // contraindications panel on the chest
     [ARM - 0.1, OT.minuto[0], 0.25], // zoom on the arm
     [OT.minuto[0], OT.minuto[1] + 0.2, 0.36], // zoom on the arm + "1 minuto e mezzo" badge on top
@@ -310,8 +310,8 @@ export const OZONO: ReelConfig = {
   zooms: buildZooms(OT.cuts, OT.mids),
   closeups: [],
   focusWindows: [
-    BAG(OT.bag1[0] - 0.2, OT.bag1[1] + 0.15), // "all'interno di quel palloncino e trattati con l'ozono"
-    BAG(OT.bag2[0] - 0.2, OT.bag2[1] + 0.15), // "avremo un colorito molto più chiaro"
+    BAG(OT.bag1[0] - 0.2, OT.bag1[1] - 0.06), // "all'interno di quel palloncino e trattati con l'ozono"
+    BAG(OT.bag2[0] - 0.2, OT.bag2[1] - 0.06), // "avremo un colorito molto più chiaro"
     [
       { t: ARM - 0.1, x: 0.5, y: 0.5, s: 1 },
       { t: ARM + 0.6, x: 0.72, y: 0.62, s: 1.5 },

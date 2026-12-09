@@ -128,7 +128,7 @@ const Captions: React.FC<{ c: ReelConfig; t: number }> = ({ c, t }) => {
         position: "absolute",
         left: 60,
         right: 60,
-        top: captionYAt(c, t) * H,
+        top: captionYAt(c, g.start) * H, // fixed for the whole caption: no jump mid-sentence
         transform: `translateY(-50%) scale(${0.82 + 0.18 * pop})`,
         textAlign: "center",
         fontFamily: SANS,
