@@ -23,7 +23,7 @@ const finder = (W: Word[]) => (text: string, after = 0) => {
 
 type Variant = { words: Word[]; voiceEnd: number; clip: string; voice: string; music: string; long: boolean };
 const LONG: Variant = { words: wordsLong as Word[], voiceEnd: 75.35, clip: "mag/clip.mp4", voice: "mag/voice.m4a", music: "mag/music.m4a", long: true };
-const SHORT: Variant = { words: wordsShort as Word[], voiceEnd: 61.35, clip: "mag/short_clip.mp4", voice: "mag/short_voice.m4a", music: "", long: false };
+const SHORT: Variant = { words: wordsShort as Word[], voiceEnd: 60.5, clip: "mag/short_clip.mp4", voice: "mag/short_voice.m4a", music: "", long: false };
 // short cut ends on the speaker, no logo card
 const endOf = (v: Variant) => v.voiceEnd + (v.long ? 1.8 : 0.15);
 export const MAG_FPS = FPS;
@@ -172,7 +172,8 @@ const stickersFor = (v: Variant): StickerProps[] => {
   if (v.long) list.push({ emoji: "🥬", text: "Foglia verde", at: t("verdura", 68.8), until: t("Non", 70.4), x: 0.5, y: 0.505, rot: -3, size: 64 });
   // the close
   list.push({ emoji: "🎯", text: "La forma giusta", at: t("forma", v.voiceEnd - (v.long ? 3 : 4.5)), until: v.long ? END - 1.2 : END, x: 0.5, y: 0.505, rot: 3, tone: "yellow", size: 70 });
-  return list;
+  // short cut: plain boxes, no emoji
+  return v.long ? list : list.map((s) => ({ ...s, emoji: undefined }));
 };
 
 const EndCard: React.FC = () => {
