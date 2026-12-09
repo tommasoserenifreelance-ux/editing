@@ -23,7 +23,7 @@ const finder = (W: Word[]) => (text: string, after = 0) => {
 
 type Variant = { words: Word[]; voiceEnd: number; clip: string; voice: string; music: string; long: boolean };
 const LONG: Variant = { words: wordsLong as Word[], voiceEnd: 75.35, clip: "mag/clip.mp4", voice: "mag/voice.m4a", music: "mag/music.m4a", long: true };
-const SHORT: Variant = { words: wordsShort as Word[], voiceEnd: 59.95, clip: "mag/short_clip.mp4", voice: "mag/short_voice.m4a", music: "mag/short_music.m4a", long: false };
+const SHORT: Variant = { words: wordsShort as Word[], voiceEnd: 59.95, clip: "mag/short_clip.mp4", voice: "mag/short_voice.m4a", music: "", long: false };
 const endOf = (v: Variant) => v.voiceEnd + 1.8;
 export const MAG_FPS = FPS;
 export const MAG_IG_DURATION = sec(endOf(LONG));
@@ -130,7 +130,7 @@ const stickersFor = (v: Variant): StickerProps[] => {
   const t = (w: string, after: number) => wt(w, after) - 0.05;
   const list: StickerProps[] = [];
   // hook title — the reel's promise: which form to choose
-  list.push({ emoji: "🤔", text: "MAGNESIO:", sub: "quale forma scegliere?", subAt: 0.35, subTone: "yellow", subScale: 0.82, at: 0.1, until: v.long ? t("Tradotto", 4) : t("Ma", 4), x: 0.5, y: 0.5, rot: -3, size: 84 });
+  list.push({ emoji: v.long ? "🤔" : undefined, text: "MAGNESIO:", sub: "quale forma scegliere?", subAt: 0.35, subTone: "yellow", subScale: 0.82, at: 0.1, until: v.long ? t("Tradotto", 4) : t("Ma", 4), x: 0.5, y: 0.5, rot: -3, size: 84 });
   if (v.long) {
     // symptoms, one per word, around the chest
     const sy = t("Crampi", 11);
@@ -226,7 +226,7 @@ const Reel: React.FC<{ v: Variant }> = ({ v }) => {
       <Sequence durationInFrames={sec(VOICE_END + 0.3)} layout="none">
         <Audio src={staticFile(v.voice)} volume={0.95} />
       </Sequence>
-      <Audio src={staticFile(v.music)} volume={0.55} />
+      {v.music ? <Audio src={staticFile(v.music)} volume={0.55} /> : null}
     </AbsoluteFill>
   );
 };
