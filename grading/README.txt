@@ -7,3 +7,4 @@
 # lut3d=santarelli-davinci-skin.cube   (python3 mkskin.py santarelli-davinci-skin.cube 13 0.85 0.95 0.06)
 # applied only inside feathered ellipses on the detected faces: grading/faceonly.py (OpenCV 4.x Haar cascades)
 # 09/12 touch-ups on the client's 4K export: grading/retouch.py (skin hue -5deg onto the skin tone line, Alice highlights -3 IRE), then Rec.709 limited range + 16-235 limiter.
+# Skin evening (blotches, not lighting) on Elena's face: grading/evenvideo.py + skinsmooth.py
