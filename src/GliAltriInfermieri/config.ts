@@ -253,11 +253,11 @@ const BAG = (a: number, b: number): FocusKey[] => [
   { t: a + 0.6, x: 0.22, y: 0.1, s: 1.8 },
   { t: b, x: 0.22, y: 0.1, s: 1.88 },
 ];
-// Tight, faster cut (pauses shrunk to their quiet core, x1.1 speed): every time below comes from the
-// word timestamps of that cut (ozono.timing.json), so nothing has to be retimed by hand.
-const ARM = OT.arm[0];
+// Tight, faster cut (pauses shrunk to their quiet core, x1.15 speed) of the short version: no
+// contraindications and no cannula/pressure ending, it closes on "...valutazione clinica".
+// Every time below comes from the word timestamps of that cut (ozono.timing.json).
 export const OZONO: ReelConfig = {
-  video: "gai/ozono3_cut.mp4",
+  video: "gai/ozono5_cut.mp4",
   videoFrames: OT.frames,
   tail: 0.9,
   captions: ozonoCaptions as CaptionGroup[],
@@ -266,10 +266,6 @@ export const OZONO: ReelConfig = {
     [OT.ml[0], OT.ml[1] + 0.3, 0.76], // "150 ML" badge on the chest
     [OT.bag1[0] - 0.2, OT.bag1[1] - 0.06, 0.4], // zoom on the bag (ends before the next sentence starts)
     [OT.bag2[0] - 0.2, OT.bag2[1] - 0.06, 0.4], // zoom on the bag (ends before the next sentence starts)
-    [OT.contra[0], OT.contra[1], 0.5], // contraindications panel on the chest
-    [ARM - 0.1, OT.minuto[0], 0.25], // zoom on the arm
-    [OT.minuto[0], OT.minuto[1] + 0.2, 0.36], // zoom on the arm + "1 minuto e mezzo" badge on top
-    [OT.minuto[1] + 0.2, 200, 0.25], // zoom on the arm
   ],
   stickerY: 0.58,
   hook: {
@@ -284,39 +280,18 @@ export const OZONO: ReelConfig = {
       { text: "PIÙ FREQUENTI", kind: "big", color: "lime" },
     ],
   },
-  stickers: [
-    { kind: "badge", from: OT.ml[0], to: OT.ml[1] + 0.3, big: "150 ML DI SANGUE", y: 0.6 },
-    {
-      kind: "scale",
-      from: OT.contra[0],
-      to: OT.contra[1],
-      y: 0.67,
-      rows: [
-        { at: OT.rows[0], range: "Ipertiroidismo", label: "", color: "red" },
-        { at: OT.rows[1], range: "Favismo", label: "", color: "red" },
-        { at: OT.rows[2], range: "Gravidanza", label: "", color: "red" },
-        { at: OT.rows[3], range: "Alcuni anticoagulanti", label: "", color: "red" },
-      ],
-    },
-    { kind: "badge", from: OT.minuto[0], to: OT.minuto[1] + 0.2, big: "1 MINUTO E MEZZO", x: 0.3, y: 0.15 },
-  ],
+  stickers: [{ kind: "badge", from: OT.ml[0], to: OT.ml[1] + 0.3, big: "150 ML DI SANGUE", y: 0.6 }],
   flashes: [
     Q(OT.q[0] - 0.05, "1", ["QUANTO", "SANGUE?"]),
     Q(OT.q[1] - 0.05, "2", ["PERCHÉ CAMBIA", "COLORE?"]),
     Q(OT.q[2] - 0.05, "3", ["ME LO RIDATE", "TUTTO?"]),
     Q(OT.q[3] - 0.05, "4", ["È UN CIRCUITO", "CHIUSO?"]),
-    Q(OT.q[4] - 0.05, "5", ["CI SONO CONTRO-", "INDICAZIONI?"]),
   ].map((f) => ({ ...f, to: f.from + 1.5 })),
   zooms: buildZooms(OT.cuts, OT.mids),
   closeups: [],
   focusWindows: [
     BAG(OT.bag1[0] - 0.2, OT.bag1[1] - 0.06), // "all'interno di quel palloncino e trattati con l'ozono"
     BAG(OT.bag2[0] - 0.2, OT.bag2[1] - 0.06), // "avremo un colorito molto più chiaro"
-    [
-      { t: ARM - 0.1, x: 0.5, y: 0.5, s: 1 },
-      { t: ARM + 0.6, x: 0.72, y: 0.62, s: 1.5 },
-      { t: OT.frames / FPS + 2, x: 0.72, y: 0.62, s: 1.56 }, // held through the end
-    ], // removing the cannula, pressing on the arm
   ],
   // no spoken closing line in this video: no slogan card
   slogan: { a: 9999, b: 9999, y: 0.68 },
