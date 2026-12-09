@@ -7,9 +7,9 @@ import { useCurrentFrame, useVideoConfig } from "remotion";
 export type Item = { kind: "seg"; a: number; b: number } | { kind: "card"; q: number };
 
 export const ITEMS: Item[] = [
-  { kind: "seg", a: 0, b: 3.15 },
-  { kind: "seg", a: 3.85, b: 60.1 },
-  { kind: "seg", a: 61.05, b: 92.35 },
+  { kind: "seg", a: 0, b: 22.19 },
+  { kind: "seg", a: 22.89, b: 79.14 },
+  { kind: "seg", a: 80.09, b: 111.39 },
 ];
 
 export const CARD_SECONDS = 3.0;
