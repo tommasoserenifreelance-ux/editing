@@ -5,6 +5,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from skinsmooth import even_face, even_face_strong
 from eyebag import fix_bag
 MODE = sys.argv[4] if len(sys.argv) > 4 else "even"   # even | strong | bag
+import json
+TRACK = json.load(open(sys.argv[5])) if len(sys.argv) > 5 else None   # per-frame (cx,cy,sz) from track_pass.py
 W,H=int(sys.argv[1]),int(sys.argv[2]); haar=sys.argv[3]
 fr=cv2.CascadeClassifier(haar+'/haarcascade_frontalface_alt2.xml'); pr=cv2.CascadeClassifier(haar+'/haarcascade_profileface.xml')
 sc=960/W
@@ -21,7 +23,9 @@ while True:
     buf=sys.stdin.buffer.read(n)
     if len(buf)<n: break
     f=np.frombuffer(buf,np.uint8).reshape(H,W,3).copy()
-    if k%3==0:
+    if TRACK is not None:
+        t=tuple(TRACK[min(k,len(TRACK)-1)])
+    elif k%3==0:
         d=detect(f)
         if d:
             nb=max(d,key=lambda r:r[2]); seen+=1
