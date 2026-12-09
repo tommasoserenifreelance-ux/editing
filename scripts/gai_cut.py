@@ -1,7 +1,8 @@
-# Tighten pauses between words: python gai_cut.py <name> [protected windows JSON, e.g. [[25,31]]]
+# Tighten pauses between words: python gai_cut.py <name> [protected windows JSON] [forced cuts JSON]
 import json,wave,numpy as np,subprocess,sys
 name=sys.argv[1]
 PROTECT=json.loads(sys.argv[2]) if len(sys.argv)>2 else []
+FORCE=json.loads(sys.argv[3]) if len(sys.argv)>3 else []  # extra cuts, e.g. a stumble
 w=json.load(open(f'in/{name}.words.json'))
 wv=wave.open(f'in/{name}.wav');a=np.frombuffer(wv.readframes(wv.getnframes()),np.int16).astype(float)/32768;sr=16000
 dur=float(subprocess.check_output(['ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0',f'in/{name}.mov']))
@@ -16,6 +17,8 @@ for p,n in zip(w,w[1:]):
         lvl=db(s,e)
         if any(not (e<=a0 or s>=b0) for a0,b0 in PROTECT): continue
         if lvl<-19 and e-s>0.1: cuts.append((round(s,3),round(e,3),round(lvl,1)))
+for a0,b0 in FORCE: cuts.append((a0,b0,0))
+cuts.sort()
 # leading/trailing
 if w[0]['s']>0.25: cuts.insert(0,(0,round(w[0]['s']-0.08,3),0))
 end=min(dur,w[-1]['e']+0.6)

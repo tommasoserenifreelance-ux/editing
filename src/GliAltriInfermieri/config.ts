@@ -253,8 +253,8 @@ const BAG = (a: number, b: number): FocusKey[] => [
   { t: b, x: 0.22, y: 0.1, s: 1.88 },
 ];
 export const OZONO: ReelConfig = {
-  video: "gai/ozono_cut.mp4",
-  videoFrames: 2379,
+  video: "gai/ozono2_cut.mp4", // re-uploaded full version; the stumble before "unico" is cut
+  videoFrames: 2473,
   tail: 0.9,
   captions: ozonoCaptions as CaptionGroup[],
   captionY: 0.57, // chest of the nurse in the chair, under both faces
@@ -262,10 +262,10 @@ export const OZONO: ReelConfig = {
     [12.14, 15.6, 0.76], // "150 ML" badge on the chest
     [18.3, 22.21, 0.4], // zoom on the bag
     [30.5, 33.66, 0.4], // zoom on the bag
-    [63.24, 69.0, 0.5], // contraindications panel on the chest
-    [82.0, 86.17, 0.25], // zoom on the arm
-    [86.17, 90.6, 0.36], // zoom on the arm + "1 minuto e mezzo" badge on top
-    [90.6, 100, 0.25], // zoom on the arm
+    [67.09, 72.89, 0.5], // contraindications panel on the chest
+    [86.2, 90.1, 0.25], // zoom on the arm
+    [90.1, 94.5, 0.36], // zoom on the arm + "1 minuto e mezzo" badge on top
+    [94.5, 110, 0.25], // zoom on the arm
   ],
   stickerY: 0.58,
   hook: {
@@ -284,34 +284,37 @@ export const OZONO: ReelConfig = {
     { kind: "badge", from: 12.14, to: 15.6, big: "150 ML DI SANGUE", y: 0.6 },
     {
       kind: "scale",
-      from: 63.24,
-      to: 69.0,
+      from: 67.09,
+      to: 72.89,
       y: 0.67,
       rows: [
-        { at: 63.87, range: "Ipertiroidismo", label: "", color: "red" },
-        { at: 64.94, range: "Favismo", label: "", color: "red" },
-        { at: 65.83, range: "Gravidanza", label: "", color: "red" },
-        { at: 67.03, range: "Alcuni anticoagulanti", label: "", color: "red" },
+        { at: 67.79, range: "Ipertiroidismo", label: "", color: "red" },
+        { at: 68.79, range: "Favismo", label: "", color: "red" },
+        { at: 69.71, range: "Gravidanza", label: "", color: "red" },
+        { at: 70.91, range: "Alcuni anticoagulanti", label: "", color: "red" },
       ],
     },
-    { kind: "badge", from: 86.17, to: 90.6, big: "1 MINUTO E MEZZO", x: 0.3, y: 0.15 }, // top-left: his colleague's face is top-centre
+    { kind: "badge", from: 90.1, to: 94.5, big: "1 MINUTO E MEZZO", x: 0.3, y: 0.15 }, // top-left: his colleague's face is top-centre
   ],
   flashes: [
     Q(8.5, "1", ["QUANTO", "SANGUE?"]),
     Q(24.8, "2", ["PERCHÉ CAMBIA", "COLORE?"]),
     Q(36.6, "3", ["ME LO RIDATE", "TUTTO?"]),
-    Q(51.85, "4", ["È UN CIRCUITO", "CHIUSO?"]),
-    Q(61.3, "5", ["CI SONO CONTRO-", "INDICAZIONI?"]),
+    Q(51.9, "4", ["È UN CIRCUITO", "CHIUSO?"]),
+    Q(65.45, "5", ["CI SONO CONTRO-", "INDICAZIONI?"]),
   ],
-  zooms: buildZooms([290, 356, 533, 808, 948, 1214, 1424, 1718, 1931, 2067], [5.1, 15.7, 38.6, 46.59, 55.38, 69.0, 74.34, 77.5]),
+  zooms: buildZooms(
+    [290, 356, 533, 808, 948, 1215, 1428, 1523, 1609, 1811, 2024, 2161],
+    [5.1, 15.7, 38.65, 46.67, 55.39, 60.54, 72.89, 78.23, 81.99],
+  ),
   closeups: [],
   focusWindows: [
     BAG(18.3, 22.2), // "all'interno di quel palloncino e trattati con l'ozono"
     BAG(30.5, 33.64), // "avremo un colorito molto più chiaro"
     [
-      { t: 82.0, x: 0.5, y: 0.5, s: 1 },
-      { t: 82.8, x: 0.72, y: 0.62, s: 1.5 },
-      { t: 100.2, x: 0.72, y: 0.62, s: 1.56 }, // held through the end, so the last frame does not jump
+      { t: 86.2, x: 0.5, y: 0.5, s: 1 },
+      { t: 87.0, x: 0.72, y: 0.62, s: 1.5 },
+      { t: 104.2, x: 0.72, y: 0.62, s: 1.56 }, // held through the end, so the last frame does not jump
     ], // removing the cannula, pressing on the arm
   ],
   // no spoken closing line in this video: no slogan card
