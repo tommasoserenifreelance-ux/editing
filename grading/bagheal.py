@@ -4,7 +4,12 @@
 import sys, json, numpy as np, cv2
 W,H=3840,2160; BOT=2.0; K=0.9;
 GROOVE=np.array([[0.30,0.15],[0.26,0.6],[0.384,1.18],[0.144,1.645],[-0.095,2.11],[-0.414,2.475],[-0.75,2.75]]); T=json.load(open(sys.argv[1])); LID=np.array(T["lid"]); CH=np.array(T["cheek"])
-def heal(img,lid,cheek):
+# frames where the tracker lost the face (full profile turns): no guessing. Keep full strength across
+# gaps of 1-2 frames, fade the retouch out over longer gaps so a patch never sits in the wrong place.
+F=np.array(T.get("found",[True]*len(LID)),bool); idx=np.where(F)[0]
+D=np.array([np.min(np.abs(idx-i)) for i in range(len(F))]) if len(idx) else np.full(len(F),99)
+WGT=np.clip(1-(D-1)/3.0,0,1)
+def heal(img,lid,cheek,wgt=1.0):
     # bag polygon: lower lid (pulled 6% down off the lashes) -> cheek row pushed 70% further down
     v=cheek.mean(0)-lid.mean(0)
     top=lid+v*0.12
@@ -20,7 +25,7 @@ def heal(img,lid,cheek):
     cv2.fillPoly(m,[poly-[x0,y0]],1.0); cv2.polylines(m,[(gr-[x0,y0]).astype(np.int32)],False,1.0,2*bw,cv2.LINE_AA); feather=max(4,int(np.linalg.norm(v)*0.35)); m=cv2.GaussianBlur(m,(0,0),feather)
     # never touch the eye / lashes: everything above the lower-lid line is excluded
     eye=np.zeros_like(m); ep=np.vstack([lid+v*0.08,(lid-v*2.0)[::-1]])-[x0,y0]
-    cv2.fillPoly(eye,[ep.astype(np.int32)],1.0); eye=cv2.GaussianBlur(eye,(0,0),2.0); m=m*(1-eye)
+    cv2.fillPoly(eye,[ep.astype(np.int32)],1.0); eye=cv2.GaussianBlur(eye,(0,0),2.0); m=m*(1-eye)*wgt
     ycc=cv2.cvtColor(roi,cv2.COLOR_BGR2YCrCb).astype(np.float32); Y=ycc[...,0]
     # smooth fill: large blur of the surrounding skin (excluding the darkest pixels = the line)
     s=max(6,np.linalg.norm(v)*0.6)
@@ -37,6 +42,6 @@ while True:
     if len(buf)<n: break
     f=np.frombuffer(buf,np.uint8).reshape(H,W,3).copy()
     i=min(k,len(LID)-1)
-    if not np.isnan(LID[i]).any(): f=heal(f,LID[i],CH[i])
+    if WGT[i]>0 and not np.isnan(LID[i]).any(): f=heal(f,LID[i],CH[i],WGT[i])
     sys.stdout.buffer.write(f.tobytes()); k+=1
 sys.stderr.write(f"healed {k} frames\n")

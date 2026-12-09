@@ -31,9 +31,14 @@ for j in range(len(ALL)):
     for d in range(2):
         v=arr[:,j,d]; ok=~np.isnan(v)
         if ok.any(): arr[:,j,d]=np.interp(idx,idx[ok],v[ok])
+# zero-lag smoothing, but never across an edit cut / jump: split where the raw position jumps
+raw=arr.copy(); cen=raw.mean(1); jump=np.linalg.norm(np.diff(cen,axis=0),axis=1)
+cuts=[0]+[i+1 for i in np.where(jump>40)[0]]+[N]
 w=np.hanning(9)[1:-1]; w/=w.sum()
-for j in range(len(ALL)):
-    for d in range(2):
-        arr[:,j,d]=np.convolve(np.pad(arr[:,j,d],3,mode='edge'),w,'valid')
+for a,b in zip(cuts[:-1],cuts[1:]):
+    for j in range(len(ALL)):
+        for d in range(2):
+            arr[a:b,j,d]=np.convolve(np.pad(raw[a:b,j,d],3,mode='edge'),w,'valid')
+sys.stderr.write(f"cuts at frames {cuts[1:-1]}\n")
 json.dump({"lid":arr[:,:len(LID)].round(1).tolist(),"cheek":arr[:,len(LID):].round(1).tolist(),"found":[p is not None for p in res]},open(out,'w'))
 sys.stderr.write(f"frames {N}, found {sum(p is not None for p in res)}\n")
