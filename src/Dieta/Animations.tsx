@@ -1,6 +1,6 @@
-import { interpolate, useCurrentFrame } from "remotion";
+import { AbsoluteFill, Easing, interpolate, useCurrentFrame } from "remotion";
 import { Backdrop, Chip, EASE, Title, useIn } from "../Bonaccorso/Motion";
-import { sans } from "../Bonaccorso/theme";
+import { colors, sans, serif } from "../Bonaccorso/theme";
 
 // Full-screen blue cutaways for the rapid vs gradual weight-loss video. Their
 // graphics sit in the top half (y 200-1000) so the captions stay clear. Cue
@@ -346,5 +346,81 @@ export const Regain: React.FC<{ atSimilar: number; at70: number }> = ({
         <Chip text="≈ 70% recuperato" at={at70} size={36} />
       </div>
     </Backdrop>
+  );
+};
+
+// Closing call to action after his last word: comment PERCORSO to get the
+// Liposcultura alimentare protocol. It pushes in from the right like every
+// other shot change.
+export const EndCard: React.FC = () => {
+  const frame = useCurrentFrame();
+  const slide = interpolate(frame, [0, 8], [1080, 0], {
+    easing: Easing.inOut(Easing.cubic),
+    extrapolateRight: "clamp",
+  });
+  const word = useIn(8, 9);
+  const line = useIn(16, 10);
+  const pulse = 1 + Math.sin(Math.max(0, frame - 18) / 5) * 0.02;
+  return (
+    <AbsoluteFill style={{ transform: `translateX(${slide}px)` }}>
+      <Backdrop>
+        <div
+          style={{
+            position: "absolute",
+            top: 560,
+            width: "100%",
+            textAlign: "center",
+            fontFamily: sans,
+            color: "white",
+          }}
+        >
+          <div style={{ fontWeight: 700, fontSize: 64 }}>💬 Scrivi</div>
+          <div
+            style={{
+              display: "inline-block",
+              marginTop: 18,
+              padding: "14px 48px",
+              background: "white",
+              color: colors.navy,
+              borderRadius: 24,
+              fontWeight: 800,
+              fontSize: 120,
+              letterSpacing: 2,
+              opacity: word,
+              transform: `scale(${(0.7 + 0.3 * word) * pulse})`,
+              boxShadow: "0 24px 60px rgba(0,0,0,0.35)",
+            }}
+          >
+            PERCORSO
+          </div>
+          <div style={{ fontWeight: 700, fontSize: 64, marginTop: 18 }}>
+            nei commenti
+          </div>
+          <div
+            style={{
+              marginTop: 60,
+              fontSize: 44,
+              fontWeight: 600,
+              lineHeight: 1.35,
+              opacity: line,
+              transform: `translateY(${(1 - line) * 24}px)`,
+            }}
+          >
+            e ti spiego il mio protocollo di
+            <br />
+            <span
+              style={{
+                fontFamily: serif,
+                fontStyle: "italic",
+                fontSize: 62,
+                color: "#BFE0FF",
+              }}
+            >
+              Liposcultura alimentare
+            </span>
+          </div>
+        </div>
+      </Backdrop>
+    </AbsoluteFill>
   );
 };

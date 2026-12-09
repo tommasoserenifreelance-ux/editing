@@ -5,10 +5,15 @@ import {
   SentenceReel,
   StickerCue,
 } from "../Bonaccorso/SentenceReel";
-import { Regain, TargetBars, TwoPaths } from "./Animations";
-import { CLIPS, phrases, SEGMENTS, wordFrame } from "./script";
+import { AbsoluteFill, Html5Audio, Sequence, staticFile } from "remotion";
+import { EndCard, Regain, TargetBars, TwoPaths } from "./Animations";
+import { CLIPS, DURATION, phrases, SEGMENTS, wordFrame } from "./script";
 
-export { DURATION as DIETA_DURATION, FPS as DIETA_FPS } from "./script";
+export { FPS as DIETA_FPS } from "./script";
+
+// The closing call to action runs 3.5 s past his last word.
+const END_CARD = 88;
+export const DIETA_DURATION = DURATION + END_CARD;
 
 const w = (word: string, nth = 0) => wordFrame(0, word, nth);
 const broll = (file: string) => `dieta/broll/${file}`;
@@ -105,18 +110,27 @@ const SOUNDS = [
 ];
 
 export const Dieta: React.FC = () => (
-  <SentenceReel
-    source="dieta/doctor/take.mp4"
-    segments={SEGMENTS}
-    clips={CLIPS}
-    phrases={phrases}
-    brolls={BROLLS}
-    stickers={STICKERS}
-    cards={CARDS}
-    extras={EXTRAS}
-    sounds={SOUNDS}
-    zoom={[1, 1]}
-    drift={0}
-    slideFrames={6}
-  />
+  <AbsoluteFill style={{ background: "black" }}>
+    <SentenceReel
+      source="dieta/doctor/take.mp4"
+      segments={SEGMENTS}
+      clips={CLIPS}
+      phrases={phrases}
+      brolls={BROLLS}
+      stickers={STICKERS}
+      cards={CARDS}
+      extras={EXTRAS}
+      sounds={SOUNDS}
+      zoom={[1, 1]}
+      drift={0}
+      slideFrames={6}
+    />
+    <Sequence from={DURATION - 4}>
+      <EndCard />
+      <Html5Audio src={staticFile("sfx/whoosh.wav")} volume={0.6} />
+      <Sequence from={9}>
+        <Html5Audio src={staticFile("sfx/pop.wav")} volume={0.8} />
+      </Sequence>
+    </Sequence>
+  </AbsoluteFill>
 );
