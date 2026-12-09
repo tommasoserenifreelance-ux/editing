@@ -1,10 +1,12 @@
 # Two face-only touch-ups on the client's graded export (any resolution):
 #  1) skin hue rotated toward red on the vectorscope (onto the skin tone line)
 #  2) highlights on the right-hand person's face (Alice) lowered by ~3 IRE
-# usage: retouch.py W H HAAR_DIR < raw bgr24 > raw bgr24
+# usage: retouch.py W H HAAR_DIR [ROT_DEG LEFT_IRE RIGHT_IRE] < raw bgr24 > raw bgr24
+#   LEFT/RIGHT_IRE: luma change on that person's face (negative = darker highlights, positive = lifted mids)
 import sys, numpy as np, cv2
 W,H=int(sys.argv[1]),int(sys.argv[2]); haar=sys.argv[3]
-ROT=np.radians(-5.0); DROP=6.6   # 3 IRE in 8-bit luma
+ROT=np.radians(float(sys.argv[4]) if len(sys.argv)>4 else -5.0)
+DY={0:float(sys.argv[5]) if len(sys.argv)>5 else 0.0, 1:float(sys.argv[6]) if len(sys.argv)>6 else -3.0}
 fr=cv2.CascadeClassifier(haar+'/haarcascade_frontalface_alt2.xml'); pr=cv2.CascadeClassifier(haar+'/haarcascade_profileface.xml')
 sc=960/W
 def detect(img):
@@ -41,8 +43,9 @@ while True:
         # rotate chroma toward red, weighted
         Cb2=Cb*c-Cr*s_; Cr2=Cb*s_+Cr*c
         Cb=Cb+(Cb2-Cb)*w; Cr=Cr+(Cr2-Cr)*w
-        if side==1:
-            Y=Y-DROP*w*np.clip((Y-140)/40,0,1)
+        d=DY[side]*2.19
+        if d<0: Y=Y+d*w*np.clip((Y-140)/40,0,1)          # pull highlights down
+        elif d>0: Y=Y+d*w*np.clip(1-np.abs(Y-110)/80,0,1)  # lift midtones
         ycc=np.stack([Y,Cr+128,Cb+128],-1)
         f[y0:y1,x0:x1]=cv2.cvtColor(np.clip(ycc,0,255).astype(np.uint8),cv2.COLOR_YCrCb2BGR)
     sys.stdout.buffer.write(f.tobytes()); k+=1

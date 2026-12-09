@@ -16,6 +16,7 @@ import { MB_DURATION, MB_FPS, ZymerexMB } from "./ZymerexMB";
 import { MBS_DURATION, MBS_FPS, ZymerexMBShort } from "./ZymerexMBShort";
 import { SA_DURATION, SA_FPS, ZymerexSA } from "./ZymerexSA";
 import { PRES_DURATION, PRES_FPS, ZymerexPres } from "./ZymerexPres";
+import { AD_DURATION, AD_FPS, ZymerexAD } from "./ZymerexAD";
 import { Zymerex, ZYMEREX_DURATION, ZYMEREX_FPS } from "./Zymerex";
 
 // Each <Composition> is an entry in the sidebar!
@@ -165,6 +166,15 @@ export const RemotionRoot: React.FC = () => {
         width={1080}
         height={1920}
         defaultProps={{ horizontal: false }}
+      />
+      <Composition
+        id="ZymerexAciditaOrizzontale"
+        component={ZymerexAD}
+        durationInFrames={AD_DURATION}
+        fps={AD_FPS}
+        width={1920}
+        height={1080}
+        defaultProps={{ horizontal: true }}
       />
     </>
   );
