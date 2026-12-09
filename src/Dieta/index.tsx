@@ -155,10 +155,10 @@ const EndSlide: React.FC = () => {
 };
 
 // A fixed call to action at the top for the whole video, above the face and
-// clear of the Instagram header. The animations shrink a little and move down
+// inside the Instagram safe zone (below the top 250 px the Reels header covers). The animations shrink a little and move down
 // to make room for it.
 const Banner: React.FC = () => (
-  <AbsoluteFill style={{ alignItems: "center", paddingTop: 110 }}>
+  <AbsoluteFill style={{ alignItems: "center", paddingTop: 270 }}>
     <div
       style={{
         background: colors.navy,
@@ -207,7 +207,7 @@ export const Dieta: React.FC = () => (
       zoom={[1, 1]}
       drift={0}
       slideFrames={6}
-      extrasTransform="translateY(160px) scale(0.82)"
+      extrasTransform="translateY(330px) scale(0.72)"
     />
     <Banner />
     <Sequence from={DURATION - 4}>
