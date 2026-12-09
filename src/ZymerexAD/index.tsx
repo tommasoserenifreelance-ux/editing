@@ -239,7 +239,7 @@ const Countdown: React.FC = () => {
 };
 
 // "c'è un prodotto della linea Zymerex... ve lo lasciamo in descrizione":
-// a Zymerex pack shown blurred (teaser), centred above the captions.
+// the Zymerex Acidità e Digestione pack shown blurred (teaser), centred above the captions.
 const TEASER_FROM = 92.3;
 const TEASER_TO = 97.7;
 const BlurredProduct: React.FC = () => {
@@ -252,7 +252,7 @@ const BlurredProduct: React.FC = () => {
   return (
     <div style={{ position: "absolute", left: 0, right: 0, top: 330 + bob, display: "flex", justifyContent: "center", opacity: pop * out }}>
       <Img
-        src={staticFile("zymerex-gp/gonfiore-plus.png")}
+        src={staticFile("zymerex-ad/acidita-digestione.png")}
         style={{
           height: 470,
           transform: `scale(${interpolate(pop, [0, 1], [0.85, 1])})`,
