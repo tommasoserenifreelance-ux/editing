@@ -531,10 +531,10 @@ export const GaiReel: React.FC<{ config: ReelConfig }> = ({ config: c }) => {
 };
 
 // ---------------------------------------------------------------- covers
-export type CoverProps = { still: string; small: string; lines: HookLine[]; y: number; titleOnTop?: boolean };
+export type CoverProps = { still: string; small: string; lines: HookLine[]; y: number; titleOnTop?: boolean; smallSize?: number };
 
 /** Reel cover: a frame of the footage + the hook in brand type, kept inside the 3:4 grid crop. */
-export const GaiCover: React.FC<CoverProps> = ({ still, small, lines, y, titleOnTop }) => {
+export const GaiCover: React.FC<CoverProps> = ({ still, small, lines, y, titleOnTop, smallSize }) => {
   useFonts();
   return (
     <AbsoluteFill style={{ background: INK }}>
@@ -547,7 +547,7 @@ export const GaiCover: React.FC<CoverProps> = ({ still, small, lines, y, titleOn
         }}
       />
       <div style={{ position: "absolute", left: 50, right: 50, top: y * H, transform: "translateY(-50%)", textAlign: "center" }}>
-        <div style={{ fontFamily: SANS, fontWeight: 300, fontSize: 64, color: "#fff", marginBottom: 10, ...outline(8) }}>{small}</div>
+        <div style={{ fontFamily: SANS, fontWeight: 300, fontSize: smallSize ?? 64, color: "#fff", marginBottom: 10, ...outline(smallSize ? 10 : 8) }}>{small}</div>
         {lines.map((l, i) => (
           <div
             key={i}
@@ -613,7 +613,8 @@ export const COVER_FEBBRE: CoverProps = {
 export const COVER_OZONO: CoverProps = {
   still: "gai/cover/ozono.jpg", // frame at 28.5 s: pointing at the blood bag during the session
   small: "Ozonoterapia:",
-  y: 0.67,
+  smallSize: 110,
+  y: 0.66,
   lines: [
     { text: "LE DOMANDE", kind: "big" },
     { text: "PIÙ FREQUENTI", kind: "big", color: "lime" },
