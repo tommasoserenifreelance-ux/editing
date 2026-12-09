@@ -16,7 +16,7 @@ for b in range(N):
       d=min(abs(hd-20),abs(hd-380))
       w=max(0.0,1-max(0,d-12)/18)*min(1,s/0.15)
       if w>0:
-        hn=hd-w*huek*(hd-10 if hd<200 else hd-370)
+        hn=hd-w*huek*(hd-7 if hd<200 else hd-367)
         sn=s*(1-w*(1-satk))
         h=(hn%360)/360; s=sn
       # yellow band (~30-65 deg): pull saturation down and nudge toward warm-neutral
