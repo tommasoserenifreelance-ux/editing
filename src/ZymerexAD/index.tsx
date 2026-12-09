@@ -238,12 +238,38 @@ const Countdown: React.FC = () => {
   );
 };
 
+// "c'è un prodotto della linea Zymerex... ve lo lasciamo in descrizione":
+// a Zymerex pack shown blurred (teaser), centred above the captions.
+const TEASER_FROM = 92.3;
+const TEASER_TO = 97.7;
+const BlurredProduct: React.FC = () => {
+  const { fps } = useVideoConfig();
+  const t = useSrcSec();
+  if (t < TEASER_FROM - 0.05 || t > TEASER_TO) return null;
+  const pop = spring({ frame: (t - TEASER_FROM) * fps, fps, config: { damping: 20, stiffness: 160, overshootClamping: true } });
+  const out = interpolate(t, [TEASER_TO - 0.4, TEASER_TO], [1, 0], clamp);
+  const bob = Math.sin(t * 1.5) * 4;
+  return (
+    <div style={{ position: "absolute", left: 0, right: 0, top: 330 + bob, display: "flex", justifyContent: "center", opacity: pop * out }}>
+      <Img
+        src={staticFile("zymerex-gp/gonfiore-plus.png")}
+        style={{
+          height: 470,
+          transform: `scale(${interpolate(pop, [0, 1], [0.85, 1])})`,
+          filter: "blur(16px) drop-shadow(0 26px 34px rgba(0,30,70,0.4))",
+        }}
+      />
+    </div>
+  );
+};
+
 export const ZymerexAD: React.FC<Props> = ({ horizontal = false }) => {
   const { fps } = useVideoConfig();
   return (
     <AbsoluteFill style={{ background: "#000" }}>
       <VideoLayer horizontal={horizontal} />
       <Countdown />
+      <BlurredProduct />
       {RANKS.map(([at]) => (
         <Sequence key={at} from={Math.round(srcToOut(at) * fps)} durationInFrames={Math.round(2 * fps)}>
           <Audio src={staticFile("zymerex/sfx/pop.wav")} volume={0.3} />
