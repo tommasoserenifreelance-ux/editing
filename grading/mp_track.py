@@ -1,0 +1,39 @@
+# Pass 1: MediaPipe Face Landmarker on Elena (left person), every frame, on a crop that
+# follows her face. Input: raw rgb24 1920x1080 on stdin. Output JSON: per frame the
+# lower-eyelid and cheek landmarks (x,y in 4K pixels), centred-smoothed (zero lag).
+import sys, json, numpy as np, mediapipe as mp
+from mediapipe.tasks.python import vision, BaseOptions
+model, out = sys.argv[1], sys.argv[2]
+W,H=1920,1080; C=480; SC=2.0   # 1920 -> 3840
+LID=[33,7,163,144,145,153,154,155,133]; CHEEK=[116,117,118,119,120,121]; ALL=LID+CHEEK
+opt=vision.FaceLandmarkerOptions(base_options=BaseOptions(model_asset_path=model),num_faces=1,running_mode=vision.RunningMode.VIDEO,min_face_detection_confidence=0.3,min_tracking_confidence=0.3)
+lm=vision.FaceLandmarker.create_from_options(opt)
+cx,cy=658,278   # Elena's face centre in 1920 px (start)
+res=[]; k=0; n=W*H*3
+while True:
+    buf=sys.stdin.buffer.read(n)
+    if len(buf)<n: break
+    f=np.frombuffer(buf,np.uint8).reshape(H,W,3)
+    x0=int(min(max(cx-C//2,0),W-C)); y0=int(min(max(cy-C//2,0),H-C))
+    crop=np.ascontiguousarray(f[y0:y0+C,x0:x0+C])
+    r=lm.detect_for_video(mp.Image(image_format=mp.ImageFormat.SRGB,data=crop),int(k*1000/24))
+    if r.face_landmarks:
+        L=r.face_landmarks[0]; pts=np.array([[L[i].x*C+x0,L[i].y*C+y0] for i in ALL])
+        allp=np.array([[p.x*C+x0,p.y*C+y0] for p in L]); cx,cy=allp.mean(0)
+        res.append((pts*SC).tolist())
+    else: res.append(None)
+    k+=1
+N=len(res); arr=np.full((N,len(ALL),2),np.nan)
+for i,p in enumerate(res):
+    if p: arr[i]=p
+idx=np.arange(N)
+for j in range(len(ALL)):
+    for d in range(2):
+        v=arr[:,j,d]; ok=~np.isnan(v)
+        if ok.any(): arr[:,j,d]=np.interp(idx,idx[ok],v[ok])
+w=np.hanning(9)[1:-1]; w/=w.sum()
+for j in range(len(ALL)):
+    for d in range(2):
+        arr[:,j,d]=np.convolve(np.pad(arr[:,j,d],3,mode='edge'),w,'valid')
+json.dump({"lid":arr[:,:len(LID)].round(1).tolist(),"cheek":arr[:,len(LID):].round(1).tolist(),"found":[p is not None for p in res]},open(out,'w'))
+sys.stderr.write(f"frames {N}, found {sum(p is not None for p in res)}\n")
