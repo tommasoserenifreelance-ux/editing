@@ -2,7 +2,7 @@
 # replace the low/mid-frequency luma there with a smooth fill from the surrounding skin,
 # keep the fine grain, even the chroma. Input/Output raw bgr24 3840x2160.
 import sys, json, numpy as np, cv2
-W,H=3840,2160; BOT=1.1; K=1.0; KB=0.2; CHR=0.0; KT=0.1; LS=6.0; EYE=0.22; OC=(0.7,0.12,0.35,0.25);
+W,H=3840,2160; BOT=1.3; K=1.0; KB=0.38; CHR=0.15; KT=0.2; LS=6.0; EYE=0.22; OC=(0.7,0.12,0.35,0.25);
 GROOVE=np.array([[0.30,0.15],[0.26,0.6],[0.384,1.18],[0.144,1.645],[-0.095,2.11],[-0.414,2.475],[-0.75,2.75]]); T=json.load(open(sys.argv[1]))
 # optional per-face options, e.g. "groove=0,bot=1.6,oc=0" (defaults = Elena)
 OPT=dict(kv.split('=') for kv in sys.argv[2].split(',')) if len(sys.argv)>2 and sys.argv[2] else {}
