@@ -3,12 +3,17 @@
 # lower-eyelid and cheek landmarks (x,y in 4K pixels), centred-smoothed (zero lag).
 import sys, json, numpy as np, mediapipe as mp
 from mediapipe.tasks.python import vision, BaseOptions
-model, out = sys.argv[1], sys.argv[2]
+model, out = sys.argv[1], sys.argv[2]   # out: prefix when several eyes
 W,H=1920,1080; C=480; SC=2.0   # 1920 -> 3840
-LID=[33,7,163,144,145,153,154,155,133]; CHEEK=[116,117,118,119,120,121]; ALL=LID+CHEEK
+EYES={'R':([33,7,163,144,145,153,154,155,133],[116,117,118,119,120,121]),
+      'L':([263,249,390,373,374,380,381,382,362],[345,346,347,348,349,350])}
+which=sys.argv[5] if len(sys.argv)>5 else 'R'
+LID=[];CHEEK=[]
+for e in which: LID+=EYES[e][0]; CHEEK+=EYES[e][1]
+ALL=LID+CHEEK
 opt=vision.FaceLandmarkerOptions(base_options=BaseOptions(model_asset_path=model),num_faces=1,running_mode=vision.RunningMode.VIDEO,min_face_detection_confidence=0.3,min_tracking_confidence=0.3)
 lm=vision.FaceLandmarker.create_from_options(opt)
-cx,cy=658,278   # Elena's face centre in 1920 px (start)
+cx,cy=(float(sys.argv[3]),float(sys.argv[4])) if len(sys.argv)>4 else (658,278)   # face centre in 1920 px (start)
 res=[]; k=0; n=W*H*3
 while True:
     buf=sys.stdin.buffer.read(n)
@@ -40,5 +45,9 @@ for a,b in zip(cuts[:-1],cuts[1:]):
         for d in range(2):
             arr[a:b,j,d]=np.convolve(np.pad(raw[a:b,j,d],3,mode='edge'),w,'valid')
 sys.stderr.write(f"cuts at frames {cuts[1:-1]}\n")
-json.dump({"lid":arr[:,:len(LID)].round(1).tolist(),"cheek":arr[:,len(LID):].round(1).tolist(),"found":[p is not None for p in res]},open(out,'w'))
+nl=9; nc=6; found=[p is not None for p in res]
+for n,e in enumerate(which):
+    lid=arr[:,n*nl:(n+1)*nl]; ch=arr[:,len(LID)+n*nc:len(LID)+(n+1)*nc]
+    fn=out if len(which)==1 else out.replace('.json',f'_{e}.json')
+    json.dump({"lid":lid.round(1).tolist(),"cheek":ch.round(1).tolist(),"found":found},open(fn,'w'))
 sys.stderr.write(f"frames {N}, found {sum(p is not None for p in res)}\n")

@@ -3,7 +3,11 @@
 # keep the fine grain, even the chroma. Input/Output raw bgr24 3840x2160.
 import sys, json, numpy as np, cv2
 W,H=3840,2160; BOT=2.0; K=1.0; KB=0.55; LS=6.0; EYE=0.22; OC=(0.7,0.12,0.35,0.25);
-GROOVE=np.array([[0.30,0.15],[0.26,0.6],[0.384,1.18],[0.144,1.645],[-0.095,2.11],[-0.414,2.475],[-0.75,2.75]]); T=json.load(open(sys.argv[1])); LID=np.array(T["lid"]); CH=np.array(T["cheek"])
+GROOVE=np.array([[0.30,0.15],[0.26,0.6],[0.384,1.18],[0.144,1.645],[-0.095,2.11],[-0.414,2.475],[-0.75,2.75]]); T=json.load(open(sys.argv[1]))
+# optional per-face options, e.g. "groove=0,bot=1.6,oc=0" (defaults = Elena)
+OPT=dict(kv.split('=') for kv in sys.argv[2].split(',')) if len(sys.argv)>2 and sys.argv[2] else {}
+BOT=float(OPT.get('bot',BOT)); USE_GROOVE=OPT.get('groove','1')!='0'; USE_OC=OPT.get('oc','1')!='0'; USE_SKIN=OPT.get('skin','0')!='0'
+LID=np.array(T["lid"]); CH=np.array(T["cheek"])
 # frames where the tracker lost the face (full profile turns): no guessing. Keep full strength across
 # gaps of 1-2 frames, fade the retouch out over longer gaps so a patch never sits in the wrong place.
 F=np.array(T.get("found",[True]*len(LID)),bool); idx=np.where(F)[0]
@@ -22,7 +26,9 @@ def heal(img,lid,cheek,wgt=1.0):
     x,y,w,h=cv2.boundingRect(np.vstack([poly,gr.astype(np.int32)])); pad=int(max(w,h)*0.6)
     x0,y0,x1,y1=max(0,x-pad),max(0,y-pad),min(W,x+w+pad),min(H,y+h+pad)
     roi=img[y0:y1,x0:x1]; m=np.zeros(roi.shape[:2],np.float32)
-    cv2.fillPoly(m,[poly-[x0,y0]],1.0); cv2.polylines(m,[(gr-[x0,y0]).astype(np.int32)],False,1.0,2*bw,cv2.LINE_AA); feather=max(4,int(np.linalg.norm(v)*0.35))
+    cv2.fillPoly(m,[poly-[x0,y0]],1.0); 
+    if USE_GROOVE: cv2.polylines(m,[(gr-[x0,y0]).astype(np.int32)],False,1.0,2*bw,cv2.LINE_AA)
+    feather=max(4,int(np.linalg.norm(v)*0.35))
     m=cv2.dilate(m,cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(2*feather+1,2*feather+1)))  # full strength up to the drawn edge
     m=cv2.GaussianBlur(m,(0,0),feather)
     # never touch the eye / lashes: everything above the lower-lid line is excluded
@@ -32,7 +38,11 @@ def heal(img,lid,cheek,wgt=1.0):
     oc=lid[0]-OC[0]*u+OC[1]*v-[x0,y0]; ax=(int(np.linalg.norm(u)*OC[2]),int(np.linalg.norm(v)*OC[3]))
     ang=float(np.degrees(np.arctan2(u[1],u[0])))
     cm=np.zeros_like(m); cv2.ellipse(cm,(int(oc[0]),int(oc[1])),ax,ang,0,360,1.0,-1); cm=cv2.GaussianBlur(cm,(0,0),max(2,ax[1]*0.4))
-    m=np.maximum(m,cm)*(1-eye)*wgt
+    m=(np.maximum(m,cm) if USE_OC else m)*(1-eye)*wgt
+    if USE_SKIN:   # stay on skin: never pull in the lavender wall at the face silhouette
+        hh=cv2.cvtColor(roi,cv2.COLOR_BGR2HSV); Hh=hh[...,0].astype(np.float32); Sh=hh[...,1].astype(np.float32)
+        sk=((Hh<28)|(Hh>165)).astype(np.float32)*np.clip((Sh-25)/20,0,1)
+        sk=cv2.erode(sk,np.ones((5,5),np.uint8)); m=m*cv2.GaussianBlur(sk,(0,0),3)
     ycc=cv2.cvtColor(roi,cv2.COLOR_BGR2YCrCb).astype(np.float32); Y=ycc[...,0]
     # smooth fill: large blur of the surrounding skin (excluding the darkest pixels = the line)
     s=max(6,np.linalg.norm(v)*0.6)
