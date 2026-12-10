@@ -2,7 +2,7 @@
 # replace the low/mid-frequency luma there with a smooth fill from the surrounding skin,
 # keep the fine grain, even the chroma. Input/Output raw bgr24 3840x2160.
 import sys, json, numpy as np, cv2
-W,H=3840,2160; BOT=2.0; K=0.9; OC=(0.7,0.12,0.35,0.25);
+W,H=3840,2160; BOT=2.0; K=1.0; EYE=0.22; OC=(0.7,0.12,0.35,0.25);
 GROOVE=np.array([[0.30,0.15],[0.26,0.6],[0.384,1.18],[0.144,1.645],[-0.095,2.11],[-0.414,2.475],[-0.75,2.75]]); T=json.load(open(sys.argv[1])); LID=np.array(T["lid"]); CH=np.array(T["cheek"])
 # frames where the tracker lost the face (full profile turns): no guessing. Keep full strength across
 # gaps of 1-2 frames, fade the retouch out over longer gaps so a patch never sits in the wrong place.
@@ -22,24 +22,30 @@ def heal(img,lid,cheek,wgt=1.0):
     x,y,w,h=cv2.boundingRect(np.vstack([poly,gr.astype(np.int32)])); pad=int(max(w,h)*0.6)
     x0,y0,x1,y1=max(0,x-pad),max(0,y-pad),min(W,x+w+pad),min(H,y+h+pad)
     roi=img[y0:y1,x0:x1]; m=np.zeros(roi.shape[:2],np.float32)
-    cv2.fillPoly(m,[poly-[x0,y0]],1.0); cv2.polylines(m,[(gr-[x0,y0]).astype(np.int32)],False,1.0,2*bw,cv2.LINE_AA); feather=max(4,int(np.linalg.norm(v)*0.35)); m=cv2.GaussianBlur(m,(0,0),feather)
+    cv2.fillPoly(m,[poly-[x0,y0]],1.0); cv2.polylines(m,[(gr-[x0,y0]).astype(np.int32)],False,1.0,2*bw,cv2.LINE_AA); feather=max(4,int(np.linalg.norm(v)*0.35))
+    m=cv2.dilate(m,cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(2*feather+1,2*feather+1)))  # full strength up to the drawn edge
+    m=cv2.GaussianBlur(m,(0,0),feather)
     # never touch the eye / lashes: everything above the lower-lid line is excluded
-    eye=np.zeros_like(m); ep=np.vstack([lid+v*0.08,(lid-v*2.0)[::-1]])-[x0,y0]
-    cv2.fillPoly(eye,[ep.astype(np.int32)],1.0); eye=cv2.GaussianBlur(eye,(0,0),2.0); m=m*(1-eye)
+    eye=np.zeros_like(m); ep=np.vstack([lid+v*EYE,(lid-v*2.0)[::-1]])-[x0,y0]
+    cv2.fillPoly(eye,[ep.astype(np.int32)],1.0); eye=cv2.dilate(eye,np.ones((3,3),np.uint8)); eye=cv2.GaussianBlur(eye,(0,0),2.5)
     # small dark shadow at the outer eye corner (the landmarks stop short of the real corner)
     oc=lid[0]-OC[0]*u+OC[1]*v-[x0,y0]; ax=(int(np.linalg.norm(u)*OC[2]),int(np.linalg.norm(v)*OC[3]))
     ang=float(np.degrees(np.arctan2(u[1],u[0])))
     cm=np.zeros_like(m); cv2.ellipse(cm,(int(oc[0]),int(oc[1])),ax,ang,0,360,1.0,-1); cm=cv2.GaussianBlur(cm,(0,0),max(2,ax[1]*0.4))
-    m=np.maximum(m,cm)*wgt
+    m=np.maximum(m,cm)*(1-eye)*wgt
     ycc=cv2.cvtColor(roi,cv2.COLOR_BGR2YCrCb).astype(np.float32); Y=ycc[...,0]
     # smooth fill: large blur of the surrounding skin (excluding the darkest pixels = the line)
     s=max(6,np.linalg.norm(v)*0.6)
-    base=cv2.GaussianBlur(Y,(0,0),s)                # large-scale skin shading
+    # large-scale skin shading, computed WITHOUT the eye/lashes (they would darken it right under the lid)
+    ew=np.zeros_like(m); ep2=np.vstack([lid+v*(EYE+0.1),(lid-v*2.0)[::-1]])-[x0,y0]
+    cv2.fillPoly(ew,[ep2.astype(np.int32)],1.0); wt=1-cv2.GaussianBlur(ew,(0,0),1.5)
+    nb=lambda X,sg: cv2.GaussianBlur(X*wt,(0,0),sg)/np.maximum(cv2.GaussianBlur(wt,(0,0),sg),1e-3)
+    base=nb(Y,s)
     low=cv2.GaussianBlur(Y,(0,0),1.5)               # everything except the fine grain
     filled=Y-(low-base)*K                           # flatten groove + bag puff to the surrounding skin, keep grain
     Y2=Y*(1-m)+filled*m
     for ch in (1,2):
-        C=ycc[...,ch]; cb=cv2.GaussianBlur(C,(0,0),s); ycc[...,ch]=C+(cb-C)*0.7*m
+        C=ycc[...,ch]; cb=nb(C,s); ycc[...,ch]=C+(cb-C)*0.7*m
     ycc[...,0]=Y2; img[y0:y1,x0:x1]=cv2.cvtColor(np.clip(ycc,0,255).astype(np.uint8),cv2.COLOR_YCrCb2BGR); return img
 n=W*H*3; k=0
 while True:
