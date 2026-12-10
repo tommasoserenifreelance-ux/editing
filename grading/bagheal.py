@@ -7,6 +7,7 @@ GROOVE=np.array([[0.30,0.15],[0.26,0.6],[0.384,1.18],[0.144,1.645],[-0.095,2.11]
 # optional per-face options, e.g. "groove=0,bot=1.6,oc=0" (defaults = Elena)
 OPT=dict(kv.split('=') for kv in sys.argv[2].split(',')) if len(sys.argv)>2 and sys.argv[2] else {}
 BOT=float(OPT.get('bot',BOT)); USE_GROOVE=OPT.get('groove','1')!='0'; USE_OC=OPT.get('oc','1')!='0'; USE_SKIN=OPT.get('skin','0')!='0'
+KB=float(OPT.get('kb',KB)); EYE=float(OPT.get('eye',EYE)); LIFT=float(OPT.get('lift',0))
 LID=np.array(T["lid"]); CH=np.array(T["cheek"])
 # frames where the tracker lost the face (full profile turns): no guessing. Keep full strength across
 # gaps of 1-2 frames, fade the retouch out over longer gaps so a patch never sits in the wrong place.
@@ -41,7 +42,7 @@ def heal(img,lid,cheek,wgt=1.0):
     m=(np.maximum(m,cm) if USE_OC else m)*(1-eye)*wgt
     if USE_SKIN:   # stay on skin: never pull in the lavender wall at the face silhouette
         hh=cv2.cvtColor(roi,cv2.COLOR_BGR2HSV); Hh=hh[...,0].astype(np.float32); Sh=hh[...,1].astype(np.float32)
-        sk=((Hh<28)|(Hh>165)).astype(np.float32)*np.clip((Sh-25)/20,0,1)
+        Vh=hh[...,2].astype(np.float32); sk=1-((Hh>105)&(Hh<160)&(Vh>175)&(Sh<60)).astype(np.float32)   # only the bright lavender wall is excluded (dark circles are kept)
         sk=cv2.erode(sk,np.ones((5,5),np.uint8)); m=m*cv2.GaussianBlur(sk,(0,0),3)
     ycc=cv2.cvtColor(roi,cv2.COLOR_BGR2YCrCb).astype(np.float32); Y=ycc[...,0]
     # smooth fill: large blur of the surrounding skin (excluding the darkest pixels = the line)
@@ -56,6 +57,8 @@ def heal(img,lid,cheek,wgt=1.0):
     # the broad shading (cheek volume) is only softened, and the skin grain is kept untouched
     mid=nb(Y,LS)
     filled=Y-(low-mid)*K-(mid-base)*KB
+    if LIFT:   # dark circles: bring the under-eye up to the brightness of the cheek around it
+        filled=filled+np.clip(cv2.GaussianBlur(Y,(0,0),s*2.5)-base,0,None)*LIFT
     Y2=Y*(1-m)+filled*m
     for ch in (1,2):
         C=ycc[...,ch]; cb=nb(C,s); ycc[...,ch]=C+(cb-C)*0.7*m
