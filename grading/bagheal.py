@@ -6,7 +6,9 @@ W,H=3840,2160; BOT=2.0; K=1.0; KB=0.55; LS=6.0; EYE=0.22; OC=(0.7,0.12,0.35,0.25
 GROOVE=np.array([[0.30,0.15],[0.26,0.6],[0.384,1.18],[0.144,1.645],[-0.095,2.11],[-0.414,2.475],[-0.75,2.75]]); T=json.load(open(sys.argv[1]))
 # optional per-face options, e.g. "groove=0,bot=1.6,oc=0" (defaults = Elena)
 OPT=dict(kv.split('=') for kv in sys.argv[2].split(',')) if len(sys.argv)>2 and sys.argv[2] else {}
-BOT=float(OPT.get('bot',BOT)); USE_GROOVE=OPT.get('groove','1')!='0'; USE_OC=OPT.get('oc','1')!='0'; USE_SKIN=OPT.get('skin','0')!='0'
+BOT=float(OPT.get('bot',BOT)); USE_GROOVE=OPT.get('groove','1')!='0'
+if OPT.get('groove')=='tear': GROOVE=np.array([[0.0,0.2],[0.2,0.45],[0.38,0.75],[0.5,1.0]])   # inner-corner tear trough, toward the nose
+USE_OC=OPT.get('oc','1')!='0'; USE_SKIN=OPT.get('skin','0')!='0'
 KB=float(OPT.get('kb',KB)); EYE=float(OPT.get('eye',EYE)); LIFT=float(OPT.get('lift',0))
 LID=np.array(T["lid"]); CH=np.array(T["cheek"])
 # frames where the tracker lost the face (full profile turns): no guessing. Keep full strength across
