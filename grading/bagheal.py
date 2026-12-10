@@ -2,7 +2,7 @@
 # replace the low/mid-frequency luma there with a smooth fill from the surrounding skin,
 # keep the fine grain, even the chroma. Input/Output raw bgr24 3840x2160.
 import sys, json, numpy as np, cv2
-W,H=3840,2160; BOT=2.0; K=1.0; EYE=0.22; OC=(0.7,0.12,0.35,0.25);
+W,H=3840,2160; BOT=2.0; K=1.0; KB=0.55; LS=6.0; EYE=0.22; OC=(0.7,0.12,0.35,0.25);
 GROOVE=np.array([[0.30,0.15],[0.26,0.6],[0.384,1.18],[0.144,1.645],[-0.095,2.11],[-0.414,2.475],[-0.75,2.75]]); T=json.load(open(sys.argv[1])); LID=np.array(T["lid"]); CH=np.array(T["cheek"])
 # frames where the tracker lost the face (full profile turns): no guessing. Keep full strength across
 # gaps of 1-2 frames, fade the retouch out over longer gaps so a patch never sits in the wrong place.
@@ -42,7 +42,10 @@ def heal(img,lid,cheek,wgt=1.0):
     nb=lambda X,sg: cv2.GaussianBlur(X*wt,(0,0),sg)/np.maximum(cv2.GaussianBlur(wt,(0,0),sg),1e-3)
     base=nb(Y,s)
     low=cv2.GaussianBlur(Y,(0,0),1.5)               # everything except the fine grain
-    filled=Y-(low-base)*K                           # flatten groove + bag puff to the surrounding skin, keep grain
+    # two bands, so it stays natural: thin lines / grooves (fine band) go away completely,
+    # the broad shading (cheek volume) is only softened, and the skin grain is kept untouched
+    mid=nb(Y,LS)
+    filled=Y-(low-mid)*K-(mid-base)*KB
     Y2=Y*(1-m)+filled*m
     for ch in (1,2):
         C=ycc[...,ch]; cb=nb(C,s); ycc[...,ch]=C+(cb-C)*0.7*m
