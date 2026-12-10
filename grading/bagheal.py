@@ -2,7 +2,7 @@
 # replace the low/mid-frequency luma there with a smooth fill from the surrounding skin,
 # keep the fine grain, even the chroma. Input/Output raw bgr24 3840x2160.
 import sys, json, numpy as np, cv2
-W,H=3840,2160; BOT=1.2; K=1.0; KB=0.3; CHR=0.0; LS=6.0; EYE=0.22; OC=(0.7,0.12,0.35,0.25);
+W,H=3840,2160; BOT=1.1; K=1.0; KB=0.2; CHR=0.0; KT=0.1; LS=6.0; EYE=0.22; OC=(0.7,0.12,0.35,0.25);
 GROOVE=np.array([[0.30,0.15],[0.26,0.6],[0.384,1.18],[0.144,1.645],[-0.095,2.11],[-0.414,2.475],[-0.75,2.75]]); T=json.load(open(sys.argv[1]))
 # optional per-face options, e.g. "groove=0,bot=1.6,oc=0" (defaults = Elena)
 OPT=dict(kv.split('=') for kv in sys.argv[2].split(',')) if len(sys.argv)>2 and sys.argv[2] else {}
@@ -58,7 +58,9 @@ def heal(img,lid,cheek,wgt=1.0):
     # two bands, so it stays natural: thin lines / grooves (fine band) go away completely,
     # the broad shading (cheek volume) is only softened, and the skin grain is kept untouched
     mid=nb(Y,LS)
-    filled=Y-(low-mid)*K-(mid-base)*KB
+    # only the DARK fine detail (the line / groove) is removed; lighter fine detail = skin texture is kept
+    d=low-mid
+    filled=Y-np.minimum(d,0)*K-np.maximum(d,0)*KT-(mid-base)*KB
     if LIFT:   # dark circles: bring the under-eye up to the brightness of the cheek around it
         filled=filled+np.clip(cv2.GaussianBlur(Y,(0,0),s*2.5)-base,0,None)*LIFT
     Y2=Y*(1-m)+filled*m
