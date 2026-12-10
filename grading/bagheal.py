@@ -2,14 +2,14 @@
 # replace the low/mid-frequency luma there with a smooth fill from the surrounding skin,
 # keep the fine grain, even the chroma. Input/Output raw bgr24 3840x2160.
 import sys, json, numpy as np, cv2
-W,H=3840,2160; BOT=2.0; K=1.0; KB=0.55; LS=6.0; EYE=0.22; OC=(0.7,0.12,0.35,0.25);
+W,H=3840,2160; BOT=1.2; K=1.0; KB=0.3; CHR=0.0; LS=6.0; EYE=0.22; OC=(0.7,0.12,0.35,0.25);
 GROOVE=np.array([[0.30,0.15],[0.26,0.6],[0.384,1.18],[0.144,1.645],[-0.095,2.11],[-0.414,2.475],[-0.75,2.75]]); T=json.load(open(sys.argv[1]))
 # optional per-face options, e.g. "groove=0,bot=1.6,oc=0" (defaults = Elena)
 OPT=dict(kv.split('=') for kv in sys.argv[2].split(',')) if len(sys.argv)>2 and sys.argv[2] else {}
 BOT=float(OPT.get('bot',BOT)); USE_GROOVE=OPT.get('groove','1')!='0'
 if OPT.get('groove')=='tear': GROOVE=np.array([[0.0,0.2],[0.2,0.45],[0.38,0.75],[0.5,1.0]])   # inner-corner tear trough, toward the nose
 USE_OC=OPT.get('oc','1')!='0'; USE_SKIN=OPT.get('skin','0')!='0'
-KB=float(OPT.get('kb',KB)); EYE=float(OPT.get('eye',EYE)); LIFT=float(OPT.get('lift',0))
+KB=float(OPT.get('kb',KB)); CHR=float(OPT.get('chr',CHR)); EYE=float(OPT.get('eye',EYE)); LIFT=float(OPT.get('lift',0))
 LID=np.array(T["lid"]); CH=np.array(T["cheek"])
 # frames where the tracker lost the face (full profile turns): no guessing. Keep full strength across
 # gaps of 1-2 frames, fade the retouch out over longer gaps so a patch never sits in the wrong place.
@@ -32,7 +32,7 @@ def heal(img,lid,cheek,wgt=1.0):
     cv2.fillPoly(m,[poly-[x0,y0]],1.0); 
     if USE_GROOVE: cv2.polylines(m,[(gr-[x0,y0]).astype(np.int32)],False,1.0,2*bw,cv2.LINE_AA)
     feather=max(4,int(np.linalg.norm(v)*0.35))
-    m=cv2.dilate(m,cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(2*feather+1,2*feather+1)))  # full strength up to the drawn edge
+    m=cv2.dilate(m,cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(feather+1,feather+1)))  # full strength up to the drawn edge
     m=cv2.GaussianBlur(m,(0,0),feather)
     # never touch the eye / lashes: everything above the lower-lid line is excluded
     eye=np.zeros_like(m); ep=np.vstack([lid+v*EYE,(lid-v*2.0)[::-1]])-[x0,y0]
@@ -63,7 +63,7 @@ def heal(img,lid,cheek,wgt=1.0):
         filled=filled+np.clip(cv2.GaussianBlur(Y,(0,0),s*2.5)-base,0,None)*LIFT
     Y2=Y*(1-m)+filled*m
     for ch in (1,2):
-        C=ycc[...,ch]; cb=nb(C,s); ycc[...,ch]=C+(cb-C)*0.7*m
+        C=ycc[...,ch]; cb=nb(C,s); ycc[...,ch]=C+(cb-C)*CHR*m   # 0 = keep the natural colour variation (redness, discolouration)
     ycc[...,0]=Y2; img[y0:y1,x0:x1]=cv2.cvtColor(np.clip(ycc,0,255).astype(np.uint8),cv2.COLOR_YCrCb2BGR); return img
 n=W*H*3; k=0
 while True:
