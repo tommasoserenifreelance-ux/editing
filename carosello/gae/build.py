@@ -13,6 +13,7 @@ HEAD = f"""<!doctype html><html><head><meta charset="utf-8"><style>
 @font-face{{font-family:IT;font-weight:400;src:url({NM}/@fontsource/inter-tight/files/inter-tight-latin-400-normal.woff2)}}
 @font-face{{font-family:IT;font-weight:800;src:url({NM}/@fontsource/inter-tight/files/inter-tight-latin-800-normal.woff2)}}
 @font-face{{font-family:IT;font-weight:300;src:url({NM}/@fontsource/inter-tight/files/inter-tight-latin-ext-300-normal.woff2);unicode-range:U+0100-024F}}
+@font-face{{font-family:HW;font-weight:700;src:url(fonts/caveat-latin-700-normal.woff2)}}
 :root{{--red:#F24E24;--lime:#C6CC30;--ink:#141414;--blue:#2F8FC4;--paper:#F4F2EE}}
 *{{margin:0;padding:0;box-sizing:border-box}}
 body{{background:#777}}
@@ -60,6 +61,21 @@ body:has(.vid){{background:transparent}}
 .vid{{background:transparent}}
 .vid .cb{{top:110px;bottom:auto}}
 .vtg{{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.45) 0%,rgba(0,0,0,.2) 38%,rgba(0,0,0,0) 50%,rgba(0,0,0,0) 80%,rgba(0,0,0,.25) 100%);z-index:1}}
+.hw{{font-family:HW;font-weight:700;letter-spacing:0}}
+.ann{{position:absolute;inset:0;z-index:4;pointer-events:none}}
+.ann svg{{position:absolute;inset:0;width:1080px;height:1350px;fill:none;stroke-linecap:round;stroke-linejoin:round}}
+.lab{{position:absolute;font-family:HW;font-weight:700;font-size:58px;line-height:.95;color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.45)}}
+.lab small{{display:block;font-size:40px;color:var(--lime)}}
+.rule{{border-top:2px solid #2c2c2c;padding:22px 0 0}}
+.light .rule{{border-color:#d9d6cf}}
+.rule+.rule{{margin-top:22px}}
+.mk{{background:linear-gradient(transparent 58%,rgba(198,204,48,.85) 58%,rgba(198,204,48,.85) 92%,transparent 92%);padding:0 4px}}
+.big7{{font-weight:800;font-size:300px;line-height:.8;letter-spacing:-.06em;color:var(--lime)}}
+.gl{{display:flex;align-items:baseline;gap:18px;font-size:46px;line-height:1;border-top:2px solid #2c2c2c;padding:15px 0}}
+.gl:last-child{{border-bottom:2px solid #2c2c2c}}
+.gl .n{{font-weight:300;color:#8a8a8a;font-size:30px;width:40px}}
+.gl b{{font-weight:800}}
+.gl .lt{{font-weight:300;color:#bdbdbd}}
 /* ---- graphics ---- */
 .ic{{width:64px;height:64px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}}
 .grid2{{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:40px}}
@@ -152,52 +168,49 @@ def tiles(items):
 G7 = [("Giusto", "paziente"), ("Giusto", "farmaco"), ("Giusta", "dose"), ("Giusta", "via"),
       ("Giusto", "orario"), ("Giusta", "registrazione"), ("Giusto", "controllo")]
 
+ARROW = lambda d, head, col="#C6CC30": f'<path d="{d}" stroke="{col}" stroke-width="6"/><path d="{head}" stroke="{col}" stroke-width="6"/>'
+
 SLIDES = [
     photo("f_cover.jpg",
           '<div class="lite" style="font-size:54px;line-height:1">Grande autoemoinfusione:</div>'
           '<div class="wm" style="font-size:92px;line-height:.95;margin-top:8px">il ruolo dell\'infermiere<i>.</i></div>'),
     txt("dark",
-        '<div class="wm" style="font-size:80px;line-height:.98">L\'infermiere è la persona che <span class="l">esegue la terapia</span><i>.</i></div>'
-        '<div class="lite sub" style="font-size:40px;line-height:1.3;margin-top:26px">Segue il paziente durante la terapia, valuta eventuali rischi e gestisce eventuali complicanze.</div>'
-        + tiles([("drop", "Esegue la terapia"), ("eye", "Segue il paziente"), ("warn", "Valuta i rischi"), ("shield", "Gestisce le complicanze")])),
+        '<div class="wm" style="font-size:84px;line-height:.98;margin-bottom:24px">L\'infermiere è la persona che <span class="l">esegue la terapia</span><i>.</i></div>'
+        '<div class="rule lite" style="font-size:46px;line-height:1.15">Segue il paziente <b>durante la terapia.</b></div>'
+        '<div class="rule lite" style="font-size:46px;line-height:1.15">Valuta <b>eventuali rischi.</b></div>'
+        '<div class="rule lite" style="font-size:46px;line-height:1.15">Gestisce <b>eventuali complicanze.</b></div>'),
     vid('<div class="lite" style="font-size:44px;line-height:1.2">Un ruolo fondamentale in qualsiasi realtà: in studio, a casa, ovunque si esegua una terapia.</div>'
         '<div class="wm" style="font-size:82px;line-height:1">Il metodo è sempre quello<i>.</i></div>'
         '<div class="lite" style="font-size:38px;line-height:1.3">L\'infermiere è <b>responsabile della somministrazione su prescrizione.</b></div>'),
     txt("light",
-        '<div class="wm" style="font-size:84px;line-height:.98">La prescrizione<i>.</i></div>'
-        '<div class="lite sub" style="font-size:40px;line-height:1.3;margin-top:22px">Dopo un\'accurata anamnesi raccolta dal medico, c\'è la prescrizione. Noi la verifichiamo e la somministriamo.</div>'
-        '<div class="flow">'
-        f'<div class="box">{ic("doc")}<div><div class="k">Il medico</div><div class="v">Anamnesi e prescrizione</div></div></div>'
-        '<div class="arrow"></div>'
-        f'<div class="box me">{ic("nurse")}<div><div class="k">L\'infermiere</div><div class="v">Verifica e somministrazione</div></div></div>'
-        '</div>'
-        ),
+        '<div class="lite" style="font-size:44px;line-height:1.25;color:#555">Dopo un\'accurata anamnesi raccolta dal medico, c\'è la prescrizione.</div>'
+        '<div class="wm" style="font-size:104px;line-height:.95;margin-top:30px">Il medico prescrive<i>.</i></div>'
+        '<svg viewBox="0 0 200 150" style="width:150px;height:112px;margin:14px 0 6px 40px;overflow:visible;fill:none;stroke:#F24E24;stroke-width:7;stroke-linecap:round;stroke-linejoin:round">'
+        '<path d="M20 8 C 14 50, 30 95, 92 118"/><path d="M62 96 L 95 119 L 60 136"/></svg>'
+        '<div class="wm" style="font-size:104px;line-height:.95"><span class="mk">Noi verifichiamo</span><br>e somministriamo<i>.</i></div>'),
     txt("dark",
-        '<div class="lite" style="font-size:44px;line-height:1.1">La prescrizione si verifica con</div>'
-        '<div class="wm" style="font-size:104px;line-height:.95">la regola delle <span class="l">7G</span><i>.</i></div>'
-        '<div class="g7">' + "".join(f'<div class="g"><div class="gg">G</div><div><div class="w">{a}</div><div class="b">{b}</div></div></div>' for a, b in G7) + '</div>'),
+        '<div style="display:flex;align-items:flex-end;gap:30px;margin-bottom:34px"><div class="big7">7G</div>'
+        '<div class="lite" style="font-size:44px;line-height:1.15;padding-bottom:10px">La regola con cui<br>verifichiamo la prescrizione.</div></div>'
+        + "".join(f'<div class="gl"><span class="n">{i}</span><span class="lt">{a}</span><b>{b}</b></div>' for i, (a, b) in enumerate(G7, 1))),
     photo("f_07361.jpg",
           '<div class="wm" style="font-size:96px;line-height:.98">Il paziente<i>.</i></div>'
-          '<div class="chk">'
-          + "".join(f'<div><span>{CHECK}</span>{t}</div>' for t in ["Chiediamo al paziente i suoi dati", "Ci assicuriamo che non abbia avuto cambiamenti nel suo stato di salute", "Rileviamo i parametri vitali"])
-          + '</div>'),
-    txt("light",
-        '<div class="wm" style="font-size:84px;line-height:.98">La procedura<i>.</i></div>'
-        '<div class="tl">'
-        + "".join(f'<div class="st"><div class="nn">{i}</div><div><div class="b">{b}</div><div class="w">{w}</div></div></div>'
-                  for i, (b, w) in enumerate([
-                      ("Accesso venoso", "prepariamo il materiale sterile, scegliamo la vena più adatta e posizioniamo l\'accesso"),
-                      ("Prelievo", "il sangue viene prelevato in circuito chiuso"),
-                      ("Ossigeno-ozono", "viene miscelato al sangue"),
-                      ("Reinfusione", "il sangue viene reinfuso per via endovenosa"),
-                  ], 1))
-        + '</div>'
-        '<div class="lite sub" style="font-size:38px;line-height:1.3;margin-top:40px">Controlliamo che la somministrazione <b>rispetti la prescrizione del medico.</b></div>'),
+          '<div class="lite" style="font-size:44px;line-height:1.3">Chiediamo al paziente i suoi dati e ci assicuriamo che non abbia avuto <b>cambiamenti nel suo stato di salute.</b> Poi rileviamo i parametri vitali.</div>'),
+    '<div class="s photo"><div class="full" style="background-image:url(img/f_oz1.jpg)"></div>'
+    '<div class="vig" style="background:linear-gradient(180deg,rgba(0,0,0,.35) 0%,rgba(0,0,0,0) 25%,rgba(0,0,0,0) 70%,rgba(0,0,0,.55) 100%)"></div>'
+    '<div class="ann"><svg viewBox="0 0 1080 1350">'
+    + ARROW("M550 425 C 450 380, 360 260, 320 150", "M300 200 L 318 148 L 362 178")
+    + ARROW("M640 1000 C 700 1030, 740 1060, 770 1095", "M720 1095 L 772 1098 L 768 1046")
+    + '</svg>'
+    '<div class="lab" style="left:560px;top:420px">prelievo<br>+ ossigeno-ozono<small>nella sacca</small></div>'
+    '<div class="lab" style="left:420px;top:880px">accesso venoso</div>'
+    '<div class="lab" style="left:560px;top:620px">reinfusione<small>per via endovenosa</small></div>'
+    '</div>'
+    '<div class="cb c-t" style="top:70px;bottom:auto;left:560px;right:60px"><div class="wm" style="font-size:80px;line-height:.95">La procedura<i>.</i></div></div>'
+    f'{B}</div>',
     photo("f_07362.jpg",
           '<div class="wm" style="font-size:92px;line-height:.98"><span class="l">Durante</span> e dopo<i>.</i></div>'
-          '<div class="lite" style="font-size:40px;line-height:1.25;margin-top:18px">Osserviamo il paziente per tutta la reinfusione:</div>'
-          '<div class="chips"><div>malessere</div><div>calo di pressione</div><div>ematoma</div></div>'
-          '<div class="lite" style="font-size:40px;line-height:1.25;margin-top:28px">Alla fine rimuoviamo l\'accesso venoso, mediciamo e <b>rivalutiamo le sue condizioni.</b></div>'),
+          '<div class="lite" style="font-size:40px;line-height:1.3;margin-top:18px">Controlliamo che la somministrazione rispetti la prescrizione del medico e osserviamo il paziente per tutta la reinfusione: <b>malessere, calo di pressione, ematoma.</b></div>'
+          '<div class="lite" style="font-size:40px;line-height:1.3;margin-top:18px">Alla fine rimuoviamo l\'accesso venoso, mediciamo e <b>rivalutiamo le sue condizioni.</b></div>'),
     photo("f_06703.jpg",
           '<div class="lite" style="font-size:52px;line-height:1.15">Se vuoi sapere quello che<br>gli altri non ti spiegano,</div>'
           '<div class="wm" style="font-size:140px;line-height:.95">seguici<i>.</i></div>'
