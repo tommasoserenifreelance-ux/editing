@@ -202,19 +202,28 @@ const SCENES: Scene[] = [
     sounds: (at) => [pop(at("muscoli"), 0.5)],
   },
   {
-    lines: ["s:Quindi, se qualcuno ti dice che sei", "x:ormonale,", "s:rispondi:", "c:sì."],
+    lines: ["s:Quindi, se ti senti stanco, affamato o nervoso,", "s:non è solo una questione di", "x:forza di volontà:", "b:sono i tuoi ormoni"],
     zoom: 2.0,
     bg: () => <ScanBG />,
-    visual: (at) => <Body count={40} litAt={at("sì")} />,
-    sounds: (at) => [pop(at("ormonale")), ding(at("sì"), 0.4)],
+    visual: (at) => <Body count={40} litAt={at("ormoni")} />,
+    sounds: (at) => [pop(at("forza")), ding(at("ormoni"), 0.4)],
   },
   {
-    lines: ["s:È così che funziona", "b:tutto il tuo corpo."],
+    lines: ["s:È così che funziona", "b:tutto il tuo corpo"],
     min: 90,
     zoom: 2.0,
     bg: () => <ScanBG />,
     visual: (at) => <Body count={60} litAt={at("tutto")} />,
     sounds: (at) => [ding(at("tutto"), 0.35)],
+  },
+  // Call to action: the keyword the doctor's comment automation answers.
+  {
+    lines: ["s:Scrivi", "c:ORMONI", "s:nei commenti e ti mando", "b:la guida completa", "i:a tutti gli ormoni"],
+    min: 110,
+    zoom: 2.0,
+    bg: () => <ScanBG />,
+    visual: () => <Body count={60} litAt={0} />,
+    sounds: (at) => [pop(at("ORMONI"), 0.8), pop(at("guida"), 0.6)],
   },
 ];
 
