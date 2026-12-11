@@ -196,19 +196,19 @@ SLIDES = [
     photo("f_07361.jpg",
           '<div class="wm" style="font-size:96px;line-height:.98">Il paziente<i>.</i></div>'
           '<div class="lite" style="font-size:44px;line-height:1.3">Chiediamo al paziente i suoi dati e ci assicuriamo che non abbia avuto <b>cambiamenti nel suo stato di salute.</b> Poi rileviamo i parametri vitali.</div>'),
-    '<div class="s photo"><div class="full" style="background-image:url(img/f_oz3.jpg)"></div>'
-    '<div class="vig" style="background:linear-gradient(180deg,rgba(0,0,0,.2) 0%,rgba(0,0,0,0) 22%,rgba(0,0,0,0) 60%,rgba(0,0,0,.6) 100%)"></div>'
+    '<div class="s photo"><div class="full" style="background-image:url(img/f_oz4.jpg)"></div>'
+    '<div class="vig" style="background:linear-gradient(180deg,rgba(0,0,0,.18) 0%,rgba(0,0,0,0) 20%,rgba(0,0,0,0) 72%,rgba(0,0,0,.45) 100%)"></div>'
     '<div class="ann"><svg viewBox="0 0 1080 1350">'
-    + ARROW("M485 95 C 430 92, 380 90, 320 88", "M356 62 L 318 88 L 358 112")
-    + ARROW("M470 440 C 462 500, 455 550, 446 600", "M428 556 L 445 602 L 478 572")
-    + ARROW("M640 1068 C 670 1080, 695 1086, 718 1090", "M680 1108 L 720 1091 L 686 1062")
+    + ARROW("M545 70 C 470 66, 410 70, 350 82", "M384 56 L 348 83 L 388 106")
+    + ARROW("M520 528 C 512 590, 500 640, 482 690", "M466 646 L 480 692 L 512 662")
+    + ARROW("M655 1215 C 690 1205, 712 1185, 730 1158", "M694 1170 L 732 1156 L 730 1196")
     + '</svg>'
-    '<div class="lab" style="left:500px;top:48px"><div class="row"><span class="nb">2</span>Prelievo nella sacca</div><div class="row"><span class="nb">3</span>Ossigeno-ozono</div><small style="margin-left:58px">miscelato al sangue</small></div>'
-    '<div class="lab" style="left:380px;top:330px"><span class="nb">4</span>Reinfusione<small style="margin-left:58px">per via endovenosa</small></div>'
-    '<div class="lab" style="left:470px;top:1015px"><span class="nb">1</span>Accesso venoso</div>'
+    '<div class="lab" style="left:560px;top:44px"><div class="row"><span class="nb">2</span>Prelievo nella sacca</div><div class="row"><span class="nb">3</span>Ossigeno-ozono</div><small style="margin-left:58px">miscelato al sangue</small></div>'
+    '<div class="lab" style="left:420px;top:410px"><span class="nb">4</span>Reinfusione<small style="margin-left:58px">per via endovenosa</small></div>'
+    '<div class="lab" style="left:250px;top:1190px"><span class="nb">1</span>Accesso venoso</div>'
     '</div>'
-    '<div class="cb c-t" style="left:520px;right:40px;top:660px;bottom:auto"><div class="wm" style="font-size:84px;line-height:.95">La procedura<i>.</i></div>'
-    '<div class="lite" style="font-size:38px;line-height:1.25;margin-top:14px">Prepariamo il materiale<br>sterile e monouso, poi<br><b>quattro passaggi.</b></div></div>'
+    '<div class="cb c-t" style="left:560px;right:30px;top:846px;bottom:auto"><div class="wm" style="font-size:80px;line-height:.95">La procedura<i>.</i></div>'
+    '<div class="lite" style="font-size:36px;line-height:1.22;margin-top:12px">Prepariamo il materiale<br>monouso, poi<br><b>quattro passaggi.</b></div></div>'
     f'{B}</div>',
     photo("f_07362.jpg",
           '<div class="wm" style="font-size:84px;line-height:.98"><span class="l">Durante</span> e dopo<i>.</i></div>'
