@@ -243,7 +243,10 @@ export const KeyLock: React.FC<{ fitAt: number }> = ({ fitAt }) => {
 // ---------------------------------------------------------------- Pool
 
 // An olympic pool seen from above; a single drop falls in the middle.
-export const Pool: React.FC<{ dropAt: number }> = ({ dropAt }) => {
+export const Pool: React.FC<{ dropAt: number; bare?: boolean }> = ({
+  dropAt,
+  bare,
+}) => {
   const frame = useCurrentFrame();
   const enter = useIn(0, 12);
   const fall = useIn(dropAt - 10, 10);
@@ -260,6 +263,7 @@ export const Pool: React.FC<{ dropAt: number }> = ({ dropAt }) => {
   return (
     <Svg>
       <g opacity={enter} transform={`translate(0 ${(1 - enter) * 40})`}>
+        {!bare && (<>
         <rect x={x0 - 24} y={y0 - 24} width={w + 48} height={h + 48} rx={20} fill="rgba(255,255,255,0.9)" />
         <rect x={x0} y={y0} width={w} height={h} fill="#3FA8F0" />
         {Array.from({ length: 7 }, (_, i) => (
@@ -284,6 +288,7 @@ export const Pool: React.FC<{ dropAt: number }> = ({ dropAt }) => {
             fill="none"
           />
         ))}
+        </>)}
         {ripples.map((r, i) => (
           <circle
             key={i}
@@ -548,10 +553,10 @@ export const Gauge: React.FC<{
         </g>
         <circle cx={cx} cy={cy} r={34} fill={colors.white} />
         <circle cx={cx} cy={cy} r={14} fill={colors.navy} />
-        <text x={cx - 300} y={cy + 80} textAnchor="middle" fontFamily={sans} fontWeight={700} fontSize={40} fill={colors.white}>
+        <text x={cx - 240} y={cy + 90} textAnchor="middle" fontFamily={sans} fontWeight={700} fontSize={40} fill={colors.white}>
           lento
         </text>
-        <text x={cx + 300} y={cy + 80} textAnchor="middle" fontFamily={sans} fontWeight={700} fontSize={40} fill={colors.white}>
+        <text x={cx + 240} y={cy + 90} textAnchor="middle" fontFamily={sans} fontWeight={700} fontSize={40} fill={colors.white}>
           veloce
         </text>
       </g>

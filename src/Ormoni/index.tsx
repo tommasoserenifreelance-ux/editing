@@ -7,10 +7,20 @@ import {
   staticFile,
   useCurrentFrame,
 } from "remotion";
-import { Backdrop } from "../Bonaccorso/Motion";
+import { useIn } from "../Bonaccorso/Motion";
 import { Captions } from "../Bonaccorso/Captions";
 import { Line, LineStyle, Phrase } from "../Bonaccorso/phrases";
 import { colors } from "../Bonaccorso/theme";
+import {
+  BedroomBG,
+  BloodBG,
+  DashBG,
+  GoldBG,
+  NeuronBG,
+  PoolBG,
+  ScanBG,
+  WallBG,
+} from "./Backgrounds";
 import {
   Balance,
   Body,
@@ -24,8 +34,8 @@ import {
 } from "./Visuals";
 
 // "Come funzionano davvero i tuoi ormoni?" for Dr. Michele Bonaccorso: a fully
-// animated explainer with no voice. Each scene is a drawing on the blue
-// backdrop with its text landing word by word below it, at reading pace;
+// animated explainer with no voice. Each scene is a full-screen drawing on
+// the blue backdrop with its text landing word by word on top, at reading pace;
 // scenes push in from the right like every shot change in his videos.
 
 export const ORMONI_FPS = 25;
@@ -34,6 +44,10 @@ const SLIDE = 6;
 const LEAD = 10;
 const STEP = 7;
 const HOLD = 34;
+// The drawings fill the frame with their centre at y CENTER; the text sits
+// on top of them from y TEXT_TOP, inside the Instagram safe zone.
+const CENTER = 1130;
+const TEXT_TOP = 280;
 
 type Cue = (word: string, nth?: number) => number;
 type Sound = { at: number; file: string; volume: number };
@@ -41,6 +55,12 @@ type Scene = {
   lines: string[];
   // Shortest the scene may be, when its drawing needs time to play out.
   min?: number;
+  // How much the drawing (made for y 280-1040) is blown up to fill the frame.
+  zoom: number;
+  // Where the drawing's centre lands (default CENTER).
+  center?: number;
+  // The full-bleed world the drawing lives in.
+  bg: (at: Cue) => React.ReactNode;
   visual: (at: Cue) => React.ReactNode;
   sounds?: (at: Cue) => Sound[];
 };
@@ -52,11 +72,15 @@ const ding = (at: number, volume = 0.45): Sound => ({ at, file: "ding", volume }
 const SCENES: Scene[] = [
   {
     lines: ["s:Come funzionano", "b:davvero", "i:i tuoi ormoni?"],
+    zoom: 2.0,
+    bg: () => <ScanBG />,
     visual: () => <Body count={30} />,
     sounds: (at) => [pop(at("ormoni?"))],
   },
   {
-    lines: ["s:Nel tuo sangue ne circolano più di", "n:50"],
+    lines: ["s:In questo momento nel tuo sangue", "s:ne circolano più di", "n:50"],
+    zoom: 2.0,
+    bg: () => <ScanBG />,
     visual: (at) => (
       <Body countFrom={6} countTo={60} countAt={at("circolano")} />
     ),
@@ -65,6 +89,8 @@ const SCENES: Scene[] = [
   {
     lines: ["s:Ognuno è una", "c:chiave", "s:che cerca la sua", "i:serratura"],
     min: 120,
+    zoom: 1.04,
+    bg: () => <BloodBG />,
     visual: (at) => <KeyLock fitAt={Math.max(at("serratura"), 70)} />,
     sounds: (at) => {
       const fit = Math.max(at("serratura"), 70);
@@ -73,52 +99,74 @@ const SCENES: Scene[] = [
   },
   {
     lines: ["s:E ne basta", "b:pochissimo:", "s:si misurano in", "i:miliardesimi di grammo"],
-    visual: (at) => <Pool dropAt={at("pochissimo:")} />,
+    zoom: 1.6,
+    bg: () => <PoolBG />,
+    visual: (at) => <Pool dropAt={at("pochissimo:")} bare />,
     sounds: (at) => [pop(at("pochissimo:"), 0.5)],
   },
   {
-    lines: ["s:A dirigere tutto c'è", "x:l'ipofisi", "s:una ghiandola grande come un pisello"],
+    lines: ["s:A dirigere tutto è", "x:l'ipofisi,", "s:una ghiandola grande come un pisello", "s:alla base del cervello"],
+    zoom: 1.6,
+    bg: () => <NeuronBG />,
     visual: (at) => <Brain peaAt={at("l'ipofisi")} sendAt={at("ghiandola")} />,
     sounds: (at) => [pop(at("l'ipofisi"))],
   },
   {
-    lines: ["s:Quando i livelli sono giusti si ferma", "s:come un", "c:termostato"],
+    lines: ["s:Quando i livelli sono giusti, si ferma:", "s:proprio come un", "c:termostato"],
+    zoom: 2.0,
+    bg: () => <WallBG />,
     visual: (at) => <Thermostat setAt={at("termostato")} />,
     sounds: (at) => [tick(at("termostato") - 12), tick(at("termostato") - 4), ding(at("termostato") + 6, 0.35)],
   },
   {
-    lines: ["x:Il cortisolo", "s:ti sveglia e ti aiuta a reggere lo", "b:stress"],
+    lines: ["x:Il cortisolo", "s:ti sveglia al mattino e ti aiuta", "s:a reggere lo", "b:stress"],
+    zoom: 1.55,
+    center: 966,
+    bg: () => <BedroomBG />,
     visual: (at) => <Clock ringAt={at("sveglia")} />,
     sounds: (at) => [tick(at("sveglia")), tick(at("sveglia") + 4), tick(at("sveglia") + 8), tick(at("sveglia") + 12)],
   },
   {
-    lines: ["s:Ma se resta alto troppo a lungo", "b:più fame", "s:e più grasso sulla", "c:pancia"],
+    lines: ["s:Ma se resta alto troppo a lungo,", "b:aumentano la fame", "s:e il grasso sulla", "c:pancia"],
+    zoom: 1.55,
+    center: 966,
+    bg: (at) => <StressRoom at={at("alto")} />,
     visual: (at) => <Clock ringAt={at("alto")} stress />,
     sounds: (at) => [pop(at("fame")), pop(at("pancia"))],
   },
   {
     lines: ["x:La tiroide", "s:è il tuo", "c:acceleratore"],
+    zoom: 1.55,
+    bg: () => <DashBG />,
     visual: (at) => <Gauge from={0.2} to={0.85} moveAt={at("acceleratore") - 6} />,
     sounds: (at) => [{ at: at("acceleratore") - 6, file: "whoosh", volume: 0.4 }],
   },
   {
-    lines: ["s:Se rallenta", "b:stanchezza", "s:freddo e metabolismo", "c:lento"],
+    lines: ["s:Se rallenta, arrivano", "b:stanchezza,", "s:freddo e un metabolismo", "c:lento"],
+    zoom: 1.55,
+    bg: () => <DashBG />,
     visual: (at) => <Gauge from={0.85} to={0.15} moveAt={at("rallenta")} slow />,
     sounds: (at) => [pop(at("stanchezza"), 0.5)],
   },
   {
-    lines: ["x:L'insulina", "s:apre le cellule allo", "c:zucchero"],
+    lines: ["x:L'insulina", "s:apre le porte delle cellule", "s:allo", "c:zucchero"],
     min: 110,
+    zoom: 1.6,
+    bg: () => <BloodBG />,
     visual: (at) => <Cell doorAt={at("apre")} open />,
     sounds: (at) => [pop(at("apre")), tick(at("apre") + 14), tick(at("apre") + 26), tick(at("apre") + 38)],
   },
   {
-    lines: ["s:Se le cellule non rispondono", "s:lo zucchero resta nel", "b:sangue"],
+    lines: ["s:Ma se le cellule non rispondono,", "s:lo zucchero resta nel", "b:sangue"],
+    zoom: 1.6,
+    bg: () => <BloodBG />,
     visual: (at) => <Cell doorAt={at("rispondono")} open={false} />,
     sounds: (at) => [tick(at("rispondono") + 10), tick(at("rispondono") + 22)],
   },
   {
-    lines: ["x:La leptina", "s:ti dice che sei", "b:sazio", "x:la grelina", "c:che hai fame"],
+    lines: ["x:La leptina", "s:dice al cervello", "b:sono sazio,", "x:la grelina", "c:ho fame"],
+    zoom: 1.25,
+    bg: () => <GoldBG />,
     visual: (at) => (
       <Balance
         left="Leptina"
@@ -136,7 +184,9 @@ const SCENES: Scene[] = [
     sounds: (at) => [pop(at("sazio"), 0.5), pop(at("fame"), 0.5)],
   },
   {
-    lines: ["s:Testosterone ed estrogeni costruiscono", "b:muscoli e ossa", "i:in uomini e donne"],
+    lines: ["s:Testosterone ed estrogeni", "s:costruiscono", "b:muscoli e ossa", "i:negli uomini e nelle donne"],
+    zoom: 1.25,
+    bg: () => <GoldBG />,
     visual: (at) => (
       <Balance
         left="Testosterone"
@@ -152,13 +202,17 @@ const SCENES: Scene[] = [
     sounds: (at) => [pop(at("muscoli"), 0.5)],
   },
   {
-    lines: ["s:Quindi se ti dicono che sei", "x:ormonale", "s:rispondi", "c:sì"],
-    visual: (at) => <Body count={40} bubbleAt={at("ormonale")} />,
+    lines: ["s:Quindi, se qualcuno ti dice che sei", "x:ormonale,", "s:rispondi:", "c:sì."],
+    zoom: 2.0,
+    bg: () => <ScanBG />,
+    visual: (at) => <Body count={40} litAt={at("sì")} />,
     sounds: (at) => [pop(at("ormonale")), ding(at("sì"), 0.4)],
   },
   {
-    lines: ["s:È così che funziona", "b:tutto il tuo corpo"],
+    lines: ["s:È così che funziona", "b:tutto il tuo corpo."],
     min: 90,
+    zoom: 2.0,
+    bg: () => <ScanBG />,
     visual: (at) => <Body count={60} litAt={at("tutto")} />,
     sounds: (at) => [ding(at("tutto"), 0.35)],
   },
@@ -182,7 +236,8 @@ const built = (() => {
     });
     const words = lines.flatMap((l) => l.words);
     const at: Cue = (word, nth = 0) => {
-      const found = words.filter((w) => w.text === word)[nth];
+      const bare = (t: string) => t.replace(/[,.:;?!]/g, "");
+      const found = words.filter((w) => bare(w.text) === bare(word))[nth];
       if (!found) throw new Error(`Scene ${i + 1}: no word "${word}"`);
       return found.from;
     };
@@ -198,6 +253,31 @@ const built = (() => {
 })();
 
 export const ORMONI_DURATION = built[built.length - 1].from + built[built.length - 1].length;
+
+const StressRoom: React.FC<{ at: number }> = ({ at }) => (
+  <BedroomBG red={useIn(at, 30)} />
+);
+
+// The scene's drawing, blown up to fill the frame, with a slow push-in.
+const Drawing: React.FC<{
+  zoom: number;
+  center: number;
+  children: React.ReactNode;
+}> = ({ zoom, center, children }) => {
+  const frame = useCurrentFrame();
+  return (
+    <AbsoluteFill
+      style={{
+        transform: `translateY(${center - zoom * 660}px) scale(${zoom})`,
+        transformOrigin: "50% 0",
+      }}
+    >
+      <AbsoluteFill style={{ transform: `scale(${1 + frame * 0.0004})` }}>
+        {children}
+      </AbsoluteFill>
+    </AbsoluteFill>
+  );
+};
 
 const Slide: React.FC<{ first: boolean; children: React.ReactNode }> = ({
   first,
@@ -222,10 +302,18 @@ export const Ormoni: React.FC = () => (
     {built.map(({ scene, at, from, length, phrase }, i) => (
       <Sequence key={i} from={from} durationInFrames={length + SLIDE}>
         <Slide first={i === 0}>
-          <Backdrop>{scene.visual(at)}</Backdrop>
+          {scene.bg(at)}
+          <Drawing zoom={scene.zoom} center={scene.center ?? CENTER}>
+            {scene.visual(at)}
+          </Drawing>
+          <AbsoluteFill
+            style={{
+              background: `linear-gradient(${colors.navy}d0 0%, ${colors.navy}80 30%, transparent 45%)`,
+            }}
+          />
           <Captions
             phrases={[phrase]}
-            zones={[{ from: 0, to: length + SLIDE, top: 1120 }]}
+            zones={[{ from: 0, to: length + SLIDE, top: TEXT_TOP }]}
           />
         </Slide>
         {i > 0 && (
