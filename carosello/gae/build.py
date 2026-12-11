@@ -65,6 +65,8 @@ body:has(.vid){{background:transparent}}
 .ann{{position:absolute;inset:0;z-index:4;pointer-events:none}}
 .ann svg{{position:absolute;inset:0;width:1080px;height:1350px;fill:none;stroke-linecap:round;stroke-linejoin:round}}
 .lab{{position:absolute;font-family:IT;font-weight:800;font-size:44px;letter-spacing:-.03em;line-height:1.02;color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.35)}}
+.lab .nb{{display:inline-flex;width:46px;height:46px;border-radius:50%;background:var(--red);color:#fff;font-size:28px;align-items:center;justify-content:center;margin-right:12px;vertical-align:4px;text-shadow:none}}
+.lab .row+.row{{margin-top:10px}}
 .lab small{{display:block;font-weight:300;font-size:32px;letter-spacing:-.02em;color:var(--lime);margin-top:4px}}
 .rule{{border-top:2px solid #2c2c2c;padding:22px 0 0}}
 .light .rule{{border-color:#d9d6cf}}
@@ -198,18 +200,20 @@ SLIDES = [
     '<div class="vig" style="background:linear-gradient(180deg,rgba(0,0,0,.2) 0%,rgba(0,0,0,0) 22%,rgba(0,0,0,0) 60%,rgba(0,0,0,.6) 100%)"></div>'
     '<div class="ann"><svg viewBox="0 0 1080 1350">'
     + ARROW("M545 95 C 490 90, 440 85, 390 92", "M425 62 L 386 92 L 428 118")
+    + ARROW("M570 520 C 562 590, 552 650, 540 715", "M520 672 L 538 718 L 572 684")
     + ARROW("M905 1068 C 900 1095, 888 1120, 872 1146", "M862 1104 L 870 1148 L 908 1126")
     + '</svg>'
-    '<div class="lab" style="left:560px;top:52px">Prelievo<br>+ ossigeno-ozono<small>nella sacca</small></div>'
-    '<div class="lab" style="left:690px;top:1010px">Accesso venoso</div>'
+    '<div class="lab" style="left:560px;top:48px"><div class="row"><span class="nb">2</span>Prelievo nella sacca</div><div class="row"><span class="nb">3</span>Ossigeno-ozono</div><small style="margin-left:58px">miscelato al sangue</small></div>'
+    '<div class="lab" style="left:515px;top:415px"><span class="nb">4</span>Reinfusione<small style="margin-left:58px">per via endovenosa</small></div>'
+    '<div class="lab" style="left:640px;top:1010px"><span class="nb">1</span>Accesso venoso</div>'
     '</div>'
     '<div class="cb c-t"><div class="wm" style="font-size:92px;line-height:.95">La procedura<i>.</i></div>'
-    '<div class="lite" style="font-size:38px;line-height:1.25;margin-top:14px">Accesso venoso, prelievo,<br>ossigeno-ozono e <b>reinfusione.</b></div></div>'
+    '<div class="lite" style="font-size:38px;line-height:1.25;margin-top:14px">Prepariamo il materiale sterile<br>e monouso, poi <b>quattro passaggi.</b></div></div>'
     f'{B}</div>',
     photo("f_07362.jpg",
-          '<div class="wm" style="font-size:92px;line-height:.98"><span class="l">Durante</span> e dopo<i>.</i></div>'
-          '<div class="lite" style="font-size:40px;line-height:1.3;margin-top:18px">Controlliamo che la somministrazione rispetti la prescrizione del medico e osserviamo il paziente per tutta la reinfusione: <b>malessere, calo di pressione, ematoma.</b></div>'
-          '<div class="lite" style="font-size:40px;line-height:1.3;margin-top:18px">Alla fine rimuoviamo l\'accesso venoso, mediciamo e <b>rivalutiamo le sue condizioni.</b></div>'),
+          '<div class="wm" style="font-size:84px;line-height:.98"><span class="l">Durante</span> e dopo<i>.</i></div>'
+          '<div class="lite" style="font-size:36px;line-height:1.28;margin-top:14px">Controlliamo che la somministrazione rispetti la prescrizione del medico e osserviamo il paziente per tutta la reinfusione: <b>malessere, calo di pressione, ematoma.</b></div>'
+          '<div class="lite" style="font-size:36px;line-height:1.28;margin-top:14px">Alla fine rimuoviamo l\'accesso venoso, mediciamo, <b>rivalutiamo le sue condizioni</b> e registriamo la procedura.</div>'),
     photo("f_06703.jpg",
           '<div class="lite" style="font-size:52px;line-height:1.15">Se vuoi sapere quello che<br>gli altri non ti spiegano,</div>'
           '<div class="wm" style="font-size:140px;line-height:.95">seguici<i>.</i></div>'
