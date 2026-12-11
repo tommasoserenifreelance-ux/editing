@@ -53,6 +53,8 @@ b{{font-weight:800}}
 .how{{margin-top:22px;padding-left:34px;position:relative;font-size:38px;line-height:1.3}}
 .how::before{{content:"";position:absolute;left:4px;top:.68em;width:14px;height:14px;border-radius:50%;background:var(--lime);transform:translateY(-50%)}}
 .band+.band{{margin-top:30px}}
+.split .bandimg{{position:absolute;left:0;top:0;width:1080px;height:620px;object-fit:cover;display:block}}
+.split.ctr .cb{{top:660px;bottom:230px}}
 .band .lite{{font-size:46px;color:#cfcfcf}}
 .band .bold{{font-size:96px;line-height:1}}
 </style></head><body>"""
@@ -66,6 +68,10 @@ def photo(img, inner):
 
 def txt(mode, inner):
     return f'<div class="s {mode} ctr"><div class="cb">{inner}</div>{B}</div>'
+
+
+def split(mode, img, inner):
+    return f'<div class="s {mode} ctr split"><img class="bandimg" src="img/{img}"><div class="cb">{inner}</div>{B}</div>'
 
 
 def tool(mode, img, h, name, desc, rot=0):
@@ -87,25 +93,25 @@ SLIDES = [
     txt("dark",
         '<div class="lite" style="font-size:54px;line-height:1.2">La gestione della terapia e la valutazione del paziente sono una competenza infermieristica.</div>'
         '<div class="bold" style="font-size:72px;line-height:1.05">Somministrare una terapia vuol dire <span class="l">seguire il paziente</span>, non solo eseguire un gesto.</div>'),
-    txt("light",
-        '<div class="lite" style="font-size:54px;line-height:1.2">Nella GAE il concetto di base è sempre quello:</div>'
-        '<div class="wm" style="font-size:92px;line-height:1">la somministrazione<br>di una terapia<i>.</i></div>'
-        '<div class="lite sub" style="font-size:46px;line-height:1.3">Come si fa in ospedale, si fa anche in studio.<br>Chiaramente con piccole differenze,<br>ma <b>il principio non cambia.</b></div>'),
-    txt("dark",
-        '<div class="wm" style="font-size:120px;line-height:.98">Il medico<br>prescrive<i>.</i></div>'
-        '<div class="lite sub" style="font-size:48px;line-height:1.3">Ma è l\'infermiere che poi <b>attua la terapia:</b> valuta i parametri, valuta eventuali cambiamenti del paziente, gestisce le complicanze e <b>se ne rende conto per primo.</b></div>'),
+    split("light", "b_07278.jpg",
+        '<div class="lite" style="font-size:44px;line-height:1.2">Nella GAE il concetto di base è sempre quello:</div>'
+        '<div class="wm" style="font-size:76px;line-height:1">la somministrazione di una terapia<i>.</i></div>'
+        '<div class="lite sub" style="font-size:38px;line-height:1.3">Come si fa in ospedale, si fa anche in studio. Chiaramente con piccole differenze, ma <b>il principio non cambia.</b></div>'),
+    photo("f_07361.jpg",
+          '<div class="wm" style="font-size:100px;line-height:.98">Il medico prescrive<i>.</i></div>'
+          '<div class="lite" style="font-size:42px;line-height:1.3">Ma è l\'infermiere che poi <b>attua la terapia:</b> valuta i parametri, valuta eventuali cambiamenti del paziente, gestisce le complicanze e <b>se ne rende conto per primo.</b></div>'),
     txt("light",
         '<div class="lite" style="font-size:54px;line-height:1.2">Come nelle strutture ospedaliere,<br>anche nelle strutture private.</div>'
         '<div class="wm" style="font-size:96px;line-height:1">Dopo la prescrizione,<br>ci siamo noi<i>.</i></div>'
         '<div class="lite sub" style="font-size:46px;line-height:1.3">Seguiamo il paziente e stiamo attenti<br>alla sua valutazione.</div>'),
-    txt("dark",
-        '<div class="wm" style="font-size:120px;line-height:.98"><span class="l">Prima, durante</span><br>e dopo<i>.</i></div>'
-        '<div class="lite sub" style="font-size:48px;line-height:1.3">In ogni fase della somministrazione possono sorgere complicanze, e chi è accanto al paziente <b>deve saperle riconoscere e gestire.</b></div>'),
+    split("dark", "b_07362.jpg",
+        '<div class="wm" style="font-size:96px;line-height:.98"><span class="l">Prima, durante</span> e dopo<i>.</i></div>'
+        '<div class="lite sub" style="font-size:40px;line-height:1.3">In ogni fase della somministrazione possono sorgere complicanze, e chi è accanto al paziente <b>deve saperle riconoscere e gestire.</b></div>'),
     txt("light",
         '<div class="lite" style="font-size:54px;line-height:1.2">Non siamo in ospedale,<br>ma in una clinica privata.</div>'
         '<div class="wm" style="font-size:96px;line-height:1">Il ruolo dell\'infermiere<br>è sempre quello<i>.</i></div>'
         '<div class="lite sub" style="font-size:46px;line-height:1.3">Cambia solo il modo in cui lo facciamo.</div>'),
-    photo("f_07278.jpg",
+    photo("f_06651.jpg",
           '<div class="lite" style="font-size:58px">In ospedale o in clinica,</div>'
           '<div class="bold" style="font-size:88px;line-height:1">l\'infermiere<br>resta <span class="l">infermiere.</span></div>'),
     txt("dark",
