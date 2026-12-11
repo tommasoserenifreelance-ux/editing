@@ -180,7 +180,7 @@ SLIDES = [
         '<div class="rule lite" style="font-size:46px;line-height:1.15">Segue il paziente <b>durante la terapia.</b></div>'
         '<div class="rule lite" style="font-size:46px;line-height:1.15">Valuta <b>eventuali rischi.</b></div>'
         '<div class="rule lite" style="font-size:46px;line-height:1.15">Gestisce <b>eventuali complicanze.</b></div>'),
-    vid('<div class="lite" style="font-size:44px;line-height:1.2">Un ruolo fondamentale in qualsiasi realtà: in studio, a casa, ovunque si esegua una terapia.</div>'
+    photo("f_bottle.jpg", '<div class="lite" style="font-size:44px;line-height:1.2">Un ruolo fondamentale in qualsiasi realtà: in studio, a casa, ovunque si esegua una terapia.</div>'
         '<div class="wm" style="font-size:82px;line-height:1">Il metodo è sempre quello<i>.</i></div>'
         '<div class="lite" style="font-size:38px;line-height:1.3">L\'infermiere è <b>responsabile della somministrazione su prescrizione.</b></div>'),
     txt("light",
@@ -199,12 +199,12 @@ SLIDES = [
     '<div class="s photo"><div class="full" style="background-image:url(img/f_oz3.jpg)"></div>'
     '<div class="vig" style="background:linear-gradient(180deg,rgba(0,0,0,.2) 0%,rgba(0,0,0,0) 22%,rgba(0,0,0,0) 60%,rgba(0,0,0,.6) 100%)"></div>'
     '<div class="ann"><svg viewBox="0 0 1080 1350">'
-    + ARROW("M505 100 C 450 98, 400 100, 345 108", "M382 78 L 342 108 L 386 132")
-    + ARROW("M470 505 C 455 560, 440 600, 425 650", "M408 606 L 423 652 L 458 620")
-    + ARROW("M640 1072 C 680 1100, 710 1118, 735 1130", "M690 1134 L 737 1131 L 714 1090")
+    + ARROW("M485 95 C 430 92, 380 90, 320 88", "M356 62 L 318 88 L 358 112")
+    + ARROW("M470 440 C 462 500, 455 550, 446 600", "M428 556 L 445 602 L 478 572")
+    + ARROW("M640 1068 C 670 1080, 695 1086, 718 1090", "M680 1108 L 720 1091 L 686 1062")
     + '</svg>'
-    '<div class="lab" style="left:520px;top:52px"><div class="row"><span class="nb">2</span>Prelievo nella sacca</div><div class="row"><span class="nb">3</span>Ossigeno-ozono</div><small style="margin-left:58px">miscelato al sangue</small></div>'
-    '<div class="lab" style="left:420px;top:400px"><span class="nb">4</span>Reinfusione<small style="margin-left:58px">per via endovenosa</small></div>'
+    '<div class="lab" style="left:500px;top:48px"><div class="row"><span class="nb">2</span>Prelievo nella sacca</div><div class="row"><span class="nb">3</span>Ossigeno-ozono</div><small style="margin-left:58px">miscelato al sangue</small></div>'
+    '<div class="lab" style="left:380px;top:330px"><span class="nb">4</span>Reinfusione<small style="margin-left:58px">per via endovenosa</small></div>'
     '<div class="lab" style="left:470px;top:1015px"><span class="nb">1</span>Accesso venoso</div>'
     '</div>'
     '<div class="cb c-t" style="left:520px;right:40px;top:660px;bottom:auto"><div class="wm" style="font-size:84px;line-height:.95">La procedura<i>.</i></div>'
