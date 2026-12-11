@@ -131,6 +131,10 @@ def split(mode, img, inner):
     return f'<div class="s {mode} ctr split"><img class="bandimg" src="img/{img}"><div class="cb">{inner}</div>{B}</div>'
 
 
+def vidp(inner):
+    return f'<div class="s photo vid"><div class="vig"></div><div class="cb c-t" style="top:auto;bottom:250px">{inner}</div>{B}</div>'
+
+
 def vid(inner):
     return f'<div class="s photo vid"><div class="vtg"></div><div class="cb c-t">{inner}</div>{B}</div>'
 
@@ -180,7 +184,7 @@ SLIDES = [
         '<div class="rule lite" style="font-size:46px;line-height:1.15">Segue il paziente <b>durante la terapia.</b></div>'
         '<div class="rule lite" style="font-size:46px;line-height:1.15">Valuta <b>eventuali rischi.</b></div>'
         '<div class="rule lite" style="font-size:46px;line-height:1.15">Gestisce <b>eventuali complicanze.</b></div>'),
-    photo("f_bottle.jpg", '<div class="lite" style="font-size:44px;line-height:1.2">Un ruolo fondamentale in qualsiasi realtà: in studio, a casa, ovunque si esegua una terapia.</div>'
+    vidp('<div class="lite" style="font-size:44px;line-height:1.2">Un ruolo fondamentale in qualsiasi realtà: in studio, a casa, ovunque si esegua una terapia.</div>'
         '<div class="wm" style="font-size:82px;line-height:1">Il metodo è sempre quello<i>.</i></div>'
         '<div class="lite" style="font-size:38px;line-height:1.3">L\'infermiere è <b>responsabile della somministrazione su prescrizione.</b></div>'),
     txt("light",
@@ -195,7 +199,7 @@ SLIDES = [
         + "".join(f'<div class="gl"><span class="n">{i}</span><span class="lt">{a}</span><b>{b}</b></div>' for i, (a, b) in enumerate(G7, 1))),
     photo("f_07361.jpg",
           '<div class="wm" style="font-size:96px;line-height:.98">Il paziente<i>.</i></div>'
-          '<div class="lite" style="font-size:44px;line-height:1.3">Chiediamo al paziente i suoi dati e ci assicuriamo che non abbia avuto <b>cambiamenti nel suo stato di salute</b> e <b style="white-space:nowrap">continuiamo a rilevare i parametri.</b></div>'),
+          '<div class="lite" style="font-size:44px;line-height:1.3">Chiediamo al paziente i suoi dati e ci assicuriamo che non abbia avuto <b>cambiamenti nel suo stato di salute</b> e <b>continuiamo a rilevare <span style="white-space:nowrap">i parametri.</span></b></div>'),
     '<div class="s photo"><div class="full" style="background-image:url(img/f_oz4.jpg)"></div>'
     '<div class="vig" style="background:linear-gradient(180deg,rgba(0,0,0,.18) 0%,rgba(0,0,0,0) 20%,rgba(0,0,0,0) 72%,rgba(0,0,0,.45) 100%)"></div>'
     '<div class="ann"><svg viewBox="0 0 1080 1350">'
