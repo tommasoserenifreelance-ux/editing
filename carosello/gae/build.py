@@ -186,8 +186,8 @@ SLIDES = [
     txt("light",
         '<div class="lite" style="font-size:44px;line-height:1.25;color:#555">Dopo un\'accurata anamnesi raccolta dal medico, c\'è la prescrizione.</div>'
         '<div class="wm" style="font-size:104px;line-height:.95;margin-top:30px">Il medico prescrive<i>.</i></div>'
-        '<svg viewBox="0 0 40 120" style="display:block;width:40px;height:120px;margin:26px 0 22px 4px">'
-        '<rect x="15" y="0" width="10" height="84" rx="2" fill="#F24E24"/><path d="M0 78 L40 78 L20 118 Z" fill="#F24E24"/></svg>'
+        '<svg viewBox="0 0 120 130" style="display:block;width:120px;height:130px;margin:22px 0 14px 18px;overflow:visible;fill:none;stroke:#F24E24;stroke-width:8;stroke-linecap:round;stroke-linejoin:round">'
+        '<path d="M8 4 C 8 72, 36 110, 104 110"/><path d="M82 90 L 106 110 L 82 130"/></svg>'
         '<div class="wm" style="font-size:104px;line-height:.95"><span class="mk">Noi verifichiamo</span><br>e somministriamo<i>.</i></div>'),
     txt("dark",
         '<div style="display:flex;align-items:flex-end;gap:30px;margin-bottom:34px"><div class="big7">7G</div>'
