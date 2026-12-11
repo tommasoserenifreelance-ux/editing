@@ -55,6 +55,11 @@ b{{font-weight:800}}
 .band+.band{{margin-top:30px}}
 .split .bandimg{{position:absolute;left:0;top:0;width:1080px;height:620px;object-fit:cover;display:block}}
 .split.ctr .cb{{top:660px;bottom:230px}}
+/* full-bleed video slide: transparent layer laid over the video with ffmpeg */
+body:has(.vid){{background:transparent}}
+.vid{{background:transparent}}
+.vid .cb{{top:110px;bottom:auto}}
+.vtg{{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.45) 0%,rgba(0,0,0,.2) 38%,rgba(0,0,0,0) 50%,rgba(0,0,0,0) 80%,rgba(0,0,0,.25) 100%);z-index:1}}
 .band .lite{{font-size:46px;color:#cfcfcf}}
 .band .bold{{font-size:96px;line-height:1}}
 </style></head><body>"""
@@ -72,6 +77,10 @@ def txt(mode, inner):
 
 def split(mode, img, inner):
     return f'<div class="s {mode} ctr split"><img class="bandimg" src="img/{img}"><div class="cb">{inner}</div>{B}</div>'
+
+
+def vid(inner):
+    return f'<div class="s photo vid"><div class="vtg"></div><div class="cb c-t">{inner}</div>{B}</div>'
 
 
 def tool(mode, img, h, name, desc, rot=0):
@@ -93,7 +102,7 @@ SLIDES = [
     txt("dark",
         '<div class="lite" style="font-size:54px;line-height:1.2">La gestione della terapia e la valutazione del paziente sono una competenza infermieristica.</div>'
         '<div class="bold" style="font-size:72px;line-height:1.05">Somministrare una terapia vuol dire <span class="l">seguire il paziente</span>, non solo eseguire un gesto.</div>'),
-    split("light", "b_07278.jpg",
+    vid(
         '<div class="lite" style="font-size:44px;line-height:1.2">Nella GAE il concetto di base è sempre quello:</div>'
         '<div class="wm" style="font-size:76px;line-height:1">la somministrazione di una terapia<i>.</i></div>'
         '<div class="lite sub" style="font-size:38px;line-height:1.3">Come si fa in ospedale, si fa anche in studio. Chiaramente con piccole differenze, ma <b>il principio non cambia.</b></div>'),
@@ -138,7 +147,7 @@ const { chromium } = require('playwright');
     await pg.goto('file://' + html);
     await pg.evaluate(() => document.fonts.ready);
     await pg.waitForTimeout(150);
-    await pg.locator('.s').screenshot({ path: png });
+    await pg.locator('.s').screenshot({ path: png, omitBackground: true });
   }
   await b.close();
 })();
