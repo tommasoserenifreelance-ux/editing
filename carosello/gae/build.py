@@ -64,15 +64,14 @@ body:has(.vid){{background:transparent}}
 .hw{{font-family:HW;font-weight:700;letter-spacing:0}}
 .ann{{position:absolute;inset:0;z-index:4;pointer-events:none}}
 .ann svg{{position:absolute;inset:0;width:1080px;height:1350px;fill:none;stroke-linecap:round;stroke-linejoin:round}}
-.lab{{position:absolute;font-family:HW;font-weight:700;font-size:58px;line-height:.95;color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.45)}}
-.lab small{{display:block;font-size:40px;color:var(--lime)}}
+.lab{{position:absolute;font-family:IT;font-weight:800;font-size:44px;letter-spacing:-.03em;line-height:1.02;color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.35)}}
+.lab small{{display:block;font-weight:300;font-size:32px;letter-spacing:-.02em;color:var(--lime);margin-top:4px}}
 .rule{{border-top:2px solid #2c2c2c;padding:22px 0 0}}
 .light .rule{{border-color:#d9d6cf}}
 .rule+.rule{{margin-top:22px}}
 .mk{{background:linear-gradient(transparent 58%,rgba(198,204,48,.85) 58%,rgba(198,204,48,.85) 92%,transparent 92%);padding:0 4px}}
 .big7{{font-weight:800;font-size:300px;line-height:.8;letter-spacing:-.06em;color:var(--lime)}}
-.gl{{display:flex;align-items:baseline;gap:18px;font-size:46px;line-height:1;border-top:2px solid #2c2c2c;padding:15px 0}}
-.gl:last-child{{border-bottom:2px solid #2c2c2c}}
+.gl{{display:flex;align-items:baseline;gap:18px;font-size:50px;line-height:1;padding:13px 0}}
 .gl .n{{font-weight:300;color:#8a8a8a;font-size:30px;width:40px}}
 .gl b{{font-weight:800}}
 .gl .lt{{font-weight:300;color:#bdbdbd}}
@@ -195,17 +194,17 @@ SLIDES = [
     photo("f_07361.jpg",
           '<div class="wm" style="font-size:96px;line-height:.98">Il paziente<i>.</i></div>'
           '<div class="lite" style="font-size:44px;line-height:1.3">Chiediamo al paziente i suoi dati e ci assicuriamo che non abbia avuto <b>cambiamenti nel suo stato di salute.</b> Poi rileviamo i parametri vitali.</div>'),
-    '<div class="s photo"><div class="full" style="background-image:url(img/f_oz1.jpg)"></div>'
-    '<div class="vig" style="background:linear-gradient(180deg,rgba(0,0,0,.35) 0%,rgba(0,0,0,0) 25%,rgba(0,0,0,0) 70%,rgba(0,0,0,.55) 100%)"></div>'
+    '<div class="s photo"><div class="full" style="background-image:url(img/f_oz2.jpg)"></div>'
+    '<div class="vig" style="background:linear-gradient(180deg,rgba(0,0,0,.2) 0%,rgba(0,0,0,0) 22%,rgba(0,0,0,0) 60%,rgba(0,0,0,.6) 100%)"></div>'
     '<div class="ann"><svg viewBox="0 0 1080 1350">'
-    + ARROW("M550 425 C 450 380, 360 260, 320 150", "M300 200 L 318 148 L 362 178")
-    + ARROW("M640 1000 C 700 1030, 740 1060, 770 1095", "M720 1095 L 772 1098 L 768 1046")
+    + ARROW("M545 95 C 490 90, 440 85, 390 92", "M425 62 L 386 92 L 428 118")
+    + ARROW("M905 1068 C 900 1095, 888 1120, 872 1146", "M862 1104 L 870 1148 L 908 1126")
     + '</svg>'
-    '<div class="lab" style="left:560px;top:420px">prelievo<br>+ ossigeno-ozono<small>nella sacca</small></div>'
-    '<div class="lab" style="left:420px;top:880px">accesso venoso</div>'
-    '<div class="lab" style="left:560px;top:620px">reinfusione<small>per via endovenosa</small></div>'
+    '<div class="lab" style="left:560px;top:52px">Prelievo<br>+ ossigeno-ozono<small>nella sacca</small></div>'
+    '<div class="lab" style="left:690px;top:1010px">Accesso venoso</div>'
     '</div>'
-    '<div class="cb c-t" style="top:70px;bottom:auto;left:560px;right:60px"><div class="wm" style="font-size:80px;line-height:.95">La procedura<i>.</i></div></div>'
+    '<div class="cb c-t"><div class="wm" style="font-size:92px;line-height:.95">La procedura<i>.</i></div>'
+    '<div class="lite" style="font-size:38px;line-height:1.25;margin-top:14px">Accesso venoso, prelievo,<br>ossigeno-ozono e <b>reinfusione.</b></div></div>'
     f'{B}</div>',
     photo("f_07362.jpg",
           '<div class="wm" style="font-size:92px;line-height:.98"><span class="l">Durante</span> e dopo<i>.</i></div>'
