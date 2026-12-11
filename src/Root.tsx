@@ -4,6 +4,7 @@ import { Aids, AIDS_DURATION, AIDS_FPS } from "./Aids";
 import { AidsCover } from "./Aids/Cover";
 import { Cena, CENA_DURATION, CENA_FPS } from "./Cena";
 import { Dieta, DIETA_DURATION, DIETA_FPS } from "./Dieta";
+import { Ormoni, ORMONI_DURATION, ORMONI_FPS } from "./Ormoni";
 import { Collagene, COLLAGENE_DURATION, COLLAGENE_FPS } from "./Collagene";
 import { Esosomi, ESOSOMI_DURATION, ESOSOMI_FPS } from "./Esosomi";
 import { Geni, GENI_DURATION, GENI_FPS } from "./Geni";
@@ -134,6 +135,14 @@ export const RemotionRoot: React.FC = () => {
         component={Aids}
         durationInFrames={AIDS_DURATION}
         fps={AIDS_FPS}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="Ormoni"
+        component={Ormoni}
+        durationInFrames={ORMONI_DURATION}
+        fps={ORMONI_FPS}
         width={1080}
         height={1920}
       />
