@@ -8,6 +8,7 @@ import {
   useCurrentFrame,
 } from "remotion";
 import { useIn } from "../Bonaccorso/Motion";
+import VO from "./vo.json";
 import { Captions } from "../Bonaccorso/Captions";
 import { Line, LineStyle, Phrase } from "../Bonaccorso/phrases";
 import { colors } from "../Bonaccorso/theme";
@@ -40,10 +41,6 @@ import {
 
 export const ORMONI_FPS = 25;
 const SLIDE = 6;
-// Frames before the first word, between words, and after the last one.
-const LEAD = 10;
-const STEP = 7;
-const HOLD = 34;
 // The drawings fill the frame with their centre at y CENTER; the text sits
 // on top of them from y TEXT_TOP, inside the Instagram safe zone.
 const CENTER = 1130;
@@ -53,8 +50,6 @@ type Cue = (word: string, nth?: number) => number;
 type Sound = { at: number; file: string; volume: number };
 type Scene = {
   lines: string[];
-  // Shortest the scene may be, when its drawing needs time to play out.
-  min?: number;
   // How much the drawing (made for y 280-1040) is blown up to fill the frame.
   zoom: number;
   // Where the drawing's centre lands (default CENTER).
@@ -88,12 +83,11 @@ const SCENES: Scene[] = [
   },
   {
     lines: ["s:Ognuno è una", "c:chiave", "s:che cerca la sua", "i:serratura"],
-    min: 120,
     zoom: 1.04,
     bg: () => <BloodBG />,
-    visual: (at) => <KeyLock fitAt={Math.max(at("serratura"), 70)} />,
+    visual: (at) => <KeyLock fitAt={Math.max(at("serratura"), 52)} />,
     sounds: (at) => {
-      const fit = Math.max(at("serratura"), 70);
+      const fit = Math.max(at("serratura"), 52);
       return [tick(fit - 44), tick(fit - 22), ding(fit)];
     },
   },
@@ -150,7 +144,6 @@ const SCENES: Scene[] = [
   },
   {
     lines: ["x:L'insulina", "s:apre le porte delle cellule", "s:allo", "c:zucchero"],
-    min: 110,
     zoom: 1.6,
     bg: () => <BloodBG />,
     visual: (at) => <Cell doorAt={at("apre")} open />,
@@ -210,7 +203,6 @@ const SCENES: Scene[] = [
   },
   {
     lines: ["s:È così che funziona", "b:tutto il tuo corpo"],
-    min: 90,
     zoom: 2.0,
     bg: () => <ScanBG />,
     visual: (at) => <Body count={60} litAt={at("tutto")} />,
@@ -219,7 +211,6 @@ const SCENES: Scene[] = [
   // Call to action: the keyword the doctor's comment automation answers.
   {
     lines: ["s:Scrivi", "c:ORMONI", "s:nei commenti e ti mando", "b:la guida completa", "i:a tutti gli ormoni"],
-    min: 110,
     zoom: 2.0,
     bg: () => <ScanBG />,
     visual: () => <Body count={60} litAt={0} />,
@@ -228,40 +219,45 @@ const SCENES: Scene[] = [
 ];
 
 // Word timings and scene lengths, laid end to end with a slide between.
-const built = (() => {
-  let start = 0;
-  return SCENES.map((scene, i) => {
-    const offset = i === 0 ? 0 : SLIDE;
-    let k = 0;
-    const lines: Line[] = scene.lines.map((spec) => {
-      const [style, text] = spec.split(/:(.*)/s);
-      return {
-        style: style as LineStyle,
-        words: text.split(" ").map((t) => ({
-          text: t,
-          from: offset + LEAD + k++ * STEP,
-        })),
-      };
-    });
-    const words = lines.flatMap((l) => l.words);
-    const at: Cue = (word, nth = 0) => {
-      const bare = (t: string) => t.replace(/[,.:;?!]/g, "");
-      const found = words.filter((w) => bare(w.text) === bare(word))[nth];
-      if (!found) throw new Error(`Scene ${i + 1}: no word "${word}"`);
-      return found.from;
-    };
-    const length = Math.max(
-      scene.min ?? 0,
-      offset + LEAD + (words.length - 1) * STEP + HOLD,
-    );
-    const from = i === 0 ? 0 : start - SLIDE;
-    start = from + length;
-    const phrase: Phrase = { from: 0, to: length + SLIDE, lines };
-    return { scene, at, from, length, phrase };
-  });
-})();
+// Each word lands when the voice over says it (Whisper timings in vo.json,
+// one per word of the script, in order). A scene starts just before its first
+// word and runs until the next one pushes in.
+const VO_DELAY = 8;
+const SPOKEN = VO.words.map((t) => Math.round(t * ORMONI_FPS) + VO_DELAY);
+const firstWord = SCENES.map((_, i) =>
+  SCENES.slice(0, i).reduce(
+    (n, sc) => n + sc.lines.join(" ").split(" ").length,
+    0,
+  ),
+);
+const sceneStart = firstWord.map((w, i) =>
+  i === 0 ? 0 : SPOKEN[w] - SLIDE - 4,
+);
+export const ORMONI_DURATION =
+  Math.round(VO.end * ORMONI_FPS) + VO_DELAY + 40;
 
-export const ORMONI_DURATION = built[built.length - 1].from + built[built.length - 1].length;
+const built = SCENES.map((scene, i) => {
+  const from = sceneStart[i];
+  const length =
+    (i < SCENES.length - 1 ? sceneStart[i + 1] : ORMONI_DURATION) - from;
+  let k = firstWord[i];
+  const lines: Line[] = scene.lines.map((spec) => {
+    const [style, text] = spec.split(/:(.*)/s);
+    return {
+      style: style as LineStyle,
+      words: text.split(" ").map((t) => ({ text: t, from: SPOKEN[k++] - from })),
+    };
+  });
+  const words = lines.flatMap((l) => l.words);
+  const at: Cue = (word, nth = 0) => {
+    const bare = (t: string) => t.replace(/[,.:;?!]/g, "");
+    const found = words.filter((w) => bare(w.text) === bare(word))[nth];
+    if (!found) throw new Error(`Scene ${i + 1}: no word "${word}"`);
+    return found.from;
+  };
+  const phrase: Phrase = { from: 0, to: length + SLIDE, lines };
+  return { scene, at, from, length, phrase };
+});
 
 const StressRoom: React.FC<{ at: number }> = ({ at }) => (
   <BedroomBG red={useIn(at, 30)} />
@@ -326,19 +322,22 @@ export const Ormoni: React.FC = () => (
           />
         </Slide>
         {i > 0 && (
-          <Html5Audio src={staticFile("sfx/whoosh.wav")} volume={0.3} />
+          <Html5Audio src={staticFile("sfx/whoosh.wav")} volume={0.18} />
         )}
         {(scene.sounds?.(at) ?? []).map((s, k) => (
           <Sequence key={k} from={s.at} durationInFrames={50} layout="none">
-            <Html5Audio src={staticFile(`sfx/${s.file}.wav`)} volume={s.volume} />
+            <Html5Audio src={staticFile(`sfx/${s.file}.wav`)} volume={s.volume * 0.6} />
           </Sequence>
         ))}
       </Sequence>
     ))}
+<Sequence from={VO_DELAY} layout="none">
+      <Html5Audio src={staticFile("ormoni/voiceover.mp3")} volume={1} />
+    </Sequence>
     <Html5Audio
       src={staticFile("ormoni/music.mp3")}
       volume={(f) =>
-        interpolate(f, [0, 10, ORMONI_DURATION - 40, ORMONI_DURATION], [0, 0.5, 0.5, 0], {
+        interpolate(f, [0, 10, ORMONI_DURATION - 40, ORMONI_DURATION], [0, 0.22, 0.22, 0], {
           extrapolateRight: "clamp",
         })
       }
