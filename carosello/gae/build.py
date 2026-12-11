@@ -233,7 +233,7 @@ const { chromium } = require('playwright');
 (async () => {
   const pages = JSON.parse(process.argv[1]);
   const b = await chromium.launch();
-  const pg = await b.newPage({ viewport: { width: 1080, height: 1350 }, deviceScaleFactor: 1 });
+  const pg = await b.newPage({ viewport: { width: 1080, height: 1350 }, deviceScaleFactor: 2 });
   for (const [html, png] of pages) {
     await pg.goto('file://' + html);
     await pg.evaluate(() => document.fonts.ready);
