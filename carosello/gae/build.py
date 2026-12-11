@@ -104,14 +104,14 @@ SLIDES = [
         '<div class="lite" style="font-size:54px;line-height:1.2">Come nelle strutture ospedaliere,<br>anche nelle strutture private.</div>'
         '<div class="wm" style="font-size:96px;line-height:1">Dopo la prescrizione,<br>ci siamo noi<i>.</i></div>'
         '<div class="lite sub" style="font-size:46px;line-height:1.3">Seguiamo il paziente e stiamo attenti<br>alla sua valutazione.</div>'),
-    split("dark", "b_07362.jpg",
+    photo("f_07362.jpg",
         '<div class="wm" style="font-size:96px;line-height:.98"><span class="l">Prima, durante</span> e dopo<i>.</i></div>'
         '<div class="lite sub" style="font-size:40px;line-height:1.3">In ogni fase della somministrazione possono sorgere complicanze, e chi è accanto al paziente <b>deve saperle riconoscere e gestire.</b></div>'),
     txt("light",
         '<div class="lite" style="font-size:54px;line-height:1.2">Non siamo in ospedale,<br>ma in una clinica privata.</div>'
         '<div class="wm" style="font-size:96px;line-height:1">Il ruolo dell\'infermiere<br>è sempre quello<i>.</i></div>'
         '<div class="lite sub" style="font-size:46px;line-height:1.3">Cambia solo il modo in cui lo facciamo.</div>'),
-    photo("f_06651.jpg",
+    photo("f_06703.jpg",
           '<div class="lite" style="font-size:58px">In ospedale o in clinica,</div>'
           '<div class="bold" style="font-size:88px;line-height:1">l\'infermiere<br>resta <span class="l">infermiere.</span></div>'),
     txt("dark",
