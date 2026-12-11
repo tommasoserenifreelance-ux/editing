@@ -201,14 +201,14 @@ SLIDES = [
     '<div class="ann"><svg viewBox="0 0 1080 1350">'
     + ARROW("M505 100 C 450 98, 400 100, 345 108", "M382 78 L 342 108 L 386 132")
     + ARROW("M470 505 C 455 560, 440 600, 425 650", "M408 606 L 423 652 L 458 620")
-    + ARROW("M790 1068 C 782 1095, 770 1118, 752 1146", "M744 1102 L 750 1148 L 790 1128")
+    + ARROW("M640 1072 C 680 1100, 710 1118, 735 1130", "M690 1134 L 737 1131 L 714 1090")
     + '</svg>'
     '<div class="lab" style="left:520px;top:52px"><div class="row"><span class="nb">2</span>Prelievo nella sacca</div><div class="row"><span class="nb">3</span>Ossigeno-ozono</div><small style="margin-left:58px">miscelato al sangue</small></div>'
     '<div class="lab" style="left:420px;top:400px"><span class="nb">4</span>Reinfusione<small style="margin-left:58px">per via endovenosa</small></div>'
-    '<div class="lab" style="left:660px;top:1010px"><span class="nb">1</span>Accesso venoso</div>'
+    '<div class="lab" style="left:470px;top:1015px"><span class="nb">1</span>Accesso venoso</div>'
     '</div>'
-    '<div class="cb c-t"><div class="wm" style="font-size:92px;line-height:.95">La procedura<i>.</i></div>'
-    '<div class="lite" style="font-size:38px;line-height:1.25;margin-top:14px">Prepariamo il materiale sterile<br>e monouso, poi <b>quattro passaggi.</b></div></div>'
+    '<div class="cb c-t" style="left:520px;right:40px;top:660px;bottom:auto"><div class="wm" style="font-size:84px;line-height:.95">La procedura<i>.</i></div>'
+    '<div class="lite" style="font-size:38px;line-height:1.25;margin-top:14px">Prepariamo il materiale<br>sterile e monouso, poi<br><b>quattro passaggi.</b></div></div>'
     f'{B}</div>',
     photo("f_07362.jpg",
           '<div class="wm" style="font-size:84px;line-height:.98"><span class="l">Durante</span> e dopo<i>.</i></div>'
