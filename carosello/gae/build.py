@@ -1,4 +1,4 @@
-"""GLIALTRINFERMIERI carousel: the nurse's role in GAE (grande autoemoinfusione). Same 'Certo' style as the approved launch carousel.
+"""GLIALTRINFERMIERI carousel: the nurse's role in systemic oxygen-ozone therapy (GAE). Same 'Certo' style as the approved launch carousel.
 
 Run from the repo root: python carosello/gae/build.py  ->  carosello/gae/slides/slide_XX.png
 """
@@ -173,7 +173,7 @@ ARROW = lambda d, head, col="#C6CC30": f'<path d="{d}" stroke="{col}" stroke-wid
 
 SLIDES = [
     photo("f_cover.jpg",
-          '<div class="lite" style="font-size:54px;line-height:1">Grande autoemoinfusione:</div>'
+          '<div class="lite" style="font-size:54px;line-height:1">Ossigeno-ozonoterapia sistemica:</div>'
           '<div class="wm" style="font-size:92px;line-height:.95;margin-top:8px">il ruolo dell\'infermiere<i>.</i></div>'),
     txt("dark",
         '<div class="wm" style="font-size:84px;line-height:.98;margin-bottom:24px">L\'infermiere è il professionista che <span class="l">esegue la terapia</span><i>.</i></div>'
