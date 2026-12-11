@@ -195,7 +195,7 @@ SLIDES = [
         + "".join(f'<div class="gl"><span class="n">{i}</span><span class="lt">{a}</span><b>{b}</b></div>' for i, (a, b) in enumerate(G7, 1))),
     photo("f_07361.jpg",
           '<div class="wm" style="font-size:96px;line-height:.98">Il paziente<i>.</i></div>'
-          '<div class="lite" style="font-size:44px;line-height:1.3">Chiediamo al paziente i suoi dati e ci assicuriamo che non abbia avuto <b>cambiamenti nel suo stato di salute.</b> <span style="white-space:nowrap">E <b>continuiamo a rilevare i parametri.</b></span></div>'),
+          '<div class="lite" style="font-size:44px;line-height:1.3">Chiediamo al paziente i suoi dati e ci assicuriamo che non abbia avuto <b>cambiamenti nel suo stato di salute</b> e <b style="white-space:nowrap">continuiamo a rilevare i parametri.</b></div>'),
     '<div class="s photo"><div class="full" style="background-image:url(img/f_oz4.jpg)"></div>'
     '<div class="vig" style="background:linear-gradient(180deg,rgba(0,0,0,.18) 0%,rgba(0,0,0,0) 20%,rgba(0,0,0,0) 72%,rgba(0,0,0,.45) 100%)"></div>'
     '<div class="ann"><svg viewBox="0 0 1080 1350">'
