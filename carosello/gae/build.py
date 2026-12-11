@@ -68,9 +68,9 @@ body:has(.vid){{background:transparent}}
 .lab .nb{{display:inline-flex;width:46px;height:46px;border-radius:50%;background:var(--red);color:#fff;font-size:28px;align-items:center;justify-content:center;margin-right:12px;vertical-align:4px;text-shadow:none}}
 .lab .row+.row{{margin-top:10px}}
 .lab small{{display:block;font-weight:300;font-size:32px;letter-spacing:-.02em;color:var(--lime);margin-top:4px}}
-.rule{{border-top:2px solid #2c2c2c;padding:22px 0 0}}
+.rule{{padding:0}}
 .light .rule{{border-color:#d9d6cf}}
-.rule+.rule{{margin-top:22px}}
+.rule+.rule{{margin-top:18px}}
 .mk{{background:linear-gradient(transparent 58%,rgba(198,204,48,.85) 58%,rgba(198,204,48,.85) 92%,transparent 92%);padding:0 4px}}
 .big7{{font-weight:800;font-size:300px;line-height:.8;letter-spacing:-.06em;color:var(--lime)}}
 .gl{{display:flex;align-items:baseline;gap:18px;font-size:50px;line-height:1;padding:13px 0}}
