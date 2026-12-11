@@ -196,16 +196,16 @@ SLIDES = [
     photo("f_07361.jpg",
           '<div class="wm" style="font-size:96px;line-height:.98">Il paziente<i>.</i></div>'
           '<div class="lite" style="font-size:44px;line-height:1.3">Chiediamo al paziente i suoi dati e ci assicuriamo che non abbia avuto <b>cambiamenti nel suo stato di salute.</b> Poi rileviamo i parametri vitali.</div>'),
-    '<div class="s photo"><div class="full" style="background-image:url(img/f_oz2.jpg)"></div>'
+    '<div class="s photo"><div class="full" style="background-image:url(img/f_oz3.jpg)"></div>'
     '<div class="vig" style="background:linear-gradient(180deg,rgba(0,0,0,.2) 0%,rgba(0,0,0,0) 22%,rgba(0,0,0,0) 60%,rgba(0,0,0,.6) 100%)"></div>'
     '<div class="ann"><svg viewBox="0 0 1080 1350">'
-    + ARROW("M545 95 C 490 90, 440 85, 390 92", "M425 62 L 386 92 L 428 118")
-    + ARROW("M570 520 C 562 590, 552 650, 540 715", "M520 672 L 538 718 L 572 684")
-    + ARROW("M905 1068 C 900 1095, 888 1120, 872 1146", "M862 1104 L 870 1148 L 908 1126")
+    + ARROW("M505 100 C 450 98, 400 100, 345 108", "M382 78 L 342 108 L 386 132")
+    + ARROW("M470 505 C 455 560, 440 600, 425 650", "M408 606 L 423 652 L 458 620")
+    + ARROW("M790 1068 C 782 1095, 770 1118, 752 1146", "M744 1102 L 750 1148 L 790 1128")
     + '</svg>'
-    '<div class="lab" style="left:560px;top:48px"><div class="row"><span class="nb">2</span>Prelievo nella sacca</div><div class="row"><span class="nb">3</span>Ossigeno-ozono</div><small style="margin-left:58px">miscelato al sangue</small></div>'
-    '<div class="lab" style="left:515px;top:415px"><span class="nb">4</span>Reinfusione<small style="margin-left:58px">per via endovenosa</small></div>'
-    '<div class="lab" style="left:640px;top:1010px"><span class="nb">1</span>Accesso venoso</div>'
+    '<div class="lab" style="left:520px;top:52px"><div class="row"><span class="nb">2</span>Prelievo nella sacca</div><div class="row"><span class="nb">3</span>Ossigeno-ozono</div><small style="margin-left:58px">miscelato al sangue</small></div>'
+    '<div class="lab" style="left:420px;top:400px"><span class="nb">4</span>Reinfusione<small style="margin-left:58px">per via endovenosa</small></div>'
+    '<div class="lab" style="left:660px;top:1010px"><span class="nb">1</span>Accesso venoso</div>'
     '</div>'
     '<div class="cb c-t"><div class="wm" style="font-size:92px;line-height:.95">La procedura<i>.</i></div>'
     '<div class="lite" style="font-size:38px;line-height:1.25;margin-top:14px">Prepariamo il materiale sterile<br>e monouso, poi <b>quattro passaggi.</b></div></div>'
