@@ -176,7 +176,7 @@ SLIDES = [
           '<div class="lite" style="font-size:54px;line-height:1">Grande autoemoinfusione:</div>'
           '<div class="wm" style="font-size:92px;line-height:.95;margin-top:8px">il ruolo dell\'infermiere<i>.</i></div>'),
     txt("dark",
-        '<div class="wm" style="font-size:84px;line-height:.98;margin-bottom:24px">L\'infermiere è la persona che <span class="l">esegue la terapia</span><i>.</i></div>'
+        '<div class="wm" style="font-size:84px;line-height:.98;margin-bottom:24px">L\'infermiere è il professionista che <span class="l">esegue la terapia</span><i>.</i></div>'
         '<div class="rule lite" style="font-size:46px;line-height:1.15">Segue il paziente <b>durante la terapia.</b></div>'
         '<div class="rule lite" style="font-size:46px;line-height:1.15">Valuta <b>eventuali rischi.</b></div>'
         '<div class="rule lite" style="font-size:46px;line-height:1.15">Gestisce <b>eventuali complicanze.</b></div>'),
@@ -213,7 +213,7 @@ SLIDES = [
     photo("f_07362.jpg",
           '<div class="wm" style="font-size:84px;line-height:.98"><span class="l">Durante</span> e dopo<i>.</i></div>'
           '<div class="lite" style="font-size:36px;line-height:1.28;margin-top:14px">Controlliamo che la somministrazione rispetti la prescrizione del medico e osserviamo il paziente per tutta la reinfusione: <b>malessere, calo di pressione, ematoma.</b></div>'
-          '<div class="lite" style="font-size:36px;line-height:1.28;margin-top:14px">Alla fine rimuoviamo l\'accesso venoso, mediciamo, <b>rivalutiamo le sue condizioni</b> e registriamo la procedura.</div>'),
+          '<div class="lite" style="font-size:36px;line-height:1.28;margin-top:14px">Alla fine rimuoviamo l\'accesso venoso, medichiamo, <b>rivalutiamo le sue condizioni</b> e registriamo la procedura.</div>'),
     photo("f_06703.jpg",
           '<div class="lite" style="font-size:52px;line-height:1.15">Se vuoi sapere quello che<br>gli altri non ti spiegano,</div>'
           '<div class="wm" style="font-size:140px;line-height:.95">seguici<i>.</i></div>'
