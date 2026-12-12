@@ -16,7 +16,7 @@ import {
 import { DISPLAY, FPS, H, INK, LIME, RED, SANS, W } from "./brand";
 import { CaptionGroup, Flash, HookLine, ReelConfig, Sticker } from "./config";
 
-export { AGHI, CORTISOLO, FEBBRE, MOUNJARO, OZONO } from "./config";
+export { AGHI, CORTISOLO, FEBBRE, MOUNJARO, OZONO, VENE } from "./config";
 
 const sec = (s: number) => Math.round(s * FPS);
 export const reelDuration = (c: ReelConfig) => c.videoFrames + sec(c.tail);

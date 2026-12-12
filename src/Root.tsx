@@ -2,7 +2,7 @@ import { Composition, Folder } from "remotion";
 import { XMAS_DURATION, XMAS_FPS, XmasSponsor } from "./XmasSponsor";
 import { ClassReel, REEL_DURATION, REEL_FPS } from "./ClassReel";
 import { DistrettoWall, WALL_DURATION, WALL_FPS } from "./DistrettoWall";
-import { AGHI, CORTISOLO, COVER_AGHI, COVER_CORTISOLO, COVER_FEBBRE, COVER_MOUNJARO, COVER_OZONO, GaiCover, GaiReel, FEBBRE, MOUNJARO, OZONO, reelDuration } from "./GliAltriInfermieri";
+import { AGHI, CORTISOLO, COVER_AGHI, COVER_CORTISOLO, COVER_FEBBRE, COVER_MOUNJARO, COVER_OZONO, GaiCover, GaiReel, FEBBRE, MOUNJARO, OZONO, VENE, reelDuration } from "./GliAltriInfermieri";
 import { HelloWorld } from "./HelloWorld";
 import { Logo } from "./HelloWorld/Logo";
 import { Title } from "./HelloWorld/Title";
@@ -152,6 +152,15 @@ export const RemotionRoot: React.FC = () => {
         width={1080}
         height={1920}
         defaultProps={{ config: OZONO }}
+      />
+      <Composition
+        id="GAI-Vene"
+        component={GaiReel}
+        durationInFrames={reelDuration(VENE)}
+        fps={24}
+        width={1080}
+        height={1920}
+        defaultProps={{ config: VENE }}
       />
       <Composition id="GAI-Cover-Cortisolo" component={GaiCover} durationInFrames={1} fps={24} width={1080} height={1920} defaultProps={COVER_CORTISOLO} />
       <Composition id="GAI-Cover-Mounjaro" component={GaiCover} durationInFrames={1} fps={24} width={1080} height={1920} defaultProps={COVER_MOUNJARO} />

@@ -28,11 +28,14 @@ LIME["febbre"] = ["febbre", "temperatura", "infrarossi", "frontale", "ascellare"
 LIME["ozono"] = ["ossigeno-ozonoterapia", "ozonoterapia", "sangue", "150", "ml", "palloncino", "ozono", "colore",
                  "schiarisce", "chiaro", "circuito", "chiuso", "controindicazioni", "forma", "medico", "sicura", "esperte",
                  "competenti", "premuto", "minuto", "mezzo", "livido", "stravaso", "ossigeno-ozono", "assolutamente", "interessi"]
+LIME["vene"] = ["vene", "difficili", "90%", "fretta", "tre", "consigli", "braccio", "basso", "gravità", "acqua",
+                "l'idratazione", "tempo", "30", "secondi", "palpare", "sento", "cambio"]
 RED = {
     "cortisolo": ["non", "sbagliate"],
     "aghi": ["l'ago", "ago"],
     "mounjaro": [],
     "febbre": ["persiste", "39"],
+    "vene": ["inutili", "tentativi", "punge"],
     "ozono": ["ipertiroidismo", "favismo", "gravidanza", "anticoagulanti"],
 }
 

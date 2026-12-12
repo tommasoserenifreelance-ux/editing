@@ -4,6 +4,7 @@ import febbreCaptions from "./febbre.captions.json";
 import ozonoCaptions from "./ozono.captions.json";
 import OT from "./ozono.timing.json";
 import cortisoloCaptions from "./cortisolo.captions.json";
+import veneCaptions from "./vene.captions.json";
 import { FPS } from "./brand";
 
 export type Word = { t: number; text: string; style: "white" | "lime" | "red" };
@@ -294,5 +295,45 @@ export const OZONO: ReelConfig = {
     BAG(OT.bag2[0] - 0.2, OT.bag2[1] - 0.06), // "avremo un colorito molto più chiaro"
   ],
   // no spoken closing line in this video: no slogan card
+  slogan: { a: 9999, b: 9999, y: 0.68 },
+};
+
+// Difficult veins: three tips (arm down, water, time) and what not to do. The standing nurse speaks;
+// faces sit between 25% and 45%, arms and the tourniquet around 55-65%, white trousers below 70%.
+export const VENE: ReelConfig = {
+  video: "gai/vene_cut.mp4",
+  videoFrames: 695,
+  tail: 0.9,
+  captions: veneCaptions as CaptionGroup[],
+  captionY: 0.735, // on the white trousers, below both pairs of hands
+  stickerY: 0.165, // backdrop above the heads
+  hook: {
+    from: 0.04,
+    to: 2.08,
+    y: 0.165,
+    hideCaptions: true,
+    riserPeak: 2.0,
+    lines: [
+      { text: "Vene difficili?", kind: "small" },
+      { text: "3 CONSIGLI", kind: "big" },
+      { text: "PER TROVARLE", kind: "big", color: "lime", dot: true },
+    ],
+  },
+  stickers: [
+    { kind: "badge", from: 2.1, to: 5.18, big: "NEL 90% È FRETTA", y: 0.165 },
+    { kind: "img", src: "gai/img/vene_braccio.png", from: 7.84, to: 10.0, w: 520, rot: 8 },
+    { kind: "img", src: "gai/img/vene_acqua.png", from: 11.1, to: 13.4, w: 300, rot: -4 },
+    { kind: "img", src: "gai/img/vene_orologio.png", from: 15.5, to: 18.08, w: 320, rot: 4 },
+    { kind: "img", src: "gai/img/vene_x.png", from: 18.11, to: 19.46, w: 300, rot: -3 },
+    { kind: "img", src: "gai/img/vene_x.png", from: 20.48, to: 21.5, w: 300, rot: 3 },
+  ],
+  flashes: [
+    { from: 6.81, to: 7.82, num: "1", title: ["BRACCIO", "IN BASSO"] },
+    { from: 10.04, to: 11.08, num: "2", title: ["BEVI", "ACQUA"] },
+    { from: 14.14, to: 15.5, num: "3", title: ["IL TEMPO"] },
+  ],
+  zooms: buildZooms([162, 241, 339, 373, 467, 516], [2.1, 5.2, 19.46, 23.0, 25.78]),
+  closeups: [],
+  // the closing line is spoken ("...la fretta di chi punge"): no slogan card
   slogan: { a: 9999, b: 9999, y: 0.68 },
 };
