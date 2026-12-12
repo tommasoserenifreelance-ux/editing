@@ -453,6 +453,7 @@ const Sfx: React.FC<{ c: ReelConfig }> = ({ c }) => {
   if (c.hook.riserPeak !== undefined) cues.push({ at: c.hook.riserPeak, src: "riser", lead: 2.85, v: 0.55 });
   for (const s of c.stickers) {
     if (s.kind === "scale") for (const r of s.rows) cues.push({ at: r.at, src: "pop_u", lead: 0.02, v: 1 });
+    else if (s.kind === "img" && s.wrong) cues.push({ at: s.from + 0.04, src: "wrong", lead: 0.05, v: 0.8 });
     else cues.push({ at: s.from, src: "pop_u", lead: 0.02, v: 1 });
     if (s.kind === "img" && s.xAt !== undefined) cues.push({ at: s.xAt, src: "wrong", lead: 0.05, v: 0.7 });
   }

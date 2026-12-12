@@ -13,7 +13,7 @@ export type CaptionGroup = { start: number; end: number; words: Word[] };
 export type HookLine = { text: string; kind: "small" | "big"; color?: "white" | "lime"; dot?: boolean };
 
 export type Sticker = (
-  | { kind: "img"; src: string; from: number; to: number; w: number; rot?: number; xAt?: number }
+  | { kind: "img"; src: string; from: number; to: number; w: number; rot?: number; xAt?: number; wrong?: boolean }
   | { kind: "photo"; src: string; from: number; to: number; w: number; rot?: number }
   | { kind: "badge"; from: number; to: number; big: string }
   | { kind: "scale"; from: number; to: number; rows: { at: number; range: string; label: string; color: "lime" | "white" | "red" }[] }
@@ -303,7 +303,7 @@ export const OZONO: ReelConfig = {
 export const VENE: ReelConfig = {
   video: "gai/vene_cut.mp4",
   videoFrames: 695,
-  tail: 0.9,
+  tail: 3.4, // last frame held under the closing card
   captions: veneCaptions as CaptionGroup[],
   captionY: 0.735, // on the white trousers, below both pairs of hands
   stickerY: 0.165, // backdrop above the heads
@@ -324,8 +324,8 @@ export const VENE: ReelConfig = {
     { kind: "img", src: "gai/img/vene_braccio.png", from: 7.84, to: 10.0, w: 520, rot: 8 },
     { kind: "img", src: "gai/img/vene_acqua.png", from: 11.1, to: 13.4, w: 300, rot: -4 },
     { kind: "img", src: "gai/img/vene_orologio.png", from: 15.5, to: 18.08, w: 320, rot: 4 },
-    { kind: "img", src: "gai/img/vene_x.png", from: 18.11, to: 19.46, w: 300, rot: -3 },
-    { kind: "img", src: "gai/img/vene_x.png", from: 20.48, to: 21.5, w: 300, rot: 3 },
+    { kind: "img", src: "gai/img/vene_x.png", from: 18.11, to: 19.46, w: 300, rot: -3, wrong: true },
+    { kind: "img", src: "gai/img/vene_x.png", from: 20.48, to: 21.5, w: 300, rot: 3, wrong: true },
   ],
   flashes: [
     { from: 6.81, to: 7.82, num: "1", title: ["BRACCIO", "IN BASSO"] },
@@ -334,6 +334,7 @@ export const VENE: ReelConfig = {
   ],
   zooms: buildZooms([162, 241, 339, 373, 467, 516], [2.1, 5.2, 19.46, 23.0, 25.78]),
   closeups: [],
-  // the closing line is spoken ("...la fretta di chi punge"): no slogan card
-  slogan: { a: 9999, b: 9999, y: 0.68 },
+  // whip transitions: into the tips, into "what I don't do", into the closing line
+  slides: [5.2, 467 / FPS, 23.0],
+  slogan: { a: 29.1, b: 30.3, y: 0.6 },
 };
