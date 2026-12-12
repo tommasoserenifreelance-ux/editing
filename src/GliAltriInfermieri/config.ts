@@ -301,9 +301,9 @@ export const OZONO: ReelConfig = {
 // Difficult veins: three tips (arm down, water, time) and what not to do. The standing nurse speaks;
 // faces sit between 25% and 45%, arms and the tourniquet around 55-65%, white trousers below 70%.
 export const VENE: ReelConfig = {
-  video: "gai/vene_cut.mp4",
-  videoFrames: 695,
-  tail: 3.4, // last frame held under the closing card
+  video: "gai/vene_cut.mp4", // main take (pauses cut) + the spoken "Noi siamo gli altri infermieri" outro from the fever shoot
+  videoFrames: 780,
+  tail: 0.9,
   captions: veneCaptions as CaptionGroup[],
   captionY: 0.735, // on the white trousers, below both pairs of hands
   stickerY: 0.165, // backdrop above the heads
@@ -320,21 +320,22 @@ export const VENE: ReelConfig = {
     ],
   },
   stickers: [
-    { kind: "badge", from: 2.1, to: 5.18, big: "NEL 90% È FRETTA", y: 0.165 },
-    { kind: "img", src: "gai/img/vene_braccio.png", from: 7.84, to: 10.0, w: 520, rot: 8 },
-    { kind: "img", src: "gai/img/vene_acqua.png", from: 11.1, to: 13.4, w: 300, rot: -4 },
-    { kind: "img", src: "gai/img/vene_orologio.png", from: 15.5, to: 18.08, w: 320, rot: 4 },
-    { kind: "img", src: "gai/img/vene_x.png", from: 18.11, to: 19.46, w: 300, rot: -3, wrong: true },
-    { kind: "img", src: "gai/img/vene_x.png", from: 20.48, to: 21.5, w: 300, rot: 3, wrong: true },
+    { kind: "badge", from: 2.1, to: 4.82, big: "NEL 90% È FRETTA", y: 0.165 },
+    { kind: "img", src: "gai/img/vene_braccio.png", from: 7.33, to: 9.5, w: 520, rot: 8 },
+    { kind: "img", src: "gai/img/vene_acqua.png", from: 10.6, to: 12.9, w: 300, rot: -4 },
+    { kind: "img", src: "gai/img/vene_orologio.png", from: 15.0, to: 17.58, w: 320, rot: 4 },
+    { kind: "img", src: "gai/img/vene_x.png", from: 17.61, to: 18.95, w: 300, rot: -3, wrong: true },
+    { kind: "img", src: "gai/img/vene_x.png", from: 19.98, to: 21.0, w: 300, rot: 3, wrong: true },
   ],
   flashes: [
-    { from: 6.81, to: 7.82, num: "1", title: ["BRACCIO", "IN BASSO"] },
-    { from: 10.04, to: 11.08, num: "2", title: ["BEVI", "ACQUA"] },
-    { from: 14.14, to: 15.5, num: "3", title: ["IL TEMPO"] },
+    { from: 6.31, to: 7.32, num: "1", title: ["BRACCIO", "IN BASSO"] },
+    { from: 9.54, to: 10.58, num: "2", title: ["BEVI", "ACQUA"] },
+    { from: 13.64, to: 15.0, num: "3", title: ["IL TEMPO"] },
   ],
-  zooms: buildZooms([162, 241, 339, 373, 467, 516], [2.1, 5.2, 19.46, 23.0, 25.78]),
+  zooms: buildZooms([116, 161, 229, 327, 361, 455, 504, 670, 708], [2.1, 19.98, 22.46, 24.74]),
   closeups: [],
   // whip transitions: into the tips, into "what I don't do", into the closing line
-  slides: [5.2, 467 / FPS, 23.0],
-  slogan: { a: 29.1, b: 30.3, y: 0.6 },
+  slides: [116 / FPS, 455 / FPS, 22.46],
+  // spoken outro starts at frame 670: the card follows their voice
+  slogan: { a: 28.11, b: 29.77, y: 0.68 },
 };

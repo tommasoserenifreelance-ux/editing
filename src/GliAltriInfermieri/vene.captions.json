@@ -96,7 +96,7 @@
 },
 {
 "start": 4.2,
-"end": 5.2,
+"end": 4.833,
 "words": [
 {
 "t": 4.2,
@@ -116,530 +116,530 @@
 ]
 },
 {
-"start": 5.2,
-"end": 5.78,
+"start": 4.833,
+"end": 5.28,
 "words": [
 {
-"t": 5.2,
+"t": 4.833,
 "text": "TRE",
 "style": "lime"
 },
 {
-"t": 5.46,
+"t": 4.96,
 "text": "PICCOLI",
 "style": "white"
 }
 ]
 },
 {
-"start": 5.78,
-"end": 6.06,
+"start": 5.28,
+"end": 5.56,
 "words": [
 {
-"t": 5.78,
+"t": 5.28,
 "text": "CONSIGLI",
 "style": "lime"
 }
 ]
 },
 {
-"start": 6.06,
-"end": 6.81,
+"start": 5.56,
+"end": 6.31,
 "words": [
 {
-"t": 6.06,
+"t": 5.56,
 "text": "DA",
 "style": "white"
 },
 {
-"t": 6.2,
+"t": 5.7,
 "text": "SEGUIRE",
 "style": "white"
 }
 ]
 },
 {
-"start": 6.81,
-"end": 7.225,
+"start": 6.31,
+"end": 6.725,
 "words": [
 {
-"t": 6.81,
+"t": 6.31,
 "text": "1",
 "style": "white"
 }
 ]
 },
 {
-"start": 7.225,
-"end": 7.825,
+"start": 6.725,
+"end": 7.325,
 "words": [
 {
-"t": 7.225,
+"t": 6.725,
 "text": "TENERE IL",
 "style": "white"
 },
 {
-"t": 7.385,
+"t": 6.885,
 "text": "BRACCIO",
 "style": "lime"
 }
 ]
 },
 {
-"start": 7.825,
-"end": 8.745,
+"start": 7.325,
+"end": 8.245,
 "words": [
 {
-"t": 7.825,
+"t": 7.325,
 "text": "VERSO",
 "style": "white"
 },
 {
-"t": 8.005,
+"t": 7.505,
 "text": "IL",
 "style": "white"
 },
 {
-"t": 8.225,
+"t": 7.725,
 "text": "BASSO",
 "style": "lime"
 }
 ]
 },
 {
-"start": 8.745,
-"end": 9.565,
+"start": 8.245,
+"end": 9.065,
 "words": [
 {
-"t": 8.745,
+"t": 8.245,
 "text": "LA",
 "style": "white"
 },
 {
-"t": 8.845,
+"t": 8.345,
 "text": "GRAVITÀ",
 "style": "lime"
 },
 {
-"t": 9.205,
+"t": 8.705,
 "text": "TI",
 "style": "white"
 }
 ]
 },
 {
-"start": 9.565,
-"end": 10.042,
+"start": 9.065,
+"end": 9.542,
 "words": [
 {
-"t": 9.565,
+"t": 9.065,
 "text": "AIUTA",
 "style": "white"
 }
 ]
 },
 {
-"start": 10.042,
-"end": 10.527,
+"start": 9.542,
+"end": 10.027,
 "words": [
 {
-"t": 10.042,
+"t": 9.542,
 "text": "2",
 "style": "white"
 }
 ]
 },
 {
-"start": 10.527,
-"end": 11.607,
+"start": 10.027,
+"end": 11.107,
 "words": [
 {
-"t": 10.527,
+"t": 10.027,
 "text": "BEVI",
 "style": "white"
 },
 {
-"t": 10.647,
+"t": 10.147,
 "text": "TANTA",
 "style": "white"
 },
 {
-"t": 10.827,
+"t": 10.327,
 "text": "ACQUA",
 "style": "lime"
 }
 ]
 },
 {
-"start": 11.607,
-"end": 12.667,
+"start": 11.107,
+"end": 12.167,
 "words": [
 {
-"t": 11.607,
+"t": 11.107,
 "text": "L'IDRATAZIONE",
 "style": "lime"
 }
 ]
 },
 {
-"start": 12.667,
-"end": 13.407,
+"start": 12.167,
+"end": 12.907,
 "words": [
 {
-"t": 12.667,
+"t": 12.167,
 "text": "È",
 "style": "white"
 },
 {
-"t": 12.707,
+"t": 12.207,
 "text": "MOLTO",
 "style": "white"
 },
 {
-"t": 12.887,
+"t": 12.387,
 "text": "IMPORTANTE",
 "style": "white"
 }
 ]
 },
 {
-"start": 13.407,
-"end": 14.142,
+"start": 12.907,
+"end": 13.642,
 "words": [
 {
-"t": 13.407,
+"t": 12.907,
 "text": "PER",
 "style": "white"
 },
 {
-"t": 13.727,
+"t": 13.227,
 "text": "LE",
 "style": "white"
 },
 {
-"t": 13.867,
+"t": 13.367,
 "text": "VENE",
 "style": "lime"
 }
 ]
 },
 {
-"start": 14.142,
-"end": 14.84,
+"start": 13.642,
+"end": 14.34,
 "words": [
 {
-"t": 14.142,
+"t": 13.642,
 "text": "NUMERO",
 "style": "white"
 },
 {
-"t": 14.342,
+"t": 13.842,
 "text": "3",
 "style": "white"
 }
 ]
 },
 {
-"start": 14.84,
-"end": 15.552,
+"start": 14.34,
+"end": 15.052,
 "words": [
 {
-"t": 14.84,
+"t": 14.34,
 "text": "IL",
 "style": "white"
 },
 {
-"t": 14.92,
+"t": 14.42,
 "text": "TEMPO",
 "style": "lime"
 }
 ]
 },
 {
-"start": 15.552,
-"end": 16.432,
+"start": 15.052,
+"end": 15.932,
 "words": [
 {
-"t": 15.552,
+"t": 15.052,
 "text": "30",
 "style": "lime"
 },
 {
-"t": 15.792,
+"t": 15.292,
 "text": "SECONDI",
 "style": "lime"
 },
 {
-"t": 16.212,
+"t": 15.712,
 "text": "IN PIÙ",
 "style": "white"
 }
 ]
 },
 {
-"start": 16.432,
-"end": 17.572,
+"start": 15.932,
+"end": 17.072,
 "words": [
 {
-"t": 16.432,
+"t": 15.932,
 "text": "A",
 "style": "white"
 },
 {
-"t": 16.652,
+"t": 16.152,
 "text": "PALPARE",
 "style": "lime"
 },
 {
-"t": 17.132,
+"t": 16.632,
 "text": "VALGONO",
 "style": "white"
 }
 ]
 },
 {
-"start": 17.572,
-"end": 18.112,
+"start": 17.072,
+"end": 17.612,
 "words": [
 {
-"t": 17.572,
+"t": 17.072,
 "text": "PIÙ",
 "style": "white"
 },
 {
-"t": 17.772,
+"t": 17.272,
 "text": "DI",
 "style": "white"
 },
 {
-"t": 17.912,
+"t": 17.412,
 "text": "3",
 "style": "white"
 }
 ]
 },
 {
-"start": 18.112,
-"end": 19.458,
+"start": 17.612,
+"end": 18.958,
 "words": [
 {
-"t": 18.112,
+"t": 17.612,
 "text": "TENTATIVI",
 "style": "red"
 },
 {
-"t": 18.812,
+"t": 18.312,
 "text": "INUTILI",
 "style": "red"
 }
 ]
 },
 {
-"start": 19.458,
-"end": 20.483,
+"start": 18.958,
+"end": 19.983,
 "words": [
 {
-"t": 19.458,
+"t": 18.958,
 "text": "QUELLO",
 "style": "white"
 },
 {
-"t": 19.623,
+"t": 19.123,
 "text": "CHE",
 "style": "white"
 },
 {
-"t": 19.763,
+"t": 19.263,
 "text": "NON",
 "style": "white"
 },
 {
-"t": 19.863,
+"t": 19.363,
 "text": "FACCIO",
 "style": "white"
 }
 ]
 },
 {
-"start": 20.483,
-"end": 20.763,
+"start": 19.983,
+"end": 20.263,
 "words": [
 {
-"t": 20.483,
+"t": 19.983,
 "text": "NON",
 "style": "white"
 },
 {
-"t": 20.563,
+"t": 20.063,
 "text": "VADO",
 "style": "white"
 }
 ]
 },
 {
-"start": 20.763,
-"end": 21.5,
+"start": 20.263,
+"end": 21.0,
 "words": [
 {
-"t": 20.763,
+"t": 20.263,
 "text": "A",
 "style": "white"
 },
 {
-"t": 20.923,
+"t": 20.423,
 "text": "TENTATIVI",
 "style": "red"
 }
 ]
 },
 {
-"start": 21.5,
-"end": 22.338,
+"start": 21.0,
+"end": 21.838,
 "words": [
 {
-"t": 21.5,
+"t": 21.0,
 "text": "SE",
 "style": "white"
 },
 {
-"t": 21.558,
+"t": 21.058,
 "text": "NON",
 "style": "white"
 },
 {
-"t": 21.678,
+"t": 21.178,
 "text": "LA",
 "style": "white"
 },
 {
-"t": 21.838,
+"t": 21.338,
 "text": "SENTO",
 "style": "lime"
 }
 ]
 },
 {
-"start": 22.338,
-"end": 22.998,
+"start": 21.838,
+"end": 22.458,
 "words": [
 {
-"t": 22.338,
+"t": 21.838,
 "text": "CAMBIO",
 "style": "lime"
 },
 {
-"t": 22.518,
+"t": 22.018,
 "text": "BRACCIO",
 "style": "lime"
 }
 ]
 },
 {
-"start": 22.998,
-"end": 23.958,
+"start": 22.458,
+"end": 22.917,
 "words": [
 {
-"t": 22.998,
+"t": 22.458,
 "text": "QUINDI",
 "style": "white"
 },
 {
-"t": 23.638,
+"t": 22.597,
 "text": "LE",
 "style": "white"
 },
 {
-"t": 23.818,
+"t": 22.777,
 "text": "VENE",
 "style": "lime"
 }
 ]
 },
 {
-"start": 23.958,
-"end": 25.778,
+"start": 22.917,
+"end": 24.737,
 "words": [
 {
-"t": 23.958,
+"t": 22.917,
 "text": "DIFFICILI",
 "style": "lime"
 },
 {
-"t": 24.578,
+"t": 23.537,
 "text": "ESISTONO",
 "style": "white"
 }
 ]
 },
 {
-"start": 25.778,
-"end": 26.638,
+"start": 24.737,
+"end": 25.597,
 "words": [
 {
-"t": 25.778,
+"t": 24.737,
 "text": "MA",
 "style": "white"
 },
 {
-"t": 25.818,
+"t": 24.777,
 "text": "ESISTE",
 "style": "white"
 },
 {
-"t": 26.258,
+"t": 25.217,
 "text": "MOLTO",
 "style": "white"
 }
 ]
 },
 {
-"start": 26.638,
-"end": 27.358,
+"start": 25.597,
+"end": 26.317,
 "words": [
 {
-"t": 26.638,
+"t": 25.597,
 "text": "DI",
 "style": "white"
 },
 {
-"t": 26.878,
+"t": 25.837,
 "text": "PIÙ",
 "style": "white"
 },
 {
-"t": 27.098,
+"t": 26.057,
 "text": "LA",
 "style": "white"
 }
 ]
 },
 {
-"start": 27.358,
-"end": 28.118,
+"start": 26.317,
+"end": 27.077,
 "words": [
 {
-"t": 27.358,
+"t": 26.317,
 "text": "FRETTA",
 "style": "lime"
 },
 {
-"t": 27.818,
+"t": 26.777,
 "text": "DI",
 "style": "white"
 },
 {
-"t": 28.038,
+"t": 26.997,
 "text": "CHI",
 "style": "white"
 }
 ]
 },
 {
-"start": 28.118,
-"end": 28.978,
+"start": 27.077,
+"end": 27.937,
 "words": [
 {
-"t": 28.118,
+"t": 27.077,
 "text": "PUNGE",
 "style": "red"
 }
