@@ -28,13 +28,18 @@ def clean(m):
     return a
 for f in sys.argv[3:]:
     name = os.path.basename(f)[:-4]
-    im = Image.open(f).convert('RGB')
+    im0 = Image.open(f); meta = {k: im0.info[k] for k in ('exif', 'icc_profile') if k in im0.info}
+    im = im0.convert('RGB')
     if maxside: im.thumbnail((maxside, maxside))
     w, h = im.size
     m = Image.open(f"{MASKDIR}/{name}.png").convert('L')
     if os.path.exists(f"{FIX}/{name}.png"):
         e = np.asarray(Image.open(f"{FIX}/{name}.png").convert("L").resize(m.size), np.float32) / 255
         m = Image.fromarray((np.asarray(m, np.float32) * (1 - e)).astype(np.uint8))
+    if os.path.exists(f"people/{name}.png"):
+        k = Image.open(f"people/{name}.png").convert('L').resize(m.size)
+        k = k.filter(ImageFilter.MaxFilter(2 * (m.size[0] // 70) + 1)).filter(ImageFilter.GaussianBlur(m.size[0] / 200))
+        m = Image.fromarray((np.asarray(m, np.float32) * np.asarray(k, np.float32) / 255).astype(np.uint8))
     a = clean(m)
     am = Image.fromarray((a * 255).astype(np.uint8)).resize((w, h), Image.LANCZOS)
     if SOFT:
@@ -71,5 +76,5 @@ for f in sys.argv[3:]:
       bg = np.where(t < 0.5, lo + (mid - lo) * (t / 0.5), mid + (hi - mid) * ((t - 0.5) / 0.5))
     del blur, L, t
     res = src * a + bg * (1 - a)
-    Image.fromarray(np.clip(res, 0, 255).astype(np.uint8)).save(f"{out}/{name}.jpg", quality=95 if not maxside else 85, subsampling=0 if not maxside else 2)
+    Image.fromarray(np.clip(res, 0, 255).astype(np.uint8)).save(f"{out}/{name}.jpg", quality=95 if not maxside else 85, subsampling=0 if not maxside else 2, **(meta if not maxside else {}))
     print(name, flush=True)
