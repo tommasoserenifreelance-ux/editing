@@ -5,9 +5,8 @@ import { Sfx } from "../Testosterone/primitives";
 import { FPS, sec } from "../Testosterone/theme";
 import { ColorBars, Grain, ref, Room, Vignette } from "../IvTherapy/fx";
 import { chunksOf, Kinetic, Word } from "../IvTherapy/kinetic";
-import { Big, BrollWord, Lead } from "../Tiroide/mg";
-import { Canvas, GlitchTitle, INK, TrioCards } from "../Glic/ui";
-import { FormsCard, Gauge, IconGrid, SwitchCard } from "./gfx";
+import { Big, BrollWord, Card, Chip, CircleDraw, Lead, Radial, Stripes } from "../Tiroide/mg";
+import { IosSwitch } from "./gfx";
 import words from "./words_ig.json";
 
 /*
@@ -62,63 +61,60 @@ const SCENES: Scene[] = [
   {
     from: f("il", 7.1),
     render: (t0) => (
-      <Canvas>
-        <IconGrid
-          title="Da lei dipendono"
-          items={[
-            { emoji: "🧬", label: "DNA", at: at(t0, "DNA") },
-            { emoji: "⚡", label: "Energia", at: at(t0, "l'energia") },
-            { emoji: "🧠", label: "Umore", at: at(t0, "l'umore") },
-            { emoji: "💧", label: "Detox", at: at(t0, "ripulirti") },
-          ]}
-        />
-      </Canvas>
+      <Card>
+        <Lead words={lead(t0, "da lui dipendono", 6.3)} top={0.17} />
+        <Chip text="DNA" at={at(t0, "DNA")} x={0.32} y={0.33} rot={-6} />
+        <Chip text="ENERGIA" at={at(t0, "l'energia")} x={0.64} y={0.45} rot={4} bg={ref.yellow} color="#141416" />
+        <Chip text="UMORE" at={at(t0, "l'umore")} x={0.34} y={0.57} rot={-3} bg={ref.red} />
+        <Chip text="DETOX" at={at(t0, "ripulirti")} x={0.64} y={0.69} rot={5} />
+      </Card>
     ),
   },
   {
     from: f("Si", 11.2),
     render: (t0) => (
-      <Canvas>
-        <Lead words={lead(t0, "si chiama")} top={0.36} color={INK} />
-        <GlitchTitle text="METILAZIONE" at={at(t0, "metilazione")} top={0.5} size={118} />
-      </Canvas>
+      <Card bg="red">
+        <Lead words={lead(t0, "si chiama")} top={0.38} />
+        <Radial at={at(t0, "metilazione")} top={0.5} color="#141416" />
+        <Big text="METILAZIONE" at={at(t0, "metilazione")} top={0.5} color="#fff" size={118} boom />
+      </Card>
     ),
   },
   { from: f("e", 12.9), speaker: true, render: (t0) => <Speaker start={t0} punch={["vitamine"]} /> },
   {
     from: f("Immaginala", 14.3),
     render: (t0) => (
-      <Canvas>
-        <Lead words={lead(t0, "un piccolo interruttore chimico")} top={0.14} color={INK} />
-        <SwitchCard onAt={at(t0, "interruttore")} offAt={at(t0, "spegne")} reAt={at(t0, "funzioni")} />
-        <Big text="IN TUTTO IL CORPO" at={at(t0, "tutto")} top={0.8} color={INK} size={84} shadow={false} />
-      </Canvas>
+      <Card>
+        <Lead words={lead(t0, "immaginala come un piccolo")} top={0.2} />
+        <Big text={"INTERRUTTORE\nCHIMICO"} at={at(t0, "interruttore")} top={0.36} size={120} />
+        <IosSwitch onAt={at(t0, "accende")} offAt={at(t0, "spegne")} reAt={at(t0, "funzioni")} top={0.6} w={500} />
+        <Chip text="CH₃" at={at(t0, "chimico")} x={0.74} y={0.5} rot={8} bg={ref.yellow} color="#141416" size={72} />
+        <Lead words={lead(t0, "funzioni in tutto il corpo")} top={0.78} color={ref.yellow} size={58} />
+      </Card>
     ),
   },
   { from: f("I", 21.3), speaker: true, render: (t0) => <Speaker start={t0} punch={["vitamine"]} /> },
   {
     from: f("folati", 27.1, 0.12),
     render: (t0) => (
-      <Canvas>
-        <Big text="VITAMINE B" at={2} top={0.12} color={INK} size={96} shadow={false} />
-        <TrioCards
-          items={[
-            { title: "Folati", sub: "B9 · verdure a foglia, legumi", at: at(t0, "folati"), color: "#34c759" },
-            { title: "B12", sub: "cobalamina · fonti animali", at: at(t0, "B12"), color: "#ff3b30" },
-            { title: "B6", sub: "piridossina", at: at(t0, "B6"), color: "#ff9f0a" },
-          ]}
-        />
-      </Canvas>
+      <Card bg="yellow">
+        <Lead words={[{ w: "vitamine del gruppo B:", at: 0 }]} top={0.2} color="#141416" />
+        <Chip text="FOLATI" at={at(t0, "folati")} x={0.5} y={0.38} rot={-5} />
+        <Chip text="B12" at={at(t0, "B12")} x={0.34} y={0.55} rot={4} bg={ref.red} />
+        <Chip text="B6" at={at(t0, "B6")} x={0.66} y={0.68} rot={-3} />
+      </Card>
     ),
   },
   { from: f("Aiutano", 29.3), speaker: true, render: (t0) => <Speaker start={t0} /> },
   {
     from: f("l'omocisteina", 30.9),
     render: (t0) => (
-      <Canvas>
-        <Lead words={lead(t0, "una molecola che quando è troppo alta")} top={0.14} color={INK} />
-        <Gauge label="Omocisteina" at={4} highAt={at(t0, "alta")} />
-      </Canvas>
+      <Card>
+        <Big text="OMOCISTEINA" at={0} top={0.24} size={116} />
+        <Lead words={lead(t0, "una molecola che quando è")} top={0.4} />
+        <Stripes at={at(t0, "troppo") - 4} top={0.58} />
+        <Big text={"TROPPO\nALTA"} at={at(t0, "troppo")} top={0.58} color="#fff" size={150} boom />
+      </Card>
     ),
   },
   { from: f("si", 33.8), render: (t0) => <BrollWord src="met/v_ecg.mp4" word={"RISCHIO\nCARDIOVASCOLARE"} at={at(t0, "rischio")} lead={lead(t0, "si associa a un maggior")} color={ref.red} /> },
@@ -126,16 +122,14 @@ const SCENES: Scene[] = [
   {
     from: f("comprese", 39.3),
     render: (t0) => (
-      <Canvas>
-        <FormsCard
-          title="Forme attive (metilate)"
-          rows={[
-            { from: "acido folico", to: "metilfolato", at: at(t0, "cosiddette") },
-            { from: "cianocobalamina", to: "metilcobalamina", at: at(t0, "attive") },
-            { from: "piridossina", to: "P-5-P", at: at(t0, "metilate") },
-          ]}
-        />
-      </Canvas>
+      <Card>
+        <Lead words={lead(t0, "comprese le cosiddette forme")} top={0.18} />
+        <Big text={"ATTIVE\nO METILATE"} at={at(t0, "attive")} top={0.37} size={120} />
+        <CircleDraw at={at(t0, "metilate")} top={0.37} w={0.86} h={0.15} />
+        <Chip text="METILFOLATO" at={at(t0, "attive") + 4} x={0.5} y={0.56} rot={-4} size={64} />
+        <Chip text="METILCOBALAMINA" at={at(t0, "metilate")} x={0.5} y={0.67} rot={3} bg={ref.red} size={58} />
+        <Chip text="P-5-P" at={at(t0, "metilate") + 6} x={0.5} y={0.78} rot={-3} bg={ref.yellow} color="#141416" size={64} />
+      </Card>
     ),
   },
   { from: f("Una", 42.7), render: (t0) => <BrollWord src="met/v_doctor.mp4" word="PERSONALIZZATA" at={at(t0, "personalizzata")} lead={lead(t0, "una preparazione")} /> },

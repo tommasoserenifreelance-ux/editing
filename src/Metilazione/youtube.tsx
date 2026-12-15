@@ -5,9 +5,8 @@ import { Sfx } from "../Testosterone/primitives";
 import { sec } from "../Testosterone/theme";
 import { anton, Grain, ref, Vignette } from "../IvTherapy/fx";
 import { chunksOf, Kinetic, Word } from "../IvTherapy/kinetic";
-import { Big, BrollWord, Lead } from "../Tiroide/mg";
-import { Canvas, GlitchTitle, INK, TrioCards } from "../Glic/ui";
-import { Checklist, FormsCard, Gauge, IconGrid, SwitchCard, Versus } from "./gfx";
+import { Big, BrollWord, Card, Chip, CircleDraw, Lead, Radial, Stamp, Stripes } from "../Tiroide/mg";
+import { IosSwitch } from "./gfx";
 import words from "./words_yt.json";
 
 /*
@@ -73,10 +72,11 @@ const SCENES: Scene[] = [
   {
     from: f("Si", 12.5),
     render: (t0) => (
-      <Canvas>
-        <Lead words={lead(t0, "si chiama")} top={0.3} color={INK} />
-        <GlitchTitle text="METILAZIONE" at={at(t0, "metilazione")} top={0.5} size={180} />
-      </Canvas>
+      <Card bg="red">
+        <Lead words={lead(t0, "si chiama")} top={0.33} />
+        <Radial at={at(t0, "metilazione")} top={0.5} color="#141416" />
+        <Big text="METILAZIONE" at={at(t0, "metilazione")} top={0.52} color="#fff" size={170} boom />
+      </Card>
     ),
   },
   { from: f("e", 14.0), speaker: true, render: (t0) => <Speaker start={t0} punch={["vitamine"]} /> },
@@ -85,54 +85,50 @@ const SCENES: Scene[] = [
   {
     from: f("Immaginala", 19.8),
     render: (t0) => (
-      <Canvas>
-        <Lead words={lead(t0, "un piccolo interruttore chimico")} top={0.08} color={INK} />
-        <SwitchCard onAt={at(t0, "atomi")} offAt={at(t0, "spegne")} reAt={at(t0, "funzioni")} caption="un minuscolo gruppo di atomi" />
-        <Big text="IN TUTTO IL CORPO" at={at(t0, "tutto")} top={0.86} color={INK} size={90} shadow={false} />
-      </Canvas>
+      <Card>
+        <Lead words={lead(t0, "immaginala come un piccolo")} top={0.14} />
+        <Big text="INTERRUTTORE CHIMICO" at={at(t0, "interruttore")} top={0.3} size={120} />
+        <Lead words={lead(t0, "un minuscolo gruppo di atomi")} top={0.44} color={ref.yellow} size={52} />
+        <IosSwitch onAt={at(t0, "accende")} offAt={at(t0, "spegne")} reAt={at(t0, "funzioni")} top={0.7} w={380} />
+        <Chip text="CH₃" at={at(t0, "atomi")} x={0.62} y={0.58} rot={8} bg={ref.yellow} color="#141416" size={64} />
+      </Card>
     ),
   },
   { from: f("È", 30.9), speaker: true, render: (t0) => <Speaker start={t0} /> },
   {
     from: f("regolazione", 32.0, 0.3),
     render: (t0) => (
-      <Canvas>
-        <IconGrid
-          title="È coinvolta in"
-          items={[
-            { emoji: "🧬", label: "DNA", at: at(t0, "DNA") },
-            { emoji: "⚡", label: "Energia", at: at(t0, "energia") },
-            { emoji: "💧", label: "Detox", at: at(t0, "detossificazione") },
-            { emoji: "🧠", label: "Umore", at: at(t0, "dell'umore") },
-          ]}
-        />
-      </Canvas>
+      <Card>
+        <Lead words={[{ w: "è coinvolta in:", at: 0 }]} top={0.16} />
+        <Chip text="DNA" at={at(t0, "DNA")} x={0.22} y={0.42} rot={-6} />
+        <Chip text="ENERGIA" at={at(t0, "energia")} x={0.44} y={0.6} rot={4} bg={ref.yellow} color="#141416" />
+        <Chip text="DETOX" at={at(t0, "detossificazione")} x={0.64} y={0.4} rot={-3} />
+        <Chip text="UMORE" at={at(t0, "dell'umore")} x={0.8} y={0.62} rot={5} bg={ref.red} />
+      </Card>
     ),
   },
   { from: f("Un", 39.8), speaker: true, render: (t0) => <Speaker start={t0} punch={["vitamine"]} /> },
   {
     from: f("in", 47.8),
     render: (t0) => (
-      <Canvas>
-        <Big text="VITAMINE DEL GRUPPO B" at={at(t0, "gruppo")} top={0.14} color={INK} size={84} shadow={false} />
-        <TrioCards
-          items={[
-            { title: "Folati", sub: "B9 · verdure, legumi", at: at(t0, "folati"), color: "#34c759" },
-            { title: "B12", sub: "cobalamina · fonti animali", at: at(t0, "B12"), color: "#ff3b30" },
-            { title: "B6", sub: "piridossina", at: at(t0, "B6"), color: "#ff9f0a" },
-          ]}
-        />
-      </Canvas>
+      <Card bg="yellow">
+        <Lead words={lead(t0, "in particolare le vitamine del gruppo B")} top={0.16} color="#141416" />
+        <Chip text="FOLATI" at={at(t0, "folati")} x={0.26} y={0.52} rot={-5} />
+        <Chip text="B12" at={at(t0, "B12")} x={0.5} y={0.6} rot={4} bg={ref.red} />
+        <Chip text="B6" at={at(t0, "B6")} x={0.72} y={0.5} rot={-3} />
+      </Card>
     ),
   },
   { from: f("Tra", 51.9), speaker: true, render: (t0) => <Speaker start={t0} /> },
   {
     from: f("l'omocisteina", 54.5),
     render: (t0) => (
-      <Canvas>
-        <Lead words={lead(t0, "una molecola che quando è troppo alta")} top={0.1} color={INK} />
-        <Gauge label="Omocisteina" at={4} highAt={at(t0, "alta")} />
-      </Canvas>
+      <Card>
+        <Big text="OMOCISTEINA" at={0} top={0.2} size={130} />
+        <Lead words={lead(t0, "una molecola che quando è")} top={0.36} />
+        <Stripes at={at(t0, "troppo") - 4} top={0.62} />
+        <Big text="TROPPO ALTA" at={at(t0, "troppo")} top={0.62} color="#fff" size={150} boom />
+      </Card>
     ),
   },
   { from: f("si", 57.8), render: (t0) => <BW src="met/h_ecg.mp4" word="RISCHIO CARDIOVASCOLARE" at={at(t0, "rischio")} lead={lead(t0, "si associa a un maggior")} color={ref.red} /> },
@@ -145,16 +141,12 @@ const SCENES: Scene[] = [
   {
     from: f("Un'omocisteina", 81.3),
     render: (t0) => (
-      <Canvas>
-        <Checklist
-          title="Quando ha senso controllare"
-          items={[
-            { text: "Dieta vegetariana o vegana", at: 3 },
-            { text: "Più avanti con l'età", at: 8 },
-            { text: "Omocisteina elevata", at: at(t0, "elevata") },
-          ]}
-        />
-      </Canvas>
+      <Card>
+        <Lead words={[{ w: "quando ha senso controllare?", at: 0 }]} top={0.14} />
+        <Chip text="VEGETARIANI / VEGANI" at={3} x={0.32} y={0.36} rot={-4} size={70} />
+        <Chip text="OVER 60" at={8} x={0.68} y={0.52} rot={4} bg={ref.yellow} color="#141416" size={80} />
+        <Chip text="OMOCISTEINA ALTA" at={at(t0, "elevata")} x={0.36} y={0.7} rot={-3} bg={ref.red} size={76} />
+      </Card>
     ),
   },
   { from: f("Sono", 83.3), speaker: true, render: (t0) => <Speaker start={t0} punch={["misura"]} /> },
@@ -162,16 +154,14 @@ const SCENES: Scene[] = [
   {
     from: f("comprese", 92.4),
     render: (t0) => (
-      <Canvas>
-        <FormsCard
-          title="Forme attive (metilate)"
-          rows={[
-            { from: "acido folico", to: "metilfolato", at: at(t0, "cosiddette") },
-            { from: "cianocobalamina", to: "metilcobalamina", at: at(t0, "attive") },
-            { from: "piridossina", to: "piridossal-5-fosfato", at: at(t0, "metilate") },
-          ]}
-        />
-      </Canvas>
+      <Card>
+        <Lead words={lead(t0, "comprese le cosiddette forme")} top={0.12} />
+        <Big text="ATTIVE O METILATE" at={at(t0, "attive")} top={0.34} size={120} />
+        <CircleDraw at={at(t0, "metilate")} top={0.34} w={0.8} h={0.17} />
+        <Chip text="METILFOLATO" at={at(t0, "attive") + 4} x={0.25} y={0.6} rot={-4} size={58} />
+        <Chip text="METILCOBALAMINA" at={at(t0, "metilate")} x={0.55} y={0.72} rot={3} bg={ref.red} size={58} />
+        <Chip text="P-5-P" at={at(t0, "metilate") + 8} x={0.8} y={0.58} rot={-3} bg={ref.yellow} color="#141416" size={64} />
+      </Card>
     ),
   },
   { from: f("che", 95.9), render: (t0) => <BW src="met/h_pills.mp4" word="LA DIFFERENZA" at={at(t0, "differenza")} lead={lead(t0, "che possono fare")} /> },
@@ -181,10 +171,11 @@ const SCENES: Scene[] = [
   {
     from: f("batte", 109.2),
     render: (t0) => (
-      <Canvas>
-        <Lead words={lead(t0, "batte la solita formula")} top={0.1} color={INK} />
-        <Versus rightAt={2} leftAt={at(t0, "uguale")} />
-      </Canvas>
+      <Card bg="red">
+        <Lead words={lead(t0, "batte la solita formula")} top={0.3} />
+        <Big text="UGUALE PER TUTTI" at={at(t0, "uguale")} top={0.5} color="#fff" size={150} />
+        <Stamp text="NO" at={at(t0, "tutti") - 2} x={0.84} y={0.74} size={240} />
+      </Card>
     ),
   },
 ];

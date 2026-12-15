@@ -199,3 +199,25 @@ export const Versus: React.FC<{ leftAt: number; rightAt: number }> = ({ leftAt, 
     </div>
   );
 };
+
+/** Bare iPhone-style switch for the dark cards: flips on/off/on as spoken. */
+export const IosSwitch: React.FC<{ onAt: number; offAt?: number; reAt?: number; top: number; w?: number }> = ({ onAt, offAt, reAt, top, w = 520 }) => {
+  const frame = useCurrentFrame();
+  const { width, height, fps } = useVideoConfig();
+  const isOn = frame >= onAt && !(offAt !== undefined && frame >= offAt && (reAt === undefined || frame < reAt));
+  const lastFlip = Math.max(...[onAt, offAt ?? -1, reAt ?? -1].filter((x) => x <= frame), 0);
+  const k = spring({ frame: frame - lastFlip, fps, config: { damping: 13, mass: 0.5 } });
+  const pos = frame < onAt ? 0 : isOn ? k : 1 - k;
+  const enter = spring({ frame, fps, config: { damping: 14 } });
+  const h = w * 0.56;
+  const knob = h - 24;
+  const mix = (a: number, b: number) => Math.round(a + (b - a) * pos);
+  return (
+    <div style={{ position: "absolute", left: (width - w) / 2, top: height * top - h / 2, width: w, height: h, borderRadius: h / 2, background: `rgb(${mix(58, 52)},${mix(58, 199)},${mix(62, 89)})`, border: "5px solid rgba(255,255,255,0.9)", boxShadow: "0 18px 40px rgba(0,0,0,0.5)", transform: `scale(${enter}) rotate(-3deg)` }}>
+      <div style={{ position: "absolute", top: 7, left: 7 + pos * (w - knob - 24), width: knob, height: knob, borderRadius: knob / 2, background: "#fff", boxShadow: "0 6px 16px rgba(0,0,0,0.3)" }} />
+      <Sfx at={onAt} name="pop3" volume={0.18} />
+      {offAt !== undefined ? <Sfx at={offAt} name="pop1" volume={0.16} /> : null}
+      {reAt !== undefined ? <Sfx at={reAt} name="pop3" volume={0.16} /> : null}
+    </div>
+  );
+};
