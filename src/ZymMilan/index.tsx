@@ -401,33 +401,27 @@ const PressDay: React.FC<{ exitAt: number }> = ({ exitAt }) => {
   );
 };
 
-// End card: the client's original logo, white on the Zymerex blue gradient
-// (the brand's own profile image, background rebuilt for 9:16).
+// End: the last shot fades to black, then the client's logo fades in.
 const EndCard: React.FC = () => {
   const f = useCurrentFrame();
-  const bg = interpolate(f, [0, 10], [0, 1], clamp);
-  const p = interpolate(f, [8, 26], [0, 1], clamp);
+  const black = interpolate(f, [0, 14], [0, 1], clamp);
+  const p = interpolate(f, [18, 36], [0, 1], clamp);
   return (
-    <AbsoluteFill style={{ opacity: bg }}>
+    <AbsoluteFill
+      style={{
+        background: `rgba(0,0,0,${black})`,
+        justifyContent: "center",
+        alignItems: "center",
+      }}
+    >
       <Img
-        src={staticFile("zym/endbg.png")}
+        src={staticFile("zym/logo.png")}
         style={{
-          width: "100%",
-          height: "100%",
-          transform: `scale(${1.06 - 0.06 * easeOut(Math.min(1, f / 90))})`,
+          width: 640,
+          opacity: p,
+          transform: `scale(${1.03 - 0.03 * easeOut(p)})`,
         }}
       />
-      <AbsoluteFill style={{ justifyContent: "center", alignItems: "center" }}>
-        <Img
-          src={staticFile("zym/logo.png")}
-          style={{
-            width: 820,
-            opacity: p,
-            filter: `blur(${(1 - p) * 12}px)`,
-            transform: `scale(${1.04 - 0.04 * easeOut(p)})`,
-          }}
-        />
-      </AbsoluteFill>
     </AbsoluteFill>
   );
 };
@@ -454,7 +448,7 @@ export const ZymMilan: React.FC = () => {
       </Sequence>
 
       <Flash />
-      <Sequence from={fr(LOGO_AT) - 10}>
+      <Sequence from={fr(LOGO_AT) - 14}>
         <EndCard />
       </Sequence>
       <Grain />
