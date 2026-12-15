@@ -11,17 +11,22 @@ import {
   useCurrentFrame,
 } from "remotion";
 
-// Event recap for Zymerex at Quadri Bistrot, Milan, 10 Dec 2026.
-// Cut to the soundtrack of the Vogue reference (music + sound design),
-// ~129 BPM: the drop lands at 5.97 s, then a cut every 1-3 beats.
+// Zymerex event recap, Quadri Bistrot, Milan, 10 Dec 2026.
+// Soundtrack + sound design: the Vogue reference, untouched.
+// Edit: cut points copied from the Vogue reference, so every hit of its
+// sound design lands on a cut. Effects follow its sections:
+//   0-6 s     intro (camera moves of the Convivio reference): Milan + title
+//   6-13.5    clean hard cuts, a couple of white flash frames
+//   13.5-17.7 quick inserts with a zoom punch
+//   17.7-22.7 spin / whip / zoom-blur transitions
+//   22.7-end  black & white, handheld, black frame + flash, whip out,
+//             static exterior, then black (space for the client logo)
+// Every clip is used once; no source moment repeats.
 
 export const ZYM_FPS = 30;
-export const ZYM_DURATION = 1136; // 37.87 s, length of the reference audio
-
+export const ZYM_DURATION = 1136; // 37.87 s = reference audio
 const FPS = ZYM_FPS;
-const DROP = 5.97; // first downbeat (s)
-const BEAT = 0.4639; // s
-const beatFrame = (n: number) => Math.round((DROP + n * BEAT) * FPS);
+const fr = (s: number) => Math.round(s * FPS);
 
 // ---------- font (stand-in for Halden: Fraunces, OFL) ----------
 const DISPLAY = "Fraunces";
@@ -37,196 +42,272 @@ new FontFace(
 
 // ---------- timeline ----------
 type Src = "evento" | "milano" | "macchine";
+type Fx = "cut" | "fadeIn" | "flash" | "punch" | "spin" | "whip" | "zoomBlur";
 type Shot = {
+  t0: number; // s, in the edit
+  t1: number;
   src: Src;
-  at: number; // seconds into the source file
-  from: number; // composition frame
-  len: number; // frames
+  at: number; // s, in the source
   rate?: number;
-  zoom?: [number, number]; // scale over the shot
-  flip?: boolean;
-  whip?: number; // whip-in strength 0..1 (0 = hard cut)
-  dir?: 1 | -1;
-};
-
-const shots: Shot[] = [];
-const add = (s: Omit<Shot, "dir"> & { dir?: 1 | -1 }) =>
-  shots.push({ dir: shots.length % 2 ? -1 : 1, ...s });
-
-// --- Intro: Milan aerials, title, cars ---
-add({
-  src: "milano",
-  at: 0.0,
-  from: 0,
-  len: 46,
-  zoom: [1.18, 1.06],
-  whip: 0.6,
-});
-add({ src: "milano", at: 2.9, from: 46, len: 13, zoom: [1.12, 1.06], whip: 1 });
-// Bosco Verticale shot ends at 7.4 s in the source (Castello follows).
-add({
-  src: "milano",
-  at: 5.17,
-  from: 59,
-  len: 70,
-  rate: 0.95,
-  zoom: [1.04, 1.16],
-  whip: 1,
-});
-
-// Cars passing, sped right up so it reads as a blur. Only the stretches
-// with cars/taxis: every red London bus is left out.
-// Windows picked frame by frame: a car crossing and no red pixels at all.
-const CAR_BITS: [number, number][] = [
-  [4.07, 4.63],
-  [7.23, 7.7],
-  [10.0, 10.3],
-  [2.67, 2.92],
-  [8.1, 8.6],
-  [4.77, 5.0],
-  [11.7, 11.97],
-  [5.47, 5.75],
-  [9.07, 9.45],
-];
-{
-  const start = 129;
-  const end = beatFrame(0);
-  const rate = 3.2;
-  let f = start;
-  let i = 0;
-  while (f < end) {
-    const [a, b] = CAR_BITS[i % CAR_BITS.length];
-    const len = Math.min(
-      Math.max(2, Math.floor(((b - a) / rate) * FPS)),
-      end - f,
-    );
-    shots.push({
-      src: "macchine",
-      at: a,
-      from: f,
-      len,
-      rate,
-      zoom: [1.35, 1.3],
-      flip: Math.floor(i / CAR_BITS.length) % 2 === 1,
-      whip: 0.5,
-      dir: i % 2 ? -1 : 1,
-    });
-    f += len;
-    i++;
-  }
-}
-
-// --- Event: beat-locked edit ---
-// [source second, beats] in order; "burst" = rapid flash cuts.
-type Ev = {
-  at: number;
-  beats?: number;
-  frames?: number;
-  rate?: number;
+  fx?: Fx;
   zoom?: [number, number];
+  panX?: [number, number]; // px, lateral dolly
+  bw?: boolean;
+  shake?: boolean;
 };
-const EVENT: Ev[] = [
-  { at: 0.0, beats: 2, zoom: [1.2, 1.05] }, // QUADRI sign — on the drop
-  { at: 1.2, beats: 2, zoom: [1.05, 1.15] }, // BISTROT
-  { at: 2.7, beats: 2 }, // bar
-  { at: 29.8, beats: 2, zoom: [1.05, 1.22] }, // Zymerex products close-up
-  { at: 32.3, beats: 2, zoom: [1.1, 1.25] }, // brochure Linea Collagene
-  { at: 52.3, beats: 1, zoom: [1.15, 1.25] }, // pink brochure
-  { at: 69.3, beats: 1, zoom: [1.1, 1.2] }, // Zymerex box
-  { at: 21.2, beats: 2 }, // room, screen, speech starts
-  { at: 12.0, beats: 2 }, // speaker
-  { at: 26.5, beats: 2 },
-  { at: 17.5, beats: 2 },
-  { at: 34.8, beats: 2 },
-  { at: 38.0, beats: 2 }, // audience
-  { at: 24.0, beats: 2 },
-  { at: 57.5, beats: 2 },
-  { at: 40.0, beats: 2 }, // people talking
-  { at: 42.4, beats: 2 },
-  { at: 48.5, beats: 2 },
-  { at: 67.3, beats: 2 },
-  { at: 45.6, frames: 5, zoom: [1.15, 1.15] }, // burst
-  { at: 54.0, frames: 5, zoom: [1.15, 1.15] },
-  { at: 51.5, frames: 5, zoom: [1.15, 1.15] },
-  { at: 65.3, beats: 2, rate: 0.75, zoom: [1.05, 1.2] }, // brindisi
-  { at: 62.2, beats: 2 }, // aperitivo
-  { at: 71.3, beats: 2 },
-  { at: 75.4, beats: 2, zoom: [1.1, 1.2] },
-  { at: 82.1, beats: 2, rate: 0.8, zoom: [1.05, 1.2] }, // pranzo: risotto
-  { at: 77.2, frames: 5, zoom: [1.15, 1.15] }, // burst
-  { at: 79.4, frames: 5, zoom: [1.15, 1.15] },
-  { at: 84.8, frames: 5, zoom: [1.15, 1.15] },
-  { at: 79.6, beats: 2 },
-  { at: 83.0, beats: 2 },
-  { at: 84.5, beats: 3, rate: 0.9 },
-  { at: 0.5, frames: 5, zoom: [1.2, 1.2] }, // recap burst
-  { at: 30.5, frames: 5, zoom: [1.3, 1.3] },
-  { at: 66.0, frames: 4, zoom: [1.2, 1.2] },
-  { at: 77.0, beats: 3, rate: 0.85, zoom: [1.15, 1.03] },
-  { at: 48.0, beats: 2, rate: 0.7 }, // last shot, runs to the end
-];
-export const END_CARD = beatFrame(61);
-{
-  let beats = 0;
-  let f = beatFrame(0);
-  for (const e of EVENT) {
-    let len: number;
-    if (e.beats) {
-      beats += e.beats;
-      len = beatFrame(beats) - f;
-    } else {
-      len = e.frames!;
-      // keep the beat counter roughly in step after a burst
-      beats = Math.round((f + len) / FPS / BEAT - DROP / BEAT);
-    }
-    add({
-      src: "evento",
-      at: e.at,
-      from: f,
-      len,
-      rate: e.rate,
-      zoom: e.zoom ?? [1.03, 1.12],
-      whip: e.frames ? 0.3 : 1,
-    });
-    f += len;
-  }
-  // No end logo for now (client will supply it): the last shot runs to the
-  // end of the music and fades out.
-  shots[shots.length - 1].len += ZYM_DURATION - f;
-}
 
 const FILES: Record<Src, string> = {
-  evento: "zym/evento.mp4",
+  evento: "zym/evento.mp4", // colour-corrected per shot
   milano: "zym/milano.mp4",
   macchine: "zym/macchine.mp4",
 };
 
+const BW_FROM = 22.68;
+
+const EDIT: Shot[] = (
+  [
+    // --- intro: Milan (Convivio-style lateral moves) ---
+    {
+      t0: 0,
+      t1: 1.96,
+      src: "milano",
+      at: 0.2,
+      rate: 1.2,
+      fx: "fadeIn",
+      zoom: [1.16, 1.08],
+      panX: [50, -50],
+    }, // Duomo
+    {
+      t0: 1.96,
+      t1: 4.28,
+      src: "milano",
+      at: 5.17,
+      rate: 0.95,
+      fx: "flash",
+      zoom: [1.06, 1.14],
+      panX: [-40, 40],
+    }, // Bosco Verticale + title
+    // cars: added below (one pass, ~0.6 s)
+    {
+      t0: 4.88,
+      t1: 6.0,
+      src: "milano",
+      at: 2.72,
+      rate: 1.2,
+      fx: "whip",
+      zoom: [1.08, 1.3],
+    }, // Galleria, push in to the drop
+
+    // --- drop: clean hard cuts ---
+    {
+      t0: 6.0,
+      t1: 6.72,
+      src: "evento",
+      at: 0.0,
+      fx: "flash",
+      zoom: [1.14, 1.04],
+    }, // QUADRI
+    { t0: 6.72, t1: 7.32, src: "evento", at: 1.25, zoom: [1.04, 1.1] }, // BISTROT
+    { t0: 7.32, t1: 8.08, src: "evento", at: 2.72 }, // bar
+    { t0: 8.08, t1: 8.48, src: "evento", at: 3.9 }, // dining room
+    { t0: 8.48, t1: 9.24, src: "evento", at: 52.35, zoom: [1.06, 1.14] }, // pink brochure
+    { t0: 9.24, t1: 10.8, src: "evento", at: 29.75, zoom: [1.04, 1.22] }, // products close-up
+    { t0: 10.8, t1: 11.28, src: "evento", at: 32.3, zoom: [1.1, 1.16] }, // Linea Collagene
+    {
+      t0: 11.28,
+      t1: 11.92,
+      src: "evento",
+      at: 69.2,
+      fx: "flash",
+      zoom: [1.06, 1.12],
+    }, // box
+    { t0: 11.92, t1: 12.52, src: "evento", at: 21.2 }, // room + screen
+    { t0: 12.52, t1: 12.92, src: "evento", at: 11.5 }, // speaker
+    { t0: 12.92, t1: 13.56, src: "evento", at: 8.5 },
+    // --- quick inserts with a zoom punch ---
+    { t0: 13.56, t1: 14.4, src: "evento", at: 26.5, fx: "punch" },
+    { t0: 14.4, t1: 14.88, src: "evento", at: 17.5, fx: "punch" },
+    { t0: 14.88, t1: 15.44, src: "evento", at: 5.4 },
+    { t0: 15.44, t1: 16.24, src: "evento", at: 24.0, fx: "punch" },
+    { t0: 16.24, t1: 16.56, src: "evento", at: 34.8 },
+    { t0: 16.56, t1: 17.68, src: "evento", at: 38.05, zoom: [1.04, 1.14] }, // audience
+    // --- spin / whip / zoom-blur ---
+    { t0: 17.68, t1: 18.4, src: "evento", at: 36.1, fx: "spin" },
+    { t0: 18.4, t1: 18.96, src: "evento", at: 57.2 },
+    { t0: 18.96, t1: 19.52, src: "evento", at: 40.0 },
+    { t0: 19.52, t1: 20.28, src: "evento", at: 42.3, fx: "whip" },
+    { t0: 20.28, t1: 20.76, src: "evento", at: 45.5 },
+    { t0: 20.76, t1: 21.44, src: "evento", at: 48.3, fx: "spin" },
+    {
+      t0: 21.44,
+      t1: 22.68,
+      src: "evento",
+      at: 65.25,
+      rate: 0.75,
+      fx: "zoomBlur",
+      zoom: [1.04, 1.2],
+    }, // brindisi
+    // --- black & white, handheld ---
+    { t0: 22.68, t1: 23.08, src: "evento", at: 62.1, fx: "whip" }, // aperitivo
+    { t0: 23.08, t1: 24.04, src: "evento", at: 71.3 },
+    { t0: 24.04, t1: 24.56, src: "evento", at: 74.3 },
+    {
+      t0: 24.56,
+      t1: 26.8,
+      src: "evento",
+      at: 75.4,
+      rate: 0.65,
+      fx: "whip",
+      zoom: [1.06, 1.18],
+    },
+    { t0: 26.8, t1: 27.4, src: "evento", at: 51.45 },
+    { t0: 27.4, t1: 27.96, src: "evento", at: 53.7, fx: "punch" },
+    { t0: 27.96, t1: 28.64, src: "evento", at: 67.2 },
+    { t0: 28.64, t1: 29.52, src: "evento", at: 82.0, rate: 0.8, fx: "spin" }, // risotto
+    { t0: 29.52, t1: 30.44, src: "evento", at: 79.2 },
+    // 30.44-30.60 black
+    { t0: 30.6, t1: 31.56, src: "evento", at: 84.45, fx: "flash" },
+    { t0: 31.56, t1: 32.68, src: "evento", at: 82.95 },
+    { t0: 32.68, t1: 34.32, src: "evento", at: 76.95, zoom: [1.12, 1.04] },
+    // whip out into a static exterior, like the reference's last shot
+    {
+      t0: 34.32,
+      t1: 36.1,
+      src: "milano",
+      at: 7.45,
+      rate: 0.9,
+      fx: "whip",
+      zoom: [1.06, 1.06],
+    }, // Castello
+    // 36.1 -> end: black, space for the logo
+  ] as Shot[]
+).map((s) =>
+  s.t0 >= BW_FROM ? { ...s, bw: true, shake: s.src === "evento" } : s,
+);
+
+// Cars: a single sped-up pass. Windows checked frame by frame: cars only,
+// no red pixels (no London buses).
+const CAR_BITS: [number, number][] = [
+  [4.27, 4.63],
+  [7.23, 7.7],
+  [8.1, 8.6],
+  [9.07, 9.45],
+];
+{
+  const rate = 2.6; // 4+5+5+4 frames = 0.6 s exactly
+  let t = 4.28;
+  for (const [a, b] of CAR_BITS) {
+    const n = Math.max(2, Math.floor(((b - a) / rate) * FPS));
+    const t1 = Math.min(4.88, t + n / FPS);
+    EDIT.push({
+      t0: t,
+      t1,
+      src: "macchine",
+      at: a,
+      rate,
+      fx: "whip",
+      zoom: [1.3, 1.3],
+    });
+    t = t1;
+    if (t >= 4.88) break;
+  }
+}
+
 // ---------- shot renderer ----------
-const WHIP_FRAMES = 6;
+const HBlurDefs: React.FC = () => (
+  <svg width={0} height={0} style={{ position: "absolute" }}>
+    <defs>
+      {Array.from({ length: 81 }, (_, i) => (
+        <filter
+          key={i}
+          id={`hb-${i}`}
+          x="-20%"
+          y="0"
+          width="140%"
+          height="100%"
+        >
+          <feGaussianBlur stdDeviation={`${i} 0`} />
+        </filter>
+      ))}
+    </defs>
+  </svg>
+);
 
-const ShotView: React.FC<{ s: Shot }> = ({ s }) => {
+const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
+const easeOut = (x: number) => 1 - Math.pow(1 - x, 3);
+
+// cheap deterministic noise for the handheld shake
+const noise = (x: number, seed: number) =>
+  Math.sin(x * 0.9 + seed) * 0.6 + Math.sin(x * 2.3 + seed * 1.7) * 0.4;
+
+const ShotView: React.FC<{ s: Shot; len: number; index: number }> = ({
+  s,
+  len,
+  index,
+}) => {
   const f = useCurrentFrame();
-  const t = f / Math.max(1, s.len - 1);
-  const [z0, z1] = s.zoom ?? [1, 1];
-  const ease = (x: number) => 1 - Math.pow(1 - x, 3);
-  let scale = z0 + (z1 - z0) * ease(Math.min(1, t));
+  const t = Math.min(1, f / Math.max(1, len - 1));
+  const [z0, z1] = s.zoom ?? [1.03, 1.08];
+  let scale = z0 + (z1 - z0) * easeOut(t);
+  let tx = s.panX ? s.panX[0] + (s.panX[1] - s.panX[0]) * t : 0;
+  let ty = 0;
+  let rot = 0;
+  let hblur = 0;
+  let blur = 0;
+  let opacity = 1;
+  const dir = index % 2 ? -1 : 1;
 
-  // whip-in: slide + horizontal motion blur that resolves in a few frames
-  const w = s.whip ?? 0;
-  const p = interpolate(f, [0, WHIP_FRAMES], [1, 0], {
-    extrapolateRight: "clamp",
-  });
-  const k = w * p * p;
-  const tx = (s.dir ?? 1) * k * 260;
-  const blur = k * 60;
-  scale *= 1 + k * 0.12;
+  const p = (n: number) => interpolate(f, [0, n], [1, 0], clamp); // 1 -> 0
+  switch (s.fx) {
+    case "fadeIn":
+      opacity = 1 - p(8);
+      break;
+    case "punch": {
+      const k = p(4);
+      scale *= 1 + 0.16 * k * k;
+      break;
+    }
+    case "spin": {
+      const k = Math.pow(p(7), 2);
+      rot = dir * 14 * k;
+      scale *= 1 + 0.25 * k;
+      blur = 14 * k;
+      break;
+    }
+    case "whip": {
+      const k = s.src === "macchine" ? 0.8 : Math.pow(p(6), 2);
+      tx += dir * 300 * k;
+      hblur = 70 * k;
+      scale *= 1 + 0.1 * k;
+      break;
+    }
+    case "zoomBlur": {
+      const k = Math.pow(p(8), 2);
+      scale *= 1 + 0.45 * k;
+      blur = 10 * k;
+      break;
+    }
+    default:
+      break;
+  }
+  if (s.shake) {
+    tx += noise(f * 0.35, index * 3.1) * 10;
+    ty += noise(f * 0.3, index * 5.7) * 10;
+    rot += noise(f * 0.25, index * 2.3) * 0.6;
+    scale *= 1.05;
+  }
+
+  const filters: string[] = [];
+  if (hblur > 0.5) filters.push(`url(#hb-${Math.min(80, Math.round(hblur))})`);
+  if (blur > 0.3) filters.push(`blur(${blur.toFixed(1)}px)`);
+  if (s.bw) filters.push("grayscale(1) contrast(1.35) brightness(0.96)");
 
   return (
-    <AbsoluteFill style={{ overflow: "hidden", background: "#000" }}>
+    <AbsoluteFill style={{ overflow: "hidden", background: "#000", opacity }}>
       <AbsoluteFill
         style={{
-          transform: `translateX(${tx}px) scale(${scale}) ${s.flip ? "scaleX(-1)" : ""}`,
-          filter: blur > 0.5 ? `url(#hblur-${Math.round(blur)})` : undefined,
+          transform: `translate(${tx}px, ${ty}px) rotate(${rot}deg) scale(${scale})`,
+          filter: filters.length ? filters.join(" ") : undefined,
         }}
       >
         <OffthreadVideo
@@ -241,27 +322,7 @@ const ShotView: React.FC<{ s: Shot }> = ({ s }) => {
   );
 };
 
-// Horizontal-only gaussian blur filters (CSS blur() is isotropic).
-const BlurDefs: React.FC = () => (
-  <svg width={0} height={0} style={{ position: "absolute" }}>
-    <defs>
-      {Array.from({ length: 61 }, (_, i) => (
-        <filter
-          key={i}
-          id={`hblur-${i}`}
-          x="-20%"
-          y="0"
-          width="140%"
-          height="100%"
-        >
-          <feGaussianBlur stdDeviation={`${i} 0`} />
-        </filter>
-      ))}
-    </defs>
-  </svg>
-);
-
-// ---------- titles ----------
+// ---------- title ----------
 const titleStyle: React.CSSProperties = {
   fontFamily: DISPLAY,
   fontWeight: 600,
@@ -273,18 +334,10 @@ const titleStyle: React.CSSProperties = {
 
 const Title: React.FC<{ exitAt: number }> = ({ exitAt }) => {
   const f = useCurrentFrame();
-  const inP = (d: number) =>
-    interpolate(f, [d, d + 12], [0, 1], {
-      extrapolateLeft: "clamp",
-      extrapolateRight: "clamp",
-    });
-  const out = interpolate(f, [exitAt, exitAt + 6], [0, 1], {
-    extrapolateLeft: "clamp",
-    extrapolateRight: "clamp",
-  });
+  const inP = (d: number) => interpolate(f, [d, d + 12], [0, 1], clamp);
+  const out = interpolate(f, [exitAt, exitAt + 6], [0, 1], clamp);
   const a = inP(0);
   const b = inP(13);
-  const ease = (x: number) => 1 - Math.pow(1 - x, 3);
   return (
     <AbsoluteFill
       style={{
@@ -300,7 +353,7 @@ const Title: React.FC<{ exitAt: number }> = ({ exitAt }) => {
           ...titleStyle,
           fontSize: 260,
           lineHeight: 0.9,
-          letterSpacing: `${-0.055 + (1 - ease(a)) * 0.12}em`,
+          letterSpacing: `${-0.055 + (1 - easeOut(a)) * 0.12}em`,
           opacity: a,
           filter: `blur(${(1 - a) * 18}px)`,
         }}
@@ -316,7 +369,7 @@ const Title: React.FC<{ exitAt: number }> = ({ exitAt }) => {
           marginTop: 18,
           opacity: b,
           filter: `blur(${(1 - b) * 10}px)`,
-          transform: `translateY(${(1 - ease(b)) * 20}px)`,
+          transform: `translateY(${(1 - easeOut(b)) * 20}px)`,
         }}
       >
         10 dicembre 2026
@@ -325,17 +378,7 @@ const Title: React.FC<{ exitAt: number }> = ({ exitAt }) => {
   );
 };
 
-// Fade to black on the tail of the music (where the logo will go later).
-const FadeOut: React.FC = () => {
-  const f = useCurrentFrame();
-  const o = interpolate(f, [END_CARD + 20, ZYM_DURATION - 20], [0, 1], {
-    extrapolateLeft: "clamp",
-    extrapolateRight: "clamp",
-  });
-  return <AbsoluteFill style={{ background: "#000", opacity: o }} />;
-};
-
-// ---------- finishing: grade, vignette, grain, flashes ----------
+// ---------- finishing ----------
 const Grain: React.FC = () => {
   const f = useCurrentFrame();
   return (
@@ -357,61 +400,59 @@ const Grain: React.FC = () => {
   );
 };
 
-// White flash frames on the big hits of the soundtrack.
-const FLASHES = [beatFrame(0), beatFrame(6), beatFrame(12), beatFrame(37)];
+// White flash frames: only where a shot asks for one, plus into the drop.
+const FLASH_AT = [
+  fr(5.9),
+  ...EDIT.filter((s) => s.fx === "flash").map((s) => fr(s.t0)),
+];
 const Flash: React.FC = () => {
   const f = useCurrentFrame();
   let o = 0;
-  for (const at of FLASHES) {
-    o = Math.max(
-      o,
-      interpolate(f, [at - 1, at, at + 5], [0, 0.85, 0], {
-        extrapolateLeft: "clamp",
-        extrapolateRight: "clamp",
-      }),
-    );
+  for (const at of FLASH_AT) {
+    o = Math.max(o, interpolate(f, [at - 1, at, at + 4], [0, 0.9, 0], clamp));
   }
   return <AbsoluteFill style={{ background: "#fff", opacity: o }} />;
 };
 
+// Black from 36.1 s (logo goes here later); short dip at 30.44-30.6.
+const Blacks: React.FC = () => {
+  const f = useCurrentFrame();
+  const end = interpolate(f, [fr(35.95), fr(36.1)], [0, 1], clamp);
+  const dip = f >= fr(30.44) && f < fr(30.6) ? 1 : 0;
+  return (
+    <AbsoluteFill style={{ background: "#000", opacity: Math.max(end, dip) }} />
+  );
+};
+
 export const ZymMilan: React.FC = () => {
+  const f = useCurrentFrame();
+  const bw = f >= fr(BW_FROM);
   return (
     <AbsoluteFill style={{ background: "#000" }}>
-      <BlurDefs />
-      <AbsoluteFill style={{ filter: "contrast(1.08) saturate(1.06)" }}>
-        {shots.map((s, i) => (
-          <Sequence
-            key={i}
-            from={s.from}
-            durationInFrames={s.len}
-            layout="none"
-          >
-            <ShotView s={s} />
+      <HBlurDefs />
+      {EDIT.map((s, i) => {
+        const from = fr(s.t0);
+        const len = fr(s.t1) - from;
+        return (
+          <Sequence key={i} from={from} durationInFrames={len} layout="none">
+            <ShotView s={s} len={len} index={i} />
           </Sequence>
-        ))}
-      </AbsoluteFill>
+        );
+      })}
 
-      {/* warm film tone + vignette */}
+      {/* vignette, heavier in the black & white part */}
       <AbsoluteFill
         style={{
-          background: "rgba(255, 150, 70, 0.06)",
-          mixBlendMode: "soft-light",
-        }}
-      />
-      <AbsoluteFill
-        style={{
-          background:
-            "radial-gradient(ellipse at center, rgba(0,0,0,0) 55%, rgba(0,0,0,0.55) 100%)",
+          background: `radial-gradient(ellipse at center, rgba(0,0,0,0) ${bw ? 45 : 58}%, rgba(0,0,0,${bw ? 0.75 : 0.5}) 100%)`,
         }}
       />
 
-      <Sequence from={64} durationInFrames={129 - 64 + 4}>
-        <Title exitAt={56} />
+      <Sequence from={fr(2.2)} durationInFrames={fr(4.28) - fr(2.2)}>
+        <Title exitAt={fr(4.05) - fr(2.2)} />
       </Sequence>
 
-      <FadeOut />
-
       <Flash />
+      <Blacks />
       <Grain />
 
       <Audio src={staticFile("zym/musica.wav")} />
