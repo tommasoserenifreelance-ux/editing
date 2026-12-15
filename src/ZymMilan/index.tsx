@@ -4,6 +4,7 @@ import {
   Audio,
   continueRender,
   delayRender,
+  Img,
   interpolate,
   OffthreadVideo,
   Sequence,
@@ -14,14 +15,15 @@ import {
 // Zymerex event recap, Quadri Bistrot, Milan, 10 Dec 2026.
 // Audio: the opening sound effect of the Vogue reference (0-2.3 s), then an
 // elegant chill lounge bed (scripts/make_zym_music.py, 96 BPM) from the drop.
-// Intro: Duomo rooftop (client clip) with title, half a second of very fast
-// cars, white flash into the drop. After that every cut sits on the beat of
-// the bed and is a short soft dissolve with a gentle push-in.
+// Intro (fast, up to BISTROT): 1 s of Duomo rooftop with the title, a
+// 6-frame blur of cars, white flash, Quadri and Bistrot one beat each.
+// Then the pace of the sneaker reference: slow, elegant, clean hard cuts
+// every two beats with a slow push or lateral slide.
 // All in colour; footage colour-corrected per shot.
 // Every clip is used once; no source moment repeats.
 
 export const ZYM_FPS = 30;
-export const ZYM_DURATION = 1464; // 48.8 s
+export const ZYM_DURATION = 1380; // 46.0 s
 const FPS = ZYM_FPS;
 const fr = (s: number) => Math.round(s * FPS);
 
@@ -39,7 +41,7 @@ new FontFace(
 
 // ---------- timeline ----------
 type Src = "evento" | "duomo" | "macchine";
-type Fx = "fadeIn" | "flash" | "streak" | "soft";
+type Fx = "fadeIn" | "flash" | "streak" | "punch" | "calm";
 type Shot = {
   t0: number; // s, in the edit
   t1: number;
@@ -48,6 +50,7 @@ type Shot = {
   rate?: number;
   fx?: Fx;
   zoom?: [number, number];
+  drift?: number;
 };
 
 const FILES: Record<Src, string> = {
@@ -58,25 +61,26 @@ const FILES: Record<Src, string> = {
 
 const DROP = 2.28; // s: flash + first downbeat of the bed
 const BEAT = 60 / 96;
-const SOFT_FRAMES = 4; // cross-dissolve length on soft cuts
+const FAST_BEATS: [number, number] = [32, 40]; // the snappier middle (bars 9-10)
 
 const INTRO: Shot[] = [
-  // Duomo rooftop, sped up; title over the skyline
+  // Duomo rooftop, fast; "milan" then "press day" over it
   {
     t0: 0,
-    t1: 1.76,
+    t1: 2.08,
     src: "duomo",
-    at: 1.5,
-    rate: 3.5,
+    at: 2.0,
+    rate: 4,
     fx: "fadeIn",
-    zoom: [1.06, 1.12],
+    zoom: [1.06, 1.14],
   },
-  // cars: 16 frames, very fast, motion-blurred
+  // cars: a 6-frame blur flash
   {
-    t0: 1.76,
+    t0: 2.08,
     t1: DROP,
     src: "macchine",
-    at: 0,
+    at: 0.2,
+    rate: 2,
     fx: "streak",
     zoom: [1.3, 1.3],
   },
@@ -85,12 +89,13 @@ const INTRO: Shot[] = [
 // [source second, beats, rate?, zoom?] in edit order
 type Row = [number, number, number?, [number, number]?];
 const EVENT: Row[] = [
-  [0.0, 2, 0.8, [1.12, 1.03]], // QUADRI (on the drop)
-  [1.25, 2, 1, [1.03, 1.08]], // BISTROT
-  [2.72, 1], // bar
+  [0.0, 1, 1, [1.12, 1.03]], // QUADRI (on the drop) - still fast
+  [1.25, 1, 1, [1.03, 1.12]], // BISTROT - still fast
+  // from here: slow, elegant, clean cuts (sneaker reference)
+  [2.72, 2, 0.8], // bar
   [3.85, 2], // dining room
   [52.35, 2, 0.85, [1.05, 1.12]], // pink brochure
-  [29.75, 3, 1, [1.04, 1.16]], // products close-up
+  [29.75, 4, 0.97, [1.04, 1.16]], // products close-up
   [32.3, 2, 1, [1.06, 1.12]], // Linea Collagene
   [69.2, 2, 1, [1.05, 1.1]], // box
   [21.2, 2], // room + screen: speeches
@@ -100,25 +105,27 @@ const EVENT: Row[] = [
   [17.5, 2],
   [5.4, 2],
   [24.0, 2],
-  [34.8, 1],
   [38.05, 2, 1, [1.03, 1.1]], // audience
-  [36.1, 2],
-  [57.2, 2],
-  [40.0, 2], // people talking
-  [42.3, 2],
-  [45.5, 2],
-  [48.3, 2],
-  [65.25, 3, 0.8, [1.03, 1.12]], // brindisi
+  // beats 32-40: faster, one beat per shot
+  [34.8, 1],
+  [36.1, 1],
+  [57.2, 1],
+  [40.0, 1],
+  [42.3, 1],
+  [45.5, 1],
+  [48.3, 1],
+  [53.7, 1],
+  // calm again
+  [65.25, 4, 0.6, [1.03, 1.14]], // brindisi (music breakdown)
   [62.1, 2], // aperitivo
   [71.3, 2],
   [75.4, 2],
   [51.45, 1], // conversation at the table
-  [53.7, 2],
   [67.2, 2],
   [79.2, 2],
   [84.45, 2],
   [82.95, 2],
-  [76.95, 3, 0.8, [1.1, 1.02]], // last wide of the table
+  [76.95, 5, 0.6, [1.1, 1.02]], // last wide of the table
 ];
 
 const EDIT: Shot[] = [...INTRO];
@@ -126,16 +133,19 @@ const EDIT: Shot[] = [...INTRO];
   let beats = 0;
   for (const [at, n, rate, zoom] of EVENT) {
     const t0 = DROP + beats * BEAT;
-    beats += n;
+    const fast = beats < 2 || (beats >= FAST_BEATS[0] && beats < FAST_BEATS[1]);
+    const first = EDIT.length === INTRO.length;
     EDIT.push({
       t0,
-      t1: DROP + beats * BEAT,
+      t1: DROP + (beats + n) * BEAT,
       src: "evento",
       at,
       rate,
       zoom,
-      fx: EDIT.length === INTRO.length ? "flash" : "soft",
+      fx: first ? "flash" : fast ? "punch" : "calm",
+      drift: (EDIT.length % 3) - 1, // -1/0/1: slide left, push, slide right
     });
+    beats += n;
   }
 }
 export const LOGO_AT = EDIT[EDIT.length - 1].t1; // black from here (logo)
@@ -171,9 +181,14 @@ const ShotView: React.FC<{ s: Shot; len: number }> = ({ s, len }) => {
       filter = "url(#streak)";
       tx = Math.sin(f * 1.7) * 30;
       break;
-    case "soft":
-      opacity = interpolate(f, [0, SOFT_FRAMES], [0, 1], clamp);
-      scale *= 1 + 0.025 * interpolate(f, [0, 8], [1, 0], clamp);
+    case "punch":
+      // quick settle on the cut: snappy without blur
+      scale *= 1 + 0.07 * Math.pow(interpolate(f, [0, 5], [1, 0], clamp), 2);
+      break;
+    case "calm":
+      // slow camera-like move, hard cut in (no dissolve)
+      tx = (s.drift ?? 0) * 36 * (t - 0.5);
+      scale *= 1.02;
       break;
     default:
       break;
@@ -220,6 +235,7 @@ const Title: React.FC<{ exitAt: number }> = ({ exitAt }) => {
       style={{
         justifyContent: "center",
         alignItems: "center",
+        paddingBottom: 520, // sit in the clean sky above the skyline
         opacity: 1 - out,
         filter: `blur(${out * 14}px)`,
         transform: `scale(${1 + out * 0.08})`,
@@ -288,7 +304,89 @@ const Flash: React.FC = () => {
   return <AbsoluteFill style={{ background: "#fff", opacity: o }} />;
 };
 
-// Soft fade to black after the last shot: the rest is left for the logo.
+// Second intro card: what the day was.
+const PressDay: React.FC<{ exitAt: number }> = ({ exitAt }) => {
+  const f = useCurrentFrame();
+  const inP = (d: number) => interpolate(f, [d, d + 7], [0, 1], clamp);
+  const out = interpolate(f, [exitAt, exitAt + 5], [0, 1], clamp);
+  const line = (d: number): React.CSSProperties => {
+    const p = inP(d);
+    return {
+      opacity: p,
+      filter: `blur(${(1 - p) * 10}px)`,
+      transform: `translateY(${(1 - easeOut(p)) * 16}px)`,
+    };
+  };
+  return (
+    <AbsoluteFill
+      style={{
+        justifyContent: "center",
+        alignItems: "center",
+        paddingBottom: 520, // sit in the clean sky above the skyline
+        opacity: 1 - out,
+        filter: `blur(${out * 12}px)`,
+      }}
+    >
+      <div
+        style={{
+          ...titleStyle,
+          fontSize: 170,
+          lineHeight: 0.9,
+          letterSpacing: "-0.05em",
+          ...line(0),
+        }}
+      >
+        press day
+      </div>
+      <div
+        style={{
+          ...titleStyle,
+          fontSize: 50,
+          fontWeight: 500,
+          letterSpacing: "-0.015em",
+          marginTop: 26,
+          ...line(4),
+        }}
+      >
+        Zymerex per Santa Longevity
+      </div>
+      <div
+        style={{
+          ...titleStyle,
+          fontSize: 50,
+          fontWeight: 400,
+          fontStyle: "italic",
+          letterSpacing: "-0.015em",
+          marginTop: 6,
+          ...line(7),
+        }}
+      >
+        linea collagene
+      </div>
+    </AbsoluteFill>
+  );
+};
+
+// Client logo on black at the end.
+const EndLogo: React.FC = () => {
+  const f = useCurrentFrame();
+  const p = interpolate(f, [6, 22], [0, 1], clamp);
+  return (
+    <AbsoluteFill style={{ justifyContent: "center", alignItems: "center" }}>
+      <Img
+        src={staticFile("zym/logo.png")}
+        style={{
+          width: 600,
+          opacity: p,
+          filter: `blur(${(1 - p) * 12}px)`,
+          transform: `scale(${1.04 - 0.04 * easeOut(p)})`,
+        }}
+      />
+    </AbsoluteFill>
+  );
+};
+
+// Soft fade to black after the last shot, then the logo.
 const EndBlack: React.FC = () => {
   const f = useCurrentFrame();
   const o = interpolate(f, [fr(LOGO_AT) - 12, fr(LOGO_AT)], [0, 1], clamp);
@@ -301,10 +399,7 @@ export const ZymMilan: React.FC = () => {
       <HBlurDefs />
       {EDIT.map((s, i) => {
         const from = fr(s.t0);
-        // overlap into the next shot when that one dissolves in
-        const next = EDIT[i + 1];
-        const len =
-          fr(s.t1) - from + (next && next.fx === "soft" ? SOFT_FRAMES : 0);
+        const len = fr(s.t1) - from;
         return (
           <Sequence key={i} from={from} durationInFrames={len} layout="none">
             <ShotView s={s} len={len} />
@@ -320,12 +415,18 @@ export const ZymMilan: React.FC = () => {
         }}
       />
 
-      <Sequence from={fr(0.35)} durationInFrames={fr(1.82) - fr(0.35)}>
-        <Title exitAt={fr(1.62) - fr(0.35)} />
+      <Sequence from={fr(0.1)} durationInFrames={fr(1.0) - fr(0.1)}>
+        <Title exitAt={fr(0.86) - fr(0.1)} />
+      </Sequence>
+      <Sequence from={fr(1.0)} durationInFrames={fr(2.08) - fr(1.0)}>
+        <PressDay exitAt={fr(1.92) - fr(1.0)} />
       </Sequence>
 
       <Flash />
       <EndBlack />
+      <Sequence from={fr(LOGO_AT)}>
+        <EndLogo />
+      </Sequence>
       <Grain />
 
       <Audio src={staticFile("zym/audio.wav")} />

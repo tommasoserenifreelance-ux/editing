@@ -2,7 +2,7 @@
 
 Royalty-free: everything is synthesised here.
 96 BPM, 4/4. One chord per bar: Fmaj9 | Em9 | Dm9 | Cmaj9 (repeat).
-Bar 1 starts on the drop. 17 bars of groove, then one bar where the last
+Bar 1 starts on the drop. 16 bars of groove, then one bar where the last
 chord rings out (space for the logo).
 
 Usage: python3 scripts/make_zym_music.py public/zym/chill.wav
@@ -18,7 +18,9 @@ SR = 48000
 BPM = 96
 BEAT = 60 / BPM
 BAR = 4 * BEAT
-GROOVE_BARS = 17
+GROOVE_BARS = 16
+BREAKDOWN = (10, 11)  # no kick: under the toast
+LIFT = (8, 9)  # 16th hats: the faster middle section
 TOTAL = (GROOVE_BARS + 1) * BAR + 2.5  # + reverb tail
 OUT = sys.argv[1]
 rng = np.random.default_rng(11)
@@ -148,8 +150,8 @@ for bar in range(GROOVE_BARS + 1):
         for k, idx in enumerate(ARP_PATTERN):
             add(arp, pluck(hz(notes[idx] + 12), 0.06 if k % 2 else 0.08), t0 + k * BEAT / 2)
     # drums: bar 1 kick only on 1 and 3; full soft groove after;
-    # bars 9-10 a short breakdown (no kick) for the toast
-    breakdown = bar in (8, 9)
+    # a short breakdown (no kick) for the toast
+    breakdown = bar in BREAKDOWN
     for b in range(4):
         tb = t0 + b * BEAT
         if not breakdown and (bar > 0 or b in (0, 2)):
@@ -158,6 +160,9 @@ for bar in range(GROOVE_BARS + 1):
             add(rim, rim_hit(0.22), tb)
         if bar > 0:
             add(hats, hat(0.05, open_=True), tb + BEAT / 2)
+        if bar in LIFT:
+            for s in range(4):
+                add(hats, hat(0.035 if s % 2 else 0.05), tb + s * BEAT / 4)
         if bar > 1:
             for s in range(4):
                 add(shaker, shake(0.035 if s % 2 else 0.02), tb + s * BEAT / 4)
@@ -165,7 +170,7 @@ for bar in range(GROOVE_BARS + 1):
 # sidechain pump on pads/bass from the kick
 duck = np.ones(n)
 for bar in range(GROOVE_BARS):
-    if bar in (8, 9):
+    if bar in BREAKDOWN:
         continue
     for b in range(4):
         if bar == 0 and b in (1, 3):
