@@ -4,6 +4,7 @@ import { XMAS_DURATION, XMAS_FPS, XmasSponsor } from "./XmasSponsor";
 import { ClassReel, REEL_DURATION, REEL_FPS } from "./ClassReel";
 import { DistrettoWall, WALL_DURATION, WALL_FPS } from "./DistrettoWall";
 import { HelloWorld } from "./HelloWorld";
+import { ZYM_DURATION, ZYM_FPS, ZymMilan } from "./ZymMilan";
 import { Logo } from "./HelloWorld/Logo";
 import { Title } from "./HelloWorld/Title";
 import {
@@ -113,6 +114,14 @@ export const RemotionRoot: React.FC = () => {
         component={BodyPump}
         durationInFrames={BODYPUMP_DURATION}
         fps={BODYPUMP_FPS}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="ZymMilan"
+        component={ZymMilan}
+        durationInFrames={ZYM_DURATION}
+        fps={ZYM_FPS}
         width={1080}
         height={1920}
       />
