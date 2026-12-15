@@ -142,7 +142,7 @@ const SCENES: Scene[] = [
 const CHUNKS = SCENES.flatMap((sc, i) => {
   if (!sc.speaker) return [];
   const end = SCENES[i + 1]?.from ?? END;
-  const ws = W.filter((w) => w.s + 0.01 >= sc.from && w.s + 0.01 < end);
+  const ws = W.filter((w) => w.s + 0.1 >= sc.from && w.s + 0.01 < end);
   return ws.length ? chunksOf(ws, [], { yellow: ["invisibile", "vitamine", "macchina", "controllo", "diverse", "persona"], red: [] }) : [];
 });
 
@@ -190,7 +190,8 @@ export const MetilazioneIG: React.FC = () => (
     <Kinetic
       chunks={CHUNKS}
       visible={(t) => {
-        const i = sceneAt(t);
+        // look 0.1 s ahead so a phrase that starts right on a cut into the speaker keeps its first word
+        const i = SCENES[sceneAt(t)].speaker ? sceneAt(t) : sceneAt(t + 0.1);
         return { on: !!SCENES[i].speaker, end: SCENES[i + 1]?.from ?? END };
       }}
     />
