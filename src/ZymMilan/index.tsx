@@ -12,16 +12,16 @@ import {
 } from "remotion";
 
 // Zymerex event recap, Quadri Bistrot, Milan, 10 Dec 2026.
-// Soundtrack + sound design: the Vogue reference, untouched.
-// Edit: cut points copied from the Vogue reference, so its sound design
-// hits the cuts. Flashy moves only in the intro (Duomo rooftop, title,
-// 1.4 s of very fast cars, flash into the drop); after that every cut is a
-// short soft dissolve on the beat, with gentle push-ins and, from 22.7 s, a
-// light handheld sway. All in colour (no B&W for this event).
+// Audio: the opening sound effect of the Vogue reference (0-2.3 s), then an
+// elegant chill lounge bed (scripts/make_zym_music.py, 96 BPM) from the drop.
+// Intro: Duomo rooftop (client clip) with title, half a second of very fast
+// cars, white flash into the drop. After that every cut sits on the beat of
+// the bed and is a short soft dissolve with a gentle push-in.
+// All in colour; footage colour-corrected per shot.
 // Every clip is used once; no source moment repeats.
 
 export const ZYM_FPS = 30;
-export const ZYM_DURATION = 1136; // 37.87 s = reference audio
+export const ZYM_DURATION = 1464; // 48.8 s
 const FPS = ZYM_FPS;
 const fr = (s: number) => Math.round(s * FPS);
 
@@ -48,7 +48,6 @@ type Shot = {
   rate?: number;
   fx?: Fx;
   zoom?: [number, number];
-  handheld?: boolean;
 };
 
 const FILES: Record<Src, string> = {
@@ -57,97 +56,89 @@ const FILES: Record<Src, string> = {
   macchine: "zym/macchine_fast.mp4", // pre-cut: cars only, no buses
 };
 
-const HANDHELD_FROM = 22.68;
+const DROP = 2.28; // s: flash + first downbeat of the bed
+const BEAT = 60 / 96;
 const SOFT_FRAMES = 4; // cross-dissolve length on soft cuts
 
-// Intro is the only place with hard, flashy moves. From the drop on, every
-// cut lands on the reference's cut points but dissolves softly.
 const INTRO: Shot[] = [
   // Duomo rooftop, sped up; title over the skyline
   {
     t0: 0,
-    t1: 4.57,
+    t1: 1.76,
     src: "duomo",
-    at: 0,
-    rate: 2.4,
+    at: 1.5,
+    rate: 3.5,
     fx: "fadeIn",
-    zoom: [1.06, 1.14],
+    zoom: [1.06, 1.12],
   },
-  // cars: 42 frames, very fast, motion-blurred
+  // cars: 16 frames, very fast, motion-blurred
   {
-    t0: 4.57,
-    t1: 5.97,
+    t0: 1.76,
+    t1: DROP,
     src: "macchine",
     at: 0,
     fx: "streak",
     zoom: [1.3, 1.3],
   },
-  // drop
-  {
-    t0: 5.97,
-    t1: 6.72,
-    src: "evento",
-    at: 0.0,
-    fx: "flash",
-    zoom: [1.14, 1.04],
-  }, // QUADRI
 ];
 
-// [t0, t1, source second, rate?, zoom?]
-type Row = [number, number, number, number?, [number, number]?];
+// [source second, beats, rate?, zoom?] in edit order
+type Row = [number, number, number?, [number, number]?];
 const EVENT: Row[] = [
-  [6.72, 7.32, 1.25, 1, [1.04, 1.1]], // BISTROT
-  [7.32, 8.08, 2.72], // bar
-  [8.08, 8.48, 3.9], // dining room
-  [8.48, 9.24, 52.35, 1, [1.06, 1.14]], // pink brochure
-  [9.24, 10.8, 29.75, 1, [1.04, 1.2]], // products close-up
-  [10.8, 11.28, 32.3, 1, [1.08, 1.14]], // Linea Collagene
-  [11.28, 11.92, 69.2, 1, [1.06, 1.12]], // box
-  [11.92, 12.52, 21.2], // room + screen: speeches
-  [12.52, 12.92, 11.5],
-  [12.92, 13.56, 8.5],
-  [13.56, 14.4, 26.5],
-  [14.4, 14.88, 17.5],
-  [14.88, 15.44, 5.4],
-  [15.44, 16.24, 24.0],
-  [16.24, 16.56, 34.8],
-  [16.56, 17.68, 38.05, 1, [1.04, 1.12]], // audience
-  [17.68, 18.4, 36.1], // people talking
-  [18.4, 18.96, 57.2],
-  [18.96, 19.52, 40.0],
-  [19.52, 20.28, 42.3],
-  [20.28, 20.76, 45.5],
-  [20.76, 21.44, 48.3],
-  [21.44, 22.68, 65.25, 0.75, [1.04, 1.16]], // brindisi
-  [22.68, 23.08, 62.1], // aperitivo
-  [23.08, 24.04, 71.3],
-  [24.04, 24.56, 74.3],
-  [24.56, 26.8, 75.4, 0.62, [1.06, 1.16]],
-  [26.8, 27.4, 51.45], // conversation
-  [27.4, 27.96, 53.7],
-  [27.96, 28.64, 67.2],
-  [28.64, 29.52, 82.0, 0.8], // risotto
-  [29.52, 30.44, 79.2],
-  [30.44, 31.56, 84.45],
-  [31.56, 32.68, 82.95],
-  [32.68, 36.1, 76.95, 0.57, [1.12, 1.02]], // last wide, then black for the logo
+  [0.0, 2, 0.8, [1.12, 1.03]], // QUADRI (on the drop)
+  [1.25, 2, 1, [1.03, 1.08]], // BISTROT
+  [2.72, 1], // bar
+  [3.85, 2], // dining room
+  [52.35, 2, 0.85, [1.05, 1.12]], // pink brochure
+  [29.75, 3, 1, [1.04, 1.16]], // products close-up
+  [32.3, 2, 1, [1.06, 1.12]], // Linea Collagene
+  [69.2, 2, 1, [1.05, 1.1]], // box
+  [21.2, 2], // room + screen: speeches
+  [11.5, 2],
+  [8.5, 2],
+  [26.5, 2],
+  [17.5, 2],
+  [5.4, 2],
+  [24.0, 2],
+  [34.8, 1],
+  [38.05, 2, 1, [1.03, 1.1]], // audience
+  [36.1, 2],
+  [57.2, 2],
+  [40.0, 2], // people talking
+  [42.3, 2],
+  [45.5, 2],
+  [48.3, 2],
+  [65.25, 3, 0.8, [1.03, 1.12]], // brindisi
+  [62.1, 2], // aperitivo
+  [71.3, 2],
+  [75.4, 2],
+  [51.45, 1], // conversation at the table
+  [53.7, 2],
+  [67.2, 2],
+  [79.2, 2],
+  [84.45, 2],
+  [82.95, 2],
+  [76.95, 3, 0.8, [1.1, 1.02]], // last wide of the table
 ];
 
-const EDIT: Shot[] = [
-  ...INTRO,
-  ...EVENT.map(
-    ([t0, t1, at, rate, zoom]): Shot => ({
+const EDIT: Shot[] = [...INTRO];
+{
+  let beats = 0;
+  for (const [at, n, rate, zoom] of EVENT) {
+    const t0 = DROP + beats * BEAT;
+    beats += n;
+    EDIT.push({
       t0,
-      t1,
+      t1: DROP + beats * BEAT,
       src: "evento",
       at,
       rate,
       zoom,
-      fx: "soft",
-      handheld: t0 >= HANDHELD_FROM,
-    }),
-  ),
-];
+      fx: EDIT.length === INTRO.length ? "flash" : "soft",
+    });
+  }
+}
+export const LOGO_AT = EDIT[EDIT.length - 1].t1; // black from here (logo)
 
 // ---------- shot renderer ----------
 const HBlurDefs: React.FC = () => (
@@ -163,22 +154,12 @@ const HBlurDefs: React.FC = () => (
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 const easeOut = (x: number) => 1 - Math.pow(1 - x, 3);
 
-// gentle deterministic sway for the handheld part
-const noise = (x: number, seed: number) =>
-  Math.sin(x * 0.9 + seed) * 0.6 + Math.sin(x * 2.3 + seed * 1.7) * 0.4;
-
-const ShotView: React.FC<{ s: Shot; len: number; index: number }> = ({
-  s,
-  len,
-  index,
-}) => {
+const ShotView: React.FC<{ s: Shot; len: number }> = ({ s, len }) => {
   const f = useCurrentFrame();
   const t = Math.min(1, f / Math.max(1, len - 1));
   const [z0, z1] = s.zoom ?? [1.03, 1.08];
   let scale = z0 + (z1 - z0) * easeOut(t);
   let tx = 0;
-  let ty = 0;
-  let rot = 0;
   let opacity = 1;
   let filter: string | undefined;
 
@@ -197,18 +178,12 @@ const ShotView: React.FC<{ s: Shot; len: number; index: number }> = ({
     default:
       break;
   }
-  if (s.handheld) {
-    tx += noise(f * 0.2, index * 3.1) * 5;
-    ty += noise(f * 0.17, index * 5.7) * 5;
-    rot += noise(f * 0.15, index * 2.3) * 0.25;
-    scale *= 1.02;
-  }
 
   return (
     <AbsoluteFill style={{ overflow: "hidden", opacity }}>
       <AbsoluteFill
         style={{
-          transform: `translate(${tx}px, ${ty}px) rotate(${rot}deg) scale(${scale})`,
+          transform: `translateX(${tx}px) scale(${scale})`,
           filter,
         }}
       >
@@ -236,10 +211,10 @@ const titleStyle: React.CSSProperties = {
 
 const Title: React.FC<{ exitAt: number }> = ({ exitAt }) => {
   const f = useCurrentFrame();
-  const inP = (d: number) => interpolate(f, [d, d + 12], [0, 1], clamp);
+  const inP = (d: number) => interpolate(f, [d, d + 8], [0, 1], clamp);
   const out = interpolate(f, [exitAt, exitAt + 6], [0, 1], clamp);
   const a = inP(0);
-  const b = inP(13);
+  const b = inP(6);
   return (
     <AbsoluteFill
       style={{
@@ -313,10 +288,10 @@ const Flash: React.FC = () => {
   return <AbsoluteFill style={{ background: "#fff", opacity: o }} />;
 };
 
-// Soft fade to black at 36.1 s: the rest is left for the client's logo.
+// Soft fade to black after the last shot: the rest is left for the logo.
 const EndBlack: React.FC = () => {
   const f = useCurrentFrame();
-  const o = interpolate(f, [fr(35.5), fr(36.1)], [0, 1], clamp);
+  const o = interpolate(f, [fr(LOGO_AT) - 12, fr(LOGO_AT)], [0, 1], clamp);
   return <AbsoluteFill style={{ background: "#000", opacity: o }} />;
 };
 
@@ -332,7 +307,7 @@ export const ZymMilan: React.FC = () => {
           fr(s.t1) - from + (next && next.fx === "soft" ? SOFT_FRAMES : 0);
         return (
           <Sequence key={i} from={from} durationInFrames={len} layout="none">
-            <ShotView s={s} len={len} index={i} />
+            <ShotView s={s} len={len} />
           </Sequence>
         );
       })}
@@ -345,15 +320,15 @@ export const ZymMilan: React.FC = () => {
         }}
       />
 
-      <Sequence from={fr(2.1)} durationInFrames={fr(4.45) - fr(2.1)}>
-        <Title exitAt={fr(4.2) - fr(2.1)} />
+      <Sequence from={fr(0.35)} durationInFrames={fr(1.82) - fr(0.35)}>
+        <Title exitAt={fr(1.62) - fr(0.35)} />
       </Sequence>
 
       <Flash />
       <EndBlack />
       <Grain />
 
-      <Audio src={staticFile("zym/musica.wav")} />
+      <Audio src={staticFile("zym/audio.wav")} />
     </AbsoluteFill>
   );
 };

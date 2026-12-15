@@ -1,0 +1,209 @@
+"""Elegant, chill lounge/deep-house bed for the ZymMilan event reel.
+
+Royalty-free: everything is synthesised here.
+96 BPM, 4/4. One chord per bar: Fmaj9 | Em9 | Dm9 | Cmaj9 (repeat).
+Bar 1 starts on the drop. 17 bars of groove, then one bar where the last
+chord rings out (space for the logo).
+
+Usage: python3 scripts/make_zym_music.py public/zym/chill.wav
+"""
+
+import sys
+import wave
+
+import numpy as np
+from scipy.signal import butter, fftconvolve, sosfilt
+
+SR = 48000
+BPM = 96
+BEAT = 60 / BPM
+BAR = 4 * BEAT
+GROOVE_BARS = 17
+TOTAL = (GROOVE_BARS + 1) * BAR + 2.5  # + reverb tail
+OUT = sys.argv[1]
+rng = np.random.default_rng(11)
+
+n = int(TOTAL * SR)
+
+
+def hz(m):
+    return 440.0 * 2 ** ((m - 69) / 12)
+
+
+def lp(x, f, order=2):
+    return sosfilt(butter(order, f, "low", fs=SR, output="sos"), x)
+
+
+def hp(x, f, order=2):
+    return sosfilt(butter(order, f, "high", fs=SR, output="sos"), x)
+
+
+def bp(x, lo, hi):
+    return sosfilt(butter(2, [lo, hi], "band", fs=SR, output="sos"), x)
+
+
+def add(buf, sig, t):
+    i = int(t * SR)
+    if i >= len(buf):
+        return
+    j = min(len(buf), i + len(sig))
+    buf[i:j] += sig[: j - i]
+
+
+# chord voicings (MIDI) and bass roots
+CHORDS = [
+    ([53, 57, 60, 64, 67], 41),  # Fmaj9: F A C E G
+    ([52, 55, 59, 62, 66], 40),  # Em9:   E G B D F#
+    ([50, 53, 57, 60, 64], 38),  # Dm9:   D F A C E
+    ([48, 52, 55, 59, 62], 36),  # Cmaj9: C E G B D
+]
+
+rhodes = np.zeros(n)
+bass = np.zeros(n)
+arp = np.zeros(n)
+kick = np.zeros(n)
+rim = np.zeros(n)
+hats = np.zeros(n)
+shaker = np.zeros(n)
+
+
+def rhodes_note(f, dur, vel):
+    L = int((dur + 1.2) * SR)
+    t = np.arange(L) / SR
+    # FM electric piano: soft bell attack, warm body, slow decay
+    mod = np.sin(2 * np.pi * f * t) * (1.2 * np.exp(-t * 6) + 0.25)
+    car = np.sin(2 * np.pi * f * t + mod)
+    body = car + 0.25 * np.sin(2 * np.pi * 2 * f * t) * np.exp(-t * 3)
+    env = np.minimum(1, t / 0.008) * np.exp(-t * 0.9)
+    rel = np.clip((dur + 1.2 - t) / 1.2, 0, 1)
+    trem = 1 + 0.12 * np.sin(2 * np.pi * 4.5 * t)
+    return vel * body * env * rel * trem
+
+
+def bass_note(f, dur, vel):
+    L = int(dur * SR)
+    t = np.arange(L) / SR
+    s = np.sin(2 * np.pi * f * t) + 0.18 * np.sin(2 * np.pi * 2 * f * t)
+    env = np.minimum(1, t / 0.01) * np.minimum(1, (dur - t) / 0.08)
+    return vel * s * env
+
+
+def pluck(f, vel):
+    L = int(0.9 * SR)
+    t = np.arange(L) / SR
+    s = np.sin(2 * np.pi * f * t + 0.6 * np.sin(2 * np.pi * 3 * f * t) * np.exp(-t * 18))
+    return vel * s * np.exp(-t * 5.5)
+
+
+def kick_hit(vel):
+    L = int(0.45 * SR)
+    t = np.arange(L) / SR
+    f = 48 + 70 * np.exp(-t * 35)
+    ph = 2 * np.pi * np.cumsum(f) / SR
+    return vel * np.sin(ph) * np.exp(-t * 7)
+
+
+def rim_hit(vel):
+    L = int(0.25 * SR)
+    t = np.arange(L) / SR
+    nz = bp(rng.standard_normal(L), 1200, 5000) * np.exp(-t * 28)
+    tone = np.sin(2 * np.pi * 820 * t) * np.exp(-t * 45)
+    return vel * (0.6 * nz + 0.5 * tone)
+
+
+def hat(vel, open_=False):
+    L = int((0.35 if open_ else 0.08) * SR)
+    t = np.arange(L) / SR
+    nz = hp(rng.standard_normal(L), 7000)
+    return vel * nz * np.exp(-t * (9 if open_ else 60))
+
+
+def shake(vel):
+    L = int(0.07 * SR)
+    t = np.arange(L) / SR
+    nz = bp(rng.standard_normal(L), 4000, 11000)
+    return vel * nz * np.sin(np.pi * t / t[-1]) ** 2
+
+
+ARP_PATTERN = [0, 2, 4, 3, 1, 4, 2, 3]  # indices into the chord, 8ths
+
+for bar in range(GROOVE_BARS + 1):
+    t0 = bar * BAR
+    notes, root = CHORDS[bar % 4]
+    last = bar == GROOVE_BARS
+    # Rhodes: chord on 1, soft re-strike on the "and" of 2
+    for m in notes:
+        add(rhodes, rhodes_note(hz(m), BAR * (1.8 if last else 0.95), 0.16), t0)
+        if not last:
+            add(rhodes, rhodes_note(hz(m), BEAT * 1.4, 0.07), t0 + 1.5 * BEAT)
+    if last:
+        add(bass, bass_note(hz(root), BAR * 1.5, 0.5), t0)
+        continue
+    # bass: root on 1, fifth/octave movement, sits under the kick
+    add(bass, bass_note(hz(root), BEAT * 1.4, 0.55), t0)
+    add(bass, bass_note(hz(root + 12), BEAT * 0.4, 0.3), t0 + 1.5 * BEAT)
+    add(bass, bass_note(hz(root + 7), BEAT * 0.9, 0.4), t0 + 2.5 * BEAT)
+    # arpeggio from bar 3 on, one octave up, quiet
+    if bar >= 2:
+        for k, idx in enumerate(ARP_PATTERN):
+            add(arp, pluck(hz(notes[idx] + 12), 0.06 if k % 2 else 0.08), t0 + k * BEAT / 2)
+    # drums: bar 1 kick only on 1 and 3; full soft groove after;
+    # bars 9-10 a short breakdown (no kick) for the toast
+    breakdown = bar in (8, 9)
+    for b in range(4):
+        tb = t0 + b * BEAT
+        if not breakdown and (bar > 0 or b in (0, 2)):
+            add(kick, kick_hit(0.75), tb)
+        if bar > 0 and b in (1, 3):
+            add(rim, rim_hit(0.22), tb)
+        if bar > 0:
+            add(hats, hat(0.05, open_=True), tb + BEAT / 2)
+        if bar > 1:
+            for s in range(4):
+                add(shaker, shake(0.035 if s % 2 else 0.02), tb + s * BEAT / 4)
+
+# sidechain pump on pads/bass from the kick
+duck = np.ones(n)
+for bar in range(GROOVE_BARS):
+    if bar in (8, 9):
+        continue
+    for b in range(4):
+        if bar == 0 and b in (1, 3):
+            continue
+        i = int((bar * BAR + b * BEAT) * SR)
+        L = int(0.25 * SR)
+        seg = 1 - 0.35 * np.exp(-np.arange(L) / SR * 14)
+        j = min(n, i + L)
+        duck[i:j] = np.minimum(duck[i:j], seg[: j - i])
+
+
+def reverb(x, secs=2.4, wet=0.25, tone=6000):
+    L = int(secs * SR)
+    t = np.arange(L) / SR
+    ir = rng.standard_normal(L) * np.exp(-t * 3 / secs)
+    ir = lp(ir, tone)
+    ir /= np.sqrt(np.sum(ir**2))
+    return x + wet * fftconvolve(x, ir)[: len(x)]
+
+
+rhodes = reverb(lp(rhodes, 5500), wet=0.35) * duck
+arp = reverb(hp(arp, 400), wet=0.45)
+bass = lp(bass, 320) * duck
+rim = reverb(rim, secs=1.6, wet=0.3)
+hats = reverb(hats, secs=1.2, wet=0.15)
+
+mixL = 1.0 * rhodes + 0.9 * bass + kick + 0.9 * rim + 0.8 * shaker
+mixR = mixL.copy()
+# a little width: arp and hats slightly panned
+mixL += 0.9 * arp + 0.7 * hats
+mixR += 0.6 * arp + 1.0 * hats
+mix = np.stack([mixL, mixR], axis=1)
+mix = lp(mix.T, 15000).T
+mix /= np.max(np.abs(mix)) / 0.89
+
+with wave.open(OUT, "wb") as w:
+    w.setnchannels(2)
+    w.setsampwidth(2)
+    w.setframerate(SR)
+    w.writeframes((mix * 32767).astype(np.int16).tobytes())
+print(OUT, f"{TOTAL:.2f}s")
