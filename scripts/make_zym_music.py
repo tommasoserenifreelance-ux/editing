@@ -2,8 +2,10 @@
 
 Royalty-free: everything is synthesised here.
 96 BPM, 4/4. One chord per bar: Fmaj9 | Em9 | Dm9 | Cmaj9 (repeat).
-Bar 1 starts on the drop. 16 bars of groove, then one bar where the last
-chord rings out (space for the logo).
+Bar 1 starts on the drop. 14 bars of groove, then one bar where the last
+chord rings out (space for the logo). Bar 9 is a breakdown under the toast
+with a riser; bars 10-12 are the livelier part (claps, 16th hats, 16th arp,
+offbeat bass, a crash on the downbeat); bar 13 settles again.
 
 Usage: python3 scripts/make_zym_music.py public/zym/chill.wav
 """
@@ -18,9 +20,10 @@ SR = 48000
 BPM = 96
 BEAT = 60 / BPM
 BAR = 4 * BEAT
-GROOVE_BARS = 16
-BREAKDOWN = (10, 11)  # no kick: under the toast
-LIFT = (8, 9)  # 16th hats: the faster middle section
+GROOVE_BARS = 14
+BREAKDOWN = (9,)  # no kick: under the toast, riser into the lively part
+LIFT = (6, 7)  # 16th hats: the faster middle section
+ENERGY = (10, 11, 12)  # after the toast: fuller, busier groove
 TOTAL = (GROOVE_BARS + 1) * BAR + 2.5  # + reverb tail
 OUT = sys.argv[1]
 rng = np.random.default_rng(11)
@@ -67,6 +70,8 @@ kick = np.zeros(n)
 rim = np.zeros(n)
 hats = np.zeros(n)
 shaker = np.zeros(n)
+clap = np.zeros(n)
+fx = np.zeros(n)
 
 
 def rhodes_note(f, dur, vel):
@@ -129,6 +134,35 @@ def shake(vel):
 
 ARP_PATTERN = [0, 2, 4, 3, 1, 4, 2, 3]  # indices into the chord, 8ths
 
+
+def clap_hit(vel):
+    L = int(0.3 * SR)
+    t = np.arange(L) / SR
+    nz = bp(rng.standard_normal(L), 900, 6000)
+    env = np.zeros(L)
+    for d in (0, 0.009, 0.018):  # three quick slaps, then the tail
+        env += np.exp(-np.clip(t - d, 0, None) * 140) * (t >= d)
+    env += 0.5 * np.exp(-t * 16)
+    return vel * nz * env
+
+
+def riser(dur, vel):
+    L = int(dur * SR)
+    t = np.arange(L) / SR
+    nz = rng.standard_normal(L)
+    out = np.zeros(L)
+    seg = int(0.05 * SR)
+    for i in range(0, L, seg):  # sweep a band-pass upward
+        c = 600 * (12 ** (i / L))
+        out[i : i + seg] = bp(nz[max(0, i - 2000) : i + seg], c * 0.7, min(c * 1.4, 20000))[-len(out[i : i + seg]) :]
+    return vel * out * (t / dur) ** 2.2
+
+
+def crash(vel):
+    L = int(2.2 * SR)
+    t = np.arange(L) / SR
+    return vel * hp(rng.standard_normal(L), 5000) * np.exp(-t * 2.2)
+
 for bar in range(GROOVE_BARS + 1):
     t0 = bar * BAR
     notes, root = CHORDS[bar % 4]
@@ -145,10 +179,22 @@ for bar in range(GROOVE_BARS + 1):
     add(bass, bass_note(hz(root), BEAT * 1.4, 0.55), t0)
     add(bass, bass_note(hz(root + 12), BEAT * 0.4, 0.3), t0 + 1.5 * BEAT)
     add(bass, bass_note(hz(root + 7), BEAT * 0.9, 0.4), t0 + 2.5 * BEAT)
-    # arpeggio from bar 3 on, one octave up, quiet
-    if bar >= 2:
+    energy = bar in ENERGY
+    if energy:  # offbeat octave bass pushes the groove forward
+        for b in range(4):
+            add(bass, bass_note(hz(root + 12), BEAT * 0.3, 0.28), t0 + (b + 0.5) * BEAT)
+    # arpeggio from bar 3 on, one octave up, quiet; 16ths in the lively part
+    if bar >= 2 and energy:
+        for k in range(16):
+            idx = ARP_PATTERN[k % 8]
+            add(arp, pluck(hz(notes[idx] + 12 + (12 if k % 4 == 2 else 0)), 0.07 if k % 2 else 0.09), t0 + k * BEAT / 4)
+    elif bar >= 2:
         for k, idx in enumerate(ARP_PATTERN):
             add(arp, pluck(hz(notes[idx] + 12), 0.06 if k % 2 else 0.08), t0 + k * BEAT / 2)
+    if bar in BREAKDOWN:
+        add(fx, riser(BAR, 0.22), t0)
+    if bar == ENERGY[0]:
+        add(fx, crash(0.12), t0)
     # drums: bar 1 kick only on 1 and 3; full soft groove after;
     # a short breakdown (no kick) for the toast
     breakdown = bar in BREAKDOWN
@@ -160,7 +206,9 @@ for bar in range(GROOVE_BARS + 1):
             add(rim, rim_hit(0.22), tb)
         if bar > 0:
             add(hats, hat(0.05, open_=True), tb + BEAT / 2)
-        if bar in LIFT:
+        if energy and b in (1, 3):
+            add(clap, clap_hit(0.3), tb)
+        if bar in LIFT or energy:
             for s in range(4):
                 add(hats, hat(0.035 if s % 2 else 0.05), tb + s * BEAT / 4)
         if bar > 1:
@@ -196,8 +244,10 @@ arp = reverb(hp(arp, 400), wet=0.45)
 bass = lp(bass, 320) * duck
 rim = reverb(rim, secs=1.6, wet=0.3)
 hats = reverb(hats, secs=1.2, wet=0.15)
+clap = reverb(clap, secs=1.4, wet=0.3)
+fx = reverb(fx, secs=2.0, wet=0.3)
 
-mixL = 1.0 * rhodes + 0.9 * bass + kick + 0.9 * rim + 0.8 * shaker
+mixL = 1.0 * rhodes + 0.9 * bass + kick + 0.9 * rim + 0.8 * shaker + 0.8 * clap + fx
 mixR = mixL.copy()
 # a little width: arp and hats slightly panned
 mixL += 0.9 * arp + 0.7 * hats

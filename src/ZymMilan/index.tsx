@@ -23,7 +23,7 @@ import {
 // Every clip is used once; no source moment repeats.
 
 export const ZYM_FPS = 30;
-export const ZYM_DURATION = 1380; // 46.0 s
+export const ZYM_DURATION = 1215; // 40.5 s
 const FPS = ZYM_FPS;
 const fr = (s: number) => Math.round(s * FPS);
 
@@ -41,7 +41,16 @@ new FontFace(
 
 // ---------- timeline ----------
 type Src = "evento" | "duomo" | "macchine";
-type Fx = "fadeIn" | "flash" | "streak" | "punch" | "calm";
+type Fx =
+  | "fadeIn"
+  | "flash"
+  | "streak"
+  | "punch"
+  | "calm"
+  | "glide"
+  | "whipL"
+  | "whipR"
+  | "zoomIn";
 type Shot = {
   t0: number; // s, in the edit
   t1: number;
@@ -61,7 +70,6 @@ const FILES: Record<Src, string> = {
 
 const DROP = 2.28; // s: flash + first downbeat of the bed
 const BEAT = 60 / 96;
-const FAST_BEATS: [number, number] = [32, 40]; // the snappier middle (bars 9-10)
 
 const INTRO: Shot[] = [
   // Duomo rooftop, fast; "milan" then "press day" over it
@@ -86,18 +94,19 @@ const INTRO: Shot[] = [
   },
 ];
 
-// [source second, beats, rate?, zoom?] in edit order
-type Row = [number, number, number?, [number, number]?];
+// [source second, beats, rate?, zoom?, fx?] in edit order
+type Row = [number, number, number?, [number, number]?, Fx?];
 const EVENT: Row[] = [
-  [0.0, 1, 1, [1.12, 1.03]], // QUADRI (on the drop) - still fast
-  [1.25, 1, 1, [1.03, 1.12]], // BISTROT - still fast
+  [0.0, 1, 1, [1.12, 1.03], "flash"], // QUADRI (on the drop) - still fast
+  [1.25, 1, 1, [1.03, 1.12], "punch"], // BISTROT - still fast
   // from here: slow, elegant, clean cuts (sneaker reference)
   [2.72, 2, 0.8], // bar
   [3.85, 2], // dining room
-  [52.35, 2, 0.85, [1.05, 1.12]], // pink brochure
-  [29.75, 4, 0.97, [1.04, 1.16]], // products close-up
-  [32.3, 2, 1, [1.06, 1.12]], // Linea Collagene
-  [69.2, 2, 1, [1.05, 1.1]], // box
+  // products, then brochures: quick, one beat each
+  [29.75, 1, 1, [1.06, 1.12], "glide"], // Zymerex products
+  [32.3, 1, 1, [1.08, 1.13], "glide"], // Linea Collagene brochure
+  [52.35, 1, 1, [1.06, 1.12], "glide"], // pink brochure
+  [69.2, 1, 1, [1.05, 1.1], "glide"], // box
   [21.2, 2], // room + screen: speeches
   [11.5, 2],
   [8.5, 2],
@@ -105,50 +114,47 @@ const EVENT: Row[] = [
   [17.5, 2],
   [5.4, 2],
   [24.0, 2],
-  [38.05, 2, 1, [1.03, 1.1]], // audience
-  // beats 32-40: faster, one beat per shot
-  [34.8, 1],
-  [36.1, 1],
-  [57.2, 1],
-  [40.0, 1],
-  [42.3, 1],
-  [45.5, 1],
-  [48.3, 1],
-  [53.7, 1],
-  // calm again
-  [65.25, 4, 0.6, [1.03, 1.14]], // brindisi (music breakdown)
-  [62.1, 2], // aperitivo
-  [71.3, 2],
-  [75.4, 2],
-  [51.45, 1], // conversation at the table
-  [67.2, 2],
-  [79.2, 2],
-  [84.45, 2],
-  [82.95, 2],
-  [76.95, 5, 0.6, [1.1, 1.02]], // last wide of the table
+  // beats 24-32: faster, one beat per shot (music: 16th hats)
+  [34.8, 1, 1, undefined, "punch"],
+  [36.1, 1, 1, undefined, "punch"],
+  [57.2, 1, 1, undefined, "punch"],
+  [40.0, 1, 1, undefined, "punch"],
+  [42.3, 1, 1, undefined, "punch"],
+  [45.5, 1, 1, undefined, "punch"],
+  [48.3, 1, 1, undefined, "punch"],
+  [53.7, 1, 1, undefined, "punch"],
+  [38.05, 4, 0.7, [1.03, 1.1]], // audience: calm again
+  [65.25, 4, 0.6, [1.03, 1.14]], // BRINDISI (music breakdown + riser)
+  // after the toast: livelier, with a few different effects
+  [62.1, 2, 1, [1.12, 1.02], "flash"], // aperitivo
+  [71.3, 1, 1, [1.1, 1.1], "whipL"],
+  [75.4, 1, 1, [1.08, 1.08], "zoomIn"],
+  [51.45, 1, 1, [1.1, 1.1], "whipR"],
+  [67.2, 2, 1, [1.04, 1.12], "punch"],
+  [79.2, 2, 1, [1.1, 1.1], "whipL"],
+  [84.45, 1, 1, [1.08, 1.08], "zoomIn"],
+  [82.95, 2, 1, [1.1, 1.1], "whipR"],
+  [76.95, 4, 0.6, [1.1, 1.02]], // last wide of the table: calm close
 ];
 
 const EDIT: Shot[] = [...INTRO];
 {
   let beats = 0;
-  for (const [at, n, rate, zoom] of EVENT) {
-    const t0 = DROP + beats * BEAT;
-    const fast = beats < 2 || (beats >= FAST_BEATS[0] && beats < FAST_BEATS[1]);
-    const first = EDIT.length === INTRO.length;
+  for (const [at, n, rate, zoom, fx] of EVENT) {
     EDIT.push({
-      t0,
+      t0: DROP + beats * BEAT,
       t1: DROP + (beats + n) * BEAT,
       src: "evento",
       at,
       rate,
       zoom,
-      fx: first ? "flash" : fast ? "punch" : "calm",
+      fx: fx ?? "calm",
       drift: (EDIT.length % 3) - 1, // -1/0/1: slide left, push, slide right
     });
     beats += n;
   }
 }
-export const LOGO_AT = EDIT[EDIT.length - 1].t1; // black from here (logo)
+export const LOGO_AT = EDIT[EDIT.length - 1].t1; // logo card from here
 
 // ---------- shot renderer ----------
 const HBlurDefs: React.FC = () => (
@@ -156,6 +162,9 @@ const HBlurDefs: React.FC = () => (
     <defs>
       <filter id="streak" x="-20%" y="0" width="140%" height="100%">
         <feGaussianBlur stdDeviation="38 0" />
+      </filter>
+      <filter id="whip" x="-20%" y="0" width="140%" height="100%">
+        <feGaussianBlur stdDeviation="24 0" />
       </filter>
     </defs>
   </svg>
@@ -185,6 +194,26 @@ const ShotView: React.FC<{ s: Shot; len: number }> = ({ s, len }) => {
       // quick settle on the cut: snappy without blur
       scale *= 1 + 0.07 * Math.pow(interpolate(f, [0, 5], [1, 0], clamp), 2);
       break;
+    case "glide":
+      // products: a short, gentle settle (still elegant, just quicker)
+      tx = 0;
+      scale *= 1 + 0.03 * (1 - easeOut(interpolate(f, [0, 8], [0, 1], clamp)));
+      break;
+    case "whipL":
+    case "whipR": {
+      // whip-pan in: arrives from the side with motion blur, settles in 5 frames
+      const k = Math.pow(interpolate(f, [0, 5], [1, 0], clamp), 2);
+      tx = (s.fx === "whipL" ? 1 : -1) * 260 * k;
+      filter = k > 0.02 ? "url(#whip)" : undefined;
+      break;
+    }
+    case "zoomIn": {
+      // quick zoom punch-in with a touch of blur
+      const k = Math.pow(interpolate(f, [0, 6], [1, 0], clamp), 2);
+      scale *= 1 + 0.22 * k;
+      filter = k > 0.02 ? `blur(${k * 6}px)` : undefined;
+      break;
+    }
     case "calm":
       // slow camera-like move, hard cut in (no dissolve)
       tx = (s.drift ?? 0) * 36 * (t - 0.5);
@@ -367,30 +396,35 @@ const PressDay: React.FC<{ exitAt: number }> = ({ exitAt }) => {
   );
 };
 
-// Client logo on black at the end.
-const EndLogo: React.FC = () => {
+// End card: the client's original logo, white on the Zymerex blue gradient
+// (the brand's own profile image, background rebuilt for 9:16).
+const EndCard: React.FC = () => {
   const f = useCurrentFrame();
-  const p = interpolate(f, [6, 22], [0, 1], clamp);
+  const bg = interpolate(f, [0, 10], [0, 1], clamp);
+  const p = interpolate(f, [8, 26], [0, 1], clamp);
   return (
-    <AbsoluteFill style={{ justifyContent: "center", alignItems: "center" }}>
+    <AbsoluteFill style={{ opacity: bg }}>
       <Img
-        src={staticFile("zym/logo.png")}
+        src={staticFile("zym/endbg.png")}
         style={{
-          width: 600,
-          opacity: p,
-          filter: `blur(${(1 - p) * 12}px)`,
-          transform: `scale(${1.04 - 0.04 * easeOut(p)})`,
+          width: "100%",
+          height: "100%",
+          transform: `scale(${1.06 - 0.06 * easeOut(Math.min(1, f / 90))})`,
         }}
       />
+      <AbsoluteFill style={{ justifyContent: "center", alignItems: "center" }}>
+        <Img
+          src={staticFile("zym/logo.png")}
+          style={{
+            width: 820,
+            opacity: p,
+            filter: `blur(${(1 - p) * 12}px)`,
+            transform: `scale(${1.04 - 0.04 * easeOut(p)})`,
+          }}
+        />
+      </AbsoluteFill>
     </AbsoluteFill>
   );
-};
-
-// Soft fade to black after the last shot, then the logo.
-const EndBlack: React.FC = () => {
-  const f = useCurrentFrame();
-  const o = interpolate(f, [fr(LOGO_AT) - 12, fr(LOGO_AT)], [0, 1], clamp);
-  return <AbsoluteFill style={{ background: "#000", opacity: o }} />;
 };
 
 export const ZymMilan: React.FC = () => {
@@ -423,9 +457,8 @@ export const ZymMilan: React.FC = () => {
       </Sequence>
 
       <Flash />
-      <EndBlack />
-      <Sequence from={fr(LOGO_AT)}>
-        <EndLogo />
+      <Sequence from={fr(LOGO_AT) - 10}>
+        <EndCard />
       </Sequence>
       <Grain />
 
