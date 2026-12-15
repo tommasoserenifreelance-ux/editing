@@ -236,7 +236,13 @@ const ShotView: React.FC<{ s: Shot; len: number }> = ({ s, len }) => {
           startFrom={Math.round(s.at * FPS)}
           playbackRate={s.rate ?? 1}
           muted
-          style={{ width: "100%", height: "100%", objectFit: "cover" }}
+          style={{
+            width: "100%",
+            height: "100%",
+            objectFit: "cover",
+            // a touch more colour on the event footage, evenly on every shot
+            filter: s.src === "evento" ? "saturate(1.1)" : undefined,
+          }}
         />
       </AbsoluteFill>
     </AbsoluteFill>
