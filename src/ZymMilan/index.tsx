@@ -51,7 +51,8 @@ type Fx =
   | "glide"
   | "whipL"
   | "whipR"
-  | "zoomIn";
+  | "zoomIn"
+  | "pinLeft";
 type Shot = {
   t0: number; // s, in the edit
   t1: number;
@@ -99,7 +100,7 @@ const INTRO: Shot[] = [
 type Row = [number, number, number?, [number, number]?, Fx?];
 const EVENT: Row[] = [
   [0.0, 1, 1, [1.12, 1.03], "flash"], // QUADRI (on the drop) - still fast
-  [1.25, 1, 1, [1.03, 1.12], "punch"], // BISTROT - still fast
+  [1.17, 1, 0.35, [1.0, 1.04], "pinLeft"], // BISTROT - still fast, the B kept in frame
   // from here: slow, elegant, clean cuts (sneaker reference)
   [2.72, 2, 0.8], // bar
   [3.85, 2], // dining room
@@ -215,6 +216,10 @@ const ShotView: React.FC<{ s: Shot; len: number }> = ({ s, len }) => {
       filter = k > 0.02 ? `blur(${k * 6}px)` : undefined;
       break;
     }
+    case "pinLeft":
+      // zoom anchored to the left edge (keeps the first letter of the sign)
+      scale *= 1 + 0.05 * Math.pow(interpolate(f, [0, 5], [1, 0], clamp), 2);
+      break;
     case "calm":
       // slow camera-like move, hard cut in (no dissolve)
       tx = (s.drift ?? 0) * 36 * (t - 0.5);
@@ -229,6 +234,7 @@ const ShotView: React.FC<{ s: Shot; len: number }> = ({ s, len }) => {
       <AbsoluteFill
         style={{
           transform: `translateX(${tx}px) scale(${scale})`,
+          transformOrigin: s.fx === "pinLeft" ? "left center" : "center",
           filter,
         }}
       >
