@@ -19,7 +19,8 @@ import {
 // 6-frame blur of cars, white flash, Quadri and Bistrot one beat each.
 // Then the pace of the sneaker reference: slow, elegant, clean hard cuts
 // every two beats with a slow push or lateral slide.
-// All in colour; footage colour-corrected per shot.
+// Natural camera colour: footage only stabilised, light contrast, a little
+// more light on Santarelli. No vignette.
 // Every clip is used once; no source moment repeats.
 
 export const ZYM_FPS = 30;
@@ -240,8 +241,6 @@ const ShotView: React.FC<{ s: Shot; len: number }> = ({ s, len }) => {
             width: "100%",
             height: "100%",
             objectFit: "cover",
-            // a touch more colour on the event footage, evenly on every shot
-            filter: s.src === "evento" ? "saturate(1.1)" : undefined,
           }}
         />
       </AbsoluteFill>
@@ -446,14 +445,6 @@ export const ZymMilan: React.FC = () => {
           </Sequence>
         );
       })}
-
-      {/* vignette */}
-      <AbsoluteFill
-        style={{
-          background:
-            "radial-gradient(ellipse at center, rgba(0,0,0,0) 58%, rgba(0,0,0,0.5) 100%)",
-        }}
-      />
 
       <Sequence from={fr(0.1)} durationInFrames={fr(1.0) - fr(0.1)}>
         <Title exitAt={fr(0.86) - fr(0.1)} />
