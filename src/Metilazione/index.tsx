@@ -22,7 +22,7 @@ const wt = (text: string, after = 0) => {
   return hit.s;
 };
 const at = (t0: number, w: string, after = t0 - 0.3) => sec(wt(w, after) - t0);
-const VOICE_END = 49.5;
+const VOICE_END = 49.2;
 const END = VOICE_END + 1.7;
 export const MET_FPS = FPS;
 export const MET_IG_DURATION = sec(END);
@@ -132,10 +132,10 @@ const SCENES: Scene[] = [
       </Card>
     ),
   },
-  { from: f("Una", 42.7), render: (t0) => <BrollWord src="met/v_doctor.mp4" word="PERSONALIZZATA" at={at(t0, "personalizzata")} lead={lead(t0, "una preparazione")} /> },
-  { from: f("costruita", 44.9), render: (t0) => <BrollWord src="met/v_tubes.mp4" word="SUGLI ESAMI" at={at(t0, "esami")} lead={lead(t0, "costruita")} /> },
-  { from: f("e", 46.2), speaker: true, render: (t0) => <Speaker start={t0} /> },
-  { from: f("batte", 47.3), render: (t0) => <BrollWord src="met/v_pharmacy.mp4" word={"UGUALE\nPER TUTTI"} at={at(t0, "uguale")} lead={lead(t0, "batte la solita formula")} color={ref.red} /> },
+  { from: f("Una", 42.4), render: (t0) => <BrollWord src="met/v_doctor.mp4" word="PERSONALIZZATA" at={at(t0, "personalizzata")} lead={lead(t0, "una preparazione")} /> },
+  { from: f("costruita", 44.6), render: (t0) => <BrollWord src="met/v_tubes.mp4" word="SUGLI ESAMI" at={at(t0, "esami")} lead={lead(t0, "costruita")} /> },
+  { from: f("e", 45.9), speaker: true, render: (t0) => <Speaker start={t0} /> },
+  { from: f("batte", 47.0), render: (t0) => <BrollWord src="met/v_pharmacy.mp4" word={"UGUALE\nPER TUTTI"} at={at(t0, "uguale")} lead={lead(t0, "batte la solita formula")} color={ref.red} /> },
   { from: VOICE_END + 0.05, bars: true, render: () => <EndCard /> },
 ];
 
