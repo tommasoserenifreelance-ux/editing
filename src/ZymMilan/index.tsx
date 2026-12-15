@@ -54,9 +54,25 @@ const add = (s: Omit<Shot, "dir"> & { dir?: 1 | -1 }) =>
   shots.push({ dir: shots.length % 2 ? -1 : 1, ...s });
 
 // --- Intro: Milan aerials, title, cars ---
-add({ src: "milano", at: 0.0, from: 0, len: 46, zoom: [1.18, 1.06], whip: 0.6 });
+add({
+  src: "milano",
+  at: 0.0,
+  from: 0,
+  len: 46,
+  zoom: [1.18, 1.06],
+  whip: 0.6,
+});
 add({ src: "milano", at: 2.9, from: 46, len: 13, zoom: [1.12, 1.06], whip: 1 });
-add({ src: "milano", at: 5.2, from: 59, len: 70, zoom: [1.04, 1.16], whip: 1 });
+// Bosco Verticale shot ends at 7.4 s in the source (Castello follows).
+add({
+  src: "milano",
+  at: 5.17,
+  from: 59,
+  len: 70,
+  rate: 0.95,
+  zoom: [1.04, 1.16],
+  whip: 1,
+});
 
 // Cars passing, sped right up so it reads as a blur. Only the stretches
 // with cars/taxis: every red London bus is left out.
@@ -102,7 +118,13 @@ const CAR_BITS: [number, number][] = [
 
 // --- Event: beat-locked edit ---
 // [source second, beats] in order; "burst" = rapid flash cuts.
-type Ev = { at: number; beats?: number; frames?: number; rate?: number; zoom?: [number, number] };
+type Ev = {
+  at: number;
+  beats?: number;
+  frames?: number;
+  rate?: number;
+  zoom?: [number, number];
+};
 const EVENT: Ev[] = [
   { at: 0.0, beats: 2, zoom: [1.2, 1.05] }, // QUADRI sign — on the drop
   { at: 1.2, beats: 2, zoom: [1.05, 1.15] }, // BISTROT
@@ -141,7 +163,7 @@ const EVENT: Ev[] = [
   { at: 30.5, frames: 5, zoom: [1.3, 1.3] },
   { at: 66.0, frames: 4, zoom: [1.2, 1.2] },
   { at: 77.0, beats: 3, rate: 0.85, zoom: [1.15, 1.03] },
-  { at: 49.6, beats: 2, rate: 0.8 },
+  { at: 48.0, beats: 2, rate: 0.7 }, // last shot, runs to the end
 ];
 export const END_CARD = beatFrame(61);
 {
@@ -168,10 +190,9 @@ export const END_CARD = beatFrame(61);
     });
     f += len;
   }
-  if (f !== END_CARD) {
-    // stretch/trim last shot so the end card lands on beat 61
-    shots[shots.length - 1].len += END_CARD - f;
-  }
+  // No end logo for now (client will supply it): the last shot runs to the
+  // end of the music and fades out.
+  shots[shots.length - 1].len += ZYM_DURATION - f;
 }
 
 const FILES: Record<Src, string> = {
@@ -304,48 +325,14 @@ const Title: React.FC<{ exitAt: number }> = ({ exitAt }) => {
   );
 };
 
-const EndCard: React.FC = () => {
+// Fade to black on the tail of the music (where the logo will go later).
+const FadeOut: React.FC = () => {
   const f = useCurrentFrame();
-  const a = interpolate(f, [0, 10], [0, 1], { extrapolateRight: "clamp" });
-  const fade = interpolate(f, [62, 80], [1, 0], {
+  const o = interpolate(f, [END_CARD + 20, ZYM_DURATION - 20], [0, 1], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
   });
-  return (
-    <AbsoluteFill
-      style={{
-        background: "#000",
-        justifyContent: "center",
-        alignItems: "center",
-        opacity: fade,
-      }}
-    >
-      <div
-        style={{
-          ...titleStyle,
-          fontSize: 190,
-          lineHeight: 0.9,
-          letterSpacing: "-0.055em",
-          opacity: a,
-          filter: `blur(${(1 - a) * 16}px)`,
-        }}
-      >
-        zymerex
-      </div>
-      <div
-        style={{
-          ...titleStyle,
-          fontSize: 50,
-          fontWeight: 500,
-          letterSpacing: "-0.02em",
-          marginTop: 22,
-          opacity: a,
-        }}
-      >
-        milan · 10 dicembre 2026
-      </div>
-    </AbsoluteFill>
-  );
+  return <AbsoluteFill style={{ background: "#000", opacity: o }} />;
 };
 
 // ---------- finishing: grade, vignette, grain, flashes ----------
@@ -393,7 +380,12 @@ export const ZymMilan: React.FC = () => {
       <BlurDefs />
       <AbsoluteFill style={{ filter: "contrast(1.08) saturate(1.06)" }}>
         {shots.map((s, i) => (
-          <Sequence key={i} from={s.from} durationInFrames={s.len} layout="none">
+          <Sequence
+            key={i}
+            from={s.from}
+            durationInFrames={s.len}
+            layout="none"
+          >
             <ShotView s={s} />
           </Sequence>
         ))}
@@ -417,9 +409,7 @@ export const ZymMilan: React.FC = () => {
         <Title exitAt={56} />
       </Sequence>
 
-      <Sequence from={END_CARD}>
-        <EndCard />
-      </Sequence>
+      <FadeOut />
 
       <Flash />
       <Grain />
