@@ -454,11 +454,12 @@ export const BrollWord: React.FC<{
   startFrom?: number;
   lead?: { w: string; at: number }[];
   boom?: boolean;
-}> = ({ src, word, at = 2, color = ref.yellow, startFrom = 0, lead, boom }) => (
+  leadTop?: number;
+}> = ({ src, word, at = 2, color = ref.yellow, startFrom = 0, lead, boom, leadTop = 0.63 }) => (
   <AbsoluteFill>
     <Broll src={src} startFrom={startFrom} />
     <AbsoluteFill style={{ background: "linear-gradient(180deg, transparent 45%, rgba(0,0,0,0.6) 85%)" }} />
-    {lead ? <Lead words={lead} top={0.63} /> : null}
+    {lead ? <Lead words={lead} top={leadTop} /> : null}
     <Big text={word} at={at} top={0.74} color={color} boom={boom} />
   </AbsoluteFill>
 );

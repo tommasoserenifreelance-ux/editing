@@ -63,7 +63,7 @@ const BW: React.FC<{ src: string; word: string; at: number; lead?: { w: string; 
 const SCENES: Scene[] = [
   // ---- hook
   { from: 0, speaker: true, render: (t0) => <Speaker start={t0} /> },
-  { from: f("le", 1.2), render: (t0) => <BW src="met/h_cell.mp4" word="1 MILIARDO DI VOLTE" at={at(t0, "miliardo")} lead={lead(t0, "le tue cellule")} /> },
+  { from: f("le", 1.2), render: (t0) => <BW src="met/h_cell.mp4" word={"1 MILIARDO DI VOLTE\nAL SECONDO"} at={at(t0, "miliardo")} lead={lead(t0, "le tue cellule")} /> },
   { from: f("È", 5.9), speaker: true, render: (t0) => <Speaker start={t0} /> },
   { from: f("il", 7.9), render: (t0) => <BrollWord src="met/h_dna.mp4" word="DNA" at={at(t0, "DNA")} /> },
   { from: f("l'energia", 8.7), render: (t0) => <BrollWord src="met/h_sport.mp4" word="ENERGIA" at={at(t0, "l'energia")} /> },

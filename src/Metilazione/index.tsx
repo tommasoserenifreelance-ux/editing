@@ -56,7 +56,7 @@ const f = (w: string, after: number, pre = 0.04) => wt(w, after) - pre;
 const SCENES: Scene[] = [
   // ---- hook
   { from: 0, speaker: true, render: (t0) => <Speaker start={t0} /> },
-  { from: f("le", 1.2), render: (t0) => <BrollWord src="met/v_cell.mp4" word={"1 MILIARDO\nDI VOLTE"} at={at(t0, "miliardo")} lead={lead(t0, "le tue cellule")} /> },
+  { from: f("le", 1.2), render: (t0) => <BrollWord src="met/v_cell.mp4" word={"1 MILIARDO\nDI VOLTE\nAL SECONDO"} at={at(t0, "miliardo")} lead={lead(t0, "le tue cellule")} leadTop={0.59} /> },
   { from: f("È", 5.3), speaker: true, render: (t0) => <Speaker start={t0} /> },
   {
     from: f("il", 7.1),
@@ -105,7 +105,7 @@ const SCENES: Scene[] = [
       </Card>
     ),
   },
-  { from: f("Aiutano", 29.3), speaker: true, render: (t0) => <Speaker start={t0} /> },
+  { from: f("Aiutano", 29.3, -0.05), speaker: true, render: (t0) => <Speaker start={t0} /> },
   {
     from: f("l'omocisteina", 30.9),
     render: (t0) => (
