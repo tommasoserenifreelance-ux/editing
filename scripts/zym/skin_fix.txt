@@ -1,0 +1,9 @@
+[0:v]trim=start=0:end=5.25,setpts=PTS-STARTPTS[p0];
+[0:v]trim=start=5.25:end=8.41667,setpts=PTS-STARTPTS,lut3d=luts/skin4.cube[p1];
+[0:v]trim=start=8.41667:end=10.2917,setpts=PTS-STARTPTS[p2];
+[0:v]trim=start=10.2917:end=16.7917,setpts=PTS-STARTPTS,lut3d=luts/skin6.cube[p3];
+[0:v]trim=start=16.7917:end=56.875,setpts=PTS-STARTPTS[p4];
+[0:v]trim=start=56.875:end=61.9583,setpts=PTS-STARTPTS,lut3d=luts/skin23.cube[p5];
+[0:v]trim=start=61.9583:end=65.2083,setpts=PTS-STARTPTS,lut3d=luts/skin24.cube[p6];
+[0:v]trim=start=65.2083:end=86.5,setpts=PTS-STARTPTS[p7];
+[p0][p1][p2][p3][p4][p5][p6][p7]concat=n=8:v=1:a=0,format=yuv420p[out]
