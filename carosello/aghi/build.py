@@ -116,10 +116,12 @@ body:has(.vid){{background:transparent}}
 .band .bold{{font-size:96px;line-height:1}}
 .sz{{margin-top:34px}}
 .sz .row{{display:flex;align-items:center;height:96px;}}
-.sz .gg{{flex:none;width:180px;font-weight:800;font-size:66px;letter-spacing:-.045em}}
-.sz .m{{flex:none;width:160px;font-weight:300;font-size:33px;color:#a9a9a9;letter-spacing:-.02em}}
-.sz .c{{flex:none;width:180px;font-weight:300;font-size:33px;color:#a9a9a9;letter-spacing:-.02em}}
-.sz .u{{font-weight:800;font-size:32px;letter-spacing:-.025em;line-height:1.1;color:#fff}}
+.sz .cn{{flex:none;width:250px;height:auto;margin-right:26px}}
+.sz .gg{{flex:none;width:136px;font-weight:800;font-size:60px;letter-spacing:-.045em}}
+.sz .cm{{flex:none;width:150px;line-height:1.12}}
+.sz .c,.sz .m{{font-weight:300;font-size:29px;color:#a9a9a9;letter-spacing:-.02em}}
+.sz .c{{color:#e8e8e8}}
+.sz .u{{font-weight:800;font-size:29px;letter-spacing:-.025em;line-height:1.1;color:#fff}}
 .prod{{display:block;align-self:center;width:auto;flex:none}}
 .white{{background:#fff}}
 .white .badge::after{{border-color:#fff}}
@@ -184,7 +186,7 @@ G7 = [("Giusto", "paziente"), ("Giusto", "farmaco"), ("Giusta", "dose"), ("Giust
 
 ARROW = lambda d, head, col="#C6CC30": f'<path d="{d}" stroke="{col}" stroke-width="6"/><path d="{head}" stroke="{col}" stroke-width="6"/>'
 
-SIZES_ROWS = '<div class="row"><div class="gg" style="color:#A970D8">26G</div><div class="c">Viola</div><div class="m">0,6 mm</div><div class="u">Neonati, vene fragilissime</div></div><div class="row"><div class="gg" style="color:#F2C318">24G</div><div class="c">Giallo</div><div class="m">0,7 mm</div><div class="u">Bambini, vene piccole e fragili</div></div><div class="row"><div class="gg" style="color:#4BA3E8">22G</div><div class="c">Azzurro</div><div class="m">0,9 mm</div><div class="u">Vene sottili, terapie standard</div></div><div class="row"><div class="gg" style="color:#F38DB8">20G</div><div class="c">Rosa</div><div class="m">1,1 mm</div><div class="u">Il più usato nell\'adulto</div></div><div class="row"><div class="gg" style="color:#4CB85A">18G</div><div class="c">Verde</div><div class="m">1,3 mm</div><div class="u">Trasfusioni, infusioni rapide</div></div><div class="row"><div class="gg" style="color:#FFFFFF">17G</div><div class="c">Bianco</div><div class="m">1,5 mm</div><div class="u">Infusioni rapide</div></div><div class="row"><div class="gg" style="color:#A8A8A8">16G</div><div class="c">Grigio</div><div class="m">1,7 mm</div><div class="u">Emergenze, grandi volumi</div></div><div class="row"><div class="gg" style="color:#F5822A">14G</div><div class="c">Arancione</div><div class="m">2,1 mm</div><div class="u">Emergenze gravi</div></div>'
+SIZES_ROWS = '<div class="row"><img class="cn" src="img/f_can_26.png"><div class="gg" style="color:#A970D8">26G</div><div class="cm"><div class="c">Viola</div><div class="m">0,6 mm</div></div><div class="u">Neonati, vene fragilissime</div></div><div class="row"><img class="cn" src="img/f_can_24.png"><div class="gg" style="color:#F2C318">24G</div><div class="cm"><div class="c">Giallo</div><div class="m">0,7 mm</div></div><div class="u">Bambini, vene piccole e fragili</div></div><div class="row"><img class="cn" src="img/f_can_22.png"><div class="gg" style="color:#4BA3E8">22G</div><div class="cm"><div class="c">Azzurro</div><div class="m">0,9 mm</div></div><div class="u">Vene sottili, terapie standard</div></div><div class="row"><img class="cn" src="img/f_can_20.png"><div class="gg" style="color:#F38DB8">20G</div><div class="cm"><div class="c">Rosa</div><div class="m">1,1 mm</div></div><div class="u">Il più usato nell\'adulto</div></div><div class="row"><img class="cn" src="img/f_can_18.png"><div class="gg" style="color:#4CB85A">18G</div><div class="cm"><div class="c">Verde</div><div class="m">1,3 mm</div></div><div class="u">Trasfusioni, infusioni rapide</div></div><div class="row"><img class="cn" src="img/f_can_17.png"><div class="gg" style="color:#FFFFFF">17G</div><div class="cm"><div class="c">Bianco</div><div class="m">1,5 mm</div></div><div class="u">Infusioni rapide</div></div><div class="row"><img class="cn" src="img/f_can_16.png"><div class="gg" style="color:#A8A8A8">16G</div><div class="cm"><div class="c">Grigio</div><div class="m">1,7 mm</div></div><div class="u">Emergenze, grandi volumi</div></div><div class="row"><img class="cn" src="img/f_can_14.png"><div class="gg" style="color:#F5822A">14G</div><div class="cm"><div class="c">Arancione</div><div class="m">2,1 mm</div></div><div class="u">Emergenze gravi</div></div>'
 
 SLIDES = [
     photo("f_cover.jpg",
