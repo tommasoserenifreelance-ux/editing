@@ -420,27 +420,32 @@ const PressDay: React.FC<{ exitAt: number }> = ({ exitAt }) => {
   );
 };
 
-// End: the last shot fades to black, then the client's logo fades in.
+// End card: the last shot dissolves into the Zymerex blue gradient (the
+// brand's own profile background, rebuilt for 9:16), then the white logo.
 const EndCard: React.FC = () => {
   const f = useCurrentFrame();
-  const black = interpolate(f, [0, 14], [0, 1], clamp);
+  const bg = interpolate(f, [0, 14], [0, 1], clamp);
   const p = interpolate(f, [18, 36], [0, 1], clamp);
   return (
-    <AbsoluteFill
-      style={{
-        background: `rgba(0,0,0,${black})`,
-        justifyContent: "center",
-        alignItems: "center",
-      }}
-    >
+    <AbsoluteFill style={{ opacity: bg }}>
       <Img
-        src={staticFile("zym/logo.png")}
+        src={staticFile("zym/endbg.png")}
         style={{
-          width: 640,
-          opacity: p,
-          transform: `scale(${1.03 - 0.03 * easeOut(p)})`,
+          width: "100%",
+          height: "100%",
+          transform: `scale(${1.05 - 0.05 * easeOut(Math.min(1, f / 90))})`,
         }}
       />
+      <AbsoluteFill style={{ justifyContent: "center", alignItems: "center" }}>
+        <Img
+          src={staticFile("zym/logo.png")}
+          style={{
+            width: 640,
+            opacity: p,
+            transform: `scale(${1.03 - 0.03 * easeOut(p)})`,
+          }}
+        />
+      </AbsoluteFill>
     </AbsoluteFill>
   );
 };
