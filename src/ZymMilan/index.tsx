@@ -24,7 +24,7 @@ import {
 // Every clip is used once; no source moment repeats.
 
 export const ZYM_FPS = 30;
-export const ZYM_DURATION = 1143; // 38.1 s
+export const ZYM_DURATION = 1180; // 39.3 s
 const FPS = ZYM_FPS;
 const fr = (s: number) => Math.round(s * FPS);
 
@@ -41,7 +41,7 @@ new FontFace(
   .then(() => continueRender(fontHandle));
 
 // ---------- timeline ----------
-type Src = "evento" | "duomo" | "macchine";
+type Src = "evento" | "duomo" | "macchine" | "prodotti";
 type Fx =
   | "fadeIn"
   | "flash"
@@ -68,6 +68,7 @@ const FILES: Record<Src, string> = {
   evento: "zym/evento.mp4", // colour-corrected per shot
   duomo: "zym/duomo.mp4", // client's Duomo rooftop clip
   macchine: "zym/macchine_fast.mp4", // pre-cut: cars only, no buses
+  prodotti: "zym/prodotti.mp4", // client's close-up of the Collagene display
 };
 
 const DROP = 2.28; // s: flash + first downbeat of the bed
@@ -97,7 +98,7 @@ const INTRO: Shot[] = [
 ];
 
 // [source second, beats, rate?, zoom?, fx?] in edit order
-type Row = [number, number, number?, [number, number]?, Fx?];
+type Row = [number, number, number?, [number, number]?, Fx?, Src?];
 const EVENT: Row[] = [
   [0.0, 1, 1, [1.12, 1.03], "flash"], // QUADRI (on the drop) - still fast
   [1.25, 1, 1, [1.03, 1.12], "punch"], // BISTROT - still fast
@@ -106,6 +107,7 @@ const EVENT: Row[] = [
   [3.8, 2], // dining room
   // products, then brochures: quick, one beat each
   [29.75, 1, 1, [1.06, 1.12], "glide"], // Zymerex products
+  [1.2, 2, 0.9, [1.02, 1.08], "calm", "prodotti"], // closer: Collagene display
   [32.3, 1, 1, [1.08, 1.13], "glide"], // Linea Collagene brochure
   [52.35, 1, 1, [1.06, 1.12], "glide"], // pink brochure
   [69.2, 1, 1, [1.05, 1.1], "glide"], // box
@@ -141,11 +143,11 @@ const EVENT: Row[] = [
 const EDIT: Shot[] = [...INTRO];
 {
   let beats = 0;
-  for (const [at, n, rate, zoom, fx] of EVENT) {
+  for (const [at, n, rate, zoom, fx, src] of EVENT) {
     EDIT.push({
       t0: DROP + beats * BEAT,
       t1: DROP + (beats + n) * BEAT,
-      src: "evento",
+      src: src ?? "evento",
       at,
       rate,
       zoom,
