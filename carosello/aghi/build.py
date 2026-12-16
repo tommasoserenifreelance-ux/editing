@@ -114,14 +114,13 @@ body:has(.vid){{background:transparent}}
 .chips div{{font-size:34px;font-weight:800;letter-spacing:-.02em;padding:14px 26px;border-radius:999px;background:rgba(255,255,255,.14);border:2px solid var(--lime);color:#fff}}
 .band .lite{{font-size:46px;color:#cfcfcf}}
 .band .bold{{font-size:96px;line-height:1}}
-.sz{{margin-top:40px}}
-.sz .row{{display:flex;align-items:center;height:104px;border-top:2px solid #e2e0da}}
-.sz .row:last-child{{border-bottom:2px solid #e2e0da}}
-.sz .dot{{flex:none;width:96px;margin-right:28px;display:flex;align-items:center;justify-content:center}}
-.sz .dot span{{display:block;border-radius:50%;box-shadow:inset 0 0 0 2px rgba(0,0,0,.12)}}
-.sz .gg{{flex:none;width:170px;font-weight:800;font-size:60px;letter-spacing:-.04em}}
-.sz .c{{flex:none;width:310px;font-weight:300;font-size:33px;color:#555;letter-spacing:-.02em}}
-.sz .u{{font-weight:800;font-size:31px;letter-spacing:-.025em;line-height:1.1}}
+.sz{{margin-top:34px}}
+.sz .row{{display:flex;align-items:center;height:96px;border-top:2px solid #2c2c2c}}
+.sz .row:last-child{{border-bottom:2px solid #2c2c2c}}
+.sz .gg{{flex:none;width:180px;font-weight:800;font-size:66px;letter-spacing:-.045em}}
+.sz .c{{flex:none;width:300px;font-weight:300;font-size:33px;color:#a9a9a9;letter-spacing:-.02em}}
+.sz .u{{font-weight:800;font-size:32px;letter-spacing:-.025em;line-height:1.1;color:#fff}}
+.prod{{display:block;align-self:flex-start;width:auto}}
 </style></head><body>"""
 
 B = '<div class="badge"><img src="img/logo.png"></div>'
@@ -183,33 +182,33 @@ G7 = [("Giusto", "paziente"), ("Giusto", "farmaco"), ("Giusta", "dose"), ("Giust
 
 ARROW = lambda d, head, col="#C6CC30": f'<path d="{d}" stroke="{col}" stroke-width="6"/><path d="{head}" stroke="{col}" stroke-width="6"/>'
 
-SIZES_ROWS = '<div class="row"><div class="dot"><span style="width:25px;height:25px;background:#8B4FB8"></span></div><div class="gg">26G</div><div class="c">Viola · 0,6 mm</div><div class="u">Neonati, vene fragilissime</div></div><div class="row"><div class="dot"><span style="width:29px;height:29px;background:#F2C318"></span></div><div class="gg">24G</div><div class="c">Giallo · 0,7 mm</div><div class="u">Bambini, vene piccole e fragili</div></div><div class="row"><div class="dot"><span style="width:38px;height:38px;background:#2F8FD8"></span></div><div class="gg">22G</div><div class="c">Azzurro · 0,9 mm</div><div class="u">Vene sottili, terapie standard</div></div><div class="row"><div class="dot"><span style="width:46px;height:46px;background:#F08CB4"></span></div><div class="gg">20G</div><div class="c">Rosa · 1,1 mm</div><div class="u">Il più usato nell\'adulto</div></div><div class="row"><div class="dot"><span style="width:55px;height:55px;background:#3FA34D"></span></div><div class="gg">18G</div><div class="c">Verde · 1,3 mm</div><div class="u">Trasfusioni, infusioni rapide</div></div><div class="row"><div class="dot"><span style="width:63px;height:63px;background:#FFFFFF"></span></div><div class="gg">17G</div><div class="c">Bianco · 1,5 mm</div><div class="u">Infusioni rapide</div></div><div class="row"><div class="dot"><span style="width:71px;height:71px;background:#9A9A9A"></span></div><div class="gg">16G</div><div class="c">Grigio · 1,7 mm</div><div class="u">Emergenze, grandi volumi</div></div><div class="row"><div class="dot"><span style="width:88px;height:88px;background:#F07A1E"></span></div><div class="gg">14G</div><div class="c">Arancione · 2,1 mm</div><div class="u">Emergenze gravi</div></div>'
+SIZES_ROWS = '<div class="row"><div class="gg" style="color:#A970D8">26G</div><div class="c">Viola · 0,6 mm</div><div class="u">Neonati, vene fragilissime</div></div><div class="row"><div class="gg" style="color:#F2C318">24G</div><div class="c">Giallo · 0,7 mm</div><div class="u">Bambini, vene piccole e fragili</div></div><div class="row"><div class="gg" style="color:#4BA3E8">22G</div><div class="c">Azzurro · 0,9 mm</div><div class="u">Vene sottili, terapie standard</div></div><div class="row"><div class="gg" style="color:#F38DB8">20G</div><div class="c">Rosa · 1,1 mm</div><div class="u">Il più usato nell\'adulto</div></div><div class="row"><div class="gg" style="color:#4CB85A">18G</div><div class="c">Verde · 1,3 mm</div><div class="u">Trasfusioni, infusioni rapide</div></div><div class="row"><div class="gg" style="color:#FFFFFF">17G</div><div class="c">Bianco · 1,5 mm</div><div class="u">Infusioni rapide</div></div><div class="row"><div class="gg" style="color:#A8A8A8">16G</div><div class="c">Grigio · 1,7 mm</div><div class="u">Emergenze, grandi volumi</div></div><div class="row"><div class="gg" style="color:#F5822A">14G</div><div class="c">Arancione · 2,1 mm</div><div class="u">Emergenze gravi</div></div>'
 
 SLIDES = [
     photo("f_cover.jpg",
-          '<div class="lite" style="font-size:52px;line-height:1.1">Agocannula e laccio emostatico:</div>'
+          '<div class="lite" style="font-size:52px;line-height:1.1">Agocannula, ecografo e laccio:</div>'
           '<div class="wm" style="font-size:118px;line-height:.95;margin-top:12px">gli aghi non sono<br><span class="l">tutti uguali</span><i>.</i></div>'),
-    txt("dark",
-        '<div class="wm" style="font-size:104px;line-height:.98">L\'agocannula<i>.</i></div>'
-        '<div class="lite sub" style="font-size:44px;line-height:1.3;margin-top:30px">È un sottile tubicino di plastica che <b>resta in vena</b>: l\'ago metallico serve solo per entrare e si toglie subito.</div>'
-        '<div class="lite sub" style="font-size:44px;line-height:1.3;margin-top:30px">Si misura in <b>G (gauge)</b>: più il numero è alto, <b>più l\'ago è sottile.</b></div>'
-        '<div class="lite sub" style="font-size:44px;line-height:1.3;margin-top:30px">La misura si sceglie in base al paziente e al suo patrimonio venoso, ma <b>soprattutto in base alla terapia.</b></div>'
-        '<div class="wm" style="font-size:58px;line-height:1.05;margin-top:40px"><span class="l">Non esiste una regola fissa</span><i>.</i></div>'),
     txt("light",
+        '<img class="prod" src="img/f_cannula.png" style="width:640px!important;margin:-20px 0 10px -30px">'
+        '<div class="wm" style="font-size:100px;line-height:.98">L\'agocannula<i>.</i></div>'
+        '<div class="lite sub" style="font-size:42px;line-height:1.3;margin-top:26px">È un sottile tubicino di plastica che <b>resta in vena</b>: l\'ago metallico serve solo per entrare e si toglie subito.</div>'
+        '<div class="lite sub" style="font-size:42px;line-height:1.3;margin-top:26px">Si misura in <b>G (gauge)</b>: più il numero è alto, <b>più l\'ago è sottile.</b></div>'
+        '<div class="lite sub" style="font-size:42px;line-height:1.3;margin-top:26px">La misura si sceglie in base al paziente e al suo patrimonio venoso, ma <b>soprattutto in base alla terapia.</b> <b style="color:var(--red)">Non esiste una regola fissa.</b></div>'),
+    txt("dark",
         '<div class="wm" style="font-size:84px;line-height:.98">Dalla più piccola<br>alla più grande<i>.</i></div>'
         '<div class="sz">' + SIZES_ROWS + '</div>'
-        '<div class="lite sub" style="font-size:28px;margin-top:22px">I colori sono uguali per tutte le marche (standard ISO).</div>'),
-    txt("dark",
-        '<div class="wm" style="font-size:104px;line-height:.98">E l\'ecografo<i>?</i></div>'
-        '<div class="lite sub" style="font-size:44px;line-height:1.3;margin-top:30px">Lo usiamo nei pazienti che <b>non hanno un patrimonio venoso accessibile:</b> per esempio chi fa la chemioterapia.</div>'
-        '<div class="lite sub" style="font-size:44px;line-height:1.3;margin-top:30px">Ci guida verso una vena che non si vede e non si sente al tatto.</div>'
-        '<div class="wm" style="font-size:58px;line-height:1.05;margin-top:40px"><span class="l">Sono casi limite,</span><br>non la quotidianità<i>.</i></div>'),
+        '<div class="lite sub" style="font-size:28px;margin-top:22px">Il colore indica la misura ed è uguale per tutte le marche.</div>'),
+    txt("light",
+        '<img class="prod" src="img/f_ecografo.png" style="height:380px;margin:-20px 0 14px 0">'
+        '<div class="wm" style="font-size:100px;line-height:.98">E l\'ecografo<i>?</i></div>'
+        '<div class="lite sub" style="font-size:42px;line-height:1.3;margin-top:24px">Lo usiamo nei pazienti che <b>non hanno un patrimonio venoso accessibile:</b> per esempio chi fa la chemioterapia. Ci guida verso una vena che non si vede e non si sente al tatto.</div>'
+        '<div class="wm" style="font-size:56px;line-height:1.05;margin-top:30px"><span class="r">Sono casi limite,</span><br>non la quotidianità<i>.</i></div>'),
     photo("f_laccio.jpg",
           '<div class="wm" style="font-size:96px;line-height:.98">Il laccio emostatico<i>.</i></div>'
           '<div class="lite" style="font-size:40px;line-height:1.3">Lo dice il nome: serve a <b>creare pressione nelle vene</b> per farle emergere.</div>'
           '<div class="lite" style="font-size:40px;line-height:1.3">Ne esistono vari tipi e quale usi è indifferente. Se il paziente è allergico al lattice usiamo quello in stoffa, ma <b>il compito è sempre lo stesso.</b></div>'
           '<div class="lite" style="font-size:40px;line-height:1.3">Non è cambiando laccio che diventi <b>più professionale.</b></div>'),
-    photo("f_06703.jpg",
+    photo("f_06667.jpg",
           '<div class="lite" style="font-size:52px;line-height:1.15">Se vuoi sapere quello che<br>gli altri non ti spiegano,</div>'
           '<div class="wm" style="font-size:140px;line-height:.95">seguici<i>.</i></div>'
           '<div class="bold" style="font-size:44px;color:#ddd">@glialtrinfermieri</div>'),
