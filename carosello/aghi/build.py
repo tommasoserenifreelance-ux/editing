@@ -117,7 +117,8 @@ body:has(.vid){{background:transparent}}
 .sz{{margin-top:34px}}
 .sz .row{{display:flex;align-items:center;height:96px;}}
 .sz .gg{{flex:none;width:180px;font-weight:800;font-size:66px;letter-spacing:-.045em}}
-.sz .c{{flex:none;width:300px;font-weight:300;font-size:33px;color:#a9a9a9;letter-spacing:-.02em}}
+.sz .m{{flex:none;width:160px;font-weight:300;font-size:33px;color:#a9a9a9;letter-spacing:-.02em}}
+.sz .c{{flex:none;width:180px;font-weight:300;font-size:33px;color:#a9a9a9;letter-spacing:-.02em}}
 .sz .u{{font-weight:800;font-size:32px;letter-spacing:-.025em;line-height:1.1;color:#fff}}
 .prod{{display:block;align-self:center;width:auto;flex:none}}
 .white{{background:#fff}}
@@ -183,12 +184,12 @@ G7 = [("Giusto", "paziente"), ("Giusto", "farmaco"), ("Giusta", "dose"), ("Giust
 
 ARROW = lambda d, head, col="#C6CC30": f'<path d="{d}" stroke="{col}" stroke-width="6"/><path d="{head}" stroke="{col}" stroke-width="6"/>'
 
-SIZES_ROWS = '<div class="row"><div class="gg" style="color:#A970D8">26G</div><div class="c">Viola · 0,6 mm</div><div class="u">Neonati, vene fragilissime</div></div><div class="row"><div class="gg" style="color:#F2C318">24G</div><div class="c">Giallo · 0,7 mm</div><div class="u">Bambini, vene piccole e fragili</div></div><div class="row"><div class="gg" style="color:#4BA3E8">22G</div><div class="c">Azzurro · 0,9 mm</div><div class="u">Vene sottili, terapie standard</div></div><div class="row"><div class="gg" style="color:#F38DB8">20G</div><div class="c">Rosa · 1,1 mm</div><div class="u">Il più usato nell\'adulto</div></div><div class="row"><div class="gg" style="color:#4CB85A">18G</div><div class="c">Verde · 1,3 mm</div><div class="u">Trasfusioni, infusioni rapide</div></div><div class="row"><div class="gg" style="color:#FFFFFF">17G</div><div class="c">Bianco · 1,5 mm</div><div class="u">Infusioni rapide</div></div><div class="row"><div class="gg" style="color:#A8A8A8">16G</div><div class="c">Grigio · 1,7 mm</div><div class="u">Emergenze, grandi volumi</div></div><div class="row"><div class="gg" style="color:#F5822A">14G</div><div class="c">Arancione · 2,1 mm</div><div class="u">Emergenze gravi</div></div>'
+SIZES_ROWS = '<div class="row"><div class="gg" style="color:#A970D8">26G</div><div class="c">Viola</div><div class="m">0,6 mm</div><div class="u">Neonati, vene fragilissime</div></div><div class="row"><div class="gg" style="color:#F2C318">24G</div><div class="c">Giallo</div><div class="m">0,7 mm</div><div class="u">Bambini, vene piccole e fragili</div></div><div class="row"><div class="gg" style="color:#4BA3E8">22G</div><div class="c">Azzurro</div><div class="m">0,9 mm</div><div class="u">Vene sottili, terapie standard</div></div><div class="row"><div class="gg" style="color:#F38DB8">20G</div><div class="c">Rosa</div><div class="m">1,1 mm</div><div class="u">Il più usato nell\'adulto</div></div><div class="row"><div class="gg" style="color:#4CB85A">18G</div><div class="c">Verde</div><div class="m">1,3 mm</div><div class="u">Trasfusioni, infusioni rapide</div></div><div class="row"><div class="gg" style="color:#FFFFFF">17G</div><div class="c">Bianco</div><div class="m">1,5 mm</div><div class="u">Infusioni rapide</div></div><div class="row"><div class="gg" style="color:#A8A8A8">16G</div><div class="c">Grigio</div><div class="m">1,7 mm</div><div class="u">Emergenze, grandi volumi</div></div><div class="row"><div class="gg" style="color:#F5822A">14G</div><div class="c">Arancione</div><div class="m">2,1 mm</div><div class="u">Emergenze gravi</div></div>'
 
 SLIDES = [
     photo("f_cover.jpg",
-          '<div class="lite" style="font-size:52px;line-height:1.1">Agocannula, ecografo e laccio:</div>'
-          '<div class="wm" style="font-size:118px;line-height:.95;margin-top:12px">gli aghi non sono<br><span class="l">tutti uguali</span><i>.</i></div>'),
+          '<div class="lite" style="font-size:52px;line-height:1.1">Le differenze tra gli aghi:</div>'
+          '<div class="wm" style="font-size:130px;line-height:.95;margin-top:12px">quale<br><span class="l">scegliere</span>?</div>'),
     txt("light white",
         '<img class="prod" src="img/f_cannula.png" style="width:720px!important;margin:0 0 40px 0">'
         '<div class="wm" style="font-size:100px;line-height:.98">L\'agocannula<i>.</i></div>'
