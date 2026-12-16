@@ -71,7 +71,7 @@ const FILES: Record<Src, string> = {
 };
 
 const DROP = 2.28; // s: flash + first downbeat of the bed
-const BEAT = 60 / 103;
+const BEAT = 0.58496; // the client's CapCut track (102.6 BPM)
 
 const INTRO: Shot[] = [
   // Duomo rooftop, fast; "milan" then "press day" over it
