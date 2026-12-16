@@ -188,8 +188,9 @@ SIZES_ROWS = '<div class="row"><div class="gg" style="color:#A970D8">26G</div><d
 
 SLIDES = [
     photo("f_cover.jpg",
-          '<div class="lite" style="font-size:52px;line-height:1.1">Le differenze tra gli aghi:</div>'
-          '<div class="wm" style="font-size:130px;line-height:.95;margin-top:12px">quale<br><span class="l">scegliere</span>?</div>'),
+          '<div class="wm" style="font-size:150px;line-height:.9">Ago cannula<i>:</i></div>'
+          '<div class="lite" style="font-size:60px;line-height:1.1;margin-top:18px">le differenze.</div>'
+          '<div class="wm" style="font-size:92px;line-height:1;margin-top:26px"><span class="l">Quale scegliere?</span></div>'),
     txt("light white",
         '<img class="prod" src="img/f_cannula.png" style="width:720px!important;margin:0 0 40px 0">'
         '<div class="wm" style="font-size:100px;line-height:.98">L\'agocannula<i>.</i></div>'
