@@ -1,7 +1,9 @@
-"""Elegant, chill lounge/deep-house bed for the ZymMilan event reel.
+"""Warm nu-disco / house bed for the ZymMilan event reel (style of the
+client's reference: 103 BPM, four-on-the-floor kick, claps on 2 and 4,
+offbeat hats, octave disco bass, warm minor chords).
 
 Royalty-free: everything is synthesised here.
-96 BPM, 4/4. One chord per bar: Fmaj9 | Em9 | Dm9 | Cmaj9 (repeat).
+103 BPM, 4/4. One chord per bar: Bm9 | Gmaj7 | Em9 | A6 (repeat).
 Bar 1 starts on the drop. 14 bars of groove, then one bar where the last
 chord rings out (space for the logo). Bar 9 is a breakdown under the toast
 with a riser; bars 10-12 are the livelier part (claps, 16th hats, 16th arp,
@@ -17,7 +19,7 @@ import numpy as np
 from scipy.signal import butter, fftconvolve, sosfilt
 
 SR = 48000
-BPM = 96
+BPM = 103
 BEAT = 60 / BPM
 BAR = 4 * BEAT
 GROOVE_BARS = 14
@@ -57,10 +59,10 @@ def add(buf, sig, t):
 
 # chord voicings (MIDI) and bass roots
 CHORDS = [
-    ([53, 57, 60, 64, 67], 41),  # Fmaj9: F A C E G
-    ([52, 55, 59, 62, 66], 40),  # Em9:   E G B D F#
-    ([50, 53, 57, 60, 64], 38),  # Dm9:   D F A C E
-    ([48, 52, 55, 59, 62], 36),  # Cmaj9: C E G B D
+    ([50, 54, 57, 59, 61], 35),  # Bm9:   D F# A B C#
+    ([50, 54, 55, 59, 62], 31),  # Gmaj7: D F# G B D
+    ([50, 54, 55, 59, 64], 40),  # Em9:   D F# G B E
+    ([49, 52, 54, 57, 61], 33),  # A6:    C# E F# A C#
 ]
 
 rhodes = np.zeros(n)
@@ -180,9 +182,12 @@ for bar in range(GROOVE_BARS + 1):
     add(bass, bass_note(hz(root + 12), BEAT * 0.4, 0.3), t0 + 1.5 * BEAT)
     add(bass, bass_note(hz(root + 7), BEAT * 0.9, 0.4), t0 + 2.5 * BEAT)
     energy = bar in ENERGY
-    if energy:  # offbeat octave bass pushes the groove forward
+    # disco bass: octave on every offbeat (busier and louder in the lively part)
+    if bar not in BREAKDOWN:
         for b in range(4):
-            add(bass, bass_note(hz(root + 12), BEAT * 0.3, 0.28), t0 + (b + 0.5) * BEAT)
+            add(bass, bass_note(hz(root + 12), BEAT * 0.3, 0.36 if energy else 0.26), t0 + (b + 0.5) * BEAT)
+            if energy:
+                add(bass, bass_note(hz(root), BEAT * 0.2, 0.3), t0 + (b + 0.75) * BEAT)
     # arpeggio from bar 3 on, one octave up, quiet; 16ths in the lively part
     if bar >= 2 and energy:
         for k in range(16):
@@ -201,13 +206,13 @@ for bar in range(GROOVE_BARS + 1):
     for b in range(4):
         tb = t0 + b * BEAT
         if not breakdown and (bar > 0 or b in (0, 2)):
-            add(kick, kick_hit(0.75), tb)
-        if bar > 0 and b in (1, 3):
-            add(rim, rim_hit(0.22), tb)
+            add(kick, kick_hit(0.9 if energy else 0.75), tb)
+        if bar > 0 and b in (1, 3) and not breakdown:
+            add(clap, clap_hit(0.22), tb)
         if bar > 0:
             add(hats, hat(0.05, open_=True), tb + BEAT / 2)
         if energy and b in (1, 3):
-            add(clap, clap_hit(0.3), tb)
+            add(clap, clap_hit(0.12), tb + BEAT * 0.02)  # layered: wider clap
         if bar in LIFT or energy:
             for s in range(4):
                 add(hats, hat(0.035 if s % 2 else 0.05), tb + s * BEAT / 4)

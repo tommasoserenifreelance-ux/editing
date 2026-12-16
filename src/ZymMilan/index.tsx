@@ -24,7 +24,7 @@ import {
 // Every clip is used once; no source moment repeats.
 
 export const ZYM_FPS = 30;
-export const ZYM_DURATION = 1215; // 40.5 s
+export const ZYM_DURATION = 1143; // 38.1 s
 const FPS = ZYM_FPS;
 const fr = (s: number) => Math.round(s * FPS);
 
@@ -71,7 +71,7 @@ const FILES: Record<Src, string> = {
 };
 
 const DROP = 2.28; // s: flash + first downbeat of the bed
-const BEAT = 60 / 96;
+const BEAT = 60 / 103;
 
 const INTRO: Shot[] = [
   // Duomo rooftop, fast; "milan" then "press day" over it
@@ -100,10 +100,10 @@ const INTRO: Shot[] = [
 type Row = [number, number, number?, [number, number]?, Fx?];
 const EVENT: Row[] = [
   [0.0, 1, 1, [1.12, 1.03], "flash"], // QUADRI (on the drop) - still fast
-  [1.17, 1, 0.35, [1.0, 1.04], "pinLeft"], // BISTROT - still fast, the B kept in frame
+  [1.25, 1, 1, [1.03, 1.12], "punch"], // BISTROT - still fast
   // from here: slow, elegant, clean cuts (sneaker reference)
-  [2.72, 2, 0.8], // bar
-  [3.85, 2], // dining room
+  [2.69, 2, 0.75], // bar
+  [3.8, 2], // dining room
   // products, then brochures: quick, one beat each
   [29.75, 1, 1, [1.06, 1.12], "glide"], // Zymerex products
   [32.3, 1, 1, [1.08, 1.13], "glide"], // Linea Collagene brochure
@@ -127,14 +127,14 @@ const EVENT: Row[] = [
   [38.05, 4, 0.7, [1.03, 1.1]], // audience: calm again
   [65.25, 4, 0.6, [1.03, 1.14]], // BRINDISI (music breakdown + riser)
   // after the toast: livelier, with a few different effects
-  [62.1, 2, 1, [1.12, 1.02], "flash"], // aperitivo
-  [71.3, 1, 1, [1.1, 1.1], "whipL"],
-  [75.4, 1, 1, [1.08, 1.08], "zoomIn"],
-  [51.45, 1, 1, [1.1, 1.1], "whipR"],
+  [62.1, 2, 1, [1.12, 1.02]], // aperitivo
+  [71.3, 1, 1, [1.1, 1.1], "calm"],
+  [75.4, 1, 1, [1.08, 1.08], "calm"],
+  [51.45, 1, 1, [1.1, 1.1], "calm"],
   [67.2, 2, 1, [1.04, 1.12], "punch"],
-  [79.2, 2, 1, [1.1, 1.1], "whipL"],
-  [84.45, 1, 1, [1.08, 1.08], "zoomIn"],
-  [82.95, 2, 1, [1.1, 1.1], "whipR"],
+  [79.2, 2, 1, [1.1, 1.1], "calm"],
+  [84.45, 1, 1, [1.08, 1.08], "calm"],
+  [82.95, 2, 1, [1.1, 1.1], "calm"],
   [76.95, 4, 0.6, [1.1, 1.02]], // last wide of the table: calm close
 ];
 
@@ -155,6 +155,14 @@ const EDIT: Shot[] = [...INTRO];
     beats += n;
   }
 }
+// Dissolve into each shot after the intro (fluid changes): a short one on
+// one-beat shots, a longer one on the calm shots. The outgoing shot keeps
+// playing underneath for the length of the dissolve.
+const XF = EDIT.map((s, i) => {
+  if (i < INTRO.length + 2) return 0; // intro, Quadri, Bistrot: clean cuts
+  return s.t1 - s.t0 < BEAT * 1.5 ? 4 : 8;
+});
+
 export const LOGO_AT = EDIT[EDIT.length - 1].t1; // logo card from here
 
 // ---------- shot renderer ----------
@@ -174,13 +182,17 @@ const HBlurDefs: React.FC = () => (
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 const easeOut = (x: number) => 1 - Math.pow(1 - x, 3);
 
-const ShotView: React.FC<{ s: Shot; len: number }> = ({ s, len }) => {
+const ShotView: React.FC<{ s: Shot; len: number; xf: number }> = ({
+  s,
+  len,
+  xf,
+}) => {
   const f = useCurrentFrame();
   const t = Math.min(1, f / Math.max(1, len - 1));
   const [z0, z1] = s.zoom ?? [1.03, 1.08];
   let scale = z0 + (z1 - z0) * easeOut(t);
   let tx = 0;
-  let opacity = 1;
+  let opacity = xf > 0 ? interpolate(f, [0, xf], [0, 1], clamp) : 1;
   let filter: string | undefined;
 
   switch (s.fx) {
@@ -193,7 +205,7 @@ const ShotView: React.FC<{ s: Shot; len: number }> = ({ s, len }) => {
       break;
     case "punch":
       // quick settle on the cut: snappy without blur
-      scale *= 1 + 0.07 * Math.pow(interpolate(f, [0, 5], [1, 0], clamp), 2);
+      scale *= 1 + 0.025 * Math.pow(interpolate(f, [0, 6], [1, 0], clamp), 2);
       break;
     case "glide":
       // products: a short, gentle settle (still elegant, just quicker)
@@ -438,9 +450,15 @@ export const ZymMilan: React.FC = () => {
       {EDIT.map((s, i) => {
         const from = fr(s.t0);
         const len = fr(s.t1) - from;
+        const tail = XF[i + 1] ?? 0; // keep playing under the next dissolve
         return (
-          <Sequence key={i} from={from} durationInFrames={len} layout="none">
-            <ShotView s={s} len={len} />
+          <Sequence
+            key={i}
+            from={from}
+            durationInFrames={len + tail}
+            layout="none"
+          >
+            <ShotView s={s} len={len} xf={XF[i]} />
           </Sequence>
         );
       })}
