@@ -115,12 +115,13 @@ body:has(.vid){{background:transparent}}
 .band .lite{{font-size:46px;color:#cfcfcf}}
 .band .bold{{font-size:96px;line-height:1}}
 .sz{{margin-top:34px}}
-.sz .row{{display:flex;align-items:center;height:96px;border-top:2px solid #2c2c2c}}
-.sz .row:last-child{{border-bottom:2px solid #2c2c2c}}
+.sz .row{{display:flex;align-items:center;height:96px;}}
 .sz .gg{{flex:none;width:180px;font-weight:800;font-size:66px;letter-spacing:-.045em}}
 .sz .c{{flex:none;width:300px;font-weight:300;font-size:33px;color:#a9a9a9;letter-spacing:-.02em}}
 .sz .u{{font-weight:800;font-size:32px;letter-spacing:-.025em;line-height:1.1;color:#fff}}
-.prod{{display:block;align-self:flex-start;width:auto}}
+.prod{{display:block;align-self:center;width:auto;flex:none}}
+.white{{background:#fff}}
+.white .badge::after{{border-color:#fff}}
 </style></head><body>"""
 
 B = '<div class="badge"><img src="img/logo.png"></div>'
@@ -188,8 +189,8 @@ SLIDES = [
     photo("f_cover.jpg",
           '<div class="lite" style="font-size:52px;line-height:1.1">Agocannula, ecografo e laccio:</div>'
           '<div class="wm" style="font-size:118px;line-height:.95;margin-top:12px">gli aghi non sono<br><span class="l">tutti uguali</span><i>.</i></div>'),
-    txt("light",
-        '<img class="prod" src="img/f_cannula.png" style="width:640px!important;margin:-20px 0 10px -30px">'
+    txt("light white",
+        '<img class="prod" src="img/f_cannula.png" style="width:720px!important;margin:0 0 40px 0">'
         '<div class="wm" style="font-size:100px;line-height:.98">L\'agocannula<i>.</i></div>'
         '<div class="lite sub" style="font-size:42px;line-height:1.3;margin-top:26px">È un sottile tubicino di plastica che <b>resta in vena</b>: l\'ago metallico serve solo per entrare e si toglie subito.</div>'
         '<div class="lite sub" style="font-size:42px;line-height:1.3;margin-top:26px">Si misura in <b>G (gauge)</b>: più il numero è alto, <b>più l\'ago è sottile.</b></div>'
@@ -198,8 +199,8 @@ SLIDES = [
         '<div class="wm" style="font-size:84px;line-height:.98">Dalla più piccola<br>alla più grande<i>.</i></div>'
         '<div class="sz">' + SIZES_ROWS + '</div>'
         '<div class="lite sub" style="font-size:28px;margin-top:22px">Il colore indica la misura ed è uguale per tutte le marche.</div>'),
-    txt("light",
-        '<img class="prod" src="img/f_ecografo.png" style="height:380px;margin:-20px 0 14px 0">'
+    txt("light white",
+        '<img class="prod" src="img/f_ecografo.png" style="height:500px;margin:0 0 26px 0;filter:drop-shadow(0 30px 28px rgba(0,0,0,.18))">'
         '<div class="wm" style="font-size:100px;line-height:.98">E l\'ecografo<i>?</i></div>'
         '<div class="lite sub" style="font-size:42px;line-height:1.3;margin-top:24px">Lo usiamo nei pazienti che <b>non hanno un patrimonio venoso accessibile:</b> per esempio chi fa la chemioterapia. Ci guida verso una vena che non si vede e non si sente al tatto.</div>'
         '<div class="wm" style="font-size:56px;line-height:1.05;margin-top:30px"><span class="r">Sono casi limite,</span><br>non la quotidianità<i>.</i></div>'),
@@ -208,7 +209,7 @@ SLIDES = [
           '<div class="lite" style="font-size:40px;line-height:1.3">Lo dice il nome: serve a <b>creare pressione nelle vene</b> per farle emergere.</div>'
           '<div class="lite" style="font-size:40px;line-height:1.3">Ne esistono vari tipi e quale usi è indifferente. Se il paziente è allergico al lattice usiamo quello in stoffa, ma <b>il compito è sempre lo stesso.</b></div>'
           '<div class="lite" style="font-size:40px;line-height:1.3">Non è cambiando laccio che diventi <b>più professionale.</b></div>'),
-    photo("f_06667.jpg",
+    photo("f_06716.jpg",
           '<div class="lite" style="font-size:52px;line-height:1.15">Se vuoi sapere quello che<br>gli altri non ti spiegano,</div>'
           '<div class="wm" style="font-size:140px;line-height:.95">seguici<i>.</i></div>'
           '<div class="bold" style="font-size:44px;color:#ddd">@glialtrinfermieri</div>'),
