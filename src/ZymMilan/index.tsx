@@ -107,13 +107,13 @@ const EVENT: Row[] = [
   [3.8, 2], // dining room
   // products, then brochures: quick, one beat each
   [29.75, 1, 1, [1.06, 1.12], "glide"], // Zymerex products
-  [1.2, 2, 0.9, [1.02, 1.08], "calm", "prodotti"], // closer: Collagene display
   [32.3, 1, 1, [1.08, 1.13], "glide"], // Linea Collagene brochure
   [52.35, 1, 1, [1.06, 1.12], "glide"], // pink brochure
   [69.2, 1, 1, [1.05, 1.1], "glide"], // box
   [11.5, 2],
   [8.5, 2],
   [26.5, 2],
+  [1.2, 2, 0.9, [1.02, 1.08], "calm", "prodotti"], // Collagene display close-up, ~6 s after the products wide
   [17.5, 4], // Santarelli (longer: the room/TV shot was removed)
   [5.4, 2],
   [24.0, 2],
