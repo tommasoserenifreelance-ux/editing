@@ -235,6 +235,11 @@ const sceneStart = firstWord.map((w, i) =>
 );
 export const ORMONI_DURATION =
   Math.round(VO.end * ORMONI_FPS) + VO_DELAY + 40;
+// TikTok cut: no comment automation there, so it ends before the call to
+// action, holding the last scene a moment after the voice stops.
+const CTA_SPOKEN = SPOKEN[firstWord[SCENES.length - 1]];
+const VO_TT_END = CTA_SPOKEN - 4;
+export const ORMONI_TIKTOK_DURATION = VO_TT_END + 30;
 
 const built = SCENES.map((scene, i) => {
   const from = sceneStart[i];
@@ -302,9 +307,15 @@ const Slide: React.FC<{ first: boolean; children: React.ReactNode }> = ({
   );
 };
 
-export const Ormoni: React.FC = () => (
+const OrmoniCut: React.FC<{ tiktok: boolean }> = ({ tiktok }) => {
+  const total = tiktok ? ORMONI_TIKTOK_DURATION : ORMONI_DURATION;
+  const shown = tiktok ? built.slice(0, -1) : built;
+  return (
   <AbsoluteFill style={{ background: colors.navy }}>
-    {built.map(({ scene, at, from, length, phrase }, i) => (
+    {shown.map(({ scene, at, from, length: full, phrase: fullPhrase }, i) => {
+      const length = i === shown.length - 1 ? total - from : full;
+      const phrase = { ...fullPhrase, to: length + SLIDE };
+      return (
       <Sequence key={i} from={from} durationInFrames={length + SLIDE}>
         <Slide first={i === 0}>
           {scene.bg(at)}
@@ -330,17 +341,26 @@ export const Ormoni: React.FC = () => (
           </Sequence>
         ))}
       </Sequence>
-    ))}
-<Sequence from={VO_DELAY} layout="none">
+      );
+    })}
+    <Sequence
+      from={VO_DELAY}
+      durationInFrames={tiktok ? VO_TT_END - VO_DELAY : undefined}
+      layout="none"
+    >
       <Html5Audio src={staticFile("ormoni/voiceover.mp3")} volume={1} />
     </Sequence>
     <Html5Audio
       src={staticFile("ormoni/music.mp3")}
       volume={(f) =>
-        interpolate(f, [0, 10, ORMONI_DURATION - 40, ORMONI_DURATION], [0, 0.22, 0.22, 0], {
+        interpolate(f, [0, 10, total - 40, total], [0, 0.22, 0.22, 0], {
           extrapolateRight: "clamp",
         })
       }
     />
   </AbsoluteFill>
-);
+  );
+};
+
+export const Ormoni: React.FC = () => <OrmoniCut tiktok={false} />;
+export const OrmoniTikTok: React.FC = () => <OrmoniCut tiktok />;
