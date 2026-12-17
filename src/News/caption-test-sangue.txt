@@ -1,15 +1,28 @@
-Un solo prelievo per cercare circa 100 tipi di tumore. Sembra il futuro, ma va letto con attenzione. 🩸
+Un solo prelievo per cercare circa 100 tipi di tumore. Il 15 dicembre la FDA, l'ente regolatorio americano, ha approvato Galleri: il primo test del sangue "multi-tumore". È una notizia importante, ma va letta con attenzione. 🩸
 
-Il 15 dicembre la FDA ha approvato Galleri, il primo test del sangue "multi-tumore", per adulti dai 50 anni in su. Cerca nel sangue frammenti di DNA rilasciati dalle cellule tumorali.
+🔬 Come funziona
+Il test cerca nel sangue frammenti di DNA rilasciati dalle cellule tumorali e prova a indicare da quale organo arriva il segnale. È approvato per adulti dai 50 anni in su, senza sospetto di tumore.
 
-Perché la comunità scientifica è prudente:
-🔹 Nello studio inglese NHS-Galleri ha individuato circa 1 tumore su 3 tra quelli diagnosticati nell'anno successivo.
-🔹 Funziona meglio su alcuni tumori (polmone, colon) e molto meno su altri (seno, prostata).
-🔹 Un risultato negativo non significa essere liberi da tumori.
-🔹 Il panel di esperti della FDA si è diviso sull'efficacia.
+📊 Cosa dicono i dati (studio inglese NHS-Galleri)
+🔹 Ha individuato circa 1 tumore su 3 tra quelli diagnosticati nell'anno successivo (sensibilità 31,6%).
+🔹 I falsi allarmi sono rari: su 3 test positivi, circa 2 corrispondono davvero a un tumore.
+🔹 Funziona meglio su alcuni tumori, come polmone (64%) e colon (53%), molto meno su seno (19%) e prostata (11%).
 
-Il punto: è uno strumento in più, non un sostituto. Mammografia, pap test, ricerca del sangue occulto nelle feci e gli altri screening raccomandati restano fondamentali.
+⚠️ Perché la comunità scientifica è prudente
+🔹 Il panel di esperti della FDA si è diviso proprio sull'efficacia.
+🔹 Un risultato negativo NON significa essere liberi da tumori: il rischio è una falsa rassicurazione.
+🔹 Non sappiamo ancora se usarlo riduca davvero la mortalità: serviranno altri studi.
 
-Hai dubbi su quali controlli fare alla tua età? Parliamone.
+✅ Perché è comunque un passo avanti
+Circa 7 tumori su 10 individuati dal test appartengono a tipi per cui oggi non esiste uno screening raccomandato, come pancreas o ovaio.
 
-#prevenzione #screening #tumori #oncologia #biopsialiquida #salute #medicina
+📌 Il punto
+È uno strumento in più, non un sostituto. Mammografia, pap test/HPV test, ricerca del sangue occulto nelle feci e gli altri screening raccomandati restano fondamentali. In Italia il test non rientra negli screening del Servizio Sanitario Nazionale.
+
+La prevenzione più efficace resta quella costruita su misura, con il proprio medico, in base a età, familiarità e stile di vita.
+
+Hai dubbi su quali controlli fare alla tua età? Scrivimi o prenota una visita.
+
+Fonti: FDA; studio NHS-Galleri.
+
+#prevenzione #screening #tumori #oncologia #biopsialiquida #diagnosiprecoce #salute #medicina
