@@ -18,6 +18,7 @@ import {
   END,
   Entry,
   HELD_LOGO,
+  RISE,
   SFX,
   VENUS5_FPS,
   WHITE,
@@ -30,7 +31,7 @@ const clamp = {
   extrapolateRight: "clamp",
 } as const;
 const easeOut = { ...clamp, easing: Easing.out(Easing.cubic) };
-const easeIn = { ...clamp, easing: Easing.in(Easing.cubic) };
+const easeInOut = { ...clamp, easing: Easing.inOut(Easing.cubic) };
 
 // The clips' own colour, a little livelier.
 const GRADE = "contrast(1.08) saturate(1.15)";
@@ -39,7 +40,7 @@ const fill = { width: "100%", height: "100%", objectFit: "cover" } as const;
 const Video: React.FC<{
   clip: keyof typeof CLIPS;
   at: number;
-  // Frames earlier than `at`, for echo trails.
+  // Frames earlier than `at`, for echo trails and for rising in early.
   behind?: number;
 }> = ({ clip, at, behind = 0 }) => (
   <OffthreadVideo
@@ -51,11 +52,12 @@ const Video: React.FC<{
 );
 
 // Filters whose settings change from frame to frame, drawn per shot.
-const ShotFilters: React.FC<{ id: string; split: number; smear: number }> = ({
-  id,
-  split,
-  smear,
-}) => (
+const ShotFilters: React.FC<{
+  id: string;
+  split: number;
+  smear: number;
+  lift: number;
+}> = ({ id, split, smear, lift }) => (
   <svg width={0} height={0} style={{ position: "absolute" }}>
     {/* Red, green and blue pulled apart sideways and added back together. */}
     <filter id={`${id}-rgb`} colorInterpolationFilters="sRGB">
@@ -83,6 +85,10 @@ const ShotFilters: React.FC<{ id: string; split: number; smear: number }> = ({
     <filter id={`${id}-whip`} x="-20%" width="140%">
       <feGaussianBlur stdDeviation={`${smear} 0`} />
     </filter>
+    {/* An upward smear, as a shot rises into the picture. */}
+    <filter id={`${id}-rise`} y="-20%" height="140%">
+      <feGaussianBlur stdDeviation={`0 ${lift}`} />
+    </filter>
   </svg>
 );
 
@@ -93,6 +99,13 @@ const entryLook = (entry: Entry, local: number) => {
       "brightness(2.1) contrast(0.55) saturate(0.6) blur(6px)",
       "brightness(1.8) contrast(0.6) saturate(0.7) blur(5px)",
       "brightness(1.3) contrast(0.85) blur(2px)",
+    ][local];
+  }
+  if (entry === "rise") {
+    return [
+      "brightness(1.8) contrast(0.6) saturate(0.75) blur(3px)",
+      "brightness(1.5) contrast(0.72) saturate(0.85) blur(2px)",
+      "brightness(1.2) contrast(0.9) blur(1px)",
     ][local];
   }
   if (entry === "negative") {
@@ -106,12 +119,25 @@ const entryLook = (entry: Entry, local: number) => {
   return undefined;
 };
 
+// The camera punches in on the entry and keeps creeping forward.
+const shotScale = (cut: Cut, local: number) => {
+  const punch =
+    cut.entry === "rgb"
+      ? interpolate(local, [0, 9], [1.1, 1], easeOut)
+      : interpolate(local, [0, 6], [1.12, 1], easeOut);
+  return punch * (1 + Math.max(0, local) * 0.0015);
+};
+
+// Frames a shot starts before its cut.
+const lead = (cut: Cut) => (cut.entry === "rise" ? RISE : 0);
+
 const Shot: React.FC<{ cut: Cut; length: number; whipOut: boolean }> = ({
   cut,
   length,
   whipOut,
 }) => {
-  const local = useCurrentFrame();
+  // Frames from the cut; negative while the shot is still rising in.
+  const local = useCurrentFrame() - lead(cut);
   const frame = cut.from + local;
   const id = `venus5-${cut.from}`;
 
@@ -120,18 +146,26 @@ const Shot: React.FC<{ cut: Cut; length: number; whipOut: boolean }> = ({
   if (whipOut && local >= length - 2) {
     smear = (local - (length - 3)) * 28;
   }
-  if (cut.entry === "whip" && local < 2) {
+  if (cut.entry === "whip" && local >= 0 && local < 2) {
     smear = (2 - local) * 28;
   }
   const split =
     cut.entry === "rgb" ? interpolate(local, [0, 9], [38, 0], easeOut) : 0;
 
-  // The camera punches in on the entry and keeps creeping forward.
-  const punch =
-    cut.entry === "rgb"
-      ? interpolate(local, [0, 9], [1.1, 1], easeOut)
-      : interpolate(local, [0, 6], [1.12, 1], easeOut);
-  const scale = punch * (1 + local * 0.0015);
+  // Rising from below over the last shot, see-through and smeared upwards,
+  // then settling the last few pixels after the cut.
+  const rising = local < 0;
+  const lift = rising ? interpolate(local, [-RISE, -1], [22, 10], clamp) : 0;
+  const riseY =
+    cut.entry === "rise"
+      ? interpolate(local, [-RISE, -1, 0, 1], [0.4, 0.08, 0.03, 0], easeOut) *
+        1920
+      : 0;
+  const opacity = rising
+    ? interpolate(local, [-RISE, -1], [0.35, 0.8], clamp)
+    : 1;
+
+  const scale = shotScale(cut, local);
   const shift = smear ? (whipOut && local >= length - 2 ? -1 : 1) * smear : 0;
 
   const filter = [
@@ -139,32 +173,39 @@ const Shot: React.FC<{ cut: Cut; length: number; whipOut: boolean }> = ({
     cut.brighten ? `brightness(${cut.brighten})` : "",
     split > 0.5 ? `url(#${id}-rgb)` : "",
     smear ? `url(#${id}-whip)` : "",
-    entryLook(cut.entry, local) ?? "",
+    lift ? `url(#${id}-rise) brightness(1.25)` : "",
+    local >= 0 ? (entryLook(cut.entry, local) ?? "") : "",
   ].join(" ");
 
   // Echo trails after the held logo has flashed away.
   const echo = cut.clip === "drink" && frame >= HELD_LOGO.flash + 2;
-  // The crowd zooming behind the big logo.
+  // The crowd zooming behind the big logo, hardest as it flies.
   const zoom =
-    cut.clip === "crowd1" && frame >= BIG_LOGO.from
+    cut.clip === "crowd2" && frame >= BIG_LOGO.from
       ? interpolate(
           frame,
-          [BIG_LOGO.from, BIG_LOGO.settle, BIG_LOGO.exit, BIG_LOGO.to],
-          [0.5, 0.25, 0.3, 1],
+          [
+            BIG_LOGO.from,
+            BIG_LOGO.settle,
+            BIG_LOGO.lift,
+            BIG_LOGO.land - 3,
+            BIG_LOGO.land + 4,
+          ],
+          [0.6, 0.2, 0.25, 0.7, 0],
           clamp,
         )
       : 0;
 
   return (
-    <AbsoluteFill style={{ overflow: "hidden" }}>
-      <ShotFilters id={id} split={split} smear={smear} />
+    <AbsoluteFill style={{ overflow: "hidden", opacity }}>
+      <ShotFilters id={id} split={split} smear={smear} lift={lift} />
       <AbsoluteFill
         style={{
           filter,
-          transform: `translateX(${shift}px) scale(${scale})`,
+          transform: `translate(${shift}px, ${riseY}px) scale(${scale})`,
         }}
       >
-        <Video clip={cut.clip} at={cut.at} />
+        <Video clip={cut.clip} at={cut.at} behind={lead(cut)} />
         {echo
           ? [2, 4, 6, 8].map((behind, i) => (
               <AbsoluteFill
@@ -276,41 +317,72 @@ const HeldLogo: React.FC = () => {
   );
 };
 
-// The chrome logo flying in over the zooming crowd, then out to the camera.
+// Where the club's neon sign is on screen at a frame: its centre and width,
+// through the camera's creep on the crowd shot.
+const signAt = (frame: number) => {
+  const cut = CUTS.find((c) => c.clip === "crowd2")!;
+  const { sign } = BIG_LOGO;
+  const t = cut.at + (frame - cut.from) / VENUS5_FPS;
+  const index = Math.min(
+    sign.points.length - 1,
+    Math.max(0, Math.round((t - sign.from) * sign.fps)),
+  );
+  const [x, y, width] = sign.points[index];
+  const s = shotScale(cut, frame - cut.from);
+  return { x: (x - 540) * s, y: (y - 960) * s, width: width * s };
+};
+
+// The chrome logo's width as drawn, and the width of its lettering.
+const BIG_WIDTH = 900;
+const BIG_TEXT = 875;
+
+// The chrome logo flying in big over the zooming crowd, settling, then
+// flying up onto the neon sign and staying on it.
 const BigLogo: React.FC = () => {
   const frame = useCurrentFrame();
-  if (frame < BIG_LOGO.from || frame >= BIG_LOGO.to) {
+  const { from, settle, flash, lift, land, to } = BIG_LOGO;
+  if (frame < from || frame >= to) {
     return null;
   }
-  const { from, settle, exit, to } = BIG_LOGO;
-  const keys = [from, settle, exit, to];
-  const scale =
-    frame < settle
-      ? interpolate(frame, [from, settle], [3.4, 1], easeOut)
-      : frame < exit
-        ? interpolate(frame, [settle, exit], [1, 1.12], clamp)
-        : interpolate(frame, [exit, to], [1.12, 3.2], easeIn);
-  const x = interpolate(frame, keys, [380, 0, -10, 0], easeOut);
-  // Settles below the neon sign in the background, not over it.
-  const y = interpolate(frame, keys, [860, 260, 240, 300], easeOut);
-  const rotY = interpolate(frame, keys, [-48, 14, -8, -20], easeOut);
-  const rotX = interpolate(frame, keys, [24, 8, 4, 10], easeOut);
-  const rotZ = interpolate(frame, keys, [-28, -9, -5, -12], easeOut);
+  // In from the lower right, turning, and drifting while it hangs there.
+  const flying = {
+    x: interpolate(frame, [from, settle, lift], [380, 0, -12], easeOut),
+    y: interpolate(frame, [from, settle, lift], [860, 160, 140], easeOut),
+    scale: interpolate(frame, [from, settle, lift], [3.4, 1, 1.06], easeOut),
+    rotX: interpolate(frame, [from, settle, lift], [24, 8, 5], easeOut),
+    rotY: interpolate(frame, [from, settle, lift], [-48, 14, 4], easeOut),
+    rotZ: interpolate(frame, [from, settle, lift], [-28, -9, -6], easeOut),
+  };
+  // Then up onto the sign, flat to the camera and its size.
+  const sign = signAt(frame);
+  const onSign = {
+    x: sign.x,
+    y: sign.y,
+    scale: sign.width / BIG_TEXT,
+    rotX: 0,
+    rotY: 0,
+    rotZ: 0,
+  };
+  const k = interpolate(frame, [lift, land], [0, 1], easeInOut);
+  const pose = Object.fromEntries(
+    Object.entries(flying).map(([key, v]) => [
+      key,
+      v + (onSign[key as keyof typeof onSign] - v) * k,
+    ]),
+  ) as typeof flying;
+  // One more turn on the way up, so it spins into place.
+  const spin = interpolate(frame, [lift, land], [0, 360], easeInOut);
+
   const blur =
     interpolate(frame, [from, from + 4], [10, 0], clamp) +
-    interpolate(frame, [exit, to], [0, 14], easeIn);
-  const gold = interpolate(frame, [exit, to], [0, 0.65], clamp);
+    interpolate(frame, [lift, lift + 6, land - 1, land], [0, 5, 3, 0], clamp);
+  // A glint as it lands, and the sign's glow around it after.
+  const glint = interpolate(frame, [land, land + 5], [1.7, 1], clamp);
+  const glow = interpolate(frame, [land, land + 6], [0, 1], clamp);
+  // Covered with the crowd shot as the next shot rises in.
+  const opacity = interpolate(frame, [to - RISE, to], [0.65, 0.2], clamp);
   return (
-    <AbsoluteFill>
-      {/* The golden glow of the exit, over the crowd. */}
-      <AbsoluteFill
-        style={{
-          background:
-            "radial-gradient(circle at 50% 50%, #ffe7a0 0%, #c99520 45%, #3a2600 100%)",
-          mixBlendMode: "overlay",
-          opacity: gold,
-        }}
-      />
+    <AbsoluteFill style={{ opacity: frame >= to - RISE ? opacity : 1 }}>
       <AbsoluteFill
         style={{
           justifyContent: "center",
@@ -321,18 +393,23 @@ const BigLogo: React.FC = () => {
         <div
           style={{
             transformStyle: "preserve-3d",
-            transform: `translate(${x}px, ${y}px) rotateX(${rotX}deg) rotateY(${rotY}deg) rotateZ(${rotZ}deg) scale(${scale})`,
-            filter: `drop-shadow(0 18px 30px rgba(0,0,0,0.6)) ${blur ? `blur(${blur}px)` : ""}`,
+            transform: `translate(${pose.x}px, ${pose.y}px) rotateX(${pose.rotX}deg) rotateY(${pose.rotY + spin}deg) rotateZ(${pose.rotZ}deg) scale(${pose.scale})`,
+            filter: [
+              `drop-shadow(0 0 ${28 * glow}px rgba(255, 90, 210, ${0.75 * glow}))`,
+              `drop-shadow(0 18px 30px rgba(0,0,0,${0.6 * (1 - glow)}))`,
+              glint > 1 ? `brightness(${glint})` : "",
+              blur > 0.2 ? `blur(${blur}px)` : "",
+            ].join(" "),
           }}
         >
-          <ChromeLogo width={900} depth={60} />
+          <ChromeLogo width={BIG_WIDTH} depth={60} />
         </div>
       </AbsoluteFill>
-      {/* A white flash on the beat after it lands. */}
+      {/* A white flash on the beat after it settles. */}
       <AbsoluteFill
         style={{
           background: "white",
-          opacity: [0.85, 0.5, 0.2][frame - BIG_LOGO.flash] ?? 0,
+          opacity: [0.85, 0.5, 0.2][frame - flash] ?? 0,
         }}
       />
     </AbsoluteFill>
@@ -378,8 +455,8 @@ export const Venus5: React.FC = () => (
       return (
         <Sequence
           key={cut.from}
-          from={cut.from}
-          durationInFrames={to - cut.from}
+          from={cut.from - lead(cut)}
+          durationInFrames={to - cut.from + lead(cut)}
           premountFor={30}
         >
           <Shot
