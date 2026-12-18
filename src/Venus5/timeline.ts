@@ -72,8 +72,8 @@ export type Cut = {
 
 // Each cut lasts until the next one starts.
 export const CUTS: Cut[] = [
-  { from: 0, clip: "group", at: 0.6, entry: "rgb" },
-  { from: beat(-3), clip: "drink", at: 2.3, entry: "whip" },
+  { from: 0, clip: "drink", at: 1.8, entry: "rgb" },
+  { from: beat(-2), clip: "group", at: 0.6, entry: "whip" },
   { from: beat(-1), clip: "crowd2", at: 0.3, entry: "rise" },
   { from: beat(4), clip: "tank", at: 3.4, entry: "rise" },
   { from: beat(6), clip: "corset", at: 9.6, entry: "whip" },
@@ -92,7 +92,7 @@ export const CUTS: Cut[] = [
 ];
 
 // A white flash on the girl with the cup, and echo trails after it.
-export const ECHO = beat(-2);
+export const ECHO = beat(-3);
 
 // The chrome logo flying in big over the crowd, zooming behind it, and
 // crashing down exactly onto the club's neon sign on the next beat, then
