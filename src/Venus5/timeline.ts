@@ -84,7 +84,7 @@ export type Cut = {
 export const CUTS: Cut[] = [
   { from: 0, clip: "drink", at: 1.8, entry: "rgb" },
   { from: beat(-2), clip: "group", at: 0.6, entry: "whip" },
-  { from: beat(-1), clip: "crowd2", at: 0.3, entry: "rise" },
+  { from: beat(1), clip: "crowd2", at: 1.27, entry: "flash" },
   { from: beat(4), clip: "tank", at: 3.4, entry: "rise" },
   { from: beat(6), clip: "corset", at: 9.6, entry: "whip" },
   { from: beat(8), clip: "kiss", at: 0.3, entry: "cutout" },
@@ -138,7 +138,10 @@ export const VOICE = [
 ];
 
 // Plain white flashes over everything.
-export const WHITE: [number, number][] = [[ECHO, ECHO + 2]];
+export const WHITE: [number, number][] = [
+  [ECHO, ECHO + 2],
+  [beat(0), beat(0) + 2],
+];
 
 // The client's sound effects (public/venus5/sfx), each lined up so its
 // loudest moment (`peak`, in frames from the start of the file) lands on `at`.

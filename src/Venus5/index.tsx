@@ -558,7 +558,7 @@ export const Venus5: React.FC = () => (
       src={staticFile("venus5/music.m4a")}
       volume={(f) =>
         0.6 -
-        0.2 *
+        0.3 *
           Math.max(
             ...VOICE.map((v) =>
               interpolate(
@@ -578,7 +578,7 @@ export const Venus5: React.FC = () => (
     />
     {VOICE.map((voice) => (
       <Sequence key={voice.file} from={voice.from} name={`Voice ${voice.file}`}>
-        <Audio src={staticFile(`venus5/${voice.file}.mp3`)} volume={1.1} />
+        <Audio src={staticFile(`venus5/${voice.file}.mp3`)} volume={1.35} />
       </Sequence>
     ))}
     {SFX.map((sfx, i) => (
