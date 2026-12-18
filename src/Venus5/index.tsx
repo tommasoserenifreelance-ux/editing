@@ -436,16 +436,17 @@ const White: React.FC = () => {
   );
 };
 
-const Caption: React.FC<{ text: string; opacity: number }> = ({
+const Caption: React.FC<{ text: string; opacity: number; top?: string }> = ({
   text,
   opacity,
+  top = "62%",
 }) => (
   <AbsoluteFill>
     <div
       style={{
         position: "absolute",
-        // Below the neon sign, which the logo lands on.
-        top: "62%",
+        // Voice-over captions sit below the neon sign the logo lands on.
+        top,
         width: "100%",
         transform: "translateY(-50%)",
         textAlign: "center",
@@ -502,6 +503,7 @@ const Ending: React.FC = () => {
       {frame >= END_TEXT.from && frame < END_TEXT.to ? (
         <Caption
           text="See you Friday"
+          top="50%"
           opacity={interpolate(
             frame,
             [END_TEXT.from, END_TEXT.in, END_TEXT.out, END_TEXT.to],
