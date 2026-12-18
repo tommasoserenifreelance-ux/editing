@@ -17,7 +17,8 @@ import {
   Cut,
   END,
   Entry,
-  HELD_LOGO,
+  CUTOUT,
+  ECHO,
   RISE,
   SFX,
   VENUS5_FPS,
@@ -31,7 +32,6 @@ const clamp = {
   extrapolateRight: "clamp",
 } as const;
 const easeOut = { ...clamp, easing: Easing.out(Easing.cubic) };
-const easeInOut = { ...clamp, easing: Easing.inOut(Easing.cubic) };
 
 // The clips' own colour, a little livelier.
 const GRADE = "contrast(1.08) saturate(1.15)";
@@ -103,9 +103,18 @@ const entryLook = (entry: Entry, local: number) => {
   }
   if (entry === "rise") {
     return [
-      "brightness(1.8) contrast(0.6) saturate(0.75) blur(3px)",
-      "brightness(1.5) contrast(0.72) saturate(0.85) blur(2px)",
+      "brightness(2) contrast(0.55) saturate(0.7) blur(4px)",
+      "brightness(1.6) contrast(0.7) saturate(0.85) blur(2px)",
       "brightness(1.2) contrast(0.9) blur(1px)",
+    ][local];
+  }
+  if (entry === "cutout") {
+    return [
+      "invert(1) hue-rotate(140deg) saturate(2.5) brightness(1.3)",
+      "invert(1)",
+      "invert(1)",
+      "invert(1) brightness(1.6) contrast(0.7) blur(2px)",
+      "brightness(1.3) contrast(0.85) blur(1px)",
     ][local];
   }
   if (entry === "negative") {
@@ -119,27 +128,68 @@ const entryLook = (entry: Entry, local: number) => {
   return undefined;
 };
 
-// The camera punches in on the entry and keeps creeping forward.
+// The camera punches in on the entry and keeps creeping forward; harder
+// when the shot crashes in.
 const shotScale = (cut: Cut, local: number) => {
+  const crash = cut.entry === "rise" || cut.entry === "cutout";
   const punch =
     cut.entry === "rgb"
       ? interpolate(local, [0, 9], [1.1, 1], easeOut)
-      : interpolate(local, [0, 6], [1.12, 1], easeOut);
+      : interpolate(
+          local,
+          [0, crash ? 8 : 6],
+          [crash ? 1.2 : 1.12, 1],
+          easeOut,
+        );
   return punch * (1 + Math.max(0, local) * 0.0015);
 };
 
+// The jolt of a shot crashing in: the picture shaking, dying away.
+const SHAKE = [
+  [0, -34],
+  [14, 22],
+  [-10, -14],
+  [6, 8],
+  [-3, -4],
+];
+
 // Frames a shot starts before its cut.
-const lead = (cut: Cut) => (cut.entry === "rise" ? RISE : 0);
+const lead = (cut: Cut) =>
+  cut.entry === "rise" ? RISE : cut.entry === "cutout" ? CUTOUT : 0;
+
+// How the cut-out girl flashes over the last shot, by frames before her cut:
+// in negative, in white, or not at all.
+const CUTOUT_LOOK: Record<number, string> = {
+  8: "invert(1) contrast(1.2)",
+  6: "brightness(0) invert(1)",
+  4: "invert(1) contrast(1.2)",
+};
 
 const Shot: React.FC<{ cut: Cut; length: number; whipOut: boolean }> = ({
   cut,
   length,
   whipOut,
 }) => {
-  // Frames from the cut; negative while the shot is still rising in.
+  // Frames from the cut; negative before it, while the shot is coming in.
   const local = useCurrentFrame() - lead(cut);
   const frame = cut.from + local;
   const id = `venus5-${cut.from}`;
+  const scale = shotScale(cut, local);
+
+  if (cut.entry === "cutout" && local < 0) {
+    const look = CUTOUT_LOOK[-local];
+    if (!look) {
+      return null;
+    }
+    return (
+      <AbsoluteFill style={{ transform: `scale(${scale})` }}>
+        <Img
+          src={staticFile(`venus5/cutouts/${cut.clip}-${-local}.png`)}
+          style={{ ...fill, filter: look }}
+        />
+      </AbsoluteFill>
+    );
+  }
 
   // Smeared over the last two frames into a whip pan, and the first two out.
   let smear = 0;
@@ -152,46 +202,39 @@ const Shot: React.FC<{ cut: Cut; length: number; whipOut: boolean }> = ({
   const split =
     cut.entry === "rgb" ? interpolate(local, [0, 9], [38, 0], easeOut) : 0;
 
-  // Rising from below over the last shot, see-through and smeared upwards,
-  // then settling the last few pixels after the cut.
+  // Rising fast from below over the last shot, smeared upwards, then
+  // crashing down onto the picture with a jolt.
   const rising = local < 0;
-  const lift = rising ? interpolate(local, [-RISE, -1], [22, 10], clamp) : 0;
-  const riseY =
-    cut.entry === "rise"
-      ? interpolate(local, [-RISE, -1, 0, 1], [0.4, 0.08, 0.03, 0], easeOut) *
-        1920
-      : 0;
+  const lift = rising ? interpolate(local, [-RISE, -1], [42, 20], clamp) : 0;
+  const riseY = rising
+    ? interpolate(local, [-RISE, -1], [0.62, 0.12], easeOut) * 1920
+    : 0;
   const opacity = rising
-    ? interpolate(local, [-RISE, -1], [0.35, 0.8], clamp)
+    ? interpolate(local, [-RISE, -1], [0.6, 0.95], clamp)
     : 1;
+  const crash = cut.entry === "rise" || cut.entry === "cutout";
+  const [shakeX, shakeY] = (crash && local >= 0 && SHAKE[local]) || [0, 0];
 
-  const scale = shotScale(cut, local);
   const shift = smear ? (whipOut && local >= length - 2 ? -1 : 1) * smear : 0;
-
   const filter = [
     GRADE,
     cut.brighten ? `brightness(${cut.brighten})` : "",
+    cut.bw ? "grayscale(1) contrast(1.3) brightness(1.05)" : "",
     split > 0.5 ? `url(#${id}-rgb)` : "",
     smear ? `url(#${id}-whip)` : "",
-    lift ? `url(#${id}-rise) brightness(1.25)` : "",
+    lift ? `url(#${id}-rise) brightness(1.3)` : "",
     local >= 0 ? (entryLook(cut.entry, local) ?? "") : "",
   ].join(" ");
 
-  // Echo trails after the held logo has flashed away.
-  const echo = cut.clip === "drink" && frame >= HELD_LOGO.flash + 2;
-  // The crowd zooming behind the big logo, hardest as it flies.
+  // Echo trails after the white flash on the girl with the cup.
+  const echo = cut.clip === "drink" && frame >= ECHO + 2;
+  // The crowd zooming behind the big logo, hardest as it flies in.
   const zoom =
     cut.clip === "crowd2" && frame >= BIG_LOGO.from
       ? interpolate(
           frame,
-          [
-            BIG_LOGO.from,
-            BIG_LOGO.settle,
-            BIG_LOGO.lift,
-            BIG_LOGO.land - 3,
-            BIG_LOGO.land + 4,
-          ],
-          [0.6, 0.2, 0.25, 0.7, 0],
+          [BIG_LOGO.from, BIG_LOGO.land - 2, BIG_LOGO.land + 5],
+          [0.5, 0.8, 0],
           clamp,
         )
       : 0;
@@ -202,7 +245,7 @@ const Shot: React.FC<{ cut: Cut; length: number; whipOut: boolean }> = ({
       <AbsoluteFill
         style={{
           filter,
-          transform: `translate(${shift}px, ${riseY}px) scale(${scale})`,
+          transform: `translate(${shift + shakeX}px, ${riseY + shakeY}px) scale(${scale})`,
         }}
       >
         <Video clip={cut.clip} at={cut.at} behind={lead(cut)} />
@@ -276,140 +319,99 @@ const ChromeLogo: React.FC<{ width: number; depth: number }> = ({
   );
 };
 
-// The logo in the girl's hands, riding on her cup.
-const HeldLogo: React.FC = () => {
-  const frame = useCurrentFrame();
-  if (frame < HELD_LOGO.from + 1 || frame >= HELD_LOGO.flash) {
-    return null;
-  }
-  const cut = CUTS.find((c) => c.from === HELD_LOGO.from)!;
-  const { track } = HELD_LOGO;
-  const t = cut.at + (frame - cut.from) / VENUS5_FPS;
-  const index = Math.min(
-    track.points.length - 1,
-    Math.max(0, Math.round((t - track.from) * track.fps)),
-  );
-  const [x, y] = track.points[index];
-  const width = 560;
-  // It pops in over two frames with the whip pan.
-  const pop = interpolate(
-    frame,
-    [HELD_LOGO.from + 1, HELD_LOGO.from + 3],
-    [1.3, 1],
-    easeOut,
-  );
-  return (
-    <AbsoluteFill style={{ perspective: 1400 }}>
-      <div
-        style={{
-          position: "absolute",
-          // Centred between her hands, just left of the cup she holds.
-          left: x - 190 - width / 2,
-          top: y + 70 - (width * 453) / 1716 / 2,
-          transformStyle: "preserve-3d",
-          transform: `rotateY(-16deg) rotateZ(-7deg) scale(${pop})`,
-          filter: "drop-shadow(0 10px 18px rgba(0,0,0,0.55))",
-        }}
-      >
-        <ChromeLogo width={width} depth={26} />
-      </div>
-    </AbsoluteFill>
-  );
-};
+// The logo image's size, and the middle of its lettering.
+const LOGO_W = 1716;
+const LOGO_H = 453;
 
-// Where the club's neon sign is on screen at a frame: its centre and width,
-// through the camera's creep on the crowd shot.
-const signAt = (frame: number) => {
+// The matrix taking the logo image exactly onto the neon sign on screen at a
+// frame, through the camera's creep on the crowd shot.
+const signMatrix = (frame: number) => {
   const cut = CUTS.find((c) => c.clip === "crowd2")!;
   const { sign } = BIG_LOGO;
   const t = cut.at + (frame - cut.from) / VENUS5_FPS;
   const index = Math.min(
-    sign.points.length - 1,
+    sign.matrices.length - 1,
     Math.max(0, Math.round((t - sign.from) * sign.fps)),
   );
-  const [x, y, width] = sign.points[index];
+  const [a, b, c, d, tx, ty] = sign.matrices[index];
   const s = shotScale(cut, frame - cut.from);
-  return { x: (x - 540) * s, y: (y - 960) * s, width: width * s };
+  return [
+    a * s,
+    b * s,
+    c * s,
+    d * s,
+    (tx - 540) * s + 540,
+    (ty - 960) * s + 960,
+  ];
 };
 
-// The chrome logo's width as drawn, and the width of its lettering.
-const BIG_WIDTH = 900;
-const BIG_TEXT = 875;
-
-// The chrome logo flying in big over the zooming crowd, settling, then
-// flying up onto the neon sign and staying on it.
+// The chrome logo flying in big from the lower right over the zooming
+// crowd, turning, and crashing down exactly onto the neon sign on the beat,
+// then staying on it, lit by it.
 const BigLogo: React.FC = () => {
   const frame = useCurrentFrame();
-  const { from, settle, flash, lift, land, to } = BIG_LOGO;
+  const { from, land, to } = BIG_LOGO;
   if (frame < from || frame >= to) {
     return null;
   }
-  // In from the lower right, turning, and drifting while it hangs there.
-  const flying = {
-    x: interpolate(frame, [from, settle, lift], [380, 0, -12], easeOut),
-    y: interpolate(frame, [from, settle, lift], [860, 160, 140], easeOut),
-    scale: interpolate(frame, [from, settle, lift], [3.4, 1, 1.06], easeOut),
-    rotX: interpolate(frame, [from, settle, lift], [24, 8, 5], easeOut),
-    rotY: interpolate(frame, [from, settle, lift], [-48, 14, 4], easeOut),
-    rotZ: interpolate(frame, [from, settle, lift], [-28, -9, -6], easeOut),
-  };
-  // Then up onto the sign, flat to the camera and its size.
-  const sign = signAt(frame);
-  const onSign = {
-    x: sign.x,
-    y: sign.y,
-    scale: sign.width / BIG_TEXT,
-    rotX: 0,
-    rotY: 0,
-    rotZ: 0,
-  };
-  const k = interpolate(frame, [lift, land], [0, 1], easeInOut);
-  const pose = Object.fromEntries(
-    Object.entries(flying).map(([key, v]) => [
-      key,
-      v + (onSign[key as keyof typeof onSign] - v) * k,
-    ]),
-  ) as typeof flying;
-  // One more turn on the way up, so it spins into place.
-  const spin = interpolate(frame, [lift, land], [0, 360], easeInOut);
-
+  // Everything here is in the logo image's own pixels, about its middle,
+  // and comes to nothing on landing: then only the sign's matrix is left.
+  const k = interpolate(frame, [from, land], [0, 1], {
+    ...clamp,
+    easing: Easing.in(Easing.quad),
+  });
+  const away = 1 - k;
+  const size = 1 + 2.4 * away;
+  const dx = 450 * away;
+  const dy = 1000 * away;
+  const rotX = 20 * away;
+  const rotY = -32 * away;
+  const rotZ = -18 * away;
   const blur =
-    interpolate(frame, [from, from + 4], [10, 0], clamp) +
-    interpolate(frame, [lift, lift + 6, land - 1, land], [0, 5, 3, 0], clamp);
+    frame < land ? interpolate(frame, [from, land], [12, 4], clamp) : 0;
   // A glint as it lands, and the sign's glow around it after.
-  const glint = interpolate(frame, [land, land + 5], [1.7, 1], clamp);
-  const glow = interpolate(frame, [land, land + 6], [0, 1], clamp);
+  const glint = interpolate(frame, [land, land + 6], [2, 1], clamp);
+  const glow = interpolate(frame, [land, land + 8], [0, 1], clamp);
+  // The jolt of landing, with the crowd shot.
+  const [shakeX, shakeY] = SHAKE[frame - land] ?? [0, 0];
   // Covered with the crowd shot as the next shot rises in.
-  const opacity = interpolate(frame, [to - RISE, to], [0.65, 0.2], clamp);
+  const opacity = interpolate(frame, [to - RISE, to], [0.6, 0.1], clamp);
+  const [a, b, c, d, tx, ty] = signMatrix(frame);
   return (
     <AbsoluteFill style={{ opacity: frame >= to - RISE ? opacity : 1 }}>
-      <AbsoluteFill
+      <div
         style={{
-          justifyContent: "center",
-          alignItems: "center",
-          perspective: 1600,
+          position: "absolute",
+          left: 0,
+          top: 0,
+          width: LOGO_W,
+          height: LOGO_H,
+          transformOrigin: "0 0",
+          transformStyle: "preserve-3d",
+          transform: [
+            `translate(${shakeX}px, ${shakeY}px)`,
+            `matrix(${a}, ${b}, ${c}, ${d}, ${tx}, ${ty})`,
+            `translate(${LOGO_W / 2 + dx}px, ${LOGO_H / 2 + dy}px)`,
+            "perspective(4000px)",
+            `rotateX(${rotX}deg) rotateY(${rotY}deg) rotateZ(${rotZ}deg)`,
+            `scale(${size})`,
+            `translate(${-LOGO_W / 2}px, ${-LOGO_H / 2}px)`,
+          ].join(" "),
+          filter: [
+            `drop-shadow(0 0 ${40 * glow}px rgba(220, 80, 255, ${0.8 * glow}))`,
+            `drop-shadow(0 30px 50px rgba(0,0,0,${0.6 * away}))`,
+            `brightness(${1.12 * glint})`,
+            blur > 0.2 ? `blur(${blur}px)` : "",
+          ].join(" "),
         }}
       >
-        <div
-          style={{
-            transformStyle: "preserve-3d",
-            transform: `translate(${pose.x}px, ${pose.y}px) rotateX(${pose.rotX}deg) rotateY(${pose.rotY + spin}deg) rotateZ(${pose.rotZ}deg) scale(${pose.scale})`,
-            filter: [
-              `drop-shadow(0 0 ${28 * glow}px rgba(255, 90, 210, ${0.75 * glow}))`,
-              `drop-shadow(0 18px 30px rgba(0,0,0,${0.6 * (1 - glow)}))`,
-              glint > 1 ? `brightness(${glint})` : "",
-              blur > 0.2 ? `blur(${blur}px)` : "",
-            ].join(" "),
-          }}
-        >
-          <ChromeLogo width={BIG_WIDTH} depth={60} />
-        </div>
-      </AbsoluteFill>
-      {/* A white flash on the beat after it settles. */}
+        <ChromeLogo width={LOGO_W} depth={120} />
+      </div>
+      {/* A white flash as it lands. */}
       <AbsoluteFill
         style={{
           background: "white",
-          opacity: [0.85, 0.5, 0.2][frame - flash] ?? 0,
+          opacity: [0.9, 0.55, 0.25][frame - land] ?? 0,
         }}
       />
     </AbsoluteFill>
@@ -467,11 +469,10 @@ export const Venus5: React.FC = () => (
         </Sequence>
       );
     })}
-    <HeldLogo />
     <BigLogo />
     <EndLogo />
     <White />
-    <Audio src={staticFile("venus5/music.m4a")} volume={0.7} />
+    <Audio src={staticFile("venus5/music.m4a")} volume={0.6} />
     {SFX.map((sfx, i) => (
       <Sequence key={i} from={sfx.from} name={`SFX ${sfx.file}`}>
         <Audio

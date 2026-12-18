@@ -1,14 +1,15 @@
 // Edit decision list for the Venus5 reel (30 fps), in the style of the
 // "Circle" reference: people rising into the picture from below over the
-// last shot on the beat, now and then a whip pan or a negative frame; the
-// logo held in a girl's hands in the intro; then the logo itself flying in
-// as polished chrome over the zooming crowd on the drop and landing on the
-// club's neon sign. Cut to Claptone, "The Big Easy" (123 BPM), played from
-// four beats before its drop (scripts/venus5_audio.py). Every clip is used
-// once only; five come from the first two Venus reels.
+// last shot and crashing onto it on the beat, girls cut out of their shot
+// flashing over the last one in negative and white before they come in, now
+// and then a whip pan, a negative frame or a shot in black and white; then
+// the logo itself flying in as polished chrome over the zooming crowd and
+// landing exactly on the club's neon sign. Cut to Claptone, "The Big Easy"
+// (123 BPM), played from four beats before its drop
+// (scripts/venus5_audio.py). Every clip is used once only; five come from
+// the first two Venus reels.
 
 import sign from "./sign.json";
-import track from "./track.json";
 
 export const VENUS5_FPS = 30;
 
@@ -41,16 +42,21 @@ export const CLIPS = {
 } as const;
 
 // How a shot comes in, as in the reference:
-// rise     rising from below over the end of the last shot, see-through and
-//          smeared upwards, landing on the cut, milky for two frames, clear;
+// rise     rising from below over the end of the last shot, smeared upwards,
+//          crashing down on the cut: milky, punched in and shaking;
+// cutout   the girl cut out of her shot flashing over the last one, in
+//          negative and in white, then the shot crashing in, in negative;
 // rgb      colour channels split apart and snapping together;
 // whip     smeared sideways out of the last shot and into this one;
 // flash    milky white, blurred, clearing over three frames;
 // negative two frames in negative, then washed out, then clear.
-export type Entry = "rise" | "rgb" | "whip" | "flash" | "negative";
+export type Entry = "rise" | "cutout" | "rgb" | "whip" | "flash" | "negative";
 
 // Frames a rising shot overlaps the end of the last one.
 export const RISE = 4;
+// Frames the cut-out girl flashes before her shot comes in
+// (public/venus5/cutouts, scripts/venus5_mattes.py).
+export const CUTOUT = 8;
 
 export type Cut = {
   from: number;
@@ -60,6 +66,8 @@ export type Cut = {
   entry: Entry;
   // Extra brightness for a dark clip.
   brighten?: number;
+  // In black and white.
+  bw?: boolean;
 };
 
 // Each cut lasts until the next one starts.
@@ -69,47 +77,38 @@ export const CUTS: Cut[] = [
   { from: beat(-1), clip: "crowd2", at: 0.3, entry: "rise" },
   { from: beat(4), clip: "tank", at: 3.4, entry: "rise" },
   { from: beat(6), clip: "corset", at: 9.6, entry: "whip" },
-  { from: beat(8), clip: "kiss", at: 0.3, entry: "rise" },
-  { from: beat(9), clip: "burgundy", at: 1.3, entry: "rise" },
+  { from: beat(8), clip: "kiss", at: 0.3, entry: "cutout" },
+  { from: beat(9), clip: "burgundy", at: 1.3, entry: "rise", bw: true },
   { from: beat(10), clip: "white", at: 0.4, entry: "negative" },
   { from: beat(11), clip: "pair", at: 2.6, entry: "rise" },
-  { from: beat(13), clip: "dance", at: 0.5, entry: "rise" },
+  { from: beat(13), clip: "dance", at: 0.5, entry: "cutout" },
   { from: beat(14), clip: "offshoulder", at: 2.3, entry: "negative" },
-  { from: beat(15), clip: "black", at: 1.6, entry: "rise" },
+  { from: beat(15), clip: "black", at: 1.6, entry: "rise", bw: true },
   { from: beat(16), clip: "blowing", at: 0.2, entry: "rise" },
   { from: beat(17), clip: "blazer", at: 2.3, entry: "whip", brighten: 1.7 },
-  { from: beat(18), clip: "cross", at: 1.0, entry: "rise" },
+  { from: beat(18), clip: "cross", at: 1.0, entry: "rise", bw: true },
   { from: beat(19), clip: "drink2", at: 2.3, entry: "rise" },
-  { from: beat(21), clip: "purple", at: 2.0, entry: "negative" },
+  { from: beat(21), clip: "purple", at: 2.0, entry: "cutout" },
 ];
 
-// The logo in the girl's hands: it rides on her cup (src/Venus5/track.json,
-// scripts/venus5_track.py) until a white flash takes it away, and the shot
-// carries on with echo trails.
-export const HELD_LOGO = {
-  from: beat(-3),
-  flash: beat(-2),
-  to: beat(-1),
-  track: track as { from: number; fps: number; points: number[][] },
-};
+// A white flash on the girl with the cup, and echo trails after it.
+export const ECHO = beat(-2);
 
-// The chrome logo flying in over the crowd, zooming behind it: in big from
-// the lower right, settling in the middle, a white flash on the next beat,
-// then flying up onto the club's neon sign and staying on it as the camera
-// moves (src/Venus5/sign.json, scripts/venus5_track_sign.py).
+// The chrome logo flying in big over the crowd, zooming behind it, and
+// crashing down exactly onto the club's neon sign on the next beat, then
+// staying on it as the camera moves (src/Venus5/sign.json, fitted by
+// scripts/venus5_fit_sign.py: for each source frame the matrix taking the
+// logo image onto the sign).
 export const BIG_LOGO = {
   from: beat(1),
-  settle: beat(1) + 12,
-  flash: beat(2),
-  lift: beat(2) + 4,
-  land: beat(3),
+  land: beat(2),
   to: beat(4),
-  sign: sign as { from: number; fps: number; points: number[][] },
+  sign: sign as { from: number; fps: number; matrices: number[][] },
 };
 
 // Plain white flashes over everything.
 export const WHITE: [number, number][] = [
-  [HELD_LOGO.flash, HELD_LOGO.flash + 2],
+  [ECHO, ECHO + 2],
   [END, END + 3],
 ];
 
@@ -123,19 +122,30 @@ const sfx = (file: string, at: number, peak: number, volume: number) => ({
 
 const SWOOSHES = ["swoosh-7", "swoosh-15", "swoosh-10"];
 
-// The riser into the drop; a swoosh on every shot rising in and every whip
-// pan, and on the logo flying in and up onto the sign; a camera shutter on
-// every negative, every plain white flash and the logo landing.
+// The riser into the drop; a swoosh into every shot rising in, every whip
+// pan and the logo flying in; a low boom on every shot crashing in and on
+// the logo landing; a camera shutter on every negative, every cut-out flash,
+// every plain white flash and the logo landing.
+const crashing = CUTS.filter(
+  (cut) => cut.entry === "rise" || cut.entry === "cutout",
+);
 export const SFX: { file: string; from: number; volume: number }[] = [
   sfx("riser", beat(0), 55, 0.45),
-  ...CUTS.filter((cut) => cut.entry === "whip" || cut.entry === "rise").map(
-    (cut, i) => sfx(SWOOSHES[i % SWOOSHES.length], cut.from, 14, 0.42),
+  ...CUTS.filter((cut) => cut.entry !== "negative" && cut.from > 0).map(
+    (cut, i) => sfx(SWOOSHES[i % SWOOSHES.length], cut.from, 14, 0.4),
   ),
-  sfx("swoosh-10", BIG_LOGO.from + 4, 14, 0.6),
-  sfx("swoosh-15", BIG_LOGO.land - 2, 14, 0.5),
-  sfx("shutter", BIG_LOGO.land, 1, 0.45),
-  ...CUTS.filter((cut) => cut.entry === "negative").map((cut) =>
-    sfx("shutter", cut.from, 1, 0.45),
+  ...crashing.map((cut) => sfx("boom", cut.from, 0, 0.16)),
+  ...CUTS.filter((cut) => cut.entry === "cutout").flatMap((cut) =>
+    [CUTOUT, CUTOUT - 2, CUTOUT - 4].map((k) =>
+      sfx("shutter", cut.from - k, 1, 0.35),
+    ),
   ),
+  sfx("swoosh-10", BIG_LOGO.from + 3, 14, 0.6),
+  sfx("swoosh-15", BIG_LOGO.land - 1, 14, 0.5),
+  sfx("boom", BIG_LOGO.land, 0, 0.3),
+  sfx("shutter", BIG_LOGO.land, 1, 0.5),
+  ...CUTS.filter(
+    (cut) => cut.entry === "negative" || cut.entry === "cutout",
+  ).map((cut) => sfx("shutter", cut.from, 1, 0.45)),
   ...WHITE.map(([at]) => sfx("shutter", at, 1, 0.45)),
 ];
