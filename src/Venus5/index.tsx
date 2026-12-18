@@ -10,17 +10,22 @@ import {
   useCurrentFrame,
 } from "remotion";
 import { VenusLogo } from "../Nightlife";
+import { captionFont, yellow } from "../Nightlife/fonts";
 import {
   BIG_LOGO,
   CLIPS,
   CUTS,
   Cut,
   END,
+  END_LOGO,
+  END_TEXT,
+  FADE,
   Entry,
   CUTOUT,
   ECHO,
   RISE,
   SFX,
+  VOICE,
   VENUS5_FPS,
   WHITE,
 } from "./timeline";
@@ -431,21 +436,96 @@ const White: React.FC = () => {
   );
 };
 
-// The end: the logo, crisp white on black.
-const EndLogo: React.FC = () => {
+const Caption: React.FC<{ text: string; opacity: number }> = ({
+  text,
+  opacity,
+}) => (
+  <AbsoluteFill>
+    <div
+      style={{
+        position: "absolute",
+        // Below the neon sign, which the logo lands on.
+        top: "62%",
+        width: "100%",
+        transform: "translateY(-50%)",
+        textAlign: "center",
+        opacity,
+        fontFamily: captionFont,
+        fontStyle: "italic",
+        fontSize: 66,
+        color: yellow,
+        textShadow: "0 2px 10px rgba(0, 0, 0, 0.55)",
+      }}
+    >
+      {text}
+    </div>
+  </AbsoluteFill>
+);
+
+// A caption for each voice-over phrase, fading out over its last frames.
+const Captions: React.FC = () => {
   const frame = useCurrentFrame();
-  if (frame < END) {
+  for (const voice of VOICE) {
+    const local = frame - voice.from;
+    const caption = voice.captions.find((c) => local >= c.from && local < c.to);
+    if (caption) {
+      return (
+        <Caption
+          text={caption.text}
+          opacity={interpolate(
+            local,
+            [caption.to - 5, caption.to],
+            [1, 0.15],
+            clamp,
+          )}
+        />
+      );
+    }
+  }
+  return null;
+};
+
+// The close: the last shot fading to black, "See you Friday", then the logo,
+// crisp white on black.
+const Ending: React.FC = () => {
+  const frame = useCurrentFrame();
+  if (frame < FADE) {
     return null;
   }
   return (
     <AbsoluteFill
       style={{
         background: "black",
-        justifyContent: "center",
-        alignItems: "center",
+        opacity: interpolate(frame, [FADE, END], [0, 1], clamp),
       }}
     >
-      <VenusLogo />
+      {frame >= END_TEXT.from && frame < END_TEXT.to ? (
+        <Caption
+          text="See you Friday"
+          opacity={interpolate(
+            frame,
+            [END_TEXT.from, END_TEXT.in, END_TEXT.out, END_TEXT.to],
+            [0, 1, 1, 0],
+            clamp,
+          )}
+        />
+      ) : null}
+      {frame >= END_LOGO.from ? (
+        <AbsoluteFill
+          style={{
+            justifyContent: "center",
+            alignItems: "center",
+            opacity: interpolate(
+              frame,
+              [END_LOGO.from, END_LOGO.in],
+              [0, 1],
+              clamp,
+            ),
+          }}
+        >
+          <VenusLogo />
+        </AbsoluteFill>
+      ) : null}
     </AbsoluteFill>
   );
 };
@@ -470,9 +550,37 @@ export const Venus5: React.FC = () => (
       );
     })}
     <BigLogo />
-    <EndLogo />
     <White />
-    <Audio src={staticFile("venus5/music.m4a")} volume={0.6} />
+    <Ending />
+    <Captions />
+    {/* The music dips under the voice-over. */}
+    <Audio
+      src={staticFile("venus5/music.m4a")}
+      volume={(f) =>
+        0.6 -
+        0.2 *
+          Math.max(
+            ...VOICE.map((v) =>
+              interpolate(
+                f,
+                [
+                  v.from - 4,
+                  v.from + 4,
+                  v.from + v.captions[v.captions.length - 1].to,
+                  v.from + v.captions[v.captions.length - 1].to + 10,
+                ],
+                [0, 1, 1, 0],
+                clamp,
+              ),
+            ),
+          )
+      }
+    />
+    {VOICE.map((voice) => (
+      <Sequence key={voice.file} from={voice.from} name={`Voice ${voice.file}`}>
+        <Audio src={staticFile(`venus5/${voice.file}.mp3`)} volume={1.1} />
+      </Sequence>
+    ))}
     {SFX.map((sfx, i) => (
       <Sequence key={i} from={sfx.from} name={`SFX ${sfx.file}`}>
         <Audio

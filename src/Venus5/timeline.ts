@@ -17,8 +17,18 @@ export const VENUS5_FPS = 30;
 const BEAT_FRAMES = (60 / 123.05) * VENUS5_FPS;
 export const beat = (n: number) => Math.round(60.5 + n * BEAT_FRAMES);
 
-export const END = beat(24); // white flash onto the logo
-export const VENUS5_DURATION = 440; // public/venus5/music.m4a
+// The close, as in the first Venus reels: the last shot fading to black,
+// "See you Friday" in yellow on black, then the logo.
+export const FADE = beat(25); // the last shot starts fading to black
+export const END = beat(26); // black
+export const END_TEXT = {
+  from: END + 5,
+  in: END + 11,
+  out: END + 45,
+  to: END + 53,
+};
+export const END_LOGO = { from: END + 57, in: END + 65 };
+export const VENUS5_DURATION = END + 130; // public/venus5/music.m4a
 
 export const CLIPS = {
   group: "venus5/clips/group.mp4", // girls dancing in purple light
@@ -106,11 +116,29 @@ export const BIG_LOGO = {
   sign: sign as { from: number; fps: number; matrices: number[][] },
 };
 
-// Plain white flashes over everything.
-export const WHITE: [number, number][] = [
-  [ECHO, ECHO + 2],
-  [END, END + 3],
+// The client's voice-over (public/venus5/voice-*.mp3) and its captions, in
+// yellow as in the first reels; frames from the start of each file.
+export const VOICE = [
+  {
+    file: "voice-intro",
+    from: 4,
+    captions: [
+      { text: "The night breathes.", from: 1, to: 52 },
+      { text: "It never sleeps.", from: 69, to: 117 },
+    ],
+  },
+  {
+    file: "voice-outro",
+    from: beat(19) + 4,
+    captions: [
+      { text: "Every Friday in Florence", from: 2, to: 61 },
+      { text: "is Venus.", from: 62, to: 96 },
+    ],
+  },
 ];
+
+// Plain white flashes over everything.
+export const WHITE: [number, number][] = [[ECHO, ECHO + 2]];
 
 // The client's sound effects (public/venus5/sfx), each lined up so its
 // loudest moment (`peak`, in frames from the start of the file) lands on `at`.
