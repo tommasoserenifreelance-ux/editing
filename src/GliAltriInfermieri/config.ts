@@ -5,6 +5,7 @@ import ozonoCaptions from "./ozono.captions.json";
 import OT from "./ozono.timing.json";
 import cortisoloCaptions from "./cortisolo.captions.json";
 import veneCaptions from "./vene.captions.json";
+import disinfCaptions from "./disinf.captions.json";
 import { FPS } from "./brand";
 
 export type Word = { t: number; text: string; style: "white" | "lime" | "red" };
@@ -338,4 +339,44 @@ export const VENE: ReelConfig = {
   slides: [116 / FPS, 455 / FPS, 22.46],
   // spoken outro starts at frame 670: the card follows their voice
   slogan: { a: 28.11, b: 29.77, y: 0.68 },
+};
+
+export const DISINF: ReelConfig = {
+  video: "gai/disinf_cut.mp4", // main take (pauses cut) + the spoken "Noi siamo gli altri infermieri" outro from the fever shoot
+  videoFrames: 781,
+  tail: 0.9,
+  captions: disinfCaptions as CaptionGroup[],
+  captionY: 0.735,
+  stickerY: 0.165,
+  hook: {
+    from: 0.04,
+    to: 3.04,
+    y: 0.57, // between the face and the bottles
+    hideCaptions: true,
+    riserPeak: 2.95,
+    lines: [
+      { text: "Ti sei tagliato?", kind: "small" },
+      { text: "QUALE", kind: "big" },
+      { text: "DISINFETTANTE?", kind: "big", color: "lime" },
+    ],
+  },
+  stickers: [
+    { kind: "img", src: "gai/img/vene_x.png", from: 5.25, to: 6.6, w: 260, rot: -3, wrong: true },
+    { kind: "badge", from: 6.68, to: 9.25, big: "SOLO PELLE INTEGRA", y: 0.085 },
+    { kind: "img", src: "gai/img/vene_x.png", from: 11.8, to: 13.06, w: 260, rot: 3, wrong: true },
+    { kind: "img", src: "gai/img/vene_x.png", from: 17.17, to: 17.94, w: 260, rot: -3, wrong: true },
+    { kind: "img", src: "gai/img/check.png", from: 21.25, to: 24.1, w: 280, rot: -4 },
+    { kind: "badge", from: 24.12, to: 27.9, big: "OCCHIO A GRAVIDANZA E TIROIDE" },
+  ],
+  flashes: [
+    { from: 3.06, to: 4.0, num: "1", title: ["ALCOL"] },
+    { from: 9.31, to: 10.5, num: "2", title: ["ACQUA", "OSSIGENATA"] },
+    { from: 13.1, to: 14.1, num: "3", title: ["CLOREXIDINA"] },
+    { from: 17.98, to: 19.06, num: "4", title: ["IODIO"] },
+  ],
+  zooms: buildZooms([24, 73, 159, 223, 314, 431, 509, 579, 671], [6.68, 13.19, 21.25, 24.12]),
+  closeups: [],
+  slides: [73 / FPS, 431 / FPS],
+  // spoken outro starts at frame 671: the card follows their voice
+  slogan: { a: 28.15, b: 29.81, y: 0.68 },
 };

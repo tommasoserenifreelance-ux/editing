@@ -30,7 +30,10 @@ LIME["ozono"] = ["ossigeno-ozonoterapia", "ozonoterapia", "sangue", "150", "ml",
                  "competenti", "premuto", "minuto", "mezzo", "livido", "stravaso", "ossigeno-ozono", "assolutamente", "interessi"]
 LIME["vene"] = ["vene", "difficili", "90%", "fretta", "tre", "consigli", "braccio", "basso", "gravità", "acqua",
                 "l'idratazione", "tempo", "30", "secondi", "palpare", "sento", "cambio"]
+LIME["disinf"] = ["disinfettante", "l'alcol", "alcol", "pelle", "integra", "l'iniezione", "l'acqua", "ossigenata", "pulisce",
+                  "clorexidina", "iodio", "marrone", "betadine", "corretto", "agire"]
 RED = {
+    "disinf": ["no", "brucia", "non", "gravidanza", "tiroide", "attenzione"],
     "cortisolo": ["non", "sbagliate"],
     "aghi": ["l'ago", "ago"],
     "mounjaro": [],
