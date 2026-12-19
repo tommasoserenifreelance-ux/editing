@@ -209,8 +209,8 @@ SLIDES = [
         '<img class="prod" src="img/f_p_alcol.png" style="height:560px;margin:0 0 34px 0;filter:drop-shadow(0 26px 26px rgba(0,0,0,.16))">'
         '<div class="lite k" style="font-size:40px">01</div>'
         '<div class="wm" style="font-size:110px;line-height:.95">Alcol<i>.</i></div>'
-        '<div class="lite sub" style="font-size:40px;line-height:1.3;margin-top:22px">Sulle ferite <b style="color:var(--red)">no</b>: brucia e basta.</div>'
-        '<div class="lite sub" style="font-size:40px;line-height:1.3;margin-top:16px">Si usa solo sulla <b>pelle integra</b>, per esempio prima di un\'iniezione.</div>'),
+        '<div class="lite sub" style="font-size:40px;line-height:1.3;margin-top:22px">Sulle ferite <b style="color:var(--red)">no</b>: brucia, irrita i tessuti e può <b>rallentare la guarigione.</b></div>'
+        '<div class="lite sub" style="font-size:40px;line-height:1.3;margin-top:16px">Va bene solo sulla <b>pelle integra</b>, per esempio per disinfettare la zona prima di un\'iniezione.</div>'),
     txt("light white",
         '<img class="prod" src="img/f_p_acqua.png" style="height:560px;margin:0 0 34px 0;filter:drop-shadow(0 26px 26px rgba(0,0,0,.16))">'
         '<div class="lite k" style="font-size:40px">02</div>'
@@ -221,13 +221,14 @@ SLIDES = [
         '<img class="prod" src="img/f_p_clorex.png" style="height:560px;margin:0 0 34px 0;filter:drop-shadow(0 26px 26px rgba(0,0,0,.16))">'
         '<div class="lite k" style="font-size:40px">03</div>'
         '<div class="wm" style="font-size:110px;line-height:.95">Clorexidina<i>.</i></div>'
-        '<div class="lite sub" style="font-size:40px;line-height:1.3;margin-top:22px">È un disinfettante, ma è indicata per la <b>pelle integra.</b></div>'),
+        '<div class="lite sub" style="font-size:40px;line-height:1.3;margin-top:22px">È un disinfettante efficace, ma quella che trovi più spesso è in <b>soluzione alcolica</b>, indicata per la <b>pelle integra.</b></div>'
+        '<div class="lite sub" style="font-size:40px;line-height:1.3;margin-top:16px">La usiamo soprattutto prima di prelievi e iniezioni: sulla ferita <b style="color:var(--red)">non è la prima scelta.</b></div>'),
     txt("light white",
         '<img class="prod" src="img/f_p_iodio.png" style="height:560px;margin:0 0 34px 0;filter:drop-shadow(0 26px 26px rgba(0,0,0,.16))">'
         '<div class="lite k" style="font-size:40px">04</div>'
         '<div class="wm" style="font-size:110px;line-height:.95">Iodio<i>.</i></div>'
-        '<div class="lite sub" style="font-size:40px;line-height:1.3;margin-top:22px">Quello marrone, conosciuto come <b>Betadine.</b></div>'
-        '<div class="lite sub" style="font-size:40px;line-height:1.3;margin-top:16px">È <b>quello corretto da usare</b> sulla ferita. Ricordati di <b>lasciarlo agire.</b></div>'),
+        '<div class="lite sub" style="font-size:40px;line-height:1.3;margin-top:22px">Quello marrone, conosciuto come <b>Betadine</b> (iodopovidone): è <b>quello corretto da usare</b> sulla ferita.</div>'
+        '<div class="lite sub" style="font-size:40px;line-height:1.3;margin-top:16px">Applicalo e <b>lascialo agire</b> qualche minuto prima di coprire: ha bisogno di tempo per fare effetto.</div>'),
     photo("f_attenz.jpg",
           '<div class="wm" style="font-size:120px;line-height:.95"><span class="r">Attenzione</span><i>.</i></div>'
           '<div class="lite" style="font-size:40px;line-height:1.3">Lo iodio va usato con cautela <b>in gravidanza</b> e se hai <b>problemi legati alla tiroide.</b></div>'
