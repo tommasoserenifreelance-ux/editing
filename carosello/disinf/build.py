@@ -89,7 +89,9 @@ body:has(.vid){{background:transparent}}
 .box{{border-radius:26px;padding:30px 36px;background:#fff;box-shadow:0 0 0 1px #e2e0da;display:flex;align-items:center;gap:28px}}
 .box.me{{background:#141414;color:#fff;box-shadow:none}}
 .box .k{{font-weight:800;font-size:24px;letter-spacing:.12em;text-transform:uppercase;color:var(--red);margin-bottom:6px}}
-.box.me .k{{color:var(--lime)}}
+.box.me .cov .cb{{bottom:330px}}
+.cov .vig{{background:linear-gradient(180deg,rgba(0,0,0,0) 30%,rgba(0,0,0,.55) 50%,rgba(0,0,0,.5) 70%,rgba(0,0,0,0) 84%,rgba(0,0,0,.25) 100%)}}
+.k{{color:var(--lime)}}
 .box .v{{font-weight:800;font-size:46px;letter-spacing:-.035em;line-height:1.05}}
 .box .ic{{flex:none;width:72px;height:72px}}
 .arrow{{align-self:center;width:7px;height:59px;background:#141414;position:relative;margin:6px 0 16px}}
@@ -125,16 +127,18 @@ body:has(.vid){{background:transparent}}
 .prod{{display:block;align-self:center;width:auto;flex:none}}
 .white{{background:#fff}}
 .white .badge::after{{border-color:#fff}}
+.cov .cb{{bottom:330px}}
+.cov .vig{{background:linear-gradient(180deg,rgba(0,0,0,0) 30%,rgba(0,0,0,.55) 50%,rgba(0,0,0,.5) 70%,rgba(0,0,0,0) 84%,rgba(0,0,0,.25) 100%)}}
 .k{{color:var(--lime);font-weight:800;letter-spacing:.04em}}
 </style></head><body>"""
 
 B = '<div class="badge"><img src="img/logo.png"></div>'
 
 
-def photo(img, inner):
+def photo(img, inner, cls=""):
     if not os.path.exists(os.path.join(HERE, "img", img)):
         img = "ph.jpg"  # template: the client drops in the photo later
-    return f'<div class="s photo"><div class="full" style="background-image:url(img/{img})"></div><div class="vig"></div><div class="cb c-t">{inner}</div>{B}</div>'
+    return f'<div class="s photo {cls}"><div class="full" style="background-image:url(img/{img})"></div><div class="vig"></div><div class="cb c-t">{inner}</div>{B}</div>'
 
 
 def txt(mode, inner):
@@ -194,7 +198,7 @@ SIZES_ROWS = '<div class="row"><img class="cn" src="img/f_can_26.png"><div class
 SLIDES = [
     photo("f_cover.jpg",
           '<div class="lite" style="font-size:60px;line-height:1">Ti sei tagliato?</div>'
-          '<div class="wm" style="font-size:150px;line-height:.9;margin-top:14px">Quale<br><span class="l">disinfettante</span><i>?</i></div>'),
+          '<div class="wm" style="font-size:128px;line-height:.9;margin-top:12px">Quale<br><span class="l">disinfettante</span><br>usare<i>?</i></div>', "cov"),
     photo("f_alcol.jpg",
           '<div class="lite k" style="font-size:40px">01</div>'
           '<div class="wm" style="font-size:120px;line-height:.95">Alcol<i>.</i></div>'
