@@ -89,8 +89,8 @@ body:has(.vid){{background:transparent}}
 .box{{border-radius:26px;padding:30px 36px;background:#fff;box-shadow:0 0 0 1px #e2e0da;display:flex;align-items:center;gap:28px}}
 .box.me{{background:#141414;color:#fff;box-shadow:none}}
 .box .k{{font-weight:800;font-size:24px;letter-spacing:.12em;text-transform:uppercase;color:var(--red);margin-bottom:6px}}
-.box.me .cov .cb{{bottom:330px}}
-.cov .vig{{background:linear-gradient(180deg,rgba(0,0,0,0) 30%,rgba(0,0,0,.55) 50%,rgba(0,0,0,.5) 70%,rgba(0,0,0,0) 84%,rgba(0,0,0,.25) 100%)}}
+.box.me .cov .cb{{bottom:280px}}
+.cov .vig{{background:linear-gradient(180deg,rgba(0,0,0,0) 38%,rgba(0,0,0,.5) 55%,rgba(0,0,0,.5) 74%,rgba(0,0,0,0) 86%,rgba(0,0,0,.2) 100%)}}
 .seg .cb{{bottom:225px}}
 .seg .cb>div+div{{margin-top:14px}}
 .white .k{{color:#9CA11A}}
@@ -130,8 +130,8 @@ body:has(.vid){{background:transparent}}
 .prod{{display:block;align-self:center;width:auto;flex:none}}
 .white{{background:#fff}}
 .white .badge::after{{border-color:#fff}}
-.cov .cb{{bottom:330px}}
-.cov .vig{{background:linear-gradient(180deg,rgba(0,0,0,0) 30%,rgba(0,0,0,.55) 50%,rgba(0,0,0,.5) 70%,rgba(0,0,0,0) 84%,rgba(0,0,0,.25) 100%)}}
+.cov .cb{{bottom:280px}}
+.cov .vig{{background:linear-gradient(180deg,rgba(0,0,0,0) 38%,rgba(0,0,0,.5) 55%,rgba(0,0,0,.5) 74%,rgba(0,0,0,0) 86%,rgba(0,0,0,.2) 100%)}}
 .seg .cb{{bottom:225px}}
 .seg .cb>div+div{{margin-top:14px}}
 .white .k{{color:#9CA11A}}
@@ -204,7 +204,7 @@ SIZES_ROWS = '<div class="row"><img class="cn" src="img/f_can_26.png"><div class
 SLIDES = [
     photo("f_cover.jpg",
           '<div class="lite" style="font-size:60px;line-height:1">Ti sei tagliato?</div>'
-          '<div class="wm" style="font-size:128px;line-height:.9;margin-top:12px">Quale<br><span class="l">disinfettante</span><br>usare<i>?</i></div>', "cov"),
+          '<div class="wm" style="font-size:118px;line-height:.9;margin-top:12px">Quale<br><span class="l">disinfettante</span><br>usare<i>?</i></div>', "cov"),
     txt("light white",
         '<img class="prod" src="img/f_p_alcol.png" style="height:560px;margin:0 0 34px 0;filter:drop-shadow(0 26px 26px rgba(0,0,0,.16))">'
         '<div class="lite k" style="font-size:40px">01</div>'
@@ -228,10 +228,10 @@ SLIDES = [
         '<div class="wm" style="font-size:110px;line-height:.95">Iodio<i>.</i></div>'
         '<div class="lite sub" style="font-size:40px;line-height:1.3;margin-top:22px">Quello marrone, conosciuto come <b>Betadine.</b></div>'
         '<div class="lite sub" style="font-size:40px;line-height:1.3;margin-top:16px">È <b>quello corretto da usare</b> sulla ferita. Ricordati di <b>lasciarlo agire.</b></div>'),
-    txt("dark",
-        '<div class="wm" style="font-size:130px;line-height:.95"><span class="r">Attenzione</span><i>.</i></div>'
-        '<div class="lite sub" style="font-size:46px;line-height:1.3;margin-top:30px">Lo iodio va usato con cautela <b>in gravidanza</b> e se hai <b>problemi legati alla tiroide.</b></div>'
-        '<div class="lite sub" style="font-size:46px;line-height:1.3;margin-top:22px">In questi casi chiedi prima al tuo medico.</div>'),
+    photo("f_attenz.jpg",
+          '<div class="wm" style="font-size:120px;line-height:.95"><span class="r">Attenzione</span><i>.</i></div>'
+          '<div class="lite" style="font-size:40px;line-height:1.3">Lo iodio va usato con cautela <b>in gravidanza</b> e se hai <b>problemi legati alla tiroide.</b></div>'
+          '<div class="lite" style="font-size:40px;line-height:1.3">In questi casi chiedi prima al tuo medico.</div>'),
     photo("f_seguici.jpg",
           '<div class="lite" style="font-size:44px;line-height:1.15">Se vuoi sapere quello che<br>gli altri non ti spiegano,</div>'
           '<div class="wm" style="font-size:120px;line-height:.95">seguici<i>.</i></div>'
