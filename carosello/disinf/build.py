@@ -132,6 +132,8 @@ B = '<div class="badge"><img src="img/logo.png"></div>'
 
 
 def photo(img, inner):
+    if not os.path.exists(os.path.join(HERE, "img", img)):
+        img = "ph.jpg"  # template: the client drops in the photo later
     return f'<div class="s photo"><div class="full" style="background-image:url(img/{img})"></div><div class="vig"></div><div class="cb c-t">{inner}</div>{B}</div>'
 
 
