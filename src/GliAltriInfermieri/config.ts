@@ -6,6 +6,7 @@ import OT from "./ozono.timing.json";
 import cortisoloCaptions from "./cortisolo.captions.json";
 import veneCaptions from "./vene.captions.json";
 import disinfCaptions from "./disinf.captions.json";
+import papCaptions from "./pap.captions.json";
 import { FPS } from "./brand";
 
 export type Word = { t: number; text: string; style: "white" | "lime" | "red" };
@@ -379,4 +380,63 @@ export const DISINF: ReelConfig = {
   slides: [73 / FPS, 431 / FPS],
   // spoken outro starts at frame 671: the card follows their voice
   slogan: { a: 28.15, b: 29.81, y: 0.68 },
+};
+
+export const PAPILLOMA: ReelConfig = {
+  video: "gai/pap_cut.mp4", // main take (pauses cut) + the spoken "Noi siamo gli altri infermieri" outro from the fever shoot
+  videoFrames: 1397,
+  tail: 0.9,
+  captions: papCaptions as CaptionGroup[],
+  captionY: 0.735,
+  stickerY: 0.12, // backdrop above the heads
+  hook: {
+    from: 0.04,
+    to: 4.3,
+    y: 0.47, // on the chests
+    hideCaptions: true,
+    riserPeak: 4.2,
+    lines: [
+      { text: "Papilloma virus:", kind: "small" },
+      { text: "RIGUARDA", kind: "big" },
+      { text: "TUTTI", kind: "big", color: "lime", dot: true },
+    ],
+  },
+  stickers: [
+    { kind: "badge", from: 4.37, to: 6.78, big: "QUASI TUTTI LO INCONTRANO" },
+    { kind: "badge", from: 12.28, to: 14.78, big: "ANO BOCCA GOLA UTERO" },
+    { kind: "badge", from: 14.92, to: 18.72, big: "NON SOLO RAGAZZE" },
+    {
+      kind: "scale",
+      from: 19.71,
+      to: 25.85,
+      y: 0.5,
+      rows: [
+        { at: 19.71, range: "DONNE", label: "FINO A 26 ANNI", color: "lime" },
+        { at: 22.89, range: "UOMINI", label: "FINO A 18 ANNI", color: "lime" },
+        { at: 24.71, range: "DOPO", label: "SI PUÒ FARE", color: "white" },
+      ],
+    },
+    {
+      kind: "scale",
+      from: 29.19,
+      to: 35.2,
+      y: 0.5,
+      rows: [
+        { at: 29.19, range: "1ª DOSE", label: "TEMPO ZERO", color: "lime" },
+        { at: 30.71, range: "2ª DOSE", label: "DOPO 2 MESI", color: "lime" },
+        { at: 32.29, range: "3ª DOSE", label: "DOPO 6 MESI", color: "lime" },
+      ],
+    },
+    { kind: "badge", from: 37.99, to: 39.9, big: "15 MINUTI SEDUTI" },
+    { kind: "badge", from: 46.86, to: 49.8, big: "HPV TEST E PAP TEST" },
+  ],
+  flashes: [
+    { from: 18.77, to: 19.69, title: ["GRATIS?"] },
+    { from: 25.89, to: 27.3, title: ["3 DOSI"] },
+  ],
+  zooms: buildZooms([104, 163, 355, 450, 626, 845, 953, 1047, 1196, 1287], [7.04, 9.2, 11.05, 22.89, 29.19, 37.99, 39.96, 46.86, 51.32]),
+  closeups: [],
+  slides: [450 / FPS, 845 / FPS],
+  // spoken outro starts at frame 1287: the card follows their voice
+  slogan: { a: 53.82, b: 55.48, y: 0.68 },
 };

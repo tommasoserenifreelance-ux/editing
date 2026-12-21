@@ -32,7 +32,10 @@ LIME["vene"] = ["vene", "difficili", "90%", "fretta", "tre", "consigli", "bracci
                 "l'idratazione", "tempo", "30", "secondi", "palpare", "sento", "cambio"]
 LIME["disinf"] = ["disinfettante", "l'alcol", "alcol", "pelle", "integra", "l'iniezione", "l'acqua", "ossigenata", "pulisce",
                   "clorexidina", "iodio", "marrone", "betadine", "corretto", "agire"]
+LIME["pap"] = ["papilloma", "virus", "comune", "tutti", "elimina", "vaccino", "gratuito", "26", "18", "dopo", "15", "3",
+               "dosi", "zero", "2", "6", "mesi", "deltoide", "minuti", "seduti", "hpv", "pap", "test", "gesto", "vita"]
 RED = {
+    "pap": ["tumori", "all'ano", "bocca", "gola", "all'utero", "svenire", "l'ansia"],
     "disinf": ["no", "brucia", "non", "gravidanza", "tiroide", "attenzione"],
     "cortisolo": ["non", "sbagliate"],
     "aghi": ["l'ago", "ago"],
