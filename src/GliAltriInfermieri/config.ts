@@ -430,10 +430,8 @@ export const PAPILLOMA: ReelConfig = {
     { kind: "badge", from: 37.99, to: 39.9, big: "15 MINUTI SEDUTI" },
     { kind: "badge", from: 46.86, to: 49.8, big: "HPV TEST E PAP TEST" },
   ],
-  flashes: [
-    { from: 18.77, to: 19.69, title: ["GRATIS?"] },
-    { from: 25.89, to: 27.3, title: ["3 DOSI"] },
-  ],
+  // a single black-and-white card: more would be too many
+  flashes: [{ from: 18.77, to: 19.69, title: ["È GRATIS"] }],
   zooms: buildZooms([104, 163, 355, 450, 626, 845, 953, 1047, 1196, 1287], [7.04, 9.2, 11.05, 22.89, 29.19, 37.99, 39.96, 46.86, 51.32]),
   closeups: [],
   slides: [450 / FPS, 845 / FPS],
