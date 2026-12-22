@@ -61,7 +61,7 @@ export const Lead: React.FC<{ words: { w: string; at: number }[]; top: number; c
         fontSize: size,
         lineHeight: 1.1,
         color,
-        textShadow: color === "#fff" ? "0 3px 14px rgba(0,0,0,0.5)" : "none",
+        textShadow: color === "#fff" ? "0 2px 3px rgba(0,0,0,0.85), 0 3px 16px rgba(0,0,0,0.75)" : "none",
       }}
     >
       {words.map((x, i) => {
@@ -455,10 +455,14 @@ export const BrollWord: React.FC<{
   lead?: { w: string; at: number }[];
   boom?: boolean;
   leadTop?: number;
-}> = ({ src, word, at = 2, color = ref.yellow, startFrom = 0, lead, boom, leadTop = 0.63 }) => (
+  /** darker bottom gradient for bright footage */
+  shade?: boolean;
+}> = ({ src, word, at = 2, color = ref.yellow, startFrom = 0, lead, boom, leadTop = 0.63, shade }) => (
   <AbsoluteFill>
     <Broll src={src} startFrom={startFrom} />
-    <AbsoluteFill style={{ background: "linear-gradient(180deg, transparent 45%, rgba(0,0,0,0.6) 85%)" }} />
+    <AbsoluteFill
+      style={{ background: shade ? "linear-gradient(180deg, transparent 35%, rgba(0,0,0,0.55) 55%, rgba(0,0,0,0.8) 85%)" : "linear-gradient(180deg, transparent 45%, rgba(0,0,0,0.6) 85%)" }}
+    />
     {lead ? <Lead words={lead} top={leadTop} /> : null}
     <Big text={word} at={at} top={0.74} color={color} boom={boom} />
   </AbsoluteFill>
