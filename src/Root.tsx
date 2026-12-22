@@ -29,6 +29,7 @@ import { GLIC_FPS, GLIC_IG_DURATION, GlicIG } from "./Glic";
 import { GLIC_YT_DURATION, GlicYT } from "./Glic/youtube";
 import { MET_FPS, MET_IG_DURATION, MetilazioneIG } from "./Metilazione";
 import { MET_YT_DURATION, MetilazioneYT } from "./Metilazione/youtube";
+import { ZS_FPS, ZS_IG_DURATION, ZincoSelenioIG } from "./ZincoSelenio";
 import { MAG_FPS, MAG_IG_DURATION, MAG_SHORT_DURATION, MagnesioIG, MagnesioShortIG } from "./Magnesio";
 import { OMEGA_FPS, OMEGA_IG_DURATION, OmegaIG } from "./Omega";
 import { OMEGA_YT_DURATION, OmegaYT } from "./Omega/youtube";
@@ -153,6 +154,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="LongevaOmegaIG" component={OmegaIG} durationInFrames={OMEGA_IG_DURATION} fps={OMEGA_FPS} width={1080} height={1920} />
       <Composition id="LongevaMetilazioneYT" component={MetilazioneYT} durationInFrames={MET_YT_DURATION} fps={30} width={1920} height={1080} />
       <Composition id="LongevaMetilazioneIG" component={MetilazioneIG} durationInFrames={MET_IG_DURATION} fps={MET_FPS} width={1080} height={1920} />
+      <Composition id="LongevaZincoSelenioIG" component={ZincoSelenioIG} durationInFrames={ZS_IG_DURATION} fps={ZS_FPS} width={1080} height={1920} />
       <Composition id="LongevaGlicazioneYT" component={GlicYT} durationInFrames={GLIC_YT_DURATION} fps={30} width={1920} height={1080} />
       <Composition id="LongevaMagnesioBreveIG" component={MagnesioShortIG} durationInFrames={MAG_SHORT_DURATION} fps={MAG_FPS} width={1080} height={1920} />
       <Composition id="LongevaMagnesioIG" component={MagnesioIG} durationInFrames={MAG_IG_DURATION} fps={MAG_FPS} width={1080} height={1920} />
