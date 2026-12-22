@@ -15,6 +15,10 @@ import {
 import { PianoAccumuloCover } from "./PianoAccumulo/Cover";
 import { RC_DURATION, RC_FPS, RcCapofamiglia } from "./RcCapofamiglia";
 import { RcCapofamigliaCover } from "./RcCapofamiglia/Cover";
+import { SARA_DURATION, SARA_FPS, Sara } from "./Sara";
+import { NETWORK_DURATION, NETWORK_FPS, NetworkCard } from "./NetworkCard";
+import { NetworkCardCover } from "./NetworkCard/Cover";
+import { SaraCover } from "./Sara/Cover";
 import { HelloWorld } from "./HelloWorld";
 import { Logo } from "./HelloWorld/Logo";
 import { Title } from "./HelloWorld/Title";
@@ -117,6 +121,29 @@ export const RemotionRoot: React.FC = () => {
         component={RcCapofamiglia}
         durationInFrames={RC_DURATION}
         fps={RC_FPS}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="Sara"
+        component={Sara}
+        durationInFrames={SARA_DURATION}
+        fps={SARA_FPS}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="NetworkCard"
+        component={NetworkCard}
+        durationInFrames={NETWORK_DURATION}
+        fps={NETWORK_FPS}
+        width={1080}
+        height={1920}
+      />
+      <Still id="SaraCover" component={SaraCover} width={1080} height={1920} />
+      <Still
+        id="NetworkCardCover"
+        component={NetworkCardCover}
         width={1080}
         height={1920}
       />
