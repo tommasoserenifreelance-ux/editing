@@ -39,11 +39,12 @@ export const Card: React.FC<{ bg?: Bg; children?: React.ReactNode }> = ({ bg = "
 };
 
 /** Small italic lead line; words appear one by one at their spoken frames. */
-export const Lead: React.FC<{ words: { w: string; at: number }[]; top: number; color?: string; size?: number }> = ({
+export const Lead: React.FC<{ words: { w: string; at: number }[]; top: number; color?: string; size?: number; strong?: boolean }> = ({
   words,
   top,
   color = "#fff",
   size = 62,
+  strong,
 }) => {
   const frame = useCurrentFrame();
   const { width, height } = useVideoConfig();
@@ -56,12 +57,12 @@ export const Lead: React.FC<{ words: { w: string; at: number }[]; top: number; c
         top: height * top,
         textAlign: "center",
         fontFamily: mont,
-        fontWeight: 600,
+        fontWeight: strong ? 700 : 600,
         fontStyle: "italic",
         fontSize: size,
         lineHeight: 1.1,
         color,
-        textShadow: color === "#fff" ? "0 2px 3px rgba(0,0,0,0.85), 0 3px 16px rgba(0,0,0,0.75)" : "none",
+        textShadow: color === "#fff" ? (strong ? "0 0 3px #000, 0 2px 4px rgba(0,0,0,0.9), 0 4px 18px rgba(0,0,0,0.8)" : "0 2px 3px rgba(0,0,0,0.85), 0 3px 16px rgba(0,0,0,0.75)") : "none",
       }}
     >
       {words.map((x, i) => {
@@ -463,7 +464,7 @@ export const BrollWord: React.FC<{
     <AbsoluteFill
       style={{ background: shade ? "linear-gradient(180deg, transparent 35%, rgba(0,0,0,0.55) 55%, rgba(0,0,0,0.8) 85%)" : "linear-gradient(180deg, transparent 45%, rgba(0,0,0,0.6) 85%)" }}
     />
-    {lead ? <Lead words={lead} top={leadTop} /> : null}
+    {lead ? <Lead words={lead} top={leadTop} strong={shade} size={shade ? 68 : 62} /> : null}
     <Big text={word} at={at} top={0.74} color={color} boom={boom} />
   </AbsoluteFill>
 );

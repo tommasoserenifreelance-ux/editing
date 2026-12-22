@@ -21,7 +21,7 @@ const wt = (text: string, after = 0) => {
   return hit.s;
 };
 const at = (t0: number, w: string, after = t0 - 0.3) => sec(wt(w, after) - t0);
-const VOICE_END = 49.75;
+const VOICE_END = 49.1;
 const END = VOICE_END + 1.7;
 export const ZS_FPS = FPS;
 export const ZS_IG_DURATION = sec(END);
@@ -62,7 +62,7 @@ const SCENES: Scene[] = [
         <Lead words={lead(t0, "e sono lo")} top={0.27} />
         <Radial at={at(t0, "zinco")} top={0.47} color="#141416" />
         <Big text="ZINCO" at={at(t0, "zinco")} top={0.44} color="#fff" size={150} boom />
-        <Big text="& SELENIO" at={at(t0, "selenio")} top={0.56} color="#141416" size={120} />
+        <Big text="& SELENIO" at={at(t0, "selenio") - 8} top={0.56} color="#141416" size={120} />
       </Card>
     ),
   },
@@ -80,11 +80,11 @@ const SCENES: Scene[] = [
   },
   { from: f("Lo", 11.97), speaker: true, render: (t0) => <Speaker start={t0} punch={["pilastro"]} /> },
   {
-    from: f("tanto", 13.94),
-    render: (t0) => <BrollWord shade src="zs/v_cell.mp4" word="INFEZIONI" at={at(t0, "infezioni")} lead={lead(t0, "ti rende più vulnerabile alle")} color={ref.red} />,
+    from: f("rende", 15.94),
+    render: (t0) => <BrollWord shade src="zs/v_cell.mp4" word="INFEZIONI" at={at(t0, "infezioni")} lead={lead(t0, "rende più vulnerabile alle")} color={ref.red} />,
   },
   {
-    from: f("Partecipa", 18.19),
+    from: f("Partecipa", 18.48),
     render: (t0) => (
       <Card bg="yellow">
         <Lead words={lead(t0, "partecipa a salute di")} top={0.2} color="#141416" />
@@ -94,14 +94,14 @@ const SCENES: Scene[] = [
       </Card>
     ),
   },
-  { from: f("Lo", 21.14), render: (t0) => <BrollWord shade src="zs/v_steak.mp4" word="CARNE" at={at(t0, "carne")} lead={lead(t0, "lo trovi soprattutto in")} /> },
-  { from: f("frutti", 22.99), render: (t0) => <BrollWord shade src="zs/v_salmon.mp4" word={"FRUTTI\nDI MARE"} at={at(t0, "frutti")} /> },
-  { from: f("Il", 23.92), speaker: true, render: (t0) => <Speaker start={t0} punch={["coppia"]} /> },
-  { from: f("con", 25.98), render: (t0) => <BrollWord shade src="zs/v_antiox.mp4" word="ANTIOSSIDANTE" at={at(t0, "antiossidante")} lead={lead(t0, "con un sistema")} /> },
-  { from: f("ma", 28.71), speaker: true, render: (t0) => <Speaker start={t0} punch={["cruciale"]} /> },
-  { from: f("la", 30.69), render: (t0) => <BrollWord shade src="zs/v_thyroid.mp4" word="TIROIDE" at={at(t0, "tiroide")} lead={lead(t0, "la")} boom /> },
+  { from: f("Lo", 21.28), render: (t0) => <BrollWord shade src="zs/v_steak.mp4" word="CARNE" at={at(t0, "carne")} lead={lead(t0, "lo trovi soprattutto in")} /> },
+  { from: f("frutti", 23.16), render: (t0) => <BrollWord shade src="zs/v_salmon.mp4" word={"FRUTTI\nDI MARE"} at={at(t0, "frutti")} /> },
+  { from: f("Il", 24.06), speaker: true, render: (t0) => <Speaker start={t0} punch={["coppia"]} /> },
+  { from: f("con", 26.12), render: (t0) => <BrollWord shade src="zs/v_antiox.mp4" word="ANTIOSSIDANTE" at={at(t0, "antiossidante")} lead={lead(t0, "con un sistema")} /> },
+  { from: f("ma", 28.84), speaker: true, render: (t0) => <Speaker start={t0} punch={["cruciale"]} /> },
+  { from: f("la", 30.82), render: (t0) => <BrollWord shade src="zs/v_thyroid.mp4" word="TIROIDE" at={at(t0, "tiroide")} lead={lead(t0, "la")} boom /> },
   {
-    from: f("Attenzione", 31.42),
+    from: f("Attenzione", 31.57),
     render: (t0) => (
       <Card bg="red">
         <Lead words={lead(t0, "attenzione però:")} top={0.26} />
@@ -111,15 +111,24 @@ const SCENES: Scene[] = [
       </Card>
     ),
   },
-  { from: f("Il", 34.46), speaker: true, render: (t0) => <Speaker start={t0} punch={["stretta"]} /> },
-  { from: f("Bastano", 37.54), render: (t0) => <BrollWord shade src="zs/v_nuts.mp4" word="POCHE NOCI" at={at(t0, "noci")} lead={lead(t0, "bastano")} /> },
-  { from: f("per", 39.77), speaker: true, render: (t0) => <Speaker start={t0} punch={["fabbisogno"]} /> },
+  { from: f("Il", 34.59), speaker: true, render: (t0) => <Speaker start={t0} punch={["stretta"]} /> },
   {
-    from: f("Esagerare", 42.66),
+    from: f("Bastano", 37.68),
+    render: (t0) => (
+      <Card>
+        <Lead words={lead(t0, "bastano")} top={0.26} />
+        <Big text={"POCHE\nNOCI"} at={at(t0, "poche")} top={0.4} size={150} />
+        <Lead words={lead(t0, "per coprire il")} top={0.6} />
+        <Chip text="FABBISOGNO GIORNALIERO" at={at(t0, "fabbisogno")} x={0.5} y={0.71} rot={-3} bg={ref.yellow} color="#141416" size={58} />
+      </Card>
+    ),
+  },
+  {
+    from: f("Esagerare", 41.95),
     render: (t0) => <BrollWord shade src="zs/v_pills.mp4" word="PUÒ FAR MALE" at={at(t0, "male")} lead={lead(t0, "esagerare con gli integratori")} color={ref.red} />,
   },
   {
-    from: f("È", 46.45),
+    from: f("È", 45.92),
     render: (t0) => <BrollWord shade src="zs/v_blood.mp4" word={"SI MISURA\nPRIMA"} at={at(t0, "misura")} lead={lead(t0, "del perché")} />,
   },
   { from: VOICE_END + 0.05, bars: true, render: () => <EndCard /> },
@@ -174,6 +183,7 @@ export const ZincoSelenioIG: React.FC = () => (
       );
     })}
     <Kinetic
+      strong
       chunks={CHUNKS}
       visible={(t) => {
         // look 0.1 s ahead so a phrase that starts right on a cut into the speaker keeps its first word
