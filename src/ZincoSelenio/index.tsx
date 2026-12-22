@@ -62,18 +62,18 @@ const SCENES: Scene[] = [
       <Card bg="red">
         <Lead words={lead(t0, "e sono lo")} top={0.27} />
         <Radial at={at(t0, "zinco")} top={0.47} color="#141416" />
-        <Big text="ZINCO" at={at(t0, "zinco")} top={0.44} color="#fff" size={150} boom />
-        <Big text="& SELENIO" at={at(t0, "selenio") - 8} top={0.56} color="#141416" size={120} />
-        <ElementTile {...ZN} at={at(t0, "zinco")} x={0.32} y={0.76} w={250} rot={-6} />
-        <ElementTile {...SE} at={at(t0, "selenio")} x={0.68} y={0.76} w={250} rot={5} />
+        <Big text="ZINCO" at={at(t0, "zinco")} top={0.44} color="#fff" size={150} dur={14} boom />
+        <Big text="& SELENIO" at={at(t0, "il")} top={0.56} color="#141416" size={120} dur={14} />
+        <ElementTile {...ZN} at={at(t0, "zinco") + 12} x={0.32} y={0.76} w={250} rot={-6} />
+        <ElementTile {...SE} at={at(t0, "selenio") + 6} x={0.68} y={0.76} w={250} rot={5} />
       </Card>
     ),
   },
   {
-    from: f("Ne", 8.12),
+    from: f("pochissimo,", 8.75),
     render: (t0) => (
       <Card>
-        <Lead words={lead(t0, "ne serve")} top={0.24} />
+        <Lead words={[{ w: "ne", at: 0 }, { w: "serve", at: 0 }]} top={0.24} />
         <Big text="POCHISSIMO" at={at(t0, "pochissimo")} top={0.33} size={124} />
         <Lead words={lead(t0, "ma quel pochissimo", 9.78)} top={0.47} />
         <Stripes at={at(t0, "non") - 4} top={0.62} />

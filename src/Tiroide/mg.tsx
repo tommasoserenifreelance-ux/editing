@@ -87,13 +87,15 @@ export const Big: React.FC<{
   /** deep hit under the key words only (reference: few low booms) */
   boom?: boolean;
   shadow?: boolean;
-}> = ({ text, at, top, color = ref.yellow, size, boom = false, shadow = true }) => {
+  /** entrance length in frames (default 6) */
+  dur?: number;
+}> = ({ text, at, top, color = ref.yellow, size, boom = false, shadow = true, dur = 6 }) => {
   const frame = useCurrentFrame();
   const { width, height } = useVideoConfig();
   const lines = text.split("\n");
   const longest = Math.max(...lines.map((l) => l.length), 4);
   const fs = size ?? Math.min((width * 1.1) / longest, 230);
-  const p = interpolate(frame - at, [0, 6], [0, 1], clamp);
+  const p = interpolate(frame - at, [0, dur], [0, 1], clamp);
   return (
     <>
       <div
@@ -117,7 +119,7 @@ export const Big: React.FC<{
         }}
       >
         {lines.map((l, i) => (
-          <div key={i}>{decode(l, frame, at + i * 2, 8)}</div>
+          <div key={i}>{decode(l, frame, at + i * 2, Math.round(dur * 1.34))}</div>
         ))}
       </div>
       {boom ? <Sfx at={at} name="impact" volume={0.32} /> : null}
