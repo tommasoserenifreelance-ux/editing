@@ -16,8 +16,8 @@ export const NetworkCardCover: React.FC = () => (
   <AbsoluteFill style={{ backgroundColor: "black", fontFamily: condensed }}>
     <AbsoluteFill
       style={{
-        transform: "scale(1.75)",
-        transformOrigin: "50% 40%",
+        transform: "translateY(70px) scale(1.38)",
+        transformOrigin: "50% 39%",
         filter: "contrast(1.08) saturate(1.12) brightness(1.03)",
       }}
     >
@@ -47,7 +47,7 @@ export const NetworkCardCover: React.FC = () => (
     {/* logo */}
     <AbsoluteFill style={{ top: 105, alignItems: "center" }}>
       <Img
-        src={staticFile("networkcard/generali-logo-red.png")}
+        src={staticFile("generali-logo.svg")}
         style={{
           width: 330,
           filter: "none",

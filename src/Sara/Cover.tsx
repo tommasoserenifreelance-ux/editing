@@ -16,8 +16,8 @@ export const SaraCover: React.FC = () => (
   <AbsoluteFill style={{ backgroundColor: "black", fontFamily: condensed }}>
     <AbsoluteFill
       style={{
-        transform: "scale(1.45)",
-        transformOrigin: "50% 33%",
+        transform: "translateY(120px) scale(1.22)",
+        transformOrigin: "50% 30%",
         filter: "contrast(1.08) saturate(1.12) brightness(1.03)",
       }}
     >
@@ -47,7 +47,7 @@ export const SaraCover: React.FC = () => (
     {/* logo */}
     <AbsoluteFill style={{ top: 105, alignItems: "center" }}>
       <Img
-        src={staticFile("sara/generali-logo-red.png")}
+        src={staticFile("generali-logo.svg")}
         style={{
           width: 330,
           filter: "none",
