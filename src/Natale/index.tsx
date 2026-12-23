@@ -32,9 +32,9 @@ const GIFTS = 102.53 - SONG_START - PHOTOS_END; // gift exchange on the chorus
 const GIFTS_FROM = 0.8; // seconds into the gift clip
 // Greeting clip: only the "Auguri!" shout is heard, the rest stays muted.
 const WISHES_FROM = 4.05; // starts right on the shout
-const WISHES = 3.0;
+const WISHES = 8.9 - 4.05; // to the end of the clip
 const SHOUT_IN = 4.1; // clip seconds
-const SHOUT_OUT = 5.3;
+const SHOUT_OUT = 8.9; // keep the whole greeting audible
 const LOGO = 3.2;
 const MUSIC_FADE_IN = 1.5; // seconds
 
