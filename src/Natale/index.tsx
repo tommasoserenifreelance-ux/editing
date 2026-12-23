@@ -191,14 +191,12 @@ const songVolume = (frame: number) =>
       f(MUSIC_FADE_IN),
       f(T_WISHES) - 4,
       SHOUT_FROM,
-      SHOUT_TO,
-      SHOUT_TO + 6,
       f(T_LOGO) - 4,
       f(T_LOGO) + 10,
       NATALE_DURATION - f(1.4),
       NATALE_DURATION,
     ],
-    [0, 1, 1, 0.12, 0.12, 0.45, 0.45, 0.7, 0.7, 0],
+    [0, 1, 1, 0.12, 0.12, 0.7, 0.7, 0],
     { extrapolateLeft: "clamp", extrapolateRight: "clamp" },
   );
 
