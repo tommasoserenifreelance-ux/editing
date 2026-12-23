@@ -31,11 +31,12 @@ const PHOTOS_END = (PHOTOS - 1) * BEAT + LAST_PHOTO; // lands on "YOU" (92.93)
 const GIFTS = 102.53 - SONG_START - PHOTOS_END; // gift exchange on the chorus
 const GIFTS_FROM = 0.8; // seconds into the gift clip
 // Greeting clip: only the "Auguri!" shout is heard, the rest stays muted.
-const WISHES_FROM = 1.8;
-const WISHES = 5.0;
+const WISHES_FROM = 4.05; // starts right on the shout
+const WISHES = 3.0;
 const SHOUT_IN = 4.1; // clip seconds
 const SHOUT_OUT = 5.3;
 const LOGO = 3.2;
+const MUSIC_FADE_IN = 1.5; // seconds
 
 const T_GIFTS = PHOTOS_END;
 const T_WISHES = T_GIFTS + GIFTS;
@@ -187,10 +188,8 @@ const songVolume = (frame: number) =>
     frame,
     [
       0,
-      f(0.25),
-      f(T_WISHES) - 6,
-      f(T_WISHES) + 6,
-      SHOUT_FROM - 4,
+      f(MUSIC_FADE_IN),
+      f(T_WISHES) - 4,
       SHOUT_FROM,
       SHOUT_TO,
       SHOUT_TO + 6,
@@ -199,7 +198,7 @@ const songVolume = (frame: number) =>
       NATALE_DURATION - f(1.4),
       NATALE_DURATION,
     ],
-    [0, 1, 1, 0.45, 0.45, 0.12, 0.12, 0.45, 0.45, 0.7, 0.7, 0],
+    [0, 1, 1, 0.12, 0.12, 0.45, 0.45, 0.7, 0.7, 0],
     { extrapolateLeft: "clamp", extrapolateRight: "clamp" },
   );
 
@@ -225,7 +224,7 @@ export const Natale: React.FC = () => {
         <Clip
           src="natale/auguri.mp4"
           from={WISHES_FROM}
-          fadeIn={8}
+          fadeIn={3}
           volume={shoutVolume}
         />
       </Sequence>
