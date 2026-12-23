@@ -19,6 +19,7 @@ import { SARA_DURATION, SARA_FPS, Sara } from "./Sara";
 import { NETWORK_DURATION, NETWORK_FPS, NetworkCard } from "./NetworkCard";
 import { NetworkCardCover } from "./NetworkCard/Cover";
 import { SaraCover } from "./Sara/Cover";
+import { NATALE_DURATION, NATALE_FPS, Natale } from "./Natale";
 import { HelloWorld } from "./HelloWorld";
 import { Logo } from "./HelloWorld/Logo";
 import { Title } from "./HelloWorld/Title";
@@ -137,6 +138,14 @@ export const RemotionRoot: React.FC = () => {
         component={NetworkCard}
         durationInFrames={NETWORK_DURATION}
         fps={NETWORK_FPS}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="Natale"
+        component={Natale}
+        durationInFrames={NATALE_DURATION}
+        fps={NATALE_FPS}
         width={1080}
         height={1920}
       />
