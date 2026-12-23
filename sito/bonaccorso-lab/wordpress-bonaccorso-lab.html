@@ -53,20 +53,11 @@
 .bl-page .perche .tags { margin-top: 16px; }
 .bl-page .perche .tags span { background: var(--powder); font-size: 16px; padding: 6px 14px; }
 .bl-page .perche small { display: block; margin-top: 12px; font-size: 18px; }
-.bl-page .sedi .grid { margin-top: 22px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-.bl-page .sede { border: 2px solid var(--mid); border-radius: 20px; padding: 22px 24px; }
-.bl-page .sede h3 { font-weight: 600; text-transform: uppercase; font-size: 20px; color: var(--navy); }
-.bl-page .sede p { margin-top: 6px; font-size: 18px; }
-.bl-page .orari { margin-top: 16px; font-size: 18px; color: var(--slate); }
+.bl-page .sedi { padding-top: 40px; padding-bottom: 8px; }
+.bl-page .dove { list-style: none; margin-top: 16px; display: flex; flex-wrap: wrap; gap: 8px 36px; font-size: 19px; }
+.bl-page .dove b { font-weight: 600; text-transform: uppercase; color: var(--navy); margin-right: 6px; }
+.bl-page .orari { margin-top: 10px; font-size: 18px; color: var(--slate); }
 .bl-page .orari b { color: var(--navy); font-weight: 600; }
-.bl-page .faq { background: var(--powder); }
-.bl-page .faq .lista-faq { margin-top: 20px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px 20px; align-items: start; }
-.bl-page .faq details { background: var(--bianco); border-radius: 16px; padding: 16px 20px; }
-.bl-page .faq summary { cursor: pointer; font-weight: 600; font-size: 19px; color: var(--navy); list-style: none; display: flex; justify-content: space-between; gap: 12px; }
-.bl-page .faq summary::-webkit-details-marker { display: none; }
-.bl-page .faq summary::after { content: "+"; font-size: 26px; line-height: 1; color: var(--slate); }
-.bl-page .faq details[open] summary::after { content: "–"; }
-.bl-page .faq details p { margin-top: 8px; font-size: 18px; }
 .bl-page .cta p a { text-decoration: none; }
 @media (max-width: 960px) {
   .bl-page .wrap { padding: 0 20px; }
@@ -95,10 +86,8 @@
   .bl-page .passo h3 { margin-top: 0; font-size: 19px; }
   .bl-page .cta .box { padding: 24px 22px; }
   .bl-page .cta p { font-size: 23px; }
-  .bl-page .sedi .grid { grid-template-columns: 1fr; gap: 12px; }
-  .bl-page .sede { padding: 18px 20px; }
-  .bl-page .faq .lista-faq { grid-template-columns: 1fr; }
-  .bl-page .faq summary { font-size: 18px; }
+  .bl-page .dove { flex-direction: column; gap: 6px; font-size: 18px; }
+  .bl-page .sedi { padding-top: 32px; }
 }
 </style>
 <div class="bl-page">
@@ -149,27 +138,11 @@
   <section class="sedi">
     <div class="wrap">
       <h2>Dove <span>trovarci</span></h2>
-      <div class="grid">
-        <div class="sede"><h3>Milano</h3><p>Via Luigi Settembrini 54</p></div>
-        <div class="sede"><h3>Roma</h3><p>Via Flaminia 489, zona Ponte Milvio</p></div>
-        <div class="sede"><h3>A domicilio</h3><p>Il prelievo comodamente a casa tua.</p></div>
-      </div>
+      <ul class="dove"><li><b>Milano</b> Via Luigi Settembrini 54</li><li><b>Roma</b> Via Flaminia 489, zona Ponte Milvio</li><li><b>A domicilio</b> comodamente a casa tua</li></ul>
       <p class="orari"><b>Orari:</b> lunedì – venerdì 11:00 – 19:00 · sabato 10:00 – 17:00</p>
     </div>
   </section>
 
-  <section class="faq">
-    <div class="wrap">
-      <h2>Domande <span>frequenti</span></h2>
-      <div class="lista-faq">
-        <details><summary>Devo essere a digiuno?</summary><p>Per molti esami del sangue sì. Le indicazioni precise te le diamo al momento della prenotazione, in base agli esami previsti.</p></details>
-        <details><summary>Posso fare il prelievo a casa?</summary><p>Sì. Oltre che nelle sedi di Milano e Roma, il prelievo si può fare a domicilio.</p></details>
-        <details><summary>Posso abbinarlo a una visita?</summary><p>Sì. Se fai il prelievo prima della visita, il medico avrà già i risultati per impostare il tuo percorso.</p></details>
-        <details><summary>Chi sceglie quali esami fare?</summary><p>Il medico, sulla base della tua storia clinica, dei sintomi e dei tuoi obiettivi di salute.</p></details>
-        <details><summary>Quando arrivano i risultati?</summary><p>Dipende dal tipo di esame: i tempi ti vengono comunicati al momento del prelievo.</p></details>
-      </div>
-    </div>
-  </section>
 
   <section class="cta">
     <div class="wrap">
