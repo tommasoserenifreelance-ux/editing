@@ -81,6 +81,37 @@
   .cta p span { display: block; font-size: 19px; font-weight: 400; color: var(--slate); }
   .cta .btn { margin-top: 0; }
 
+
+  /* etichette dentro le schede */
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .tags span { background: var(--bianco); color: var(--navy); font-size: 15px; font-weight: 500; padding: 4px 12px; border-radius: 999px; }
+  .nota { margin-top: 20px; font-size: 18px; }
+  .nota b { font-weight: 600; }
+
+  /* perché: frase + segnali silenziosi */
+  .perche .tags { margin-top: 16px; }
+  .perche .tags span { background: var(--powder); font-size: 16px; padding: 6px 14px; }
+  .perche small { display: block; margin-top: 12px; font-size: 18px; }
+
+  /* sedi */
+  .sedi .grid { margin-top: 22px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .sede { border: 2px solid var(--mid); border-radius: 20px; padding: 22px 24px; }
+  .sede h3 { font-weight: 600; text-transform: uppercase; font-size: 20px; color: var(--navy); }
+  .sede p { margin-top: 6px; font-size: 18px; }
+  .orari { margin-top: 16px; font-size: 18px; color: var(--slate); }
+  .orari b { color: var(--navy); font-weight: 600; }
+
+  /* domande frequenti */
+  .faq { background: var(--powder); }
+  .faq .lista-faq { margin-top: 20px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px 20px; align-items: start; }
+  .faq details { background: var(--bianco); border-radius: 16px; padding: 16px 20px; }
+  .faq summary { cursor: pointer; font-weight: 600; font-size: 19px; color: var(--navy); list-style: none; display: flex; justify-content: space-between; gap: 12px; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after { content: "+"; font-size: 26px; line-height: 1; color: var(--slate); }
+  .faq details[open] summary::after { content: "–"; }
+  .faq details p { margin-top: 8px; font-size: 18px; }
+  .cta p a { text-decoration: none; }
+
   /* footer del sito (anteprima) */
   .site-footer { background: var(--navy); color: var(--bianco); padding: 50px 0; }
   .site-footer .wrap { display: grid; grid-template-columns: 1fr 1fr 1fr; align-items: center; gap: 24px; font-size: 13px; max-width: 1440px; }
@@ -107,6 +138,7 @@
     .esami .grid { grid-template-columns: 1fr; gap: 14px; }
     .esame { padding: 20px; display: grid; grid-template-columns: 54px 1fr; column-gap: 16px; align-content: start; }
     .esame .ico { grid-row: span 2; }
+    .esame .tags { grid-column: 1 / -1; }
     .esame h3 { margin-top: 0; font-size: 19px; }
     .esame p { grid-column: 2; font-size: 18px; margin-top: 6px; }
     .perche { padding: 0 0 36px; }
@@ -117,6 +149,10 @@
     .passo h3 { margin-top: 0; font-size: 19px; }
     .cta .box { padding: 24px 22px; }
     .cta p { font-size: 23px; }
+    .sedi .grid { grid-template-columns: 1fr; gap: 12px; }
+    .sede { padding: 18px 20px; }
+    .faq .lista-faq { grid-template-columns: 1fr; }
+    .faq summary { font-size: 18px; }
     .site-footer .wrap { grid-template-columns: 1fr; text-align: center; }
     .site-footer img { margin: 0 auto; }
     .site-footer .social { gap: 50px; }
@@ -142,7 +178,7 @@
       <div class="txt">
         <img class="badge" src="img/bonaccorso-lab-navy.svg" alt="Bonaccorso Lab – centro prelievi">
         <h1>Centro prelievi<span>per gli esami della longevità</span></h1>
-        <p class="lead">Prelievi direttamente in studio e a domicilio, risultati letti con il medico.</p>
+        <p class="lead">Prelievi direttamente in studio e a domicilio, risultati letti con il medico: tutto in un unico percorso.</p>
         <div class="chips"><span>Milano</span><span>Roma</span><span>A domicilio</span></div>
         <a class="btn" href="https://studiobonaccorso.it/prenota-visita">Prenota il prelievo</a>
       </div>
@@ -154,16 +190,19 @@
     <div class="wrap">
       <h2>Gli <span>esami</span></h2>
       <div class="grid">
-        <div class="esame"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3c3 4 6 7.5 6 11a6 6 0 0 1-12 0c0-3.5 3-7 6-11z"/></svg></div><h3>Esami del sangue</h3><p>Check-up completi, profilo ormonale e tiroideo: la base per conoscere il tuo stato di salute.</p></div>
-        <div class="esame"><div class="ico"><svg viewBox="0 0 24 24"><path d="M8 3c0 4.5 8 4.5 8 9s-8 4.5-8 9M16 3c0 4.5-8 4.5-8 9s8 4.5 8 9M9.5 6h5M9.5 18h5"/></svg></div><h3>Test DNA</h3><p>Il tuo profilo genetico, per una prevenzione ancora più precisa e su misura.</p></div>
-        <div class="esame"><div class="ico"><svg viewBox="0 0 24 24"><path d="M6 3h12M6 21h12M7 3c0 5 10 5 10 9s-10 4-10 9M17 3c0 5-10 5-10 9s10 4 10 9"/></svg></div><h3>Prevenzione e longevità</h3><p>Esami per capire a che punto è il tuo organismo e rallentare l'invecchiamento con un piano personalizzato.</p></div>
+        <div class="esame"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3c3 4 6 7.5 6 11a6 6 0 0 1-12 0c0-3.5 3-7 6-11z"/></svg></div><h3>Esami del sangue</h3><p>La base di ogni check-up: una fotografia di come lavorano gli organi principali, il metabolismo e il sistema ormonale.</p><div class="tags"><span>Esami di routine</span><span>Check-up completi</span><span>Profilo ormonale</span><span>Profilo tiroideo</span></div></div>
+        <div class="esame"><div class="ico"><svg viewBox="0 0 24 24"><path d="M8 3c0 4.5 8 4.5 8 9s-8 4.5-8 9M16 3c0 4.5-8 4.5-8 9s8 4.5 8 9M9.5 6h5M9.5 18h5"/></svg></div><h3>Test DNA e genetici</h3><p>Analizzano alcune caratteristiche del tuo profilo genetico. Integrati con gli esami del sangue e la storia clinica, rendono la prevenzione ancora più precisa e su misura.</p></div>
+        <div class="esame"><div class="ico"><svg viewBox="0 0 24 24"><path d="M6 3h12M6 21h12M7 3c0 5 10 5 10 9s-10 4-10 9M17 3c0 5-10 5-10 9s10 4 10 9"/></svg></div><h3>Prevenzione e longevità</h3><p>Non basta vivere più a lungo: l'obiettivo è vivere più a lungo in salute. Questi esami valutano i processi di invecchiamento:</p><div class="tags"><span>Cellulare</span><span>Organico</span><span>Cerebrale</span><span>Muscolo-scheletrico</span><span>Cutaneo</span></div></div>
       </div>
+      <p class="nota"><b>Gli esami li sceglie il medico</b>, in base alla tua storia clinica e ai tuoi obiettivi. Non esiste un pacchetto uguale per tutti.</p>
     </div>
   </section>
 
   <section class="perche">
     <div class="wrap">
       <p>Molti squilibri restano silenziosi per anni. <b>Misurarli per tempo</b> permette di intervenire prima.</p>
+      <div class="tags"><span>Alterazioni del metabolismo</span><span>Squilibri ormonali</span><span>Carenze di vitamine e minerali</span><span>Infiammazione cronica di basso grado</span></div>
+      <small>Con strategie mirate di prevenzione, nutrizione e terapia.</small>
     </div>
   </section>
 
@@ -171,9 +210,34 @@
     <div class="wrap">
       <h2>Come <span>funziona</span></h2>
       <div class="passi">
-        <div class="passo"><b>1</b><h3>Prenota</h3><p>Online o per telefono: ti spieghiamo come prepararti.</p></div>
-        <div class="passo"><b>2</b><h3>Prelievo</h3><p>In studio a Milano o Roma, oppure a casa tua.</p></div>
-        <div class="passo"><b>3</b><h3>Risultati</h3><p>Li leggi insieme al medico, che li integra nel tuo percorso.</p></div>
+        <div class="passo"><b>1</b><h3>Prenota</h3><p>Online o per telefono. Ti diciamo come prepararti, per esempio se serve il digiuno.</p></div>
+        <div class="passo"><b>2</b><h3>Prelievo</h3><p>In studio a Milano o Roma, in un ambiente riservato, oppure a casa tua.</p></div>
+        <div class="passo"><b>3</b><h3>Risultati</h3><p>Il medico ti spiega i valori e li integra nel tuo percorso di prevenzione e cura.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sedi">
+    <div class="wrap">
+      <h2>Dove <span>trovarci</span></h2>
+      <div class="grid">
+        <div class="sede"><h3>Milano</h3><p>Via Luigi Settembrini 54</p></div>
+        <div class="sede"><h3>Roma</h3><p>Via Flaminia 489, zona Ponte Milvio</p></div>
+        <div class="sede"><h3>A domicilio</h3><p>Il prelievo comodamente a casa tua.</p></div>
+      </div>
+      <p class="orari"><b>Orari:</b> lunedì – venerdì 11:00 – 19:00 · sabato 10:00 – 17:00</p>
+    </div>
+  </section>
+
+  <section class="faq">
+    <div class="wrap">
+      <h2>Domande <span>frequenti</span></h2>
+      <div class="lista-faq">
+        <details><summary>Devo essere a digiuno?</summary><p>Per molti esami del sangue sì. Le indicazioni precise te le diamo al momento della prenotazione, in base agli esami previsti.</p></details>
+        <details><summary>Posso fare il prelievo a casa?</summary><p>Sì. Oltre che nelle sedi di Milano e Roma, il prelievo si può fare a domicilio.</p></details>
+        <details><summary>Posso abbinarlo a una visita?</summary><p>Sì. Se fai il prelievo prima della visita, il medico avrà già i risultati per impostare il tuo percorso.</p></details>
+        <details><summary>Chi sceglie quali esami fare?</summary><p>Il medico, sulla base della tua storia clinica, dei sintomi e dei tuoi obiettivi di salute.</p></details>
+        <details><summary>Quando arrivano i risultati?</summary><p>Dipende dal tipo di esame: i tempi ti vengono comunicati al momento del prelievo.</p></details>
       </div>
     </div>
   </section>
@@ -181,7 +245,7 @@
   <section class="cta">
     <div class="wrap">
       <div class="box">
-        <p>Hai domande?<span>Siamo a disposizione per aiutarti.</span></p>
+        <p>Hai domande?<span>Chiamaci al <a href="tel:+390291766535">02 91766 535</a> o al <a href="tel:+393457245102">345 7245102</a>.</span></p>
         <a class="btn" href="https://studiobonaccorso.it/prenota-visita">Prenota il prelievo</a>
       </div>
     </div>
