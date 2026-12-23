@@ -5,3 +5,6 @@ dist
 
 # Ignore the output video from Git but not videos you import into src/.
 out
+
+# Private media (photos/videos of people) used only for local renders
+public/natale/
