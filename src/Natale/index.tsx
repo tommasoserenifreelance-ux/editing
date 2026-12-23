@@ -23,11 +23,18 @@ const f = (s: number) => Math.round(s * FPS);
 const SONG_START = 79.33; // "...I just want you for my own"
 const BEAT = 0.4;
 const PHOTOS = 33;
-const FIRST_PHOTO = 2 * BEAT;
-const PHOTOS_END = FIRST_PHOTO + (PHOTOS - 1) * BEAT; // lands on "YOU" (92.93)
+// The jumping photos (1..32) one per beat, then photo 0 (looking up at the
+// hat) held for two beats as the last shot before the chorus.
+const ORDER = [...Array.from({ length: PHOTOS - 1 }, (_, i) => i + 1), 0];
+const LAST_PHOTO = 2 * BEAT;
+const PHOTOS_END = (PHOTOS - 1) * BEAT + LAST_PHOTO; // lands on "YOU" (92.93)
 const GIFTS = 102.53 - SONG_START - PHOTOS_END; // gift exchange on the chorus
 const GIFTS_FROM = 0.8; // seconds into the gift clip
-const WISHES = 8.93; // full greeting clip, music ducked
+// Greeting clip: only the "Auguri!" shout is heard, the rest stays muted.
+const WISHES_FROM = 1.8;
+const WISHES = 5.0;
+const SHOUT_IN = 4.1; // clip seconds
+const SHOUT_OUT = 5.3;
 const LOGO = 3.2;
 
 const T_GIFTS = PHOTOS_END;
@@ -35,7 +42,7 @@ const T_WISHES = T_GIFTS + GIFTS;
 const T_LOGO = T_WISHES + WISHES;
 export const NATALE_DURATION = f(T_LOGO + LOGO);
 
-const photoStart = (i: number) => (i === 0 ? 0 : FIRST_PHOTO + (i - 1) * BEAT);
+const photoStart = (k: number) => k * BEAT; // k = position in ORDER
 
 const Photo: React.FC<{ i: number; duration: number }> = ({ i, duration }) => {
   const frame = useCurrentFrame();
@@ -84,7 +91,8 @@ const Clip: React.FC<{
   from: number;
   muted?: boolean;
   fadeIn?: number;
-}> = ({ src, from, muted, fadeIn = 0 }) => {
+  volume?: (frame: number) => number;
+}> = ({ src, from, muted, fadeIn = 0, volume }) => {
   const frame = useCurrentFrame();
   const opacity = fadeIn
     ? interpolate(frame, [0, fadeIn], [0, 1], { extrapolateRight: "clamp" })
@@ -95,6 +103,7 @@ const Clip: React.FC<{
         src={staticFile(src)}
         trimBefore={f(from)}
         muted={muted}
+        volume={volume}
         style={{
           width: "100%",
           height: "100%",
@@ -156,8 +165,23 @@ const LogoEnd: React.FC = () => {
   );
 };
 
-// Music: full during photos and gifts, ducked under the greeting, back up
-// briefly on the logo, then faded out.
+// Global frames where the "Auguri!" shout is heard.
+const SHOUT_FROM = f(T_WISHES + SHOUT_IN - WISHES_FROM);
+const SHOUT_TO = f(T_WISHES + SHOUT_OUT - WISHES_FROM);
+
+// Clip audio: only the shout, with short fades (frame is local to the clip).
+const shoutVolume = (frame: number) => {
+  const g = frame + f(T_WISHES);
+  return interpolate(
+    g,
+    [SHOUT_FROM - 3, SHOUT_FROM, SHOUT_TO, SHOUT_TO + 5],
+    [0, 1, 1, 0],
+    { extrapolateLeft: "clamp", extrapolateRight: "clamp" },
+  );
+};
+
+// Music: full during photos and gifts, lower under the greeting and dipped
+// under the shout, back up on the logo, then faded out.
 const songVolume = (frame: number) =>
   interpolate(
     frame,
@@ -166,21 +190,25 @@ const songVolume = (frame: number) =>
       f(0.25),
       f(T_WISHES) - 6,
       f(T_WISHES) + 6,
+      SHOUT_FROM - 4,
+      SHOUT_FROM,
+      SHOUT_TO,
+      SHOUT_TO + 6,
       f(T_LOGO) - 4,
       f(T_LOGO) + 10,
       NATALE_DURATION - f(1.4),
       NATALE_DURATION,
     ],
-    [0, 1, 1, 0.13, 0.13, 0.7, 0.7, 0],
+    [0, 1, 1, 0.45, 0.45, 0.12, 0.12, 0.45, 0.45, 0.7, 0.7, 0],
     { extrapolateLeft: "clamp", extrapolateRight: "clamp" },
   );
 
 export const Natale: React.FC = () => {
   return (
     <AbsoluteFill style={{ backgroundColor: "black" }}>
-      {Array.from({ length: PHOTOS }).map((_, i) => {
-        const from = f(photoStart(i));
-        const to = i === PHOTOS - 1 ? f(PHOTOS_END) : f(photoStart(i + 1));
+      {ORDER.map((i, k) => {
+        const from = f(photoStart(k));
+        const to = k === PHOTOS - 1 ? f(PHOTOS_END) : f(photoStart(k + 1));
         return (
           <Sequence key={i} from={from} durationInFrames={to - from}>
             <Photo i={i} duration={to - from} />
@@ -194,7 +222,12 @@ export const Natale: React.FC = () => {
         <Flash length={8} />
       </Sequence>
       <Sequence from={f(T_WISHES)} durationInFrames={f(WISHES)}>
-        <Clip src="natale/auguri.mp4" from={0} fadeIn={8} />
+        <Clip
+          src="natale/auguri.mp4"
+          from={WISHES_FROM}
+          fadeIn={8}
+          volume={shoutVolume}
+        />
       </Sequence>
       <Sequence from={f(T_LOGO) - 12} durationInFrames={f(LOGO) + 12}>
         <LogoEnd />
