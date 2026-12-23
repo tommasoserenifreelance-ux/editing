@@ -22,63 +22,68 @@
     --bianco: #ffffff;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: "Jost", "Helvetica Neue", Arial, sans-serif; color: var(--testo); background: var(--bianco); font-size: 16px; line-height: 1.6; }
+  body { font-family: "Jost", "Helvetica Neue", Arial, sans-serif; color: var(--testo); background: var(--bianco); font-size: 18px; line-height: 1.5; }
   img { display: block; max-width: 100%; }
   a { color: inherit; }
-  .wrap { max-width: 1440px; margin: 0 auto; padding: 0 48px; }
-  h1, h2 { font-weight: 600; color: var(--slate); text-transform: uppercase; line-height: 1.15; }
-  h2 { font-size: 26px; }
-  section { padding: 70px 0; }
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 0 40px; }
+  h1, h2 { font-weight: 600; color: var(--navy); text-transform: uppercase; line-height: 1.05; }
+  h2 { font-size: 34px; }
+  h2 span { color: var(--slate); }
+  section { padding: 44px 0; }
 
   /* intestazione del sito (anteprima) */
   .site-header { border-bottom: 2px solid var(--mid); }
-  .site-header .wrap { display: flex; align-items: center; justify-content: space-between; height: 132px; }
-  .site-header img { width: 330px; }
+  .site-header .wrap { display: flex; align-items: center; justify-content: space-between; height: 110px; max-width: 1440px; }
+  .site-header img { width: 300px; }
   .burger { width: 36px; display: grid; gap: 8px; }
   .burger span { height: 2px; background: var(--navy); }
 
-  /* hero come le pagine servizio */
-  .hero { display: grid; grid-template-columns: 1fr 1fr; min-height: 640px; }
-  .hero .txt { background: var(--powder); padding: 80px 64px 64px 48px; }
-  .hero .badge { width: 340px; margin-bottom: 34px; }
-  .hero h1 { font-size: 38px; }
-  .hero .lead { margin-top: 26px; font-size: 20px; line-height: 1.55; max-width: 640px; }
-  .hero .foto img { width: 100%; height: 100%; object-fit: cover; }
-  .btn { display: inline-block; margin-top: 34px; background: var(--slate); color: var(--bianco); padding: 12px 22px; font-size: 14px; text-transform: uppercase; letter-spacing: .04em; text-decoration: none; border-radius: 3px; }
-  .btn:hover { background: var(--navy); }
+  /* hero compatta */
+  .hero { background: var(--powder); padding: 48px 0; }
+  .hero .wrap { display: grid; grid-template-columns: 1.15fr .85fr; gap: 48px; align-items: center; }
+  .hero .badge { width: 300px; margin-bottom: 22px; }
+  .hero h1 { font-size: 58px; }
+  .hero h1 span { display: block; color: var(--slate); font-size: 32px; margin-top: 8px; }
+  .hero .lead { margin-top: 20px; font-size: 22px; line-height: 1.45; max-width: 600px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+  .chips span { background: var(--bianco); color: var(--navy); font-weight: 500; font-size: 16px; padding: 7px 16px; border-radius: 999px; box-shadow: 0 2px 0 var(--mid); }
+  .hero .foto img { width: 100%; height: 420px; object-fit: cover; border-radius: 24px; box-shadow: 14px 14px 0 var(--mid); }
+  .btn { display: inline-block; margin-top: 26px; background: var(--navy); color: var(--bianco); padding: 15px 30px; font-size: 16px; font-weight: 600; text-transform: uppercase; letter-spacing: .05em; text-decoration: none; border-radius: 999px; }
+  .btn:hover { background: var(--slate); }
 
-  /* liste e testi */
-  .lista p.intro { font-size: 20px; margin-top: 18px; }
-  .lista ul { list-style: none; margin-top: 20px; columns: 2; column-gap: 60px; max-width: 980px; }
-  .lista li { font-size: 19px; padding: 9px 0; break-inside: avoid; }
-  .lista li::before { content: "- "; }
+  /* esami */
+  .esami { padding-top: 52px; }
+  .esami .grid { margin-top: 24px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .esame { background: var(--powder); padding: 26px 24px; border-radius: 20px; border-top: 6px solid var(--slate); }
+  .esame .ico { width: 54px; height: 54px; border-radius: 50%; background: var(--navy); display: flex; align-items: center; justify-content: center; }
+  .esame .ico svg { width: 28px; height: 28px; fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .esame h3 { margin-top: 14px; font-weight: 600; color: var(--navy); text-transform: uppercase; font-size: 21px; line-height: 1.2; }
+  .esame p { margin-top: 8px; font-size: 18px; }
 
-  .blocchi .blocco + .blocco { margin-top: 56px; }
-  .blocco p { margin-top: 14px; font-size: 18px; max-width: 1100px; }
-  .blocco strong { font-weight: 500; }
+  /* frase in evidenza */
+  .perche { padding: 8px 0 44px; }
+  .perche p { background: var(--slate); color: var(--bianco); border-radius: 20px; padding: 26px 32px; font-size: 24px; line-height: 1.35; font-weight: 500; }
+  .perche p b { color: var(--navy); background: var(--bianco); padding: 0 8px; border-radius: 6px; font-weight: 600; }
 
-  /* esami in quattro riquadri */
-  .esami { background: var(--powder); }
-  .esami .grid { margin-top: 30px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
-  .esame { background: var(--bianco); padding: 28px 24px; }
-  .esame h3 { font-weight: 600; color: var(--navy); text-transform: uppercase; font-size: 18px; line-height: 1.3; }
-  .esame p { margin-top: 10px; font-size: 17px; }
+  /* passi su fascia scura */
+  .passi-sez { background: var(--navy); color: var(--bianco); }
+  .passi-sez h2 { color: var(--bianco); }
+  .passi-sez h2 span { color: var(--mid); }
+  .passi { margin-top: 22px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .passo { background: rgba(255,255,255,.08); border-radius: 20px; padding: 22px 24px; }
+  .passo b { font-size: 44px; font-weight: 600; color: var(--mid); line-height: 1; }
+  .passo h3 { margin-top: 8px; font-weight: 600; text-transform: uppercase; font-size: 20px; }
+  .passo p { margin-top: 4px; font-size: 18px; color: var(--powder); }
 
-  /* passi */
-  .passi { margin-top: 26px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
-  .passo b { display: inline-flex; width: 34px; height: 34px; border-radius: 50%; background: var(--slate); color: var(--bianco); align-items: center; justify-content: center; font-weight: 500; }
-  .passo h3 { margin-top: 12px; font-weight: 600; text-transform: uppercase; font-size: 16px; color: var(--navy); }
-  .passo p { margin-top: 6px; font-size: 17px; }
-
-  /* fascia CTA come sul sito */
-  .cta { background: var(--powder); padding: 56px 0; }
-  .cta .wrap { display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; }
-  .cta p { color: var(--slate); font-size: 20px; line-height: 1.4; max-width: 300px; }
+  /* CTA */
+  .cta .box { background: var(--powder); border-radius: 24px; padding: 30px 36px; display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; }
+  .cta p { color: var(--navy); font-size: 26px; font-weight: 600; line-height: 1.25; }
+  .cta p span { display: block; font-size: 19px; font-weight: 400; color: var(--slate); }
   .cta .btn { margin-top: 0; }
 
   /* footer del sito (anteprima) */
   .site-footer { background: var(--navy); color: var(--bianco); padding: 50px 0; }
-  .site-footer .wrap { display: grid; grid-template-columns: 1fr 1fr 1fr; align-items: center; gap: 24px; font-size: 13px; }
+  .site-footer .wrap { display: grid; grid-template-columns: 1fr 1fr 1fr; align-items: center; gap: 24px; font-size: 13px; max-width: 1440px; }
   .site-footer img { width: 210px; }
   .site-footer .social { display: flex; justify-content: center; gap: 120px; }
   .site-footer .social svg { width: 14px; height: 14px; fill: #fff; }
@@ -86,25 +91,36 @@
 
   @media (max-width: 960px) {
     .wrap { padding: 0 20px; }
-    .site-header .wrap { height: 96px; }
-    .site-header img { width: 230px; }
-    .hero { grid-template-columns: 1fr; min-height: 0; }
-    .hero .txt { padding: 48px 20px; }
-    .hero .badge { width: 260px; }
-    .hero h1 { font-size: 30px; }
-    .hero .lead { font-size: 18px; }
-    .hero .foto { height: 320px; }
-    .lista ul { columns: 1; }
-    .esami .grid { grid-template-columns: 1fr; }
-    .passi { grid-template-columns: 1fr; }
+    .site-header .wrap { height: 90px; }
+    .site-header img { width: 220px; }
+    section { padding: 36px 0; }
+    .hero { padding: 32px 0 36px; }
+    .hero .wrap { grid-template-columns: 1fr; gap: 26px; }
+    .hero .badge { width: 230px; margin-bottom: 16px; }
+    .hero h1 { font-size: 42px; }
+    .hero h1 span { font-size: 24px; }
+    .hero .lead { font-size: 20px; margin-top: 14px; }
+    .chips span { font-size: 15px; padding: 6px 13px; }
+    .hero .foto img { height: 230px; box-shadow: 8px 8px 0 var(--mid); }
+    h2 { font-size: 28px; }
+    .esami { padding-top: 36px; }
+    .esami .grid { grid-template-columns: 1fr; gap: 14px; }
+    .esame { padding: 20px; display: grid; grid-template-columns: 54px 1fr; column-gap: 16px; align-content: start; }
+    .esame .ico { grid-row: span 2; }
+    .esame h3 { margin-top: 0; font-size: 19px; }
+    .esame p { grid-column: 2; font-size: 18px; margin-top: 6px; }
+    .perche { padding: 0 0 36px; }
+    .perche p { font-size: 21px; padding: 22px; }
+    .passi { grid-template-columns: 1fr; gap: 12px; }
+    .passo { display: grid; grid-template-columns: 50px 1fr; column-gap: 10px; padding: 18px 20px; }
+    .passo b { grid-row: span 2; font-size: 40px; }
+    .passo h3 { margin-top: 0; font-size: 19px; }
+    .cta .box { padding: 24px 22px; }
+    .cta p { font-size: 23px; }
     .site-footer .wrap { grid-template-columns: 1fr; text-align: center; }
     .site-footer img { margin: 0 auto; }
     .site-footer .social { gap: 50px; }
     .site-footer .privacy { text-align: center; }
-  }
-  @media (max-width: 560px) {
-    .esami .grid { grid-template-columns: 1fr; }
-    section { padding: 52px 0; }
   }
 </style>
 </head>
@@ -121,44 +137,53 @@
 <!-- ===== Inizio contenuto della pagina servizio ===== -->
 <main>
 
-  <section class="hero" style="padding:0">
-    <div class="txt">
-      <img class="badge" src="img/bonaccorso-lab-navy.svg" alt="Bonaccorso Lab – centro prelievi">
-      <h1>Centro prelievi</h1>
-      <p class="lead">Prelievi direttamente in studio e a domicilio, risultati letti con il medico.</p>
-      <a class="btn" href="https://studiobonaccorso.it/prenota-visita">Prenota il prelievo</a>
+  <section class="hero">
+    <div class="wrap">
+      <div class="txt">
+        <img class="badge" src="img/bonaccorso-lab-navy.svg" alt="Bonaccorso Lab – centro prelievi">
+        <h1>Centro prelievi<span>per gli esami della longevità</span></h1>
+        <p class="lead">Prelievi direttamente in studio e a domicilio, risultati letti con il medico.</p>
+        <div class="chips"><span>Milano</span><span>Roma</span><span>A domicilio</span></div>
+        <a class="btn" href="https://studiobonaccorso.it/prenota-visita">Prenota il prelievo</a>
+      </div>
+      <div class="foto"><img src="img/prelievo.jpg" alt="Provetta per esami del sangue"></div>
     </div>
-    <div class="foto"><img src="img/prelievo.jpg" alt="Provetta per esami del sangue"></div>
   </section>
 
   <section class="esami">
     <div class="wrap">
-      <h2>Gli esami</h2>
+      <h2>Gli <span>esami</span></h2>
       <div class="grid">
-        <div class="esame"><h3>Esami del sangue</h3><p>Check-up completi, profilo ormonale e tiroideo.</p></div>
-        <div class="esame"><h3>Test DNA</h3><p>Il tuo profilo genetico per una prevenzione su misura.</p></div>
-        <div class="esame"><h3>Esami per prevenzione e rallentamento dell'invecchiamento</h3><p>Per capire a che punto è il tuo organismo e impostare un piano personalizzato.</p></div>
+        <div class="esame"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3c3 4 6 7.5 6 11a6 6 0 0 1-12 0c0-3.5 3-7 6-11z"/></svg></div><h3>Esami del sangue</h3><p>Check-up completi, profilo ormonale e tiroideo: la base per conoscere il tuo stato di salute.</p></div>
+        <div class="esame"><div class="ico"><svg viewBox="0 0 24 24"><path d="M8 3c0 4.5 8 4.5 8 9s-8 4.5-8 9M16 3c0 4.5-8 4.5-8 9s8 4.5 8 9M9.5 6h5M9.5 18h5"/></svg></div><h3>Test DNA</h3><p>Il tuo profilo genetico, per una prevenzione ancora più precisa e su misura.</p></div>
+        <div class="esame"><div class="ico"><svg viewBox="0 0 24 24"><path d="M6 3h12M6 21h12M7 3c0 5 10 5 10 9s-10 4-10 9M17 3c0 5-10 5-10 9s10 4 10 9"/></svg></div><h3>Prevenzione e longevità</h3><p>Esami per capire a che punto è il tuo organismo e rallentare l'invecchiamento con un piano personalizzato.</p></div>
       </div>
     </div>
   </section>
 
-  <section class="blocchi">
+  <section class="perche">
     <div class="wrap">
-      <div class="blocco">
-        <h2>Come funziona</h2>
-        <div class="passi">
-          <div class="passo"><b>1</b><h3>Prenota</h3><p>Online o per telefono: ti spieghiamo come prepararti.</p></div>
-          <div class="passo"><b>2</b><h3>Prelievo</h3><p>In studio a Milano o Roma, oppure a casa tua.</p></div>
-          <div class="passo"><b>3</b><h3>Risultati</h3><p>Li leggi insieme al medico.</p></div>
-        </div>
+      <p>Molti squilibri restano silenziosi per anni. <b>Misurarli per tempo</b> permette di intervenire prima.</p>
+    </div>
+  </section>
+
+  <section class="passi-sez">
+    <div class="wrap">
+      <h2>Come <span>funziona</span></h2>
+      <div class="passi">
+        <div class="passo"><b>1</b><h3>Prenota</h3><p>Online o per telefono: ti spieghiamo come prepararti.</p></div>
+        <div class="passo"><b>2</b><h3>Prelievo</h3><p>In studio a Milano o Roma, oppure a casa tua.</p></div>
+        <div class="passo"><b>3</b><h3>Risultati</h3><p>Li leggi insieme al medico, che li integra nel tuo percorso.</p></div>
       </div>
     </div>
   </section>
 
   <section class="cta">
     <div class="wrap">
-      <p>Hai domande? Siamo a disposizione.</p>
-      <a class="btn" href="https://studiobonaccorso.it/prenota-visita">Prenota il prelievo</a>
+      <div class="box">
+        <p>Hai domande?<span>Siamo a disposizione per aiutarti.</span></p>
+        <a class="btn" href="https://studiobonaccorso.it/prenota-visita">Prenota il prelievo</a>
+      </div>
     </div>
   </section>
 

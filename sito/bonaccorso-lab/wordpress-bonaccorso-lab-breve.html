@@ -1,3 +1,4 @@
+<!-- BONACCORSO LAB – pagina servizio. Incollare tutto in un widget "HTML" di Elementor (pagina a larghezza piena). -->
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
 .bl-page { --navy:#3a5881; --slate:#7f97ba; --mid:#a9bcd4; --powder:#e5edf8; --testo:#3a5881; --bianco:#fff;
@@ -7,89 +8,120 @@
 .bl-page a { color:inherit; }
 .bl-page h1, .bl-page h2, .bl-page h3, .bl-page p, .bl-page li, .bl-page a, .bl-page b { font-family:inherit; }
 .bl-page h1, .bl-page h2, .bl-page h3 { margin:0; letter-spacing:normal; }
-.bl-page .wrap { max-width: 1440px; margin: 0 auto; padding: 0 48px; }
-.bl-page h1, .bl-page h2 { font-weight: 600; color: var(--slate); text-transform: uppercase; line-height: 1.15; }
-.bl-page h2 { font-size: 26px; }
-.bl-page section { padding: 70px 0; }
-.bl-page .hero { display: grid; grid-template-columns: 1fr 1fr; min-height: 640px; }
-.bl-page .hero .txt { background: var(--powder); padding: 80px 64px 64px 48px; }
-.bl-page .hero .badge { width: 340px; margin-bottom: 34px; }
-.bl-page .hero h1 { font-size: 38px; }
-.bl-page .hero .lead { margin-top: 26px; font-size: 20px; line-height: 1.55; max-width: 640px; }
-.bl-page .hero .foto img { width: 100%; height: 100%; object-fit: cover; }
-.bl-page .btn { display: inline-block; margin-top: 34px; background: var(--slate); color: var(--bianco); padding: 12px 22px; font-size: 14px; text-transform: uppercase; letter-spacing: .04em; text-decoration: none; border-radius: 3px; }
-.bl-page .btn:hover { background: var(--navy); }
-.bl-page .blocchi .blocco + .blocco { margin-top: 56px; }
-.bl-page .blocco p { margin-top: 14px; font-size: 18px; max-width: 1100px; }
-.bl-page .blocco strong { font-weight: 500; }
-.bl-page .esami { background: var(--powder); }
-.bl-page .esami .grid { margin-top: 30px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
-.bl-page .esame { background: var(--bianco); padding: 28px 24px; }
-.bl-page .esame h3 { font-weight: 600; color: var(--navy); text-transform: uppercase; font-size: 18px; line-height: 1.3; }
-.bl-page .esame p { margin-top: 10px; font-size: 17px; }
-.bl-page .passi { margin-top: 26px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
-.bl-page .passo b { display: inline-flex; width: 34px; height: 34px; border-radius: 50%; background: var(--slate); color: var(--bianco); align-items: center; justify-content: center; font-weight: 500; }
-.bl-page .passo h3 { margin-top: 12px; font-weight: 600; text-transform: uppercase; font-size: 16px; color: var(--navy); }
-.bl-page .passo p { margin-top: 6px; font-size: 17px; }
-.bl-page .cta { background: var(--powder); padding: 56px 0; }
-.bl-page .cta .wrap { display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; }
-.bl-page .cta p { color: var(--slate); font-size: 20px; line-height: 1.4; max-width: 300px; }
+.bl-page .wrap { max-width: 1240px; margin: 0 auto; padding: 0 40px; }
+.bl-page h1, .bl-page h2 { font-weight: 600; color: var(--navy); text-transform: uppercase; line-height: 1.05; }
+.bl-page h2 { font-size: 34px; }
+.bl-page h2 span { color: var(--slate); }
+.bl-page section { padding: 44px 0; }
+.bl-page .hero { background: var(--powder); padding: 48px 0; }
+.bl-page .hero .wrap { display: grid; grid-template-columns: 1.15fr .85fr; gap: 48px; align-items: center; }
+.bl-page .hero .badge { width: 300px; margin-bottom: 22px; }
+.bl-page .hero h1 { font-size: 58px; }
+.bl-page .hero h1 span { display: block; color: var(--slate); font-size: 32px; margin-top: 8px; }
+.bl-page .hero .lead { margin-top: 20px; font-size: 22px; line-height: 1.45; max-width: 600px; }
+.bl-page .chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+.bl-page .chips span { background: var(--bianco); color: var(--navy); font-weight: 500; font-size: 16px; padding: 7px 16px; border-radius: 999px; box-shadow: 0 2px 0 var(--mid); }
+.bl-page .hero .foto img { width: 100%; height: 420px; object-fit: cover; border-radius: 24px; box-shadow: 14px 14px 0 var(--mid); }
+.bl-page .btn { display: inline-block; margin-top: 26px; background: var(--navy); color: var(--bianco); padding: 15px 30px; font-size: 16px; font-weight: 600; text-transform: uppercase; letter-spacing: .05em; text-decoration: none; border-radius: 999px; }
+.bl-page .btn:hover { background: var(--slate); }
+.bl-page .esami { padding-top: 52px; }
+.bl-page .esami .grid { margin-top: 24px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.bl-page .esame { background: var(--powder); padding: 26px 24px; border-radius: 20px; border-top: 6px solid var(--slate); }
+.bl-page .esame .ico { width: 54px; height: 54px; border-radius: 50%; background: var(--navy); display: flex; align-items: center; justify-content: center; }
+.bl-page .esame .ico svg { width: 28px; height: 28px; fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.bl-page .esame h3 { margin-top: 14px; font-weight: 600; color: var(--navy); text-transform: uppercase; font-size: 21px; line-height: 1.2; }
+.bl-page .esame p { margin-top: 8px; font-size: 18px; }
+.bl-page .perche { padding: 8px 0 44px; }
+.bl-page .perche p { background: var(--slate); color: var(--bianco); border-radius: 20px; padding: 26px 32px; font-size: 24px; line-height: 1.35; font-weight: 500; }
+.bl-page .perche p b { color: var(--navy); background: var(--bianco); padding: 0 8px; border-radius: 6px; font-weight: 600; }
+.bl-page .passi-sez { background: var(--navy); color: var(--bianco); }
+.bl-page .passi-sez h2 { color: var(--bianco); }
+.bl-page .passi-sez h2 span { color: var(--mid); }
+.bl-page .passi { margin-top: 22px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.bl-page .passo { background: rgba(255,255,255,.08); border-radius: 20px; padding: 22px 24px; }
+.bl-page .passo b { font-size: 44px; font-weight: 600; color: var(--mid); line-height: 1; }
+.bl-page .passo h3 { margin-top: 8px; font-weight: 600; text-transform: uppercase; font-size: 20px; }
+.bl-page .passo p { margin-top: 4px; font-size: 18px; color: var(--powder); }
+.bl-page .cta .box { background: var(--powder); border-radius: 24px; padding: 30px 36px; display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; }
+.bl-page .cta p { color: var(--navy); font-size: 26px; font-weight: 600; line-height: 1.25; }
+.bl-page .cta p span { display: block; font-size: 19px; font-weight: 400; color: var(--slate); }
 .bl-page .cta .btn { margin-top: 0; }
 @media (max-width: 960px) {
   .bl-page .wrap { padding: 0 20px; }
-  .bl-page .hero { grid-template-columns: 1fr; min-height: 0; }
-  .bl-page .hero .txt { padding: 48px 20px; }
-  .bl-page .hero .badge { width: 260px; }
-  .bl-page .hero h1 { font-size: 30px; }
-  .bl-page .hero .lead { font-size: 18px; }
-  .bl-page .hero .foto { height: 320px; }
-  .bl-page .esami .grid { grid-template-columns: 1fr; }
-  .bl-page .passi { grid-template-columns: 1fr; }
-}
-@media (max-width: 560px) {
-  .bl-page .esami .grid { grid-template-columns: 1fr; }
-  .bl-page section { padding: 52px 0; }
+  .bl-page section { padding: 36px 0; }
+  .bl-page .hero { padding: 32px 0 36px; }
+  .bl-page .hero .wrap { grid-template-columns: 1fr; gap: 26px; }
+  .bl-page .hero .badge { width: 230px; margin-bottom: 16px; }
+  .bl-page .hero h1 { font-size: 42px; }
+  .bl-page .hero h1 span { font-size: 24px; }
+  .bl-page .hero .lead { font-size: 20px; margin-top: 14px; }
+  .bl-page .chips span { font-size: 15px; padding: 6px 13px; }
+  .bl-page .hero .foto img { height: 230px; box-shadow: 8px 8px 0 var(--mid); }
+  .bl-page h2 { font-size: 28px; }
+  .bl-page .esami { padding-top: 36px; }
+  .bl-page .esami .grid { grid-template-columns: 1fr; gap: 14px; }
+  .bl-page .esame { padding: 20px; display: grid; grid-template-columns: 54px 1fr; column-gap: 16px; align-content: start; }
+  .bl-page .esame .ico { grid-row: span 2; }
+  .bl-page .esame h3 { margin-top: 0; font-size: 19px; }
+  .bl-page .esame p { grid-column: 2; font-size: 18px; margin-top: 6px; }
+  .bl-page .perche { padding: 0 0 36px; }
+  .bl-page .perche p { font-size: 21px; padding: 22px; }
+  .bl-page .passi { grid-template-columns: 1fr; gap: 12px; }
+  .bl-page .passo { display: grid; grid-template-columns: 50px 1fr; column-gap: 10px; padding: 18px 20px; }
+  .bl-page .passo b { grid-row: span 2; font-size: 40px; }
+  .bl-page .passo h3 { margin-top: 0; font-size: 19px; }
+  .bl-page .cta .box { padding: 24px 22px; }
+  .bl-page .cta p { font-size: 23px; }
 }
 </style>
 <div class="bl-page">
-<section class="hero" style="padding:0">
-    <div class="txt">
-      <img class="badge" src="INCOLLA-QUI-URL-LOGO" alt="Bonaccorso Lab – centro prelievi">
-      <h1>Centro prelievi</h1>
-      <p class="lead">Prelievi direttamente in studio e a domicilio, risultati letti con il medico.</p>
-      <a class="btn" href="https://studiobonaccorso.it/prenota-visita">Prenota il prelievo</a>
+<section class="hero">
+    <div class="wrap">
+      <div class="txt">
+        <img class="badge" src="INCOLLA-QUI-URL-LOGO" alt="Bonaccorso Lab – centro prelievi">
+        <h1>Centro prelievi<span>per gli esami della longevità</span></h1>
+        <p class="lead">Prelievi direttamente in studio e a domicilio, risultati letti con il medico.</p>
+        <div class="chips"><span>Milano</span><span>Roma</span><span>A domicilio</span></div>
+        <a class="btn" href="https://studiobonaccorso.it/prenota-visita">Prenota il prelievo</a>
+      </div>
+      <div class="foto"><img src="INCOLLA-QUI-URL-FOTO" alt="Provetta per esami del sangue"></div>
     </div>
-    <div class="foto"><img src="INCOLLA-QUI-URL-FOTO" alt="Provetta per esami del sangue"></div>
   </section>
 
   <section class="esami">
     <div class="wrap">
-      <h2>Gli esami</h2>
+      <h2>Gli <span>esami</span></h2>
       <div class="grid">
-        <div class="esame"><h3>Esami del sangue</h3><p>Check-up completi, profilo ormonale e tiroideo.</p></div>
-        <div class="esame"><h3>Test DNA</h3><p>Il tuo profilo genetico per una prevenzione su misura.</p></div>
-        <div class="esame"><h3>Esami per prevenzione e rallentamento dell'invecchiamento</h3><p>Per capire a che punto è il tuo organismo e impostare un piano personalizzato.</p></div>
+        <div class="esame"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3c3 4 6 7.5 6 11a6 6 0 0 1-12 0c0-3.5 3-7 6-11z"/></svg></div><h3>Esami del sangue</h3><p>Check-up completi, profilo ormonale e tiroideo: la base per conoscere il tuo stato di salute.</p></div>
+        <div class="esame"><div class="ico"><svg viewBox="0 0 24 24"><path d="M8 3c0 4.5 8 4.5 8 9s-8 4.5-8 9M16 3c0 4.5-8 4.5-8 9s8 4.5 8 9M9.5 6h5M9.5 18h5"/></svg></div><h3>Test DNA</h3><p>Il tuo profilo genetico, per una prevenzione ancora più precisa e su misura.</p></div>
+        <div class="esame"><div class="ico"><svg viewBox="0 0 24 24"><path d="M6 3h12M6 21h12M7 3c0 5 10 5 10 9s-10 4-10 9M17 3c0 5-10 5-10 9s10 4 10 9"/></svg></div><h3>Prevenzione e longevità</h3><p>Esami per capire a che punto è il tuo organismo e rallentare l'invecchiamento con un piano personalizzato.</p></div>
       </div>
     </div>
   </section>
 
-  <section class="blocchi">
+  <section class="perche">
     <div class="wrap">
-      <div class="blocco">
-        <h2>Come funziona</h2>
-        <div class="passi">
-          <div class="passo"><b>1</b><h3>Prenota</h3><p>Online o per telefono: ti spieghiamo come prepararti.</p></div>
-          <div class="passo"><b>2</b><h3>Prelievo</h3><p>In studio a Milano o Roma, oppure a casa tua.</p></div>
-          <div class="passo"><b>3</b><h3>Risultati</h3><p>Li leggi insieme al medico.</p></div>
-        </div>
+      <p>Molti squilibri restano silenziosi per anni. <b>Misurarli per tempo</b> permette di intervenire prima.</p>
+    </div>
+  </section>
+
+  <section class="passi-sez">
+    <div class="wrap">
+      <h2>Come <span>funziona</span></h2>
+      <div class="passi">
+        <div class="passo"><b>1</b><h3>Prenota</h3><p>Online o per telefono: ti spieghiamo come prepararti.</p></div>
+        <div class="passo"><b>2</b><h3>Prelievo</h3><p>In studio a Milano o Roma, oppure a casa tua.</p></div>
+        <div class="passo"><b>3</b><h3>Risultati</h3><p>Li leggi insieme al medico, che li integra nel tuo percorso.</p></div>
       </div>
     </div>
   </section>
 
   <section class="cta">
     <div class="wrap">
-      <p>Hai domande? Siamo a disposizione.</p>
-      <a class="btn" href="https://studiobonaccorso.it/prenota-visita">Prenota il prelievo</a>
+      <div class="box">
+        <p>Hai domande?<span>Siamo a disposizione per aiutarti.</span></p>
+        <a class="btn" href="https://studiobonaccorso.it/prenota-visita">Prenota il prelievo</a>
+      </div>
     </div>
   </section>
 </div>
