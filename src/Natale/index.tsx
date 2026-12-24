@@ -87,7 +87,7 @@ const Handle: React.FC<{ color: string }> = ({ color }) => (
   </div>
 );
 
-// "Swipe" cue: a round arrow at the bottom right, on every slide but the last.
+// "Swipe" cue: an arrow at the bottom right, on every slide but the last.
 const Next: React.FC<{ color: string }> = ({ color }) => (
   <svg
     width="76"
@@ -95,12 +95,11 @@ const Next: React.FC<{ color: string }> = ({ color }) => (
     viewBox="0 0 76 76"
     style={{ position: "absolute", right: 70, bottom: 40 }}
   >
-    <circle cx="38" cy="38" r="35" fill="none" stroke={color} strokeWidth="3" />
     <path
-      d="M24 38 H50 M40 27 L51 38 L40 49"
+      d="M10 38 H64 M50 24 L64 38 L50 52"
       fill="none"
       stroke={color}
-      strokeWidth="4"
+      strokeWidth="5"
       strokeLinecap="round"
       strokeLinejoin="round"
     />
