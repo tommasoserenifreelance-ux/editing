@@ -192,7 +192,34 @@ const Cover: React.FC = () => (
       }}
     >
       <div style={{ fontSize: 112, color: "#FFFFFF" }}>AUGURI DI</div>
-      <div style={{ fontSize: 112, color: "#3FA7E6" }}>BUON NATALE.</div>
+      <div style={{ fontSize: 112, color: "#3FA7E6" }}>
+        <span style={{ position: "relative", display: "inline-block" }}>
+          BUON
+          {/* Red X crossing out "BUON", drawn like a marker stroke. */}
+          <svg
+            viewBox="0 0 100 100"
+            preserveAspectRatio="none"
+            style={{
+              position: "absolute",
+              left: "-8%",
+              top: "4%",
+              width: "116%",
+              height: "96%",
+              overflow: "visible",
+            }}
+          >
+            <path
+              d="M6 10 L94 92 M92 8 L8 94"
+              fill="none"
+              stroke="#E0302F"
+              strokeLinecap="round"
+              vectorEffect="non-scaling-stroke"
+              strokeWidth={16}
+            />
+          </svg>
+        </span>{" "}
+        NATALE.
+      </div>
       <div
         style={{
           fontFamily: barlow,
