@@ -87,6 +87,26 @@ const Handle: React.FC<{ color: string }> = ({ color }) => (
   </div>
 );
 
+// "Swipe" cue: a round arrow at the bottom right, on every slide but the last.
+const Next: React.FC<{ color: string }> = ({ color }) => (
+  <svg
+    width="76"
+    height="76"
+    viewBox="0 0 76 76"
+    style={{ position: "absolute", right: 70, bottom: 40 }}
+  >
+    <circle cx="38" cy="38" r="35" fill="none" stroke={color} strokeWidth="3" />
+    <path
+      d="M24 38 H50 M40 27 L51 38 L40 49"
+      fill="none"
+      stroke={color}
+      strokeWidth="4"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
+  </svg>
+);
+
 const B: React.FC<{ children: React.ReactNode }> = ({ children }) => (
   <b style={{ fontWeight: 700 }}>{children}</b>
 );
@@ -94,8 +114,9 @@ const B: React.FC<{ children: React.ReactNode }> = ({ children }) => (
 const Text: React.FC<{
   look: Look;
   source: string;
+  last?: boolean;
   children: React.ReactNode;
-}> = ({ look, source, children }) => (
+}> = ({ look, source, last = false, children }) => (
   <AbsoluteFill
     style={{
       background: look.bg,
@@ -123,6 +144,7 @@ const Text: React.FC<{
       {source}
     </div>
     <Handle color={look.text} />
+    {last ? null : <Next color={look.accent} />}
   </AbsoluteFill>
 );
 
@@ -185,6 +207,7 @@ const Cover: React.FC = () => (
       </div>
     </div>
     <Handle color="#FFFFFF" />
+    <Next color="#3FA7E6" />
   </AbsoluteFill>
 );
 
@@ -276,6 +299,7 @@ const Tos: React.FC = () => (
 const Finale: React.FC = () => (
   <Text
     look={LIGHT}
+    last
     source="Dr. Michele Bonaccorso · Studio Bonaccorso, centro di medicina innovativa."
   >
     <Lead>Il regalo che nessuno ti fa? La prevenzione.</Lead>
