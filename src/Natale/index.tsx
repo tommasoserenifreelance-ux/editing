@@ -265,6 +265,52 @@ const Finale: React.FC = () => (
   </Frame>
 );
 
+const ITEMS: [string, string][] = [
+  ["ALZHEIMER E DEMENZE", "1,4 MILIONI. +54% ENTRO IL 2050"],
+  ["DIABETE", "DAL 4,2% AL 6,4% IN VENT’ANNI"],
+  ["OBESITÀ", "RADDOPPIATA DAL 1990"],
+  ["MALATTIE CARDIOVASCOLARI", "ANCORA LA PRIMA CAUSA DI MORTE"],
+  ["TERAPIA ORMONALE IN MENOPAUSA", "LA FANNO SOLO 7 DONNE SU 100"],
+];
+
+const Lista: React.FC = () => (
+  <Frame>
+    <div
+      style={{ position: "absolute", left: MARGIN, right: MARGIN, top: 110 }}
+    >
+      <div style={{ fontSize: 28, letterSpacing: 6, color: gold }}>
+        BUON NATALE, ITALIA
+      </div>
+      <div style={{ fontSize: 92, lineHeight: 1.02, marginTop: 24 }}>
+        QUEST’ANNO SOTTO
+        <br />
+        L’ALBERO <span style={{ color: colors.blue }}>TROVI:</span>
+      </div>
+      <div style={{ marginTop: 50 }}>
+        {ITEMS.map(([what, data]) => (
+          <div
+            key={what}
+            style={{
+              padding: "18px 0",
+              borderTop: "2px solid rgba(244, 241, 234, 0.12)",
+            }}
+          >
+            <div style={{ fontSize: 46, lineHeight: 1.1 }}>{what}</div>
+            <div style={{ fontSize: 30, color: colors.blue, marginTop: 6 }}>
+              {data}
+            </div>
+          </div>
+        ))}
+      </div>
+      <div
+        style={{ fontSize: 40, lineHeight: 1.2, marginTop: 30, color: gold }}
+      >
+        IL REGALO CHE NESSUNO TI FA? LA PREVENZIONE.
+      </div>
+    </div>
+  </Frame>
+);
+
 export const NATALE_SLIDES = [
   { id: "Natale-1-Cover", component: Cover },
   { id: "Natale-2-Alzheimer", component: Alzheimer },
@@ -273,4 +319,6 @@ export const NATALE_SLIDES = [
   { id: "Natale-5-Cuore", component: Cuore },
   { id: "Natale-6-Tos", component: Tos },
   { id: "Natale-7-Finale", component: Finale },
+  // Short two-slide version (cover + list), like the 25 November post.
+  { id: "Natale-Breve-2-Lista", component: Lista },
 ];
