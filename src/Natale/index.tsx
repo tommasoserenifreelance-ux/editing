@@ -1,41 +1,85 @@
-import { AbsoluteFill, Img, staticFile } from "remotion";
-import { anton, colors } from "../Menopausa/theme";
+import {
+  AbsoluteFill,
+  continueRender,
+  delayRender,
+  Img,
+  staticFile,
+} from "remotion";
 
-// Polemical Christmas carousel, 1080x1350. Dark and warm to match the photo:
-// near-black background, gold from the tree lights, brand blue for numbers.
+// Polemical Christmas carousel, 1080x1350, two slides like the 25 November
+// post: photo cover with a provocative title, then a list on a light slide.
+// Michele's brand blue replaces the plum and pink.
 
-const night = "#0C0C0E";
-const gold = "#E8B860";
-const white = "#F4F1EA";
-const dim = "rgba(244, 241, 234, 0.55)";
-const MARGIN = 90;
+const inter = "Inter";
+const handle = delayRender("Loading Inter");
+Promise.all(
+  ["400", "600", "700"].map((weight) =>
+    new FontFace(
+      inter,
+      `url(${staticFile(`fonts/inter-latin-${weight}-normal.woff2`)})`,
+      { weight },
+    )
+      .load()
+      .then((font) => document.fonts.add(font)),
+  ),
+).then(() => continueRender(handle));
 
-const Handle: React.FC = () => (
+const c = {
+  night: "#0C0C0E",
+  navy: "#16324F",
+  blue: "#2F8FD0",
+  sky: "#7CC4F2",
+  light: "#E4F2FC",
+  grid: "#BFDDF3",
+};
+
+const Signature: React.FC<{ color: string }> = ({ color }) => (
   <div
     style={{
       position: "absolute",
-      bottom: 50,
       left: 0,
       right: 0,
+      bottom: 70,
       textAlign: "center",
-      fontSize: 30,
-      letterSpacing: 2,
-      color: colors.blue,
+      color,
+      fontWeight: 600,
+      fontSize: 36,
+      letterSpacing: 1,
     }}
   >
-    @dr.michele.bonaccorso
+    Dr. Michele Bonaccorso
   </div>
 );
 
-const Frame: React.FC<{ children: React.ReactNode }> = ({ children }) => (
-  <AbsoluteFill style={{ background: night, fontFamily: anton, color: white }}>
+const Title: React.FC<{
+  color: string;
+  size: number;
+  children: React.ReactNode;
+}> = ({ color, size, children }) => (
+  <div
+    style={{
+      fontSize: size,
+      fontWeight: 700,
+      lineHeight: 1.08,
+      letterSpacing: -1.5,
+      textTransform: "uppercase",
+      color,
+    }}
+  >
     {children}
-    <Handle />
-  </AbsoluteFill>
+  </div>
 );
 
 const Cover: React.FC = () => (
-  <Frame>
+  <AbsoluteFill
+    style={{
+      background: c.night,
+      fontFamily: inter,
+      color: "#fff",
+      justifyContent: "flex-end",
+      padding: "0 100px 165px",
+    }}
+  >
     <Img
       src={staticFile("img/michele-natale.png")}
       style={{
@@ -44,281 +88,93 @@ const Cover: React.FC = () => (
         width: "100%",
         height: "100%",
         objectFit: "cover",
-        objectPosition: "50% 0%",
+        objectPosition: "top",
       }}
     />
-    <div
+    <AbsoluteFill
       style={{
-        position: "absolute",
-        inset: 0,
-        background:
-          "linear-gradient(180deg, rgba(12,12,14,0) 48%, rgba(12,12,14,0.85) 68%, #0C0C0E 84%)",
+        background: `linear-gradient(transparent 52%, ${c.night} 80%)`,
       }}
     />
-    <div
-      style={{ position: "absolute", left: MARGIN, right: MARGIN, top: 905 }}
-    >
-      <div style={{ fontSize: 88, lineHeight: 1.02 }}>
-        AUGURI DI BUON NATALE.
-      </div>
-      <div
-        style={{ fontSize: 64, lineHeight: 1.1, color: gold, marginTop: 14 }}
-      >
-        CHE DI BUONO NON C’È NIENTE.
+    <div style={{ position: "relative" }}>
+      <Title color="#fff" size={78}>
+        Auguri di buon Natale.{" "}
+        <span style={{ color: c.sky }}>Che di buono non c’è niente.</span>
+      </Title>
+      <div style={{ fontSize: 40, lineHeight: 1.45, marginTop: 36 }}>
+        Almeno per la salute degli italiani.
       </div>
     </div>
-  </Frame>
+    <Signature color="#fff" />
+  </AbsoluteFill>
 );
 
-type GiftProps = {
-  n: number;
-  topic: string;
-  big: string;
-  bigSize?: number;
-  lines: React.ReactNode;
-  source: string;
-};
-
-const Gift: React.FC<GiftProps> = ({
-  n,
-  topic,
-  big,
-  bigSize = 230,
-  lines,
-  source,
-}) => (
-  <Frame>
-    <div
-      style={{ position: "absolute", left: MARGIN, right: MARGIN, top: 110 }}
-    >
-      <div style={{ fontSize: 28, letterSpacing: 6, color: gold }}>
-        SOTTO L’ALBERO · REGALO N.{n}
-      </div>
-      <div style={{ fontSize: 96, lineHeight: 1, marginTop: 26 }}>{topic}</div>
-      <div
-        style={{
-          height: 2,
-          background: "rgba(244, 241, 234, 0.12)",
-          marginTop: 46,
-        }}
-      />
-      <div
-        style={{
-          fontSize: bigSize,
-          lineHeight: 1,
-          color: colors.blue,
-          marginTop: 210,
-        }}
-      >
-        {big}
-      </div>
-      <div style={{ fontSize: 50, lineHeight: 1.18, marginTop: 34 }}>
-        {lines}
-      </div>
-    </div>
-    <div
-      style={{
-        position: "absolute",
-        left: MARGIN,
-        right: MARGIN,
-        bottom: 130,
-        fontSize: 20,
-        letterSpacing: 1,
-        color: dim,
-      }}
-    >
-      {source}
-    </div>
-  </Frame>
-);
-
-const G: React.FC<{ children: React.ReactNode }> = ({ children }) => (
-  <span style={{ color: gold }}>{children}</span>
-);
-
-const Alzheimer: React.FC = () => (
-  <Gift
-    n={1}
-    topic="ALZHEIMER E DEMENZE"
-    big="1,4 MLN"
-    lines={
-      <>
-        ITALIANI CON DEMENZA.
-        <br />
-        IL TASSO PIÙ ALTO D’EUROPA.
-        <br />
-        <G>E ENTRO IL 2050: +54%.</G>
-      </>
-    }
-    source="FONTE: ALZHEIMER EUROPE 2025; ISS, OSSERVATORIO DEMENZE."
-  />
-);
-
-const Diabete: React.FC = () => (
-  <Gift
-    n={2}
-    topic="DIABETE"
-    big="6,4%"
-    lines={
-      <>
-        DEGLI ITALIANI. ERA IL 4,2% NEL 2005.
-        <br />
-        3,8 MILIONI DI PERSONE.
-        <br />
-        <G>E OLTRE 1 MILIONE NON LO SA.</G>
-      </>
-    }
-    source="FONTE: ISTAT 2025; ITALIAN BAROMETER DIABETES REPORT 2026."
-  />
-);
-
-const Obesita: React.FC = () => (
-  <Gift
-    n={3}
-    topic="OBESITÀ"
-    big="×2"
-    lines={
-      <>
-        ADULTI OBESI: DAL 5,9% DEL 1990
-        <br />
-        ALL’11,6% DI OGGI.
-        <br />
-        <G>DONNE UNDER 34: +75% IN 10 ANNI.</G>
-      </>
-    }
-    source="FONTE: ISTAT, FATTORI DI RISCHIO PER LA SALUTE, ANNO 2025."
-  />
-);
-
-const Cuore: React.FC = () => (
-  <Gift
-    n={4}
-    topic="CUORE E VASI"
-    big="206.119"
-    bigSize={200}
-    lines={
-      <>
-        MORTI IN UN ANNO.
-        <br />
-        ANCORA LA PRIMA CAUSA DI MORTE.
-        <br />
-        <G>UN DECESSO SU TRE.</G>
-      </>
-    }
-    source="FONTE: ISTAT, CAUSE DI MORTE, ANNO 2023."
-  />
-);
-
-const Tos: React.FC = () => (
-  <Gift
-    n={5}
-    topic="TERAPIA ORMONALE (TOS)"
-    big="7 SU 100"
-    bigSize={200}
-    lines={
-      <>
-        DONNE IN MENOPAUSA CHE LA FANNO.
-        <br />
-        LE ALTRE 93? VAMPATE, OSSA FRAGILI
-        <br />
-        <G>E NESSUNO CHE NE PARLI.</G>
-      </>
-    }
-    source="FONTE: FONDAZIONE ONDA 2022; CENSIS."
-  />
-);
-
-const Finale: React.FC = () => (
-  <Frame>
-    <div
-      style={{ position: "absolute", left: MARGIN, right: MARGIN, top: 300 }}
-    >
-      <div style={{ fontSize: 28, letterSpacing: 6, color: gold }}>
-        IL REGALO CHE NESSUNO TI FA
-      </div>
-      <div style={{ fontSize: 150, lineHeight: 1, marginTop: 30 }}>
-        LA
-        <br />
-        <span style={{ color: colors.blue }}>PREVENZIONE.</span>
-      </div>
-      <div style={{ fontSize: 50, lineHeight: 1.2, marginTop: 50 }}>
-        MENO PANETTONE, PIÙ ANALISI.
-        <br />
-        MENO SCUSE, PIÙ MOVIMENTO.
-        <br />
-        <G>E ALLORA SÌ: BUON NATALE.</G>
-      </div>
-    </div>
-    <div
-      style={{
-        position: "absolute",
-        left: MARGIN,
-        right: MARGIN,
-        bottom: 130,
-        fontSize: 26,
-        letterSpacing: 3,
-        color: dim,
-      }}
-    >
-      DR. MICHELE BONACCORSO · STUDIO BONACCORSO
-    </div>
-  </Frame>
-);
-
-const ITEMS: [string, string][] = [
-  ["ALZHEIMER E DEMENZE", "1,4 MILIONI. +54% ENTRO IL 2050"],
-  ["DIABETE", "DAL 4,2% AL 6,4% IN VENT’ANNI"],
-  ["OBESITÀ", "RADDOPPIATA DAL 1990"],
-  ["MALATTIE CARDIOVASCOLARI", "ANCORA LA PRIMA CAUSA DI MORTE"],
-  ["TERAPIA ORMONALE IN MENOPAUSA", "LA FANNO SOLO 7 DONNE SU 100"],
+const ITEMS = [
+  "Alzheimer e demenze in aumento: 1,4 milioni di persone",
+  "+54% di casi di demenza attesi entro il 2050",
+  "Diabete in aumento: dal 4,2% al 6,4% in vent’anni",
+  "Oltre un milione di diabetici che non sa di esserlo",
+  "Obesità raddoppiata dal 1990",
+  "Obesità +75% tra le donne under 34 in dieci anni",
+  "Malattie cardiovascolari: ancora la prima causa di morte",
+  "Un decesso su tre per cuore e vasi",
+  "Solo 7 donne su 100 in menopausa fanno la TOS",
+  "Le altre 93: vampate, ossa fragili e «è normale»",
+  "Una terapia che esiste, ma di cui nessuno parla",
+  "E la prevenzione rimandata «a dopo le feste»",
 ];
 
-const Lista: React.FC = () => (
-  <Frame>
-    <div
-      style={{ position: "absolute", left: MARGIN, right: MARGIN, top: 110 }}
-    >
-      <div style={{ fontSize: 28, letterSpacing: 6, color: gold }}>
-        BUON NATALE, ITALIA
-      </div>
-      <div style={{ fontSize: 92, lineHeight: 1.02, marginTop: 24 }}>
-        QUEST’ANNO SOTTO
-        <br />
-        L’ALBERO <span style={{ color: colors.blue }}>TROVI:</span>
-      </div>
-      <div style={{ marginTop: 50 }}>
-        {ITEMS.map(([what, data]) => (
+const List: React.FC = () => (
+  <AbsoluteFill
+    style={{
+      background: c.light,
+      fontFamily: inter,
+      color: c.navy,
+      justifyContent: "center",
+      padding: "0 100px 80px",
+    }}
+  >
+    <div style={{ position: "relative" }}>
+      <Title color={c.navy} size={64}>
+        Sotto l’albero <span style={{ color: c.blue }}>quest’anno</span>:
+      </Title>
+      <div style={{ marginTop: 30 }}>
+        {ITEMS.map((item) => (
           <div
-            key={what}
+            key={item}
             style={{
-              padding: "18px 0",
-              borderTop: "2px solid rgba(244, 241, 234, 0.12)",
+              display: "flex",
+              alignItems: "center",
+              gap: 20,
+              fontSize: 30,
+              lineHeight: 1.25,
+              padding: "11px 0",
+              borderBottom: `2px solid ${c.grid}`,
             }}
           >
-            <div style={{ fontSize: 46, lineHeight: 1.1 }}>{what}</div>
-            <div style={{ fontSize: 30, color: colors.blue, marginTop: 6 }}>
-              {data}
-            </div>
+            <span
+              style={{
+                flexShrink: 0,
+                width: 12,
+                height: 12,
+                borderRadius: 6,
+                background: c.blue,
+              }}
+            />
+            {item}
           </div>
         ))}
       </div>
-      <div
-        style={{ fontSize: 40, lineHeight: 1.2, marginTop: 30, color: gold }}
-      >
-        IL REGALO CHE NESSUNO TI FA? LA PREVENZIONE.
+      <div style={{ marginTop: 28, fontSize: 26 }}>
+        Il regalo più bello? <b>La prevenzione.</b> Fonti: ISTAT, ISS, Alzheimer
+        Europe, Fondazione Onda.
       </div>
     </div>
-  </Frame>
+    <Signature color={c.navy} />
+  </AbsoluteFill>
 );
 
 export const NATALE_SLIDES = [
   { id: "Natale-1-Cover", component: Cover },
-  { id: "Natale-2-Alzheimer", component: Alzheimer },
-  { id: "Natale-3-Diabete", component: Diabete },
-  { id: "Natale-4-Obesita", component: Obesita },
-  { id: "Natale-5-Cuore", component: Cuore },
-  { id: "Natale-6-Tos", component: Tos },
-  { id: "Natale-7-Finale", component: Finale },
-  // Short two-slide version (cover + list), like the 25 November post.
-  { id: "Natale-Breve-2-Lista", component: Lista },
+  { id: "Natale-2-Lista", component: List },
 ];
