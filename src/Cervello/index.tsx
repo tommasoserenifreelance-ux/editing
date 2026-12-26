@@ -3,6 +3,7 @@ import {
   B,
   barlow,
   DARK,
+  Grain,
   Handle,
   Lead,
   LIGHT,
@@ -15,59 +16,62 @@ import { anton } from "../Menopausa/theme";
 // Carousel on brain longevity, 1080x1350: "you worry about wrinkles at 60,
 // but what about your memory at 80?". Same style as the 25 November post.
 
-const SLATE = "#232A35";
+const PAPER = LIGHT.bg as string;
 
+// Cover laid out like Michele's other posts: centred Anton title on light
+// paper, the photo rising from the bottom and fading into the background.
 const Cover: React.FC = () => (
-  <AbsoluteFill style={{ background: SLATE }}>
+  <AbsoluteFill style={{ background: PAPER }}>
     <Img
       src={staticFile("img/rughe-viso.jpg")}
       style={{
         position: "absolute",
         left: 0,
-        top: -250,
+        top: 130,
         width: 1080,
       }}
     />
     <AbsoluteFill
       style={{
-        background: `linear-gradient(rgba(35,42,53,0) 50%, rgba(35,42,53,0.88) 64%, ${SLATE} 74%)`,
+        background: `linear-gradient(${PAPER} 40%, rgba(232,230,225,0) 54%)`,
       }}
     />
+    <Grain opacity={LIGHT.grain} />
     <div
       style={{
         position: "absolute",
-        left: 90,
-        right: 90,
-        top: 850,
+        top: 100,
+        left: 60,
+        right: 60,
+        textAlign: "center",
         fontFamily: anton,
-        lineHeight: 1.04,
+        lineHeight: 1.02,
       }}
     >
-      <div
-        style={{
-          fontFamily: barlow,
-          fontWeight: 700,
-          fontSize: 28,
-          letterSpacing: 4,
-          color: "#8CC4F2",
-          marginBottom: 18,
-        }}
-      >
-        LONGEVITÀ · SALUTE DEL CERVELLO
-      </div>
-      <div style={{ fontSize: 70, color: "#FFFFFF" }}>
+      <div style={{ fontSize: 84, color: "#151515" }}>
         TI PREOCCUPI DELLE RUGHE
         <br />
         CHE AVRAI A 60 ANNI.
       </div>
-      <div style={{ fontSize: 70, color: "#3FA7E6", marginTop: 14 }}>
-        MA TI PREOCCUPI DELLA
+      <div style={{ fontSize: 84, color: "#3FA7E6", marginTop: 10 }}>
+        MA DELLA MEMORIA
         <br />
-        MEMORIA CHE AVRAI A 80?
+        CHE AVRAI A 80?
+      </div>
+      <div
+        style={{
+          fontFamily: barlow,
+          fontWeight: 700,
+          fontSize: 40,
+          color: "#151515",
+          marginTop: 24,
+        }}
+      >
+        Il vero anti-aging parte anche dal cervello.
       </div>
     </div>
     <Handle color="#FFFFFF" />
-    <Next color="#3FA7E6" />
+    <Next color="#FFFFFF" />
   </AbsoluteFill>
 );
 
@@ -200,7 +204,6 @@ const Fattori: React.FC = () => (
             gap: 16,
             fontSize: 40,
             padding: "12px 0",
-            borderBottom: "2px solid rgba(255, 255, 255, 0.14)",
           }}
         >
           <span
