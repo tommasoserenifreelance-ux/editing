@@ -7,6 +7,7 @@ import cortisoloCaptions from "./cortisolo.captions.json";
 import veneCaptions from "./vene.captions.json";
 import disinfCaptions from "./disinf.captions.json";
 import papCaptions from "./pap.captions.json";
+import esamiCaptions from "./esami.captions.json";
 import { FPS } from "./brand";
 
 export type Word = { t: number; text: string; style: "white" | "lime" | "red" };
@@ -437,4 +438,60 @@ export const PAPILLOMA: ReelConfig = {
   slides: [450 / FPS, 845 / FPS],
   // spoken outro starts at frame 1287: the card follows their voice
   slogan: { a: 53.82, b: 55.48, y: 0.68 },
+};
+
+export const ESAMI: ReelConfig = {
+  video: "gai/esami_cut.mp4", // one continuous take (pauses cut) + the spoken "Noi siamo gli altri infermieri" outro from the fever shoot
+  videoFrames: 562,
+  tail: 0.9,
+  captions: esamiCaptions as CaptionGroup[],
+  captionY: 0.81,
+  stickerY: 0.5,
+  hook: {
+    from: 0.04,
+    to: 2.8,
+    y: 0.64, // on the legs, below both faces
+    hideCaptions: true,
+    riserPeak: 2.7,
+    lines: [
+      { text: "Esami del sangue perfetti", kind: "small" },
+      { text: "MA SEI", kind: "big" },
+      { text: "STANCO?", kind: "big", color: "lime", dot: true },
+    ],
+  },
+  stickers: [
+    {
+      kind: "scale",
+      from: 2.87,
+      to: 6.1,
+      y: 0.635,
+      rows: [
+        { at: 2.87, range: "EMOCROMO", label: "OK", color: "lime" },
+        { at: 3.31, range: "GLICEMIA", label: "OK", color: "lime" },
+        { at: 4.01, range: "COLESTEROLO", label: "OK", color: "lime" },
+        { at: 4.83, range: "FEGATO", label: "OK", color: "lime" },
+      ],
+    },
+    { kind: "badge", from: 8.08, to: 9.7, big: "STANCHEZZA SENZA MOTIVO", y: 0.635 },
+    {
+      kind: "scale",
+      from: 10.28,
+      to: 14.98,
+      y: 0.635,
+      rows: [
+        { at: 10.32, range: "DIFESE ANTIOSSIDANTI", label: "BAP", color: "lime" },
+        { at: 11.34, range: "STRESS OSSIDATIVO", label: "D-ROMS", color: "lime" },
+        { at: 12.46, range: "STRESS", label: "CORTISOLO", color: "lime" },
+        { at: 13.44, range: "INFIAMMAZIONE", label: "IL-6", color: "lime" },
+      ],
+    },
+    { kind: "badge", from: 15.6, to: 18.75, big: "ESAMI STANDARD NON BASTANO", y: 0.635 },
+  ],
+  // a single black-and-white card, on his deadpan "No."
+  flashes: [{ from: 15.09, to: 15.58, title: ["MAI SENTITI?"] }],
+  zooms: buildZooms([58, 158, 181, 233, 372, 452], [6.18, 9.76, 15.6]),
+  closeups: [],
+  slides: [452 / FPS],
+  // spoken outro starts at frame 452: the card follows their voice
+  slogan: { a: 19.02, b: 20.68, y: 0.68 },
 };

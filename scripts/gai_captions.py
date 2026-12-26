@@ -34,7 +34,9 @@ LIME["disinf"] = ["disinfettante", "l'alcol", "alcol", "pelle", "integra", "l'in
                   "clorexidina", "iodio", "marrone", "betadine", "corretto", "agire"]
 LIME["pap"] = ["papilloma", "virus", "comune", "tutti", "elimina", "vaccino", "gratuito", "26", "18", "dopo", "15", "3",
                "dosi", "zero", "2", "6", "mesi", "deltoide", "minuti", "seduti", "hpv", "pap", "test", "gesto", "vita"]
+LIME["esami"] = ["esami", "sangue", "range", "bap", "d-roms", "cortisolo", "salivare", "interleuchina", "6", "longevità", "standard"]
 RED = {
+    "esami": ["stanchino", "no"],
     "pap": ["tumori", "all'ano", "bocca", "gola", "all'utero", "svenire", "l'ansia"],
     "disinf": ["no", "brucia", "non", "gravidanza", "tiroide", "attenzione"],
     "cortisolo": ["non", "sbagliate"],
