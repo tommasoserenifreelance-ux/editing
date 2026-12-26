@@ -23,11 +23,11 @@ const PAPER = LIGHT.bg as string;
 const Cover: React.FC = () => (
   <AbsoluteFill style={{ background: PAPER }}>
     <Img
-      src={staticFile("img/rughe-viso.jpg")}
+      src={staticFile("img/viso-meta.png")}
       style={{
         position: "absolute",
         left: 0,
-        top: 130,
+        top: 330,
         width: 1080,
       }}
     />
