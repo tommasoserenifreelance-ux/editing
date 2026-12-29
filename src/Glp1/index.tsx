@@ -191,45 +191,37 @@ const Funzionano: React.FC = () => (
     <div style={{ fontSize: 34, marginTop: 14, color: DARK.accent }}>
       <B>GLP-1 = Glucagon-Like Peptide-1</B>
     </div>
-    <div
-      style={{
-        display: "grid",
-        gridTemplateColumns: "1fr 1fr",
-        gap: 24,
-        marginTop: 40,
-      }}
-    >
+    <div style={{ position: "relative", marginTop: 50 }}>
       {STEPS.map(([head, text], i) => (
         <div
           key={head}
           style={{
-            background: "rgba(255, 255, 255, 0.08)",
-            borderRadius: 26,
-            padding: "30px 30px 34px",
-            minHeight: 400,
+            position: "relative",
+            display: "flex",
+            gap: 40,
+            marginBottom: 54,
           }}
         >
-          <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
-            <div
-              style={{
-                width: 58,
-                height: 58,
-                borderRadius: 29,
-                background: BLUE,
-                color: "#fff",
-                fontFamily: anton,
-                fontSize: 34,
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-              }}
-            >
-              {i + 1}
-            </div>
-            <div style={{ fontSize: 40, fontWeight: 700 }}>{head}</div>
+          <div
+            style={{
+              flexShrink: 0,
+              width: 90,
+              textAlign: "center",
+              fontFamily: anton,
+              fontSize: 76,
+              lineHeight: 1,
+              color: BLUE,
+            }}
+          >
+            {String(i + 1).padStart(2, "0")}
           </div>
-          <div style={{ fontSize: 39, lineHeight: 1.2, marginTop: 22 }}>
-            {text}
+          <div>
+            <div style={{ fontSize: 46, fontWeight: 700, lineHeight: 1.05 }}>
+              {head}
+            </div>
+            <div style={{ fontSize: 41, lineHeight: 1.2, marginTop: 8 }}>
+              {text}
+            </div>
           </div>
         </div>
       ))}
@@ -305,18 +297,28 @@ const Quali: React.FC = () => (
   </Sheet>
 );
 
-const Chip: React.FC<{ children: React.ReactNode }> = ({ children }) => (
+const Block: React.FC<{ label: string; children: React.ReactNode }> = ({
+  label,
+  children,
+}) => (
   <div
     style={{
-      background: "rgba(255, 255, 255, 0.1)",
-      borderRadius: 18,
-      padding: "16px 24px",
-      fontSize: 38,
-      fontWeight: 700,
-      textAlign: "center",
+      borderLeft: `5px solid ${BLUE}`,
+      paddingLeft: 30,
+      marginTop: 68,
     }}
   >
-    {children}
+    <div
+      style={{
+        fontFamily: anton,
+        fontSize: 38,
+        letterSpacing: 1,
+        color: DARK.accent,
+      }}
+    >
+      {label}
+    </div>
+    <div style={{ marginTop: 10 }}>{children}</div>
   </div>
 );
 
@@ -327,51 +329,30 @@ const Effetti: React.FC = () => (
     accent="COLLATERALI."
     source="Fonti: schede tecniche EMA dei farmaci GLP-1; AIFA."
   >
-    <div style={{ fontSize: 40, marginTop: 34 }}>
-      <B>I più comuni</B>, soprattutto intestinali:
-    </div>
-    <div
-      style={{
-        display: "grid",
-        gridTemplateColumns: "1fr 1fr 1fr 1fr",
-        gap: 14,
-        marginTop: 22,
-      }}
-    >
-      <Chip>Nausea</Chip>
-      <Chip>Vomito</Chip>
-      <Chip>Diarrea</Chip>
-      <Chip>Stitichezza</Chip>
-    </div>
-    <div style={{ fontSize: 34, lineHeight: 1.2, marginTop: 20 }}>
-      Più forti all’inizio e quando si aumenta la dose: per questo{" "}
-      <B>si sale gradualmente</B>.
-    </div>
-    <div style={{ fontSize: 40, marginTop: 44 }}>
-      <B>Da conoscere</B>:
-    </div>
-    <div style={{ fontSize: 40, lineHeight: 1.5, marginTop: 10 }}>
-      <span style={{ color: DARK.accent }}>●</span> Pancreatite
-      <br />
-      <span style={{ color: DARK.accent }}>●</span> Peggioramento della
-      retinopatia diabetica (semaglutide)
-      <br />
-      <span style={{ color: DARK.accent }}>●</span> Danno renale da
-      disidratazione
-    </div>
-    <div
-      style={{
-        marginTop: 34,
-        border: `3px solid ${DARK.accent}`,
-        borderRadius: 22,
-        padding: "22px 28px",
-        fontSize: 34,
-        lineHeight: 1.2,
-      }}
-    >
-      <B>Attenzione</B> in caso di storia personale o familiare di{" "}
-      <B>carcinoma midollare della tiroide</B> o <B>MEN2</B>.
-    </div>
+    <Block label="I PIÙ COMUNI">
+      <div style={{ fontSize: 52, fontWeight: 700, lineHeight: 1.1 }}>
+        Nausea, vomito, diarrea, stitichezza.
+      </div>
+      <div style={{ fontSize: 38, lineHeight: 1.2, marginTop: 12 }}>
+        Più forti all’inizio e quando si aumenta la dose: per questo{" "}
+        <B>si sale gradualmente</B>.
+      </div>
+    </Block>
+    <Block label="DA CONOSCERE">
+      <div style={{ fontSize: 42, lineHeight: 1.35 }}>
+        Pancreatite.
+        <br />
+        Peggioramento della retinopatia diabetica (semaglutide).
+        <br />
+        Danno renale da disidratazione.
+      </div>
+    </Block>
+    <Block label="ATTENZIONE">
+      <div style={{ fontSize: 42, lineHeight: 1.25 }}>
+        In caso di storia personale o familiare di{" "}
+        <B>carcinoma midollare della tiroide</B> o <B>MEN2</B>.
+      </div>
+    </Block>
   </Sheet>
 );
 
