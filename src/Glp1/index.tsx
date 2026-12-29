@@ -301,13 +301,7 @@ const Block: React.FC<{ label: string; children: React.ReactNode }> = ({
   label,
   children,
 }) => (
-  <div
-    style={{
-      borderLeft: `5px solid ${BLUE}`,
-      paddingLeft: 30,
-      marginTop: 68,
-    }}
-  >
+  <div style={{ marginTop: 68 }}>
     <div
       style={{
         fontFamily: anton,
