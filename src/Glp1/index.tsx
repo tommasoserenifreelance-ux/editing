@@ -41,20 +41,22 @@ const Sheet: React.FC<{
   accent: string;
   source: string;
   last?: boolean;
+  // Enlarges the body text and icons, keeping them inside the margins.
+  scale?: number;
   children: React.ReactNode;
-}> = ({ look, title, accent, source, last = false, children }) => (
+}> = ({ look, title, accent, source, last = false, scale = 1, children }) => (
   <AbsoluteFill
     style={{ background: look.bg, color: look.text, fontFamily: barlow }}
   >
     <Grain opacity={look.grain} />
-    <div style={{ position: "absolute", left: 90, right: 90, top: 100 }}>
-      <div style={{ fontFamily: anton, fontSize: 92, lineHeight: 1.02 }}>
+    <div style={{ position: "absolute", left: 80, right: 80, top: 90 }}>
+      <div style={{ fontFamily: anton, fontSize: 104, lineHeight: 1.02 }}>
         {title}{" "}
         <span style={{ color: look === LIGHT ? BLUE : look.accent }}>
           {accent}
         </span>
       </div>
-      {children}
+      <div style={{ zoom: scale, width: 920 / scale }}>{children}</div>
     </div>
     <div
       style={{
@@ -63,7 +65,7 @@ const Sheet: React.FC<{
         right: 90,
         bottom: 118,
         textAlign: "center",
-        fontSize: 21,
+        fontSize: 23,
         lineHeight: 1.3,
         color: look.source,
       }}
@@ -189,7 +191,7 @@ const Cover: React.FC = () => (
         style={{
           fontFamily: barlow,
           fontWeight: 700,
-          fontSize: 44,
+          fontSize: 52,
           color: INK,
           marginTop: 28,
         }}
@@ -238,13 +240,14 @@ const Funzionano: React.FC = () => (
   <Sheet
     look={DARK}
     title="COME"
+    scale={1.1}
     accent="FUNZIONANO?"
     source="GLP-1 = Glucagon-Like Peptide-1, peptide simil-glucagone di tipo 1."
   >
     <div style={{ fontSize: 34, marginTop: 14, color: DARK.accent }}>
       <B>GLP-1 = Glucagon-Like Peptide-1</B>
     </div>
-    <div style={{ position: "relative", marginTop: 50 }}>
+    <div style={{ position: "relative", marginTop: 34 }}>
       {STEPS.map(([head, text], i) => {
         const Icon = STEP_ICONS[i];
         return (
@@ -255,7 +258,7 @@ const Funzionano: React.FC = () => (
               display: "flex",
               alignItems: "center",
               gap: 34,
-              marginBottom: 46,
+              marginBottom: 26,
             }}
           >
             <div
@@ -308,6 +311,7 @@ const Quali: React.FC = () => (
   <Sheet
     look={LIGHT}
     title="QUALI"
+    scale={1.12}
     accent="SONO?"
     source="Fonti: AIFA, guida ai nuovi farmaci per diabete e obesità 2026; EMA. *Autorizzati in UE, in arrivo in Italia."
   >
@@ -379,7 +383,7 @@ const Block: React.FC<{ label: string; children: React.ReactNode }> = ({
   label,
   children,
 }) => (
-  <div style={{ marginTop: 52 }}>
+  <div style={{ marginTop: 34 }}>
     <div
       style={{
         fontFamily: anton,
@@ -418,6 +422,7 @@ const Effetti: React.FC = () => (
   <Sheet
     look={DARK}
     title="EFFETTI"
+    scale={1.1}
     accent="COLLATERALI."
     source="Fonti: schede tecniche EMA dei farmaci GLP-1; AIFA."
   >
@@ -512,6 +517,7 @@ const NonSolo: React.FC = () => (
   <Sheet
     look={LIGHT}
     title="NON SOLO"
+    scale={1.14}
     accent="GLICEMIA."
     source="Fonti: EMA (Kayshild, 2026); FDA (Zepbound, 2024); studi SELECT, FLOW, STEP-HFpEF, SUMMIT; ADA Standards of Care 2026."
   >
@@ -525,7 +531,7 @@ const NonSolo: React.FC = () => (
               display: "flex",
               gap: 24,
               alignItems: "center",
-              padding: "12px 0",
+              padding: "8px 0",
             }}
           >
             <Icon stroke={INK} size={84} />
@@ -552,6 +558,7 @@ const Finale: React.FC = () => (
   <Sheet
     look={DARK}
     title="UN FARMACO,"
+    scale={1.1}
     accent="NON UNA SCORCIATOIA."
     source="Dr. Michele Bonaccorso · Studio Bonaccorso, centro di medicina innovativa."
     last
