@@ -10,6 +10,24 @@ import {
   Next,
 } from "../Carosello/kit";
 import { anton } from "../Menopausa/theme";
+import {
+  Drop,
+  Envelope,
+  Eye,
+  Heart,
+  HeartEcg,
+  type IconProps,
+  Intestine,
+  Kidney,
+  Liver,
+  Moon,
+  Pancreas,
+  PenIcon,
+  Pill,
+  Scale,
+  Stomach,
+  Thyroid,
+} from "./icons";
 
 // Educational carousel on GLP-1 drugs, 1080x1350, in Michele's style:
 // Anton titles, Barlow Condensed text, paper and slate backgrounds, brand blue.
@@ -214,6 +232,8 @@ const STEPS: [string, React.ReactNode][] = [
   ],
 ];
 
+const STEP_ICONS = [Intestine, Drop, Envelope, PenIcon];
+
 const Funzionano: React.FC = () => (
   <Sheet
     look={DARK}
@@ -225,50 +245,58 @@ const Funzionano: React.FC = () => (
       <B>GLP-1 = Glucagon-Like Peptide-1</B>
     </div>
     <div style={{ position: "relative", marginTop: 50 }}>
-      {STEPS.map(([head, text], i) => (
-        <div
-          key={head}
-          style={{
-            position: "relative",
-            display: "flex",
-            gap: 40,
-            marginBottom: 54,
-          }}
-        >
+      {STEPS.map(([head, text], i) => {
+        const Icon = STEP_ICONS[i];
+        return (
           <div
+            key={head}
             style={{
-              flexShrink: 0,
-              width: 90,
-              textAlign: "center",
-              fontFamily: anton,
-              fontSize: 76,
-              lineHeight: 1,
-              color: BLUE,
+              position: "relative",
+              display: "flex",
+              alignItems: "center",
+              gap: 34,
+              marginBottom: 46,
             }}
           >
-            {String(i + 1).padStart(2, "0")}
-          </div>
-          <div>
-            <div style={{ fontSize: 46, fontWeight: 700, lineHeight: 1.05 }}>
-              {head}
+            <div
+              style={{
+                flexShrink: 0,
+                width: 90,
+                textAlign: "center",
+                fontFamily: anton,
+                fontSize: 76,
+                lineHeight: 1,
+                color: BLUE,
+                alignSelf: "flex-start",
+              }}
+            >
+              {String(i + 1).padStart(2, "0")}
             </div>
-            <div style={{ fontSize: 41, lineHeight: 1.2, marginTop: 8 }}>
-              {text}
+            <div>
+              <div style={{ fontSize: 46, fontWeight: 700, lineHeight: 1.05 }}>
+                {head}
+              </div>
+              <div style={{ fontSize: 39, lineHeight: 1.2, marginTop: 8 }}>
+                {text}
+              </div>
+            </div>
+            <div style={{ marginLeft: "auto" }}>
+              <Icon stroke="#FFFFFF" size={120} />
             </div>
           </div>
-        </div>
-      ))}
+        );
+      })}
     </div>
   </Sheet>
 );
 
 const ROWS: [string, string, string, string][] = [
-  ["Semaglutide", "Ozempic", "Wegovy", "1 a settimana · iniezione"],
-  ["Semaglutide orale", "Rybelsus", "Wegovy cp*", "ogni giorno · compressa"],
-  ["Dulaglutide", "Trulicity", "—", "1 a settimana · iniezione"],
-  ["Liraglutide", "Victoza", "Saxenda", "ogni giorno · iniezione"],
-  ["Tirzepatide", "Mounjaro", "Mounjaro", "1 a settimana · iniezione"],
-  ["Orforglipron", "Foundayo*", "Foundayo*", "ogni giorno · compressa"],
+  ["Semaglutide", "Ozempic", "Wegovy", "settimanale · pen"],
+  ["Semaglutide orale", "Rybelsus", "Wegovy*", "giornaliera · cp"],
+  ["Dulaglutide", "Trulicity", "—", "settimanale · pen"],
+  ["Liraglutide", "Victoza", "Saxenda", "giornaliera · pen"],
+  ["Tirzepatide", "Mounjaro", "Mounjaro", "settimanale · pen"],
+  ["Orforglipron", "Foundayo*", "Foundayo*", "giornaliera · cp"],
 ];
 
 const cell: React.CSSProperties = {
@@ -317,12 +345,29 @@ const Quali: React.FC = () => (
             <td style={{ ...cell, fontWeight: 700 }}>{g}</td>
             <td style={{ ...cell, color: "#2E7FBF" }}>{d}</td>
             <td style={{ ...cell, color: "#2E7FBF" }}>{w}</td>
-            <td style={{ ...cell, fontSize: 31 }}>{how}</td>
+            <td style={{ ...cell, fontSize: 31 }}>
+              <span style={{ display: "flex", alignItems: "center", gap: 10 }}>
+                {how.endsWith("pen") ? (
+                  <PenIcon stroke={INK} size={40} />
+                ) : (
+                  <Pill stroke={INK} size={40} />
+                )}
+                {how.split(" · ")[0]}
+              </span>
+            </td>
           </tr>
         ))}
       </tbody>
     </table>
     <div style={{ fontSize: 40, lineHeight: 1.25, marginTop: 44 }}>
+      <span style={{ display: "inline-flex", alignItems: "center", gap: 8 }}>
+        <PenIcon stroke={INK} size={40} /> iniezione
+      </span>
+      <span style={{ display: "inline-block", width: 36 }} />
+      <span style={{ display: "inline-flex", alignItems: "center", gap: 8 }}>
+        <Pill stroke={INK} size={40} /> compressa
+      </span>
+      <br />
       <B>Tirzepatide</B> è un doppio agonista: <B>GIP + GLP-1</B>.
       <br />
       In Italia, <B>per il peso non sono rimborsati</B> dal SSN (classe C).
@@ -334,7 +379,7 @@ const Block: React.FC<{ label: string; children: React.ReactNode }> = ({
   label,
   children,
 }) => (
-  <div style={{ marginTop: 68 }}>
+  <div style={{ marginTop: 52 }}>
     <div
       style={{
         fontFamily: anton,
@@ -349,6 +394,26 @@ const Block: React.FC<{ label: string; children: React.ReactNode }> = ({
   </div>
 );
 
+const Risk: React.FC<{
+  Icon: React.FC<IconProps>;
+  children: React.ReactNode;
+}> = ({ Icon, children }) => (
+  <div
+    style={{
+      display: "flex",
+      flexDirection: "column",
+      alignItems: "center",
+      textAlign: "center",
+      gap: 14,
+      fontSize: 34,
+      lineHeight: 1.15,
+    }}
+  >
+    <Icon stroke="#FFFFFF" size={110} />
+    {children}
+  </div>
+);
+
 const Effetti: React.FC = () => (
   <Sheet
     look={DARK}
@@ -357,27 +422,42 @@ const Effetti: React.FC = () => (
     source="Fonti: schede tecniche EMA dei farmaci GLP-1; AIFA."
   >
     <Block label="I PIÙ COMUNI">
-      <div style={{ fontSize: 52, fontWeight: 700, lineHeight: 1.1 }}>
-        Nausea, vomito, diarrea, stitichezza.
-      </div>
-      <div style={{ fontSize: 38, lineHeight: 1.2, marginTop: 12 }}>
-        Più forti all’inizio e quando si aumenta la dose: per questo{" "}
-        <B>si sale gradualmente</B>.
+      <div style={{ display: "flex", alignItems: "center", gap: 36 }}>
+        <div>
+          <div style={{ fontSize: 50, fontWeight: 700, lineHeight: 1.1 }}>
+            Nausea, vomito, diarrea, stitichezza.
+          </div>
+          <div style={{ fontSize: 36, lineHeight: 1.2, marginTop: 12 }}>
+            Più forti all’inizio e quando si aumenta la dose: per questo{" "}
+            <B>si sale gradualmente</B>.
+          </div>
+        </div>
+        <Stomach stroke="#FFFFFF" size={150} />
       </div>
     </Block>
     <Block label="DA CONOSCERE">
-      <div style={{ fontSize: 42, lineHeight: 1.35 }}>
-        Pancreatite.
-        <br />
-        Peggioramento della retinopatia diabetica (semaglutide).
-        <br />
-        Danno renale da disidratazione.
+      <div
+        style={{
+          display: "grid",
+          gridTemplateColumns: "1fr 1fr 1fr",
+          gap: 30,
+          marginTop: 18,
+        }}
+      >
+        <Risk Icon={Pancreas}>Pancreatite</Risk>
+        <Risk Icon={Eye}>
+          Peggioramento della retinopatia diabetica (semaglutide)
+        </Risk>
+        <Risk Icon={Kidney}>Danno renale da disidratazione</Risk>
       </div>
     </Block>
     <Block label="ATTENZIONE">
-      <div style={{ fontSize: 42, lineHeight: 1.25 }}>
-        In caso di storia personale o familiare di{" "}
-        <B>carcinoma midollare della tiroide</B> o <B>MEN2</B>.
+      <div style={{ display: "flex", alignItems: "center", gap: 30 }}>
+        <Thyroid stroke="#FFFFFF" size={120} />
+        <div style={{ fontSize: 40, lineHeight: 1.22 }}>
+          In caso di storia personale o familiare di{" "}
+          <B>carcinoma midollare della tiroide</B> o <B>MEN2</B>.
+        </div>
       </div>
     </Block>
   </Sheet>
@@ -426,6 +506,8 @@ const USES: [string, React.ReactNode][] = [
   ],
 ];
 
+const USE_ICONS = [Heart, Kidney, HeartEcg, Liver, Moon, Scale];
+
 const NonSolo: React.FC = () => (
   <Sheet
     look={LIGHT}
@@ -434,30 +516,34 @@ const NonSolo: React.FC = () => (
     source="Fonti: EMA (Kayshild, 2026); FDA (Zepbound, 2024); studi SELECT, FLOW, STEP-HFpEF, SUMMIT; ADA Standards of Care 2026."
   >
     <div style={{ marginTop: 30 }}>
-      {USES.map(([head, text]) => (
-        <div
-          key={head}
-          style={{
-            display: "flex",
-            gap: 24,
-            alignItems: "baseline",
-            padding: "17px 0",
-          }}
-        >
+      {USES.map(([head, text], i) => {
+        const Icon = USE_ICONS[i];
+        return (
           <div
+            key={head}
             style={{
-              flexShrink: 0,
-              width: 230,
-              fontFamily: anton,
-              fontSize: 40,
-              color: BLUE,
+              display: "flex",
+              gap: 24,
+              alignItems: "center",
+              padding: "12px 0",
             }}
           >
-            {head.toUpperCase()}
+            <Icon stroke={INK} size={84} />
+            <div
+              style={{
+                flexShrink: 0,
+                width: 190,
+                fontFamily: anton,
+                fontSize: 36,
+                color: BLUE,
+              }}
+            >
+              {head.toUpperCase()}
+            </div>
+            <div style={{ fontSize: 33, lineHeight: 1.2 }}>{text}</div>
           </div>
-          <div style={{ fontSize: 35, lineHeight: 1.2 }}>{text}</div>
-        </div>
-      ))}
+        );
+      })}
     </div>
   </Sheet>
 );
