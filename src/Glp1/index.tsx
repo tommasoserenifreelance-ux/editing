@@ -89,17 +89,36 @@ const Pen: React.FC<{ x: number; tilt: number; label: string }> = ({
   </g>
 );
 
+// Generic name under each drawing, in a white pill.
+const Name: React.FC<{ x: number; text: string }> = ({ x, text }) => (
+  <g>
+    <rect x={x - 115} y="518" width="230" height="52" rx="26" fill="#FFFFFF" />
+    <text
+      x={x}
+      y="555"
+      fill={INK}
+      fontFamily={barlow}
+      fontWeight={700}
+      fontSize="32"
+      letterSpacing="1"
+      textAnchor="middle"
+    >
+      {text}
+    </text>
+  </g>
+);
+
 const CoverArt: React.FC = () => (
   <svg
     width="1040"
-    height="601"
-    viewBox="0 0 900 520"
-    style={{ position: "absolute", left: 20, top: 560 }}
+    height="693"
+    viewBox="0 0 900 600"
+    style={{ position: "absolute", left: 20, top: 515 }}
   >
     <ellipse cx="450" cy="492" rx="400" ry="18" fill="rgba(21,21,21,0.08)" />
-    <Pen x={110} tilt={-8} label="SETTIMANALE" />
+    <Pen x={90} tilt={-8} label="MOUNJARO" />
     {/* Pill */}
-    <g transform="translate(380 230) rotate(-30 70 70)">
+    <g transform="translate(346 230) rotate(-30 70 70)">
       <rect x="0" y="40" width="200" height="90" rx="45" fill="#FFFFFF" />
       <path d="M100 40 H155 A45 45 0 0 1 155 130 H100 Z" fill={BLUE} />
       <rect
@@ -113,8 +132,22 @@ const CoverArt: React.FC = () => (
         strokeWidth="5"
       />
       <line x1="100" y1="40" x2="100" y2="130" stroke={INK} strokeWidth="5" />
+      <text
+        x="50"
+        y="94"
+        fill={INK}
+        fontFamily={barlow}
+        fontWeight={700}
+        fontSize="24"
+        textAnchor="middle"
+      >
+        WEGOVY
+      </text>
     </g>
-    <Pen x={640} tilt={10} label="GIORNALIERA" />
+    <Pen x={690} tilt={10} label="SAXENDA" />
+    <Name x={150} text="TIRZEPATIDE" />
+    <Name x={450} text="SEMAGLUTIDE" />
+    <Name x={750} text="LIRAGLUTIDE" />
   </svg>
 );
 
