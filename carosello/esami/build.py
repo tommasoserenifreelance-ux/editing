@@ -138,6 +138,10 @@ body:has(.vid){{background:transparent}}
 .k{{color:var(--lime);font-weight:800;letter-spacing:.04em}}
 .cov1 .cb{{bottom:235px}}
 .cov1 .vig{{background:linear-gradient(180deg,rgba(0,0,0,0) 52%,rgba(0,0,0,.55) 68%,rgba(0,0,0,.6) 86%,rgba(0,0,0,.3) 100%)}}
+.note{{display:flex;gap:30px;align-items:flex-start;margin-top:56px}}
+.note .ic{{flex:none;width:84px;height:84px;color:var(--red);stroke-width:1.8;margin-top:4px}}
+.note .b{{font-weight:800;font-size:54px;letter-spacing:-.035em;line-height:1.05}}
+.note .w{{font-weight:300;font-size:40px;line-height:1.3;color:#555;margin-top:12px;letter-spacing:-.02em}}
 /* esami: no circles, no divider lines; bigger type */
 .tl::before{{display:none}}
 .tl .st .nn{{background:none;color:var(--red);width:auto;min-width:70px;height:auto;font-size:90px;letter-spacing:-.05em;justify-content:flex-start}}
@@ -262,7 +266,13 @@ SLIDES = [
         f'<div><span>{CHECK}</span>Capisci da dove arriva la stanchezza</div>'
         f'<div><span>{CHECK}</span>Hai un punto di partenza per misurare i progressi</div>'
         '</div>'
-        '<div class="lite sub" style="font-size:42px;line-height:1.3;margin-top:50px">Non sostituiscono gli esami di routine: <b>si aggiungono.</b> Vanno sempre prescritti e interpretati da un professionista.</div>'),
+        '<div class="lite sub" style="font-size:42px;line-height:1.3;margin-top:50px">Non sostituiscono gli esami di routine: <b>si aggiungono.</b></div>'),
+    txt("light white",
+        '<div class="wm" style="font-size:120px;line-height:.95"><span style="color:var(--red)">Da sapere</span><i>.</i></div>'
+        '<div class="note"><svg class="ic" viewBox="0 0 24 24">' + IC["doc"] + '</svg><div><div class="b">Non sono esami prescrivibili.</div>'
+        '<div class="w">Non rientrano tra gli esami che si possono prescrivere con il Servizio Sanitario Nazionale.</div></div></div>'
+        '<div class="note"><svg class="ic" viewBox="0 0 24 24">' + IC["nurse"] + '</svg><div><div class="b">Non ci sostituiamo al medico.</div>'
+        '<div class="w">Queste informazioni servono a farti conoscere le possibilità: per capire se fanno al caso tuo, parlane sempre con il tuo medico.</div></div></div>'),
     photo("f_seguici.jpg",
           '<div class="lite" style="font-size:44px;line-height:1.15">Se vuoi sapere quello che<br>gli altri non ti spiegano,</div>'
           '<div class="wm" style="font-size:120px;line-height:.95">seguici<i>.</i></div>'
