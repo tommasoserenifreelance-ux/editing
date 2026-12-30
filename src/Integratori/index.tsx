@@ -5,7 +5,7 @@ import { Sfx } from "../Testosterone/primitives";
 import { FPS, sec } from "../Testosterone/theme";
 import { ColorBars, Grain, ref, Room, Vignette } from "../IvTherapy/fx";
 import { chunksOf, Kinetic, Word } from "../IvTherapy/kinetic";
-import { Big, BrollWord, Card, Lead, Radial, Stamp } from "../Tiroide/mg";
+import { Big, BrollWord, Card, Chip, Lead, Radial, Stamp } from "../Tiroide/mg";
 import words from "./words_ig.json";
 
 /*
@@ -103,12 +103,12 @@ const SCENES: Scene[] = [
     render: (t0) => (
       <Card>
         <Big text="DI PIÙ" at={at(t0, "di")} top={0.34} size={170} dur={10} />
-        <Big text="= MEGLIO" at={at(t0, "meglio")} top={0.48} color="#fff" size={140} dur={10} />
-        <Stamp text="FALSO" at={at(t0, "meglio") + 8} x={0.7} y={0.64} size={260} />
+        <Big text="= MEGLIO" at={at(t0, "sempre")} top={0.48} color="#fff" size={140} dur={10} />
+        <Chip text="FALSO" at={at(t0, "meglio")} x={0.5} y={0.64} rot={-6} bg={ref.red} size={120} />
       </Card>
     ),
   },
-  { from: f("Alcuni", 39.7), render: (t0) => <BrollWord shade src="integ/v_pills.mp4" word="IN ECCESSO" at={at(t0, "eccesso")} lead={lead(t0, "alcuni micronutrienti")} color={ref.red} /> },
+  { from: f("in", 40.8), render: (t0) => <BrollWord shade src="integ/v_pills.mp4" word="IN ECCESSO" at={at(t0, "eccesso")} lead={lead(t0, "alcuni micronutrienti", t0 - 1.5)} color={ref.red} /> },
   { from: f("altri", 43.9), speaker: true, render: (t0) => <Speaker start={t0} punch={["problemi"]} /> },
   { from: f("Basta", 45.78), render: (t0) => <BrollWord shade src="integ/v_phone.mp4" word="FAI DA TE" at={at(t0, "fai")} lead={lead(t0, "basta al")} color={ref.red} boom /> },
   { from: VOICE_END + 0.05, bars: true, render: () => <EndCard /> },

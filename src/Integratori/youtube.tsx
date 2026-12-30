@@ -170,12 +170,12 @@ const SCENES: Scene[] = [
     render: (t0) => (
       <Card>
         <Big text="DI PIÙ" at={at(t0, "di")} top={0.34} size={190} dur={10} />
-        <Big text="= MEGLIO" at={at(t0, "meglio")} top={0.54} color="#fff" size={160} dur={10} />
-        <Stamp text="FALSO" at={at(t0, "meglio") + 8} x={0.78} y={0.72} size={260} />
+        <Big text="= MEGLIO" at={at(t0, "sempre")} top={0.54} color="#fff" size={160} dur={10} />
+        <Chip text="FALSO" at={at(t0, "meglio")} x={0.5} y={0.76} rot={-5} bg={ref.red} size={110} />
       </Card>
     ),
   },
-  { from: f("Alcuni", 103.6), render: (t0) => <BW src="integ/h_pills.mp4" word="IN ECCESSO" at={at(t0, "eccesso")} lead={lead(t0, "alcuni micronutrienti")} color={ref.red} /> },
+  { from: f("in", 104.7), render: (t0) => <BW src="integ/h_pills.mp4" word="IN ECCESSO" at={at(t0, "eccesso")} lead={lead(t0, "alcuni micronutrienti", t0 - 1.5)} color={ref.red} /> },
   { from: f("altri", 108.0), speaker: true, render: (t0) => <Speaker start={t0} punch={["problemi"]} /> },
   { from: f("Ecco", 112.25), speaker: true, render: (t0) => <Speaker start={t0} punch={["misurare"]} /> },
   { from: f("seguiti", 115.15), render: (t0) => <BW src="integ/h_doctor.mp4" word="PROFESSIONISTA" at={at(t0, "professionista")} lead={lead(t0, "seguiti da un")} /> },
