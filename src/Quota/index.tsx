@@ -115,8 +115,8 @@ const Cover: React.FC = () => (
           marginTop: 22,
         }}
       >
-        Perché ti manca il fiato
-        <br />e cosa c’entra con la longevità.
+        I benefici per cuore, metabolismo
+        <br />e longevità.
       </div>
     </div>
     <Handle color="#FFFFFF" />
