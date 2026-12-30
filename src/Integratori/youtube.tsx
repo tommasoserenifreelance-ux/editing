@@ -21,7 +21,7 @@ const wt = (text: string, after = 0) => {
   return hit.s;
 };
 const at = (t0: number, w: string, after = t0 - 0.3) => sec(wt(w, after) - t0);
-const VOICE_END = 119.3;
+const VOICE_END = 118.15;
 const END = VOICE_END + 0.3;
 const INTEG_YT_BODY = sec(END);
 
@@ -62,11 +62,11 @@ const BW: React.FC<{ src: string; word: string; at: number; lead?: { w: string; 
 const SCENES: Scene[] = [
   // ---- hook
   { from: 0, speaker: true, render: (t0) => <Speaker start={t0} /> },
-  { from: f("Quanti", 2.4), render: (t0) => <BW src="integ/h_drawer.mp4" word="INTEGRATORI" at={at(t0, "integratori")} lead={lead(t0, "quanti")} /> },
-  { from: f("Tre", 4.9), render: (t0) => <BW src="integ/h_bottles.mp4" word="FLACONI DIVERSI" at={at(t0, "flaconi")} lead={lead(t0, "tre, cinque, dieci")} /> },
-  { from: f("Ecco", 7.6), speaker: true, render: (t0) => <Speaker start={t0} punch={["simpatica"]} /> },
+  { from: f("Quanti", 2.38), render: (t0) => <BW src="integ/h_drawer.mp4" word="INTEGRATORI" at={at(t0, "integratori")} lead={lead(t0, "quanti")} /> },
+  { from: f("Tre", 4.83), render: (t0) => <BW src="integ/h_bottles.mp4" word="FLACONI DIVERSI" at={at(t0, "flaconi")} lead={lead(t0, "tre, cinque, dieci")} /> },
+  { from: f("Ecco", 7.55), speaker: true, render: (t0) => <Speaker start={t0} punch={["simpatica"]} /> },
   {
-    from: f("Comprare", 10.55),
+    from: f("Comprare", 10.49),
     render: (t0) => (
       <Card bg="red">
         <Lead words={lead(t0, "comprare integratori")} top={0.3} />
@@ -75,26 +75,26 @@ const SCENES: Scene[] = [
       </Card>
     ),
   },
-  { from: f("è", 14.65), render: (t0) => <BW src="integ/h_cart.mp4" word="AL BUIO" at={at(t0, "buio")} lead={lead(t0, "è come fare la spesa")} /> },
-  { from: f("Prendi", 18.6), speaker: true, render: (t0) => <Speaker start={t0} punch={["davvero"]} /> },
+  { from: f("è", 14.56), render: (t0) => <BW src="integ/h_cart.mp4" word="AL BUIO" at={at(t0, "buio")} lead={lead(t0, "è come fare la spesa")} /> },
+  { from: f("Prendi", 18.54), speaker: true, render: (t0) => <Speaker start={t0} punch={["davvero"]} /> },
   // ---- body (after the channel intro)
-  { from: f("Il", 23.95), speaker: true, render: (t0) => <Speaker start={t0} punch={["automatico"]} /> },
-  { from: f("Prendo", 26.05), render: (t0) => <BW src="integ/h_phone.mp4" word="MIRACOLOSO" at={at(t0, "miracoloso")} lead={lead(t0, "un video lo dipingeva come")} /> },
-  { from: f("Ne", 30.05), speaker: true, render: (t0) => <Speaker start={t0} /> },
+  { from: f("Il", 23.85), speaker: true, render: (t0) => <Speaker start={t0} punch={["automatico"]} /> },
+  { from: f("Prendo", 25.99), render: (t0) => <BW src="integ/h_phone.mp4" word="MIRACOLOSO" at={at(t0, "miracoloso")} lead={lead(t0, "un video lo dipingeva come")} /> },
+  { from: f("Ne", 29.95), speaker: true, render: (t0) => <Speaker start={t0} /> },
   {
-    from: f("Ma", 34.15),
+    from: f("Ma", 34.04),
     render: (t0) => (
       <Card>
-        <Lead words={lead(t0, "senza sapere cosa ti manca davvero")} top={0.24} />
+        <Lead words={lead(t0, "ma senza sapere cosa ti manca davvero")} top={0.24} />
         <Big text="STAI SPARANDO" at={at(t0, "sparando")} top={0.44} color="#fff" size={150} dur={10} />
         <Big text="NEL MUCCHIO" at={at(t0, "mucchio")} top={0.6} size={150} dur={10} boom />
       </Card>
     ),
   },
-  { from: f("E", 40.2), render: (t0) => <BW src="integ/h_pay.mp4" word="SPENDI MOLTO" at={at(t0, "spendi")} lead={lead(t0, "ci prendi poco e")} color={ref.red} /> },
-  { from: f("Il", 44.05), speaker: true, render: (t0) => <Speaker start={t0} punch={["personalizzazione"]} /> },
+  { from: f("E", 40.07), render: (t0) => <BW src="integ/h_pay.mp4" word="SPENDI MOLTO" at={at(t0, "spendi")} lead={lead(t0, "ci prendi poco e")} color={ref.red} /> },
+  { from: f("Il", 43.96), speaker: true, render: (t0) => <Speaker start={t0} punch={["personalizzazione"]} /> },
   {
-    from: f("Prima", 48.25),
+    from: f("Prima", 48.15),
     render: (t0) => (
       <Card bg="yellow">
         <Big text="1. MISURI" at={at(t0, "misuri")} top={0.3} color="#141416" size={150} dur={10} boom />
@@ -103,10 +103,10 @@ const SCENES: Scene[] = [
       </Card>
     ),
   },
-  { from: f("Fai", 52.15), render: (t0) => <BW src="integ/h_tubes.mp4" word="ESAMI MIRATI" at={at(t0, "esami")} lead={lead(t0, "fai gli")} /> },
-  { from: f("e", 55.6), speaker: true, render: (t0) => <Speaker start={t0} punch={["esattamente"]} /> },
+  { from: f("Fai", 52.07), render: (t0) => <BW src="integ/h_tubes.mp4" word="ESAMI MIRATI" at={at(t0, "esami")} lead={lead(t0, "fai gli")} /> },
+  { from: f("e", 55.50), speaker: true, render: (t0) => <Speaker start={t0} punch={["esattamente"]} /> },
   {
-    from: f("alla", 58.1),
+    from: f("alla", 58.02),
     render: (t0) => (
       <Card>
         <Lead words={lead(t0, "alla")} top={0.22} />
@@ -117,7 +117,7 @@ const SCENES: Scene[] = [
     ),
   },
   {
-    from: f("È", 61.45),
+    from: f("È", 61.36),
     render: (t0) => (
       <Card bg="red">
         <Lead words={lead(t0, "è un")} top={0.2} />
@@ -129,7 +129,7 @@ const SCENES: Scene[] = [
     ),
   },
   {
-    from: f("È", 64.2),
+    from: f("È", 64.08),
     render: (t0) => (
       <Card>
         <Lead words={lead(t0, "la differenza tra")} top={0.18} />
@@ -139,11 +139,11 @@ const SCENES: Scene[] = [
       </Card>
     ),
   },
-  { from: f("Ed", 68.65), render: (t0) => <BW src="integ/h_lab.mp4" word="GALENICA" at={at(t0, "galenica")} lead={lead(t0, "è proprio qui che la")} /> },
-  { from: f("rispetto", 71.5), render: (t0) => <BW src="integ/h_shelves.mp4" word="BARATTOLO STANDARD" at={at(t0, "barattolo")} lead={lead(t0, "rispetto al")} color={ref.red} /> },
-  { from: f("Una", 75.25), speaker: true, render: (t0) => <Speaker start={t0} punch={["personalizzata"]} /> },
+  { from: f("Ed", 68.54), render: (t0) => <BW src="integ/h_lab.mp4" word="GALENICA" at={at(t0, "galenica")} lead={lead(t0, "è proprio qui che la")} /> },
+  { from: f("rispetto", 71.43), render: (t0) => <BW src="integ/h_shelves.mp4" word="BARATTOLO STANDARD" at={at(t0, "barattolo")} lead={lead(t0, "rispetto al")} color={ref.red} /> },
+  { from: f("Una", 75.16), speaker: true, render: (t0) => <Speaker start={t0} punch={["personalizzata"]} /> },
   {
-    from: f("senza", 81.95),
+    from: f("senza", 81.85),
     render: (t0) => (
       <Card>
         <Lead words={[{ w: "senza:", at: 0 }]} top={0.18} />
@@ -154,7 +154,7 @@ const SCENES: Scene[] = [
     ),
   },
   {
-    from: f("in", 85.65),
+    from: f("in", 85.55),
     render: (t0) => (
       <Card bg="yellow">
         <Lead words={lead(t0, "in un opercolo che può essere anche")} top={0.26} color="#141416" />
@@ -163,10 +163,10 @@ const SCENES: Scene[] = [
       </Card>
     ),
   },
-  { from: f("Niente", 91.7), speaker: true, render: (t0) => <Speaker start={t0} punch={["cucita"]} /> },
-  { from: f("E", 98.3), speaker: true, render: (t0) => <Speaker start={t0} punch={["rischiosa"]} /> },
+  { from: f("Niente", 90.49), speaker: true, render: (t0) => <Speaker start={t0} punch={["cucita"]} /> },
+  { from: f("E", 96.95), speaker: true, render: (t0) => <Speaker start={t0} punch={["rischiosa"]} /> },
   {
-    from: f("che", 101.2),
+    from: f("che", 99.85),
     render: (t0) => (
       <Card>
         <Big text="DI PIÙ" at={at(t0, "di")} top={0.34} size={190} dur={10} />
@@ -175,12 +175,12 @@ const SCENES: Scene[] = [
       </Card>
     ),
   },
-  { from: f("in", 104.7), render: (t0) => <BW src="integ/h_pills.mp4" word="IN ECCESSO" at={at(t0, "eccesso")} lead={lead(t0, "alcuni micronutrienti", t0 - 1.5)} color={ref.red} /> },
-  { from: f("altri", 108.0), speaker: true, render: (t0) => <Speaker start={t0} punch={["problemi"]} /> },
-  { from: f("Ecco", 112.25), speaker: true, render: (t0) => <Speaker start={t0} punch={["misurare"]} /> },
-  { from: f("seguiti", 115.15), render: (t0) => <BW src="integ/h_doctor.mp4" word="PROFESSIONISTA" at={at(t0, "professionista")} lead={lead(t0, "seguiti da un")} /> },
+  { from: f("in", 103.47), render: (t0) => <BW src="integ/h_pills.mp4" word="IN ECCESSO" at={at(t0, "eccesso")} lead={lead(t0, "alcuni micronutrienti", t0 - 1.5)} color={ref.red} /> },
+  { from: f("altri", 106.68), speaker: true, render: (t0) => <Speaker start={t0} punch={["problemi"]} /> },
+  { from: f("Ecco", 111.19), speaker: true, render: (t0) => <Speaker start={t0} punch={["misurare"]} /> },
+  { from: f("seguiti", 113.80), render: (t0) => <BW src="integ/h_doctor.mp4" word="PROFESSIONISTA" at={at(t0, "professionista")} lead={lead(t0, "seguiti da un")} /> },
   {
-    from: f("Basta", 117.0),
+    from: f("Basta", 115.68),
     render: (t0) => (
       <Card bg="red">
         <Lead words={lead(t0, "basta al")} top={0.3} />
@@ -243,7 +243,7 @@ const IntegYTBody: React.FC = () => (
   </AbsoluteFill>
 );
 
-const HOOK_END = sec(f("Il", 23.95));
+const HOOK_END = sec(f("Il", 23.85));
 const INTRO = sec(13.5);
 const OUTRO = sec(5.59);
 const BODY_REST = INTEG_YT_BODY - HOOK_END;
