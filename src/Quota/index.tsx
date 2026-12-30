@@ -366,8 +366,8 @@ const MACHINES: [React.FC<IconProps>, string, React.ReactNode][] = [
 const Macchine: React.FC = () => (
   <Sheet
     look={DARK}
-    title="LA MONTAGNA"
-    accent="IN STUDIO."
+    title="LA MONTAGNA DENTRO"
+    accent="UN AMBULATORIO MEDICO."
     source="IHHT = Intermittent Hypoxia-Hyperoxia Training, allenamento con ipossia e iperossia intermittenti."
   >
     <Rows look={DARK} rows={MACHINES} />
