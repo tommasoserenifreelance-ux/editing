@@ -11,6 +11,7 @@ import {
   ORMONI_FPS,
   ORMONI_TIKTOK_DURATION,
 } from "./Ormoni";
+import { Recap2026, RECAP_DURATION, RECAP_FPS } from "./Recap2026";
 import { Collagene, COLLAGENE_DURATION, COLLAGENE_FPS } from "./Collagene";
 import { Esosomi, ESOSOMI_DURATION, ESOSOMI_FPS } from "./Esosomi";
 import { Geni, GENI_DURATION, GENI_FPS } from "./Geni";
@@ -141,6 +142,14 @@ export const RemotionRoot: React.FC = () => {
         component={Aids}
         durationInFrames={AIDS_DURATION}
         fps={AIDS_FPS}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="Recap2026"
+        component={Recap2026}
+        durationInFrames={RECAP_DURATION}
+        fps={RECAP_FPS}
         width={1080}
         height={1920}
       />
