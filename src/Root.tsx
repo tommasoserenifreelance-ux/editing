@@ -10,7 +10,7 @@ import {
 import { MENOPAUSA_SLIDES } from "./Menopausa";
 import { CERVELLO_SLIDES } from "./Cervello";
 import { GLP1_SLIDES } from "./Glp1";
-import { QUOTA_SLIDES } from "./Quota";
+import { CoverVideo, QUOTA_SLIDES, QUOTA_VIDEO_FRAMES } from "./Quota";
 import { NATALE_SLIDES } from "./Natale";
 import { TestSangue } from "./News/TestSangue";
 import { PILATES_DURATION, PilatesReformer } from "./PilatesReformer";
@@ -131,6 +131,14 @@ export const RemotionRoot: React.FC = () => {
         ))}
       </Folder>
       <Folder name="Quota">
+        <Composition
+          id="Quota-Cover-Video"
+          component={CoverVideo}
+          durationInFrames={QUOTA_VIDEO_FRAMES}
+          fps={30}
+          width={1080}
+          height={1350}
+        />
         {QUOTA_SLIDES.map(({ id, component }) => (
           <Still
             key={id}

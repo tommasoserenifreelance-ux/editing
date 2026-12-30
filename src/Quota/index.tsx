@@ -1,4 +1,4 @@
-import { AbsoluteFill, Img, staticFile } from "remotion";
+import { AbsoluteFill, Img, OffthreadVideo, staticFile } from "remotion";
 import {
   B,
   barlow,
@@ -81,12 +81,29 @@ const Mask: React.FC<IconProps> = ({ stroke, size = 100 }) => (
 // the photo rising from the bottom.
 const PAPER = LIGHT.bg as string;
 
-const Cover: React.FC = () => (
+const COVER_MEDIA: React.CSSProperties = {
+  position: "absolute",
+  left: 0,
+  top: 120,
+  width: 1080,
+};
+
+// The cover as a video post: Michele's clip from the slopes, with sound.
+export const QUOTA_VIDEO_FRAMES = 1124;
+
+export const CoverVideo: React.FC = () => <Cover video />;
+const CoverStill: React.FC = () => <Cover />;
+
+const Cover: React.FC<{ video?: boolean }> = ({ video = false }) => (
   <AbsoluteFill style={{ background: PAPER }}>
-    <Img
-      src={staticFile("img/michele-quota.jpg")}
-      style={{ position: "absolute", left: 0, top: 120, width: 1080 }}
-    />
+    {video ? (
+      <OffthreadVideo
+        src={staticFile("video/michele-quota.mp4")}
+        style={COVER_MEDIA}
+      />
+    ) : (
+      <Img src={staticFile("img/michele-quota.jpg")} style={COVER_MEDIA} />
+    )}
     <AbsoluteFill
       style={{
         background: `linear-gradient(${PAPER} 38%, rgba(232,230,225,0) 52%)`,
@@ -403,7 +420,7 @@ const Finale: React.FC = () => (
 );
 
 export const QUOTA_SLIDES = [
-  { id: "Quota-1-Cover", component: Cover },
+  { id: "Quota-1-Cover", component: CoverStill },
   { id: "Quota-2-Affanno", component: Affanno },
   { id: "Quota-3-Ossigeno", component: Ossigeno },
   { id: "Quota-4-Adatta", component: Adatta },
