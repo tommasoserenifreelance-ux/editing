@@ -80,7 +80,7 @@ const Phrase: React.FC<{ c: Chunk; slot: number; until: number; strong?: boolean
   const frame = useCurrentFrame();
   const { width, height } = useVideoConfig();
   const vertical = height > width;
-  const smallSize = vertical ? (strong ? 66 : 54) : 46;
+  const smallSize = vertical ? (strong ? 66 : 54) : strong ? 56 : 46;
   // slot 0 upper-left, slot 1 lower-right (around the speaker, as in the reference)
   const x = vertical ? (slot === 0 ? 0.07 : 0.2) : slot === 0 ? 0.2 : 0.5;
   const base = vertical ? (c.big && c.big.length > 10 ? 96 : 128) : c.big && c.big.length > 12 ? 96 : 118;
