@@ -233,10 +233,10 @@ def test(n, icn, name, p1, p2, size=110):
 SLIDES = [
     photo("f_cover.jpg",
           '<div class="lite" style="font-size:46px;line-height:1.12">Esami perfetti, ma sei sempre <b>stanco?</b></div>'
-          '<div class="wm" style="font-size:88px;line-height:.92;margin-top:16px">Scopriamo insieme<br>alcuni esami<br>poco conosciuti<br>ma <span class="l">fondamentali</span><i>.</i></div>', "cov1"),
+          '<div class="wm" style="font-size:80px;line-height:.93;margin-top:16px">Scopriamo insieme<br>cosa sono <span class="l">BAP,</span><br><span class="l">d-ROMs</span>, test del<br><span class="l">cortisolo</span> e <span class="l">IL-6</span><i>.</i></div>', "cov1"),
     photo("f_esami.jpg",
           '<div class="wm" style="font-size:96px;line-height:.95">Nei range non vuol dire <span class="l">stare bene</span><i>.</i></div>'
-          '<div class="lite" style="font-size:40px;line-height:1.3">Emocromo, glicemia, colesterolo, fegato: gli esami di routine servono a scoprire <b>una malattia</b> o un valore fuori norma.</div>'
+          '<div class="lite" style="font-size:40px;line-height:1.3">Emocromo, glicemia, colesterolo, transaminasi e funzionalità tiroidea: gli esami di routine servono a scoprire <b>una malattia</b> o un valore fuori norma.</div>'
           '<div class="lite" style="font-size:40px;line-height:1.3">Ma puoi essere <b>«nella norma»</b> e sentirti comunque stanco, senza energie, e dormire male.</div>', "cov"),
     txt("light white",
         '<div class="wm" style="font-size:120px;line-height:.95;margin-bottom:56px"><span style="color:var(--red)">Prima di iniziare</span><i>.</i></div>'
@@ -245,7 +245,7 @@ SLIDES = [
         '<div class="note"><div><div class="b">Non sono esami prescrivibili.</div>'
         '<div class="w">Non rientrano tra gli esami che si possono prescrivere con il Servizio Sanitario Nazionale.</div></div></div>'),
     txt("light white",
-        '<div class="wm" style="font-size:100px;line-height:.95">Gli esami che usiamo <span style="color:var(--red)">ogni giorno</span><i>.</i></div>'
+        '<div class="wm" style="font-size:100px;line-height:.95">Gli esami che ci possono aiutare a <span style="color:var(--red)">capire di più</span><i>.</i></div>'
         '<div class="tl">'
         '<div class="st"><div class="nn">1</div><div><div class="b">BAP test</div><div class="w">Le tue difese antiossidanti</div></div></div>'
         '<div class="st"><div class="nn">2</div><div><div class="b">d-ROMs test</div><div class="w">Lo stress ossidativo</div></div></div>'
