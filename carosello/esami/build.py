@@ -138,14 +138,14 @@ body:has(.vid){{background:transparent}}
 .k{{color:var(--lime);font-weight:800;letter-spacing:.04em}}
 .cov1 .cb{{bottom:235px}}
 .cov1 .vig{{background:linear-gradient(180deg,rgba(0,0,0,0) 52%,rgba(0,0,0,.55) 68%,rgba(0,0,0,.6) 86%,rgba(0,0,0,.3) 100%)}}
-.note{{display:flex;gap:30px;align-items:flex-start;margin-top:56px}}
+.note+.note{{margin-top:70px!important}} .note:first-of-type{{margin-top:56px}}
 .note .ic{{flex:none;width:84px;height:84px;color:var(--red);stroke-width:1.8;margin-top:4px}}
-.note .b{{font-weight:800;font-size:54px;letter-spacing:-.035em;line-height:1.05}}
-.note .w{{font-weight:300;font-size:40px;line-height:1.3;color:#555;margin-top:12px;letter-spacing:-.02em}}
+.note .b{{font-weight:800;font-size:60px;letter-spacing:-.035em;line-height:1.05}}
+.note .w{{font-weight:300;font-size:44px;line-height:1.3;color:#555;margin-top:12px;letter-spacing:-.02em}}
 /* esami: no circles, no divider lines; bigger type */
 .tl::before{{display:none}}
 .tl .st .nn{{background:none;color:var(--red);width:auto;min-width:70px;height:auto;font-size:90px;letter-spacing:-.05em;justify-content:flex-start}}
-.tl .st .b{{font-size:62px}}
+.tl .st .b{{font-size:62px;line-height:1.02}}
 .tl .st .w{{font-size:36px}}
 .tl .st+.st{{margin-top:40px}}
 .chk div{{font-size:46px}}
@@ -224,11 +224,10 @@ SIZES_ROWS = '<div class="row"><img class="cn" src="img/f_can_26.png"><div class
 
 def test(n, icn, name, p1, p2, size=110):
     return txt("dark",
-               f'<svg class="ic" viewBox="0 0 24 24" style="width:190px;height:190px;color:var(--lime);stroke-width:1.6;margin-bottom:44px">{IC[icn]}</svg>'
-               f'<div class="lite k" style="font-size:40px">{n}</div>'
+               f'<div class="wm" style="font-size:150px;line-height:.85;color:var(--lime);margin-bottom:30px">{n}</div>'
                f'<div class="wm" style="font-size:{size}px;line-height:.95">{name}<i>.</i></div>'
-               f'<div class="lite sub" style="font-size:46px;line-height:1.3;margin-top:30px">{p1}</div>'
-               f'<div class="lite sub" style="font-size:46px;line-height:1.3;margin-top:22px">{p2}</div>')
+               f'<div class="lite sub" style="font-size:50px;line-height:1.3;margin-top:36px">{p1}</div>'
+               f'<div class="lite sub" style="font-size:50px;line-height:1.3;margin-top:26px">{p2}</div>')
 
 
 SLIDES = [
@@ -261,17 +260,17 @@ SLIDES = [
          'Valori alti nel tempo indicano un\'<b>infiammazione cronica silenziosa</b>, che con gli anni è legata a molte malattie dell\'invecchiamento.', 104),
     txt("light white",
         '<div class="wm" style="font-size:110px;line-height:.95">Perché farli<i>?</i></div>'
-        '<div class="chk">'
-        f'<div><span>{CHECK}</span>Intercetti gli squilibri prima che diventino malattia</div>'
-        f'<div><span>{CHECK}</span>Capisci da dove arriva la stanchezza</div>'
-        f'<div><span>{CHECK}</span>Hai un punto di partenza per misurare i progressi</div>'
+        '<div class="tl">'
+        '<div class="st"><div class="nn">1</div><div><div class="b">Intercetti gli squilibri prima che diventino malattia</div></div></div>'
+        '<div class="st"><div class="nn">2</div><div><div class="b">Capisci da dove arriva la stanchezza</div></div></div>'
+        '<div class="st"><div class="nn">3</div><div><div class="b">Hai un punto di partenza per misurare i progressi</div></div></div>'
         '</div>'
         '<div class="lite sub" style="font-size:42px;line-height:1.3;margin-top:50px">Non sostituiscono gli esami di routine: <b>si aggiungono.</b></div>'),
     txt("light white",
-        '<div class="wm" style="font-size:120px;line-height:.95"><span style="color:var(--red)">Da sapere</span><i>.</i></div>'
-        '<div class="note"><svg class="ic" viewBox="0 0 24 24">' + IC["doc"] + '</svg><div><div class="b">Non sono esami prescrivibili.</div>'
+        '<div class="wm" style="font-size:120px;line-height:.95;margin-bottom:56px"><span style="color:var(--red)">Da sapere</span><i>.</i></div>'
+        '<div class="note"><div><div class="b">Non sono esami prescrivibili.</div>'
         '<div class="w">Non rientrano tra gli esami che si possono prescrivere con il Servizio Sanitario Nazionale.</div></div></div>'
-        '<div class="note"><svg class="ic" viewBox="0 0 24 24">' + IC["nurse"] + '</svg><div><div class="b">Non ci sostituiamo al medico.</div>'
+        '<div class="note"><div><div class="b">Non ci sostituiamo al medico.</div>'
         '<div class="w">Queste informazioni servono a farti conoscere le possibilità: per capire se fanno al caso tuo, parlane sempre con il tuo medico.</div></div></div>'),
     photo("f_seguici.jpg",
           '<div class="lite" style="font-size:44px;line-height:1.15">Se vuoi sapere quello che<br>gli altri non ti spiegano,</div>'
