@@ -104,8 +104,8 @@ const Cover: React.FC = () => (
         lineHeight: 1.02,
       }}
     >
-      <div style={{ fontSize: 96, color: INK }}>PERCHÉ IN ALTA QUOTA</div>
-      <div style={{ fontSize: 96, color: BLUE }}>TI MANCA IL FIATO?</div>
+      <div style={{ fontSize: 110, color: INK }}>ALLENAMENTO</div>
+      <div style={{ fontSize: 110, color: BLUE }}>IN ALTA QUOTA.</div>
       <div
         style={{
           fontFamily: barlow,
@@ -115,7 +115,8 @@ const Cover: React.FC = () => (
           marginTop: 22,
         }}
       >
-        E cosa c’entra con la longevità.
+        Perché ti manca il fiato
+        <br />e cosa c’entra con la longevità.
       </div>
     </div>
     <Handle color="#FFFFFF" />
