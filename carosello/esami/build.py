@@ -266,13 +266,9 @@ SLIDES = [
          'Valori alti nel tempo indicano un\'<b>infiammazione cronica silenziosa</b>, che con gli anni è legata a molte malattie dell\'invecchiamento.', 104),
     txt("light white",
         '<div class="wm" style="font-size:110px;line-height:.95">Perché li usiamo<i>?</i></div>'
-        '<div class="lite sub" style="font-size:44px;line-height:1.3;margin-top:30px">Nella nostra pratica di tutti i giorni ci aiutano spesso a <b>risalire al perché</b> di:</div>'
-        '<div class="tl" style="margin-top:34px">'
-        '<div class="st"><div class="nn">1</div><div><div class="b">Una stanchezza che non passa</div></div></div>'
-        '<div class="st"><div class="nn">2</div><div><div class="b">Un sonno che non riposa</div></div></div>'
-        '<div class="st"><div class="nn">3</div><div><div class="b">Poca energia e troppo stress</div></div></div>'
-        '</div>'
-        '<div class="lite sub" style="font-size:42px;line-height:1.3;margin-top:50px">Non sostituiscono gli esami di routine: <b>si aggiungono.</b></div>'),
+        '<div class="lite sub" style="font-size:50px;line-height:1.3;margin-top:40px">Nella nostra pratica di tutti i giorni sono <b>esami importanti</b>: ci aiutano a capire meglio come sta davvero una persona.</div>'
+        '<div class="lite sub" style="font-size:50px;line-height:1.3;margin-top:26px">E spesso a <b>risalire all\'origine</b> di disturbi che gli esami di routine non spiegano.</div>'
+        '<div class="lite sub" style="font-size:50px;line-height:1.3;margin-top:26px">Non sostituiscono gli esami di routine: <b>si aggiungono.</b></div>'),
     photo("f_seguici.jpg",
           '<div class="lite" style="font-size:44px;line-height:1.15">Se vuoi sapere quello che<br>gli altri non ti spiegano,</div>'
           '<div class="wm" style="font-size:120px;line-height:.95">seguici<i>.</i></div>'
