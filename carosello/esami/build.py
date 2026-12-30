@@ -236,7 +236,7 @@ SLIDES = [
           '<div class="wm" style="font-size:80px;line-height:.93;margin-top:16px">Scopriamo insieme<br>cosa sono <span class="l">BAP,</span><br><span class="l">d-ROMs</span>, test del<br><span class="l">cortisolo</span> e <span class="l">IL-6</span><i>.</i></div>', "cov1"),
     photo("f_esami.jpg",
           '<div class="wm" style="font-size:96px;line-height:.95">Nei range non vuol dire <span class="l">stare bene</span><i>.</i></div>'
-          '<div class="lite" style="font-size:40px;line-height:1.3">Emocromo, glicemia, colesterolo, transaminasi e funzionalità tiroidea: gli esami di routine servono a scoprire <b>una malattia</b> o un valore fuori norma.</div>'
+          '<div class="lite" style="font-size:40px;line-height:1.3">Emocromo, glicemia, colesterolo, transaminasi <b>(per il fegato)</b> e funzionalità tiroidea: gli esami di routine servono a scoprire <b>una malattia</b> o un valore fuori norma.</div>'
           '<div class="lite" style="font-size:40px;line-height:1.3">Ma puoi essere <b>«nella norma»</b> e sentirti comunque stanco, senza energie, e dormire male.</div>', "cov"),
     txt("light white",
         '<div class="wm" style="font-size:120px;line-height:.95;margin-bottom:56px"><span style="color:var(--red)">Prima di iniziare</span><i>.</i></div>'
