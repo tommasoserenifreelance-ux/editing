@@ -232,14 +232,20 @@ def test(n, icn, name, p1, p2, size=110):
 
 SLIDES = [
     photo("f_cover.jpg",
-          '<div class="lite" style="font-size:48px;line-height:1.12">Esami perfetti, ma sei sempre <b>stanco?</b><br>Scopriamo insieme</div>'
-          '<div class="wm" style="font-size:112px;line-height:.9;margin-top:14px">gli esami<br>della <span class="l">longevità</span><i>.</i></div>', "cov1"),
+          '<div class="lite" style="font-size:48px;line-height:1.12">Esami perfetti, ma sei sempre <b>stanco?</b><br>Scopriamo insieme alcuni esami</div>'
+          '<div class="wm" style="font-size:108px;line-height:.9;margin-top:14px">poco conosciuti<br>ma <span class="l">fondamentali</span><i>.</i></div>', "cov1"),
     photo("f_esami.jpg",
           '<div class="wm" style="font-size:96px;line-height:.95">Nei range non vuol dire <span class="l">stare bene</span><i>.</i></div>'
           '<div class="lite" style="font-size:40px;line-height:1.3">Emocromo, glicemia, colesterolo, fegato: gli esami di routine servono a scoprire <b>una malattia</b> o un valore fuori norma.</div>'
-          '<div class="lite" style="font-size:40px;line-height:1.3">Ma puoi essere <b>«nella norma»</b> e sentirti comunque stanco e senza energie.</div>', "cov"),
+          '<div class="lite" style="font-size:40px;line-height:1.3">Ma puoi essere <b>«nella norma»</b> e sentirti comunque stanco, senza energie, e dormire male.</div>', "cov"),
     txt("light white",
-        '<div class="wm" style="font-size:100px;line-height:.95">Gli esami che guardano <span style="color:var(--red)">più a fondo</span><i>.</i></div>'
+        '<div class="wm" style="font-size:120px;line-height:.95;margin-bottom:56px"><span style="color:var(--red)">Prima di iniziare</span><i>.</i></div>'
+        '<div class="note"><div><div class="b">Non ci sostituiamo al medico.</div>'
+        '<div class="w">Ti raccontiamo cosa usiamo nel nostro lavoro: per capire se questi esami fanno al caso tuo, parlane sempre con il tuo medico.</div></div></div>'
+        '<div class="note"><div><div class="b">Non sono esami prescrivibili.</div>'
+        '<div class="w">Non rientrano tra gli esami che si possono prescrivere con il Servizio Sanitario Nazionale.</div></div></div>'),
+    txt("light white",
+        '<div class="wm" style="font-size:100px;line-height:.95">Gli esami che usiamo <span style="color:var(--red)">ogni giorno</span><i>.</i></div>'
         '<div class="tl">'
         '<div class="st"><div class="nn">1</div><div><div class="b">BAP test</div><div class="w">Le tue difese antiossidanti</div></div></div>'
         '<div class="st"><div class="nn">2</div><div><div class="b">d-ROMs test</div><div class="w">Lo stress ossidativo</div></div></div>'
@@ -259,19 +265,14 @@ SLIDES = [
          'È una delle molecole che segnalano <b>l\'infiammazione.</b>',
          'Valori alti nel tempo indicano un\'<b>infiammazione cronica silenziosa</b>, che con gli anni è legata a molte malattie dell\'invecchiamento.', 104),
     txt("light white",
-        '<div class="wm" style="font-size:110px;line-height:.95">Perché farli<i>?</i></div>'
-        '<div class="tl">'
-        '<div class="st"><div class="nn">1</div><div><div class="b">Intercetti gli squilibri prima che diventino malattia</div></div></div>'
-        '<div class="st"><div class="nn">2</div><div><div class="b">Capisci da dove arriva la stanchezza</div></div></div>'
-        '<div class="st"><div class="nn">3</div><div><div class="b">Hai un punto di partenza per misurare i progressi</div></div></div>'
+        '<div class="wm" style="font-size:110px;line-height:.95">Perché li usiamo<i>?</i></div>'
+        '<div class="lite sub" style="font-size:44px;line-height:1.3;margin-top:30px">Nella nostra pratica di tutti i giorni ci aiutano spesso a <b>risalire al perché</b> di:</div>'
+        '<div class="tl" style="margin-top:34px">'
+        '<div class="st"><div class="nn">1</div><div><div class="b">Una stanchezza che non passa</div></div></div>'
+        '<div class="st"><div class="nn">2</div><div><div class="b">Un sonno che non riposa</div></div></div>'
+        '<div class="st"><div class="nn">3</div><div><div class="b">Poca energia e troppo stress</div></div></div>'
         '</div>'
         '<div class="lite sub" style="font-size:42px;line-height:1.3;margin-top:50px">Non sostituiscono gli esami di routine: <b>si aggiungono.</b></div>'),
-    txt("light white",
-        '<div class="wm" style="font-size:120px;line-height:.95;margin-bottom:56px"><span style="color:var(--red)">Da sapere</span><i>.</i></div>'
-        '<div class="note"><div><div class="b">Non sono esami prescrivibili.</div>'
-        '<div class="w">Non rientrano tra gli esami che si possono prescrivere con il Servizio Sanitario Nazionale.</div></div></div>'
-        '<div class="note"><div><div class="b">Non ci sostituiamo al medico.</div>'
-        '<div class="w">Queste informazioni servono a farti conoscere le possibilità: per capire se fanno al caso tuo, parlane sempre con il tuo medico.</div></div></div>'),
     photo("f_seguici.jpg",
           '<div class="lite" style="font-size:44px;line-height:1.15">Se vuoi sapere quello che<br>gli altri non ti spiegano,</div>'
           '<div class="wm" style="font-size:120px;line-height:.95">seguici<i>.</i></div>'
