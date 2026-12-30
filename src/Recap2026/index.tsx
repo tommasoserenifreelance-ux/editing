@@ -13,9 +13,9 @@ import {
 import { sans } from "../Bonaccorso/theme";
 import PLAN from "./plan.json";
 
-// 2026 recap: an intro selfie, a rolling 2022 → 2026 year counter that zooms
+// 2026 recap in 90 seconds: a rolling 2022 → 2026 year counter that zooms
 // into the "6" and reveals the first clip through it, then every clip and
-// photo of the year cut on the beat of the song (70 BPM, one or two beats).
+// photo of the year cut on the beat of the song (half or whole beats).
 export const RECAP_FPS = PLAN.fps;
 export const RECAP_DURATION = PLAN.songEnd;
 
@@ -26,36 +26,17 @@ const ROLL = 26; // frames spent rolling the last digit 2 → 6
 const REVEAL = C0 + ROLL; // from here the "6" grows and opens onto clip 1
 const DIGIT = "#D9D0C7";
 
-// A short punch-in on every cut, like the reference edit.
-const Punch: React.FC<{ children: React.ReactNode; still?: boolean }> = ({
-  children,
-  still,
-}) => {
-  const f = useCurrentFrame();
-  const s =
-    interpolate(f, [0, 6], [1.08, 1], {
-      easing: Easing.out(Easing.cubic),
-      extrapolateRight: "clamp",
-    }) * (still ? 1 + f * 0.0025 : 1);
-  return (
-    <AbsoluteFill style={{ transform: `scale(${s})` }}>{children}</AbsoluteFill>
-  );
-};
-
-const Clip: React.FC<{ file: string; kind?: string }> = ({ file, kind }) =>
-  kind === "img" ? (
-    <Punch still>
-      <Img src={dir(file)} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
-    </Punch>
-  ) : (
-    <Punch>
-      <OffthreadVideo
-        src={dir(file)}
-        muted
-        style={{ width: "100%", height: "100%", objectFit: "cover" }}
-      />
-    </Punch>
-  );
+// Plain cuts on the beat: no zoom or movement on the clips.
+const fill: React.CSSProperties = { width: "100%", height: "100%", objectFit: "cover" };
+const Clip: React.FC<{ file: string; kind?: string }> = ({ file, kind }) => (
+  <AbsoluteFill>
+    {kind === "img" ? (
+      <Img src={dir(file)} style={fill} />
+    ) : (
+      <OffthreadVideo src={dir(file)} muted style={fill} />
+    )}
+  </AbsoluteFill>
+);
 
 // Rolling year: "202" stays, the last digit slides up 2 → 3 → 4 → 5 → 6.
 const Counter: React.FC = () => {
@@ -150,13 +131,6 @@ export const Recap2026: React.FC = () => {
   const [first, ...rest] = PLAN.segs;
   return (
     <AbsoluteFill style={{ background: "black" }}>
-      <Sequence durationInFrames={C0}>
-        <OffthreadVideo
-          src={dir(PLAN.intro.file)}
-          muted
-          style={{ width: "100%", height: "100%", objectFit: "cover" }}
-        />
-      </Sequence>
       {/* Clip 1 starts under the counter so the 6 can open onto it. */}
       <Sequence from={REVEAL} durationInFrames={first.to - REVEAL}>
         <Clip file={first.file} kind={first.kind} />
@@ -171,8 +145,9 @@ export const Recap2026: React.FC = () => {
       ))}
       <Html5Audio
         src={dir("song.mp3")}
+        trimBefore={Math.round(PLAN.songStart * RECAP_FPS)}
         volume={(f) =>
-          interpolate(f, [0, 3, RECAP_DURATION - 50, RECAP_DURATION], [0, 1, 1, 0], {
+          interpolate(f, [0, 3, RECAP_DURATION - 40, RECAP_DURATION], [0, 1, 1, 0], {
             extrapolateRight: "clamp",
           })
         }
