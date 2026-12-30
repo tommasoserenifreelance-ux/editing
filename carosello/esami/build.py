@@ -232,8 +232,8 @@ def test(n, icn, name, p1, p2, size=110):
 
 SLIDES = [
     photo("f_cover.jpg",
-          '<div class="lite" style="font-size:52px;line-height:1.05">Esami perfetti, ma sei sempre <b>stanco?</b></div>'
-          '<div class="wm" style="font-size:118px;line-height:.9;margin-top:14px">Gli esami<br>della <span class="l">longevità</span><i>.</i></div>', "cov1"),
+          '<div class="lite" style="font-size:60px;line-height:1.05">Scopriamo insieme</div>'
+          '<div class="wm" style="font-size:118px;line-height:.9;margin-top:14px">gli esami<br>della <span class="l">longevità</span><i>.</i></div>', "cov1"),
     photo("f_esami.jpg",
           '<div class="wm" style="font-size:96px;line-height:.95">Nei range non vuol dire <span class="l">stare bene</span><i>.</i></div>'
           '<div class="lite" style="font-size:40px;line-height:1.3">Emocromo, glicemia, colesterolo, fegato: gli esami di routine servono a scoprire <b>una malattia</b> o un valore fuori norma.</div>'
