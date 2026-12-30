@@ -32,10 +32,10 @@ import {
 // Educational carousel on GLP-1 drugs, 1080x1350, in Michele's style:
 // Anton titles, Barlow Condensed text, paper and slate backgrounds, brand blue.
 
-const BLUE = "#3FA7E6";
-const INK = "#151515";
+export const BLUE = "#3FA7E6";
+export const INK = "#151515";
 
-const Sheet: React.FC<{
+export const Sheet: React.FC<{
   look: Look;
   title: string;
   accent: string;

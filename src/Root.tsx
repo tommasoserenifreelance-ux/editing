@@ -10,6 +10,7 @@ import {
 import { MENOPAUSA_SLIDES } from "./Menopausa";
 import { CERVELLO_SLIDES } from "./Cervello";
 import { GLP1_SLIDES } from "./Glp1";
+import { QUOTA_SLIDES } from "./Quota";
 import { NATALE_SLIDES } from "./Natale";
 import { TestSangue } from "./News/TestSangue";
 import { PILATES_DURATION, PilatesReformer } from "./PilatesReformer";
@@ -120,6 +121,17 @@ export const RemotionRoot: React.FC = () => {
       </Folder>
       <Folder name="Glp1">
         {GLP1_SLIDES.map(({ id, component }) => (
+          <Still
+            key={id}
+            id={id}
+            component={component}
+            width={1080}
+            height={1350}
+          />
+        ))}
+      </Folder>
+      <Folder name="Quota">
+        {QUOTA_SLIDES.map(({ id, component }) => (
           <Still
             key={id}
             id={id}
