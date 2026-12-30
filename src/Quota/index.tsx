@@ -84,7 +84,7 @@ const PAPER = LIGHT.bg as string;
 const COVER_MEDIA: React.CSSProperties = {
   position: "absolute",
   left: 0,
-  top: 120,
+  top: -60,
   width: 1080,
 };
 
@@ -106,7 +106,7 @@ const Cover: React.FC<{ video?: boolean }> = ({ video = false }) => (
     )}
     <AbsoluteFill
       style={{
-        background: `linear-gradient(${PAPER} 38%, rgba(232,230,225,0) 52%)`,
+        background: `linear-gradient(${PAPER} 36%, rgba(232,230,225,0) 48%)`,
       }}
     />
     <Grain opacity={LIGHT.grain} />
