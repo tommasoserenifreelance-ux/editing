@@ -25,6 +25,10 @@ const C1 = PLAN.counterTo;
 const ROLL = 26; // frames spent rolling the last digit 2 → 6
 const REVEAL = C0 + ROLL; // from here the "6" grows and opens onto clip 1
 const DIGIT = "#D9D0C7";
+// Song times (seconds): its first drop, and its last beat before the outro.
+const DROP = 55.886;
+const SONG_LAST_BEAT = 166.029;
+const SONG_PART = Math.round((SONG_LAST_BEAT - PLAN.songStart) * PLAN.fps);
 
 // Plain cuts on the beat: no zoom or movement on the clips.
 const fill: React.CSSProperties = { width: "100%", height: "100%", objectFit: "cover" };
@@ -143,15 +147,29 @@ export const Recap2026: React.FC = () => {
           <Clip file={s.file} kind={s.kind} />
         </Sequence>
       ))}
-      <Html5Audio
-        src={dir("song.mp3")}
-        trimBefore={Math.round(PLAN.songStart * RECAP_FPS)}
-        volume={(f) =>
-          interpolate(f, [0, 3, RECAP_DURATION - 40, RECAP_DURATION], [0, 1, 1, 0], {
-            extrapolateRight: "clamp",
-          })
-        }
-      />
+      {/* The song from just before its drop to its last beat, then the
+          first drop again to cover the rest, fading out at the end. */}
+      <Sequence durationInFrames={SONG_PART}>
+        <Html5Audio
+          src={dir("song.mp3")}
+          trimBefore={Math.round(PLAN.songStart * RECAP_FPS)}
+          volume={(f) => interpolate(f, [0, 3], [0, 1], { extrapolateRight: "clamp" })}
+        />
+      </Sequence>
+      <Sequence from={SONG_PART}>
+        <Html5Audio
+          src={dir("song.mp3")}
+          trimBefore={Math.round(DROP * RECAP_FPS)}
+          volume={(f) =>
+            interpolate(
+              f + SONG_PART,
+              [RECAP_DURATION - 40, RECAP_DURATION],
+              [1, 0],
+              { extrapolateLeft: "clamp", extrapolateRight: "clamp" },
+            )
+          }
+        />
+      </Sequence>
     </AbsoluteFill>
   );
 };
