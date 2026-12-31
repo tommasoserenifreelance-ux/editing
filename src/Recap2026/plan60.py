@@ -6,8 +6,11 @@ FPS=25; P=60/70/2; SONG0=55.886-4*P
 beat=lambda k:k*P
 keep=[0,74,147,2,3,4,5,12,14,16,17,22,23,25,26,31,32,33,34,37,38,41,47,49,52,57,64,67,76,78,79,81,90,93,96,108,110,112,113,114,115,116,118,121,122,126,137,138,140,141,142,143,144,146,24,35,59,11,6,7,18,21,43,50,55,69,53,130,134,119,1]
 belen=[0,74,147]
-rest=sorted(i for i in keep if i not in belen+[1])
-order=[1,rest[0],0]+rest[1:]
+# Opening: the Spring Fest photo, then Belen, Melissa Satta on the ozone
+# bed, and Elena Santarelli, one clip apart; the rest in sent order.
+MEL,SANT=137,79
+rest=sorted(i for i in keep if i not in belen+[1,MEL,SANT])
+order=[1,rest[0],0,rest[1],MEL,rest[2],SANT]+rest[3:]
 mid=len(order)//2; order.insert(mid,74); order.append(147)
 prio=[0,74,147,1,52,57,67,108,115,116,138,140,144,143,90,113,126,137,96,112,76,79,22,4,26,64,78,93,122,141,34,32,81,37,38,33,25,23,110,114,146,118,121,134,47,49,2,12,16,41,31,14,17,35,24,59,5,7]
 HALF=125; N=len(order); ndbl=HALF-N
