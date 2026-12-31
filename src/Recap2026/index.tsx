@@ -153,7 +153,11 @@ export const Recap2026: React.FC = () => {
         <Html5Audio
           src={dir("song.mp3")}
           trimBefore={Math.round(PLAN.songStart * RECAP_FPS)}
-          volume={(f) => interpolate(f, [0, 3], [0, 1], { extrapolateRight: "clamp" })}
+          volume={(f) =>
+            interpolate(f, [0, 3, RECAP_DURATION - 40, RECAP_DURATION], [0, 1, 1, 0], {
+              extrapolateRight: "clamp",
+            })
+          }
         />
       </Sequence>
       <Sequence from={SONG_PART}>
