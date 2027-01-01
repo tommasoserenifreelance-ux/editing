@@ -39,7 +39,7 @@ const Cover: React.FC = () => (
       <br />
       PORTARCI NEL
     </div>
-    <div style={{ fontSize: 330, lineHeight: 0.95 }}>
+    <div style={{ fontSize: 330, lineHeight: 0.95, color: "#E0302F" }}>
       <span style={{ position: "relative", display: "inline-block" }}>
         2027
       </span>
