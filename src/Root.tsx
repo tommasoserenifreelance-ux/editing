@@ -12,6 +12,7 @@ import { CERVELLO_SLIDES } from "./Cervello";
 import { GLP1_SLIDES } from "./Glp1";
 import { CoverVideo, QUOTA_SLIDES, QUOTA_VIDEO_FRAMES } from "./Quota";
 import { NATALE_SLIDES } from "./Natale";
+import { ANNO2027_SLIDES } from "./Anno2027";
 import { TestSangue } from "./News/TestSangue";
 import { PILATES_DURATION, PilatesReformer } from "./PilatesReformer";
 
@@ -140,6 +141,17 @@ export const RemotionRoot: React.FC = () => {
           height={1350}
         />
         {QUOTA_SLIDES.map(({ id, component }) => (
+          <Still
+            key={id}
+            id={id}
+            component={component}
+            width={1080}
+            height={1350}
+          />
+        ))}
+      </Folder>
+      <Folder name="Anno2027">
+        {ANNO2027_SLIDES.map(({ id, component }) => (
           <Still
             key={id}
             id={id}
