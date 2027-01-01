@@ -1,7 +1,6 @@
 import { AbsoluteFill } from "remotion";
 import {
   B,
-  barlow,
   DARK,
   Grain,
   Handle,
@@ -43,16 +42,6 @@ const Cover: React.FC = () => (
       <span style={{ position: "relative", display: "inline-block" }}>
         2027
       </span>
-    </div>
-    <div
-      style={{
-        fontFamily: barlow,
-        fontWeight: 700,
-        fontSize: 48,
-        marginTop: 24,
-      }}
-    >
-      Sei problemi, con i numeri.
     </div>
     <Handle color="#FFFFFF" />
     <Next color={BLUE} />
