@@ -1,4 +1,5 @@
-import { Composition, Folder } from "remotion";
+import { Composition, Folder, Still } from "remotion";
+import { NewYear } from "./NewYear";
 import { BODYPUMP_DURATION, BODYPUMP_FPS, BodyPump } from "./BodyPump";
 import { XMAS_DURATION, XMAS_FPS, XmasSponsor } from "./XmasSponsor";
 import { ClassReel, REEL_DURATION, REEL_FPS } from "./ClassReel";
@@ -116,6 +117,7 @@ export const RemotionRoot: React.FC = () => {
         width={1080}
         height={1920}
       />
+      <Still id="NewYear" component={NewYear} width={1080} height={1350} />
     </>
   );
 };
