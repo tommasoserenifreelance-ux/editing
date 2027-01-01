@@ -2,6 +2,8 @@ import { continueRender, delayRender, staticFile } from "remotion";
 
 export const serif = "Playfair Display";
 export const sans = "Montserrat";
+export const brush = "Kaushan Script";
+export const rounded = "Varela Round";
 
 // Fonts are bundled in public/fonts so rendering works offline.
 const FONTS: [string, string, string, string][] = [
@@ -12,6 +14,8 @@ const FONTS: [string, string, string, string][] = [
   [sans, "400", "normal", "montserrat-latin-400-normal"],
   [sans, "500", "normal", "montserrat-latin-500-normal"],
   [sans, "700", "normal", "montserrat-latin-700-normal"],
+  [brush, "400", "normal", "kaushan-script-latin-400-normal"],
+  [rounded, "400", "normal", "varela-round-latin-400-normal"],
 ];
 
 const handle = delayRender("Loading fonts");

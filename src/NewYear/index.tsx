@@ -1,5 +1,5 @@
 import { AbsoluteFill, Img, random, staticFile } from "remotion";
-import { sans, serif } from "../PilatesReformer/theme";
+import { brush, rounded } from "../PilatesReformer/theme";
 
 const gold = "#F4CF7A";
 const goldDeep = "#C99A3C";
@@ -70,18 +70,18 @@ export const NewYear: React.FC = () => {
         style={{
           alignItems: "center",
           justifyContent: "flex-end",
-          paddingBottom: 56,
+          paddingBottom: 90,
           textAlign: "center",
         }}
       >
         <div
           style={{
             ...goldText,
-            fontFamily: serif,
-            fontStyle: "italic",
-            fontWeight: 600,
-            fontSize: 104,
-            lineHeight: 1,
+            fontFamily: brush,
+            fontSize: 120,
+            lineHeight: 1.1,
+            padding: "0 30px",
+            transform: "rotate(-4deg)",
           }}
         >
           Buon
@@ -89,31 +89,23 @@ export const NewYear: React.FC = () => {
         <div
           style={{
             ...goldText,
-            fontFamily: serif,
-            fontWeight: 700,
-            fontSize: 250,
-            lineHeight: 0.95,
-            marginTop: -10,
-            letterSpacing: 4,
+            fontFamily: brush,
+            fontSize: 260,
+            lineHeight: 1.05,
+            marginTop: -30,
+            padding: "0 40px 10px",
+            transform: "rotate(-4deg)",
             filter: "drop-shadow(0 0 30px rgba(244,207,122,0.35))",
           }}
         >
           2027
         </div>
+        <div style={{ height: 24 }} />
         <div
           style={{
-            width: 120,
-            height: 3,
-            background: gold,
-            margin: "28px 0 26px",
-          }}
-        />
-        <div
-          style={{
-            fontFamily: sans,
-            fontWeight: 500,
-            fontSize: 34,
-            lineHeight: 1.4,
+            fontFamily: rounded,
+            fontSize: 36,
+            lineHeight: 1.45,
             color: cream,
             whiteSpace: "nowrap",
           }}
@@ -123,30 +115,6 @@ export const NewYear: React.FC = () => {
           Ci vediamo in palestra per un nuovo anno
           <br />
           pieno di energia!
-        </div>
-        <div
-          style={{
-            marginTop: 44,
-            fontFamily: serif,
-            fontWeight: 700,
-            fontSize: 34,
-            letterSpacing: 12,
-            color: cream,
-          }}
-        >
-          MYTHOS
-          <span
-            style={{
-              fontFamily: sans,
-              fontWeight: 500,
-              fontSize: 18,
-              letterSpacing: 6,
-              color: gold,
-              marginLeft: 14,
-            }}
-          >
-            WELLNESS &amp; SPORT
-          </span>
         </div>
       </AbsoluteFill>
     </AbsoluteFill>
