@@ -46,6 +46,10 @@ import {
   MENOPAUSA_ITALIA_SLIDE_COUNT,
   MenopausaItalia,
 } from "./MenopausaItalia";
+import {
+  TERAPIA_JAMA_SLIDE_COUNT,
+  TerapiaOrmonaleJama,
+} from "./TerapiaOrmonaleJama";
 import { ACOG_SLIDE_COUNT, LineeGuidaACOG } from "./LineeGuidaACOG";
 import {
   MENTALI_DURATION,
@@ -235,6 +239,18 @@ export const RemotionRoot: React.FC = () => {
             key={i}
             id={`LineeGuidaACOG-${i + 1}`}
             component={LineeGuidaACOG}
+            width={SLIDE_WIDTH}
+            height={SLIDE_HEIGHT}
+            defaultProps={{ index: i }}
+          />
+        ))}
+      </Folder>
+      <Folder name="TerapiaOrmonaleJama">
+        {Array.from({ length: TERAPIA_JAMA_SLIDE_COUNT }, (_, i) => (
+          <Still
+            key={i}
+            id={`TerapiaOrmonaleJama-${i + 1}`}
+            component={TerapiaOrmonaleJama}
             width={SLIDE_WIDTH}
             height={SLIDE_HEIGHT}
             defaultProps={{ index: i }}
