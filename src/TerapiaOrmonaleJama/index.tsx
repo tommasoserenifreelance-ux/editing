@@ -256,47 +256,62 @@ const Chart: React.FC = () => {
 
 // ---------------------------------------------------------------- pieces
 
-const StatRow: React.FC<{
-  value: string;
+const Growth: React.FC<{
   label: string;
   note: string;
+  factor: number;
+  inside?: string;
+  outside?: string;
   faded?: boolean;
-}> = ({ value, label, note, faded }) => (
-  <>
+}> = ({ label, note, factor, inside, outside, faded }) => (
+  <div style={{ marginTop: 56 }}>
+    <div style={{ display: "flex", alignItems: "baseline", gap: 18 }}>
+      <div style={{ fontSize: 40, fontWeight: 700, color: colors.plum }}>
+        {label}
+      </div>
+      <div style={{ fontSize: 28, color: colors.plum, opacity: 0.7 }}>
+        {note}
+      </div>
+    </div>
     <div
-      style={{
-        display: "flex",
-        alignItems: "center",
-        gap: 44,
-        padding: "34px 0",
-      }}
+      style={{ display: "flex", alignItems: "center", gap: 24, marginTop: 16 }}
     >
       <div
         style={{
-          width: 400,
-          flexShrink: 0,
+          width: (factor / 4.06) * 888,
+          height: 96,
+          borderRadius: 48,
+          background: faded ? "rgba(110,63,99,0.35)" : colors.plum,
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "flex-end",
+          padding: "0 40px",
+          boxSizing: "border-box",
+          color: colors.pink,
           fontFamily: interTight,
-          fontWeight: 300,
-          fontSize: 150,
-          letterSpacing: -7,
-          lineHeight: 1,
-          color: colors.plum,
-          opacity: faded ? 0.45 : 1,
+          fontWeight: 700,
+          fontSize: 44,
+          letterSpacing: -1,
         }}
       >
-        {value}
+        {inside}
       </div>
-      <div>
-        <div style={{ fontSize: 38, fontWeight: 700, color: colors.plum }}>
-          {label}
+      {outside ? (
+        <div
+          style={{
+            fontFamily: interTight,
+            fontWeight: 700,
+            fontSize: 44,
+            letterSpacing: -1,
+            color: colors.plum,
+            opacity: 0.6,
+          }}
+        >
+          {outside}
         </div>
-        <div style={{ fontSize: 30, lineHeight: 1.35, marginTop: 6 }}>
-          {note}
-        </div>
-      </div>
+      ) : null}
     </div>
-    <Rule />
-  </>
+  </div>
 );
 
 const YearRow: React.FC<{ when: string; children: React.ReactNode }> = ({
@@ -359,23 +374,28 @@ const SLIDES: React.FC[] = [
       <Head>
         A crescere sono soprattutto <B>cerotti e gel</B>.
       </Head>
-      <div style={{ marginTop: 50 }}>
-        <Rule />
-        <StatRow
-          value="+306%"
-          label="Estrogeni transdermici"
-          note="Cerotti e gel, assorbiti attraverso la pelle."
+      <P size={32} top={24}>
+        Quanto sono aumentate le prescrizioni, da luglio 2023 a giugno 2026.
+      </P>
+      <div style={{ marginTop: 30 }}>
+        <Growth
+          label="Cerotti e gel"
+          note="estrogeni transdermici · +306%"
+          factor={4.06}
+          inside="4 volte tanto"
         />
-        <StatRow
-          value="+105%"
-          label="Estrogeni vaginali"
-          note="Creme e ovuli per secchezza e disturbi urinari."
+        <Growth
+          label="Creme e ovuli vaginali"
+          note="estrogeni vaginali · +105%"
+          factor={2.05}
+          inside="il doppio"
         />
-        <StatRow
-          faded
-          value="≈ 0"
+        <Growth
           label="Compresse"
-          note="Gli estrogeni per bocca sono rimasti stabili."
+          note="estrogeni per bocca"
+          factor={1}
+          outside="quasi invariate"
+          faded
         />
       </div>
     </Slide>
