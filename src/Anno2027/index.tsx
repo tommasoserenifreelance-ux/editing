@@ -34,7 +34,7 @@ const Cover: React.FC = () => (
     <div style={{ fontSize: 84, lineHeight: 1 }}>I PROBLEMI DI SALUTE DEL</div>
     <div style={{ fontSize: 330, lineHeight: 0.95, color: BLUE }}>2026</div>
     <div style={{ fontSize: 84, lineHeight: 1.05 }}>
-      CHE NON VOGLIAMO
+      CHE NON VORREMMO
       <br />
       PORTARCI NEL
     </div>
