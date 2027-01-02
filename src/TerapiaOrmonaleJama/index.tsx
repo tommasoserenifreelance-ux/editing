@@ -21,7 +21,7 @@ const FDA_INDEX = 28; // November 2025
 
 type Tone = "light" | "dark";
 const ink = (tone: Tone) => (tone === "dark" ? colors.pink : colors.plum);
-const text = (tone: Tone) => (tone === "dark" ? "#fff" : colors.navy);
+const text = (tone: Tone) => (tone === "dark" ? "#fff" : colors.plum);
 
 const Slide: React.FC<{
   tone?: Tone;
@@ -75,9 +75,9 @@ const Hi: React.FC<{ tone?: Tone; children: React.ReactNode }> = ({
     style={{
       fontWeight: 700,
       backgroundImage: `linear-gradient(transparent 58%, ${
-        tone === "dark" ? "rgba(246,193,204,0.38)" : "rgba(184,69,90,0.28)"
+        tone === "dark" ? "rgba(246,193,204,0.38)" : "rgba(110,63,99,0.2)"
       } 58%, ${
-        tone === "dark" ? "rgba(246,193,204,0.38)" : "rgba(184,69,90,0.28)"
+        tone === "dark" ? "rgba(246,193,204,0.38)" : "rgba(110,63,99,0.2)"
       } 92%, transparent 92%)`,
       padding: "0 4px",
       margin: "0 -4px",
@@ -87,11 +87,11 @@ const Hi: React.FC<{ tone?: Tone; children: React.ReactNode }> = ({
   </span>
 );
 
-const P: React.FC<{ size?: number; top?: number; children: React.ReactNode }> = ({
-  size = 36,
-  top = 44,
-  children,
-}) => (
+const P: React.FC<{
+  size?: number;
+  top?: number;
+  children: React.ReactNode;
+}> = ({ size = 36, top = 44, children }) => (
   <div style={{ fontSize: size, lineHeight: 1.45, marginTop: top }}>
     {children}
   </div>
@@ -100,16 +100,7 @@ const P: React.FC<{ size?: number; top?: number; children: React.ReactNode }> = 
 const Rule: React.FC<{ tone?: Tone; top?: number }> = ({
   tone = "light",
   top = 0,
-}) => (
-  <div
-    style={{
-      height: 2,
-      background: ink(tone),
-      opacity: 0.25,
-      marginTop: top,
-    }}
-  />
-);
+}) => <div style={{ marginTop: top, color: ink(tone) }} />;
 
 const Small: React.FC<{ children: React.ReactNode }> = ({ children }) => (
   <div style={{ fontSize: 22, lineHeight: 1.4, color: colors.muted }}>
@@ -120,7 +111,9 @@ const Small: React.FC<{ children: React.ReactNode }> = ({ children }) => (
 // ---------------------------------------------------------------- cover
 
 const Cover: React.FC = () => (
-  <AbsoluteFill style={{ background: colors.pink, fontFamily: inter }}>
+  <AbsoluteFill
+    style={{ background: colors.pink, fontFamily: inter, color: colors.plum }}
+  >
     <Img
       src={staticFile("img/terapia-pillola.png")}
       style={{
@@ -153,7 +146,7 @@ const Cover: React.FC = () => (
           fontSize: 210,
           letterSpacing: -10,
           lineHeight: 0.9,
-          color: colors.rose,
+          color: colors.plum,
         }}
       >
         +141%
@@ -179,9 +172,7 @@ const Chart: React.FC = () => {
   const x = (i: number) =>
     pad.l + (i / (TOTAL.length - 1)) * (W - pad.l - pad.r);
   const y = (v: number) => pad.t + (1 - v / max) * (H - pad.t - pad.b);
-  const line = TOTAL.map((v, i) => `${i ? "L" : "M"}${x(i)},${y(v)}`).join(
-    " ",
-  );
+  const line = TOTAL.map((v, i) => `${i ? "L" : "M"}${x(i)},${y(v)}`).join(" ");
   const area = `${line} L${x(TOTAL.length - 1)},${y(0)} L${x(0)},${y(0)} Z`;
   const last = TOTAL.length - 1;
   return (
@@ -190,7 +181,7 @@ const Chart: React.FC = () => {
       height={H}
       style={{ marginTop: 50, overflow: "visible", fontFamily: inter }}
     >
-      <path d={area} fill={colors.rose} opacity={0.12} />
+      <path d={area} fill={colors.plum} opacity={0.12} />
       <line
         x1={pad.l}
         x2={x(last)}
@@ -222,13 +213,13 @@ const Chart: React.FC = () => {
       <path
         d={line}
         fill="none"
-        stroke={colors.rose}
+        stroke={colors.plum}
         strokeWidth={7}
         strokeLinejoin="round"
         strokeLinecap="round"
       />
-      <circle cx={x(0)} cy={y(TOTAL[0])} r={10} fill={colors.rose} />
-      <circle cx={x(last)} cy={y(TOTAL[last])} r={12} fill={colors.rose} />
+      <circle cx={x(0)} cy={y(TOTAL[0])} r={10} fill={colors.plum} />
+      <circle cx={x(last)} cy={y(TOTAL[last])} r={12} fill={colors.plum} />
       <text
         x={x(0)}
         y={y(TOTAL[0]) - 30}
@@ -243,7 +234,7 @@ const Chart: React.FC = () => {
         y={y(TOTAL[last]) + 12}
         fontSize={40}
         fontWeight={700}
-        fill={colors.rose}
+        fill={colors.plum}
       >
         4,9 mln
       </text>
@@ -289,7 +280,8 @@ const StatRow: React.FC<{
           fontSize: 150,
           letterSpacing: -7,
           lineHeight: 1,
-          color: faded ? colors.muted : colors.rose,
+          color: colors.plum,
+          opacity: faded ? 0.45 : 1,
         }}
       >
         {value}
@@ -321,7 +313,7 @@ const YearRow: React.FC<{ when: string; children: React.ReactNode }> = ({
           fontWeight: 700,
           fontSize: 44,
           letterSpacing: -1,
-          color: colors.rose,
+          color: colors.plum,
           lineHeight: 1.15,
         }}
       >
@@ -399,8 +391,8 @@ const SLIDES: React.FC[] = [
           Le prescrizioni cominciano a salire.
         </YearRow>
         <YearRow when="Nov 2025">
-          La FDA annuncia che rivedrà le avvertenze più allarmanti sulla
-          terapia ormonale.
+          La FDA annuncia che rivedrà le avvertenze più allarmanti sulla terapia
+          ormonale.
         </YearRow>
         <YearRow when="Giugno 2026">
           Si arriva a circa <b>4,9 milioni</b> di prescrizioni al mese.
@@ -458,8 +450,8 @@ const SLIDES: React.FC[] = [
         <B>Ora deve arrivare a tutte.</B>
       </Head>
       <P size={38} top={56}>
-        Più donne seguite da chi conosce la menopausa. Più donne che ricevono
-        la cura di cui hanno bisogno. Più donne informate, libere di scegliere.
+        Più donne seguite da chi conosce la menopausa. Più donne che ricevono la
+        cura di cui hanno bisogno. Più donne informate, libere di scegliere.
       </P>
       <P size={38} top={44}>
         <Hi>Hai avuto difficoltà a trovare la tua terapia?</Hi> Raccontalo nei
