@@ -1,13 +1,14 @@
-import { pinkColors as colors } from "../EleonoraPiccolo/brand";
+import { AbsoluteFill, Img, staticFile } from "remotion";
 import {
-  Accent,
-  Body,
-  Frame,
-  LIGHT,
-  PHOTO,
-  SlideDef,
-  Title,
-} from "../EleonoraPiccolo/carousel";
+  inter,
+  interTight,
+  pinkColors as colors,
+  Signature,
+} from "../EleonoraPiccolo/brand";
+
+// Editorial layout: sentence-case headlines in Inter Tight mixing light and
+// bold, marker highlights, big light numbers and hairline rules instead of
+// boxes and icons.
 
 // Monthly US hormone-therapy prescriptions dispensed (millions), Jul 2023 to
 // Jun 2026, read off the total-MHT line of the JAMA research letter.
@@ -18,33 +19,162 @@ const TOTAL = [
 ];
 const FDA_INDEX = 28; // November 2025
 
-const Kicker: React.FC<{ color: string; children: React.ReactNode }> = ({
-  color,
-  children,
-}) => (
+type Tone = "light" | "dark";
+const ink = (tone: Tone) => (tone === "dark" ? colors.pink : colors.plum);
+const text = (tone: Tone) => (tone === "dark" ? "#fff" : colors.navy);
+
+const Slide: React.FC<{
+  tone?: Tone;
+  justify?: "center" | "flex-start";
+  children: React.ReactNode;
+}> = ({ tone = "light", justify = "center", children }) => (
+  <AbsoluteFill
+    style={{
+      background: tone === "dark" ? colors.plum : colors.pink,
+      fontFamily: inter,
+      color: text(tone),
+      justifyContent: justify,
+      padding: justify === "center" ? "0 96px 90px" : "130px 96px 0",
+    }}
+  >
+    <div style={{ position: "relative" }}>{children}</div>
+    <Signature color={ink(tone)} fontFamily={inter} bottom={70} />
+  </AbsoluteFill>
+);
+
+// Headline: light by default, <B> for the bold words.
+const Head: React.FC<{
+  tone?: Tone;
+  size?: number;
+  children: React.ReactNode;
+}> = ({ tone = "light", size = 92, children }) => (
   <div
     style={{
-      fontSize: 30,
-      fontWeight: 600,
-      letterSpacing: 4,
-      color,
-      marginBottom: 30,
+      fontFamily: interTight,
+      fontWeight: 300,
+      fontSize: size,
+      lineHeight: 1.02,
+      letterSpacing: -size * 0.035,
+      color: ink(tone),
     }}
   >
     {children}
   </div>
 );
 
-const Source: React.FC<{ children: React.ReactNode }> = ({ children }) => (
-  <div style={{ marginTop: 50, fontSize: 22, color: colors.muted }}>
+const B: React.FC<{ children: React.ReactNode }> = ({ children }) => (
+  <span style={{ fontWeight: 700 }}>{children}</span>
+);
+
+// Marker highlight behind a few words.
+const Hi: React.FC<{ tone?: Tone; children: React.ReactNode }> = ({
+  tone = "light",
+  children,
+}) => (
+  <span
+    style={{
+      fontWeight: 700,
+      backgroundImage: `linear-gradient(transparent 58%, ${
+        tone === "dark" ? "rgba(246,193,204,0.38)" : "rgba(184,69,90,0.28)"
+      } 58%, ${
+        tone === "dark" ? "rgba(246,193,204,0.38)" : "rgba(184,69,90,0.28)"
+      } 92%, transparent 92%)`,
+      padding: "0 4px",
+      margin: "0 -4px",
+    }}
+  >
+    {children}
+  </span>
+);
+
+const P: React.FC<{ size?: number; top?: number; children: React.ReactNode }> = ({
+  size = 36,
+  top = 44,
+  children,
+}) => (
+  <div style={{ fontSize: size, lineHeight: 1.45, marginTop: top }}>
     {children}
   </div>
 );
 
+const Rule: React.FC<{ tone?: Tone; top?: number }> = ({
+  tone = "light",
+  top = 0,
+}) => (
+  <div
+    style={{
+      height: 2,
+      background: ink(tone),
+      opacity: 0.25,
+      marginTop: top,
+    }}
+  />
+);
+
+const Small: React.FC<{ children: React.ReactNode }> = ({ children }) => (
+  <div style={{ fontSize: 22, lineHeight: 1.4, color: colors.muted }}>
+    {children}
+  </div>
+);
+
+// ---------------------------------------------------------------- cover
+
+const Cover: React.FC = () => (
+  <AbsoluteFill style={{ background: colors.pink, fontFamily: inter }}>
+    <Img
+      src={staticFile("img/terapia-pillola.png")}
+      style={{
+        position: "absolute",
+        top: 0,
+        left: 0,
+        width: "100%",
+        height: 780,
+        objectFit: "cover",
+        objectPosition: "50% 60%",
+      }}
+    />
+    <AbsoluteFill
+      style={{
+        background: `linear-gradient(transparent 520px, ${colors.pink} 780px)`,
+      }}
+    />
+    <div
+      style={{
+        position: "absolute",
+        left: 90,
+        right: 90,
+        top: 650,
+      }}
+    >
+      <div
+        style={{
+          fontFamily: interTight,
+          fontWeight: 700,
+          fontSize: 210,
+          letterSpacing: -10,
+          lineHeight: 0.9,
+          color: colors.rose,
+        }}
+      >
+        +141%
+      </div>
+      <Head size={66}>
+        Le prescrizioni di <B>terapia ormonale</B> sono più che raddoppiate.
+      </Head>
+      <P size={36} top={30}>
+        E ora, in farmacia, <Hi>iniziano a mancare</Hi>.
+      </P>
+    </div>
+    <Signature color={colors.plum} fontFamily={inter} bottom={70} />
+  </AbsoluteFill>
+);
+
+// ---------------------------------------------------------------- chart
+
 const Chart: React.FC = () => {
-  const W = 880;
-  const H = 520;
-  const pad = { l: 70, r: 20, t: 30, b: 60 };
+  const W = 888;
+  const H = 470;
+  const pad = { l: 10, r: 150, t: 60, b: 50 };
   const max = 5;
   const x = (i: number) =>
     pad.l + (i / (TOTAL.length - 1)) * (W - pad.l - pad.r);
@@ -53,372 +183,301 @@ const Chart: React.FC = () => {
     " ",
   );
   const area = `${line} L${x(TOTAL.length - 1)},${y(0)} L${x(0)},${y(0)} Z`;
-  const years = [
-    { i: 0, label: "lug 2023" },
-    { i: 12, label: "lug 2024" },
-    { i: 24, label: "lug 2025" },
-    { i: 35, label: "giu 2026" },
-  ];
+  const last = TOTAL.length - 1;
   return (
-    <svg width={W} height={H} style={{ marginTop: 40, overflow: "visible" }}>
-      {[0, 1, 2, 3, 4, 5].map((v) => (
-        <g key={v}>
-          <line
-            x1={pad.l}
-            x2={W - pad.r}
-            y1={y(v)}
-            y2={y(v)}
-            stroke={colors.grid}
-            strokeWidth={2}
-          />
-          <text
-            x={pad.l - 16}
-            y={y(v) + 9}
-            textAnchor="end"
-            fontSize={26}
-            fill={colors.muted}
-          >
-            {v}
-          </text>
-        </g>
-      ))}
-      <path d={area} fill={colors.rose} opacity={0.14} />
+    <svg
+      width={W}
+      height={H}
+      style={{ marginTop: 50, overflow: "visible", fontFamily: inter }}
+    >
+      <path d={area} fill={colors.rose} opacity={0.12} />
+      <line
+        x1={pad.l}
+        x2={x(last)}
+        y1={y(0)}
+        y2={y(0)}
+        stroke={colors.plum}
+        strokeOpacity={0.35}
+        strokeWidth={2}
+      />
       <line
         x1={x(FDA_INDEX)}
         x2={x(FDA_INDEX)}
-        y1={y(5)}
+        y1={y(5.1)}
         y2={y(0)}
-        stroke={colors.rose}
-        strokeWidth={3}
-        strokeDasharray="10 8"
+        stroke={colors.plum}
+        strokeOpacity={0.5}
+        strokeWidth={2}
+        strokeDasharray="6 8"
       />
       <text
         x={x(FDA_INDEX) - 14}
-        y={y(4.75)}
+        y={y(5.1) + 20}
         textAnchor="end"
-        fontSize={26}
-        fontWeight={600}
-        fill={colors.rose}
+        fontSize={25}
+        fill={colors.plum}
       >
-        nov 2025: la FDA
-      </text>
-      <text
-        x={x(FDA_INDEX) - 14}
-        y={y(4.75) + 32}
-        textAnchor="end"
-        fontSize={26}
-        fontWeight={600}
-        fill={colors.rose}
-      >
-        cambia le avvertenze
+        FDA, nov 2025
       </text>
       <path
         d={line}
         fill="none"
-        stroke={colors.plum}
-        strokeWidth={6}
+        stroke={colors.rose}
+        strokeWidth={7}
         strokeLinejoin="round"
         strokeLinecap="round"
       />
-      <circle cx={x(0)} cy={y(TOTAL[0])} r={11} fill={colors.plum} />
-      <circle
-        cx={x(TOTAL.length - 1)}
-        cy={y(TOTAL[TOTAL.length - 1])}
-        r={11}
+      <circle cx={x(0)} cy={y(TOTAL[0])} r={10} fill={colors.rose} />
+      <circle cx={x(last)} cy={y(TOTAL[last])} r={12} fill={colors.rose} />
+      <text
+        x={x(0)}
+        y={y(TOTAL[0]) - 30}
+        fontSize={34}
+        fontWeight={700}
         fill={colors.plum}
-      />
-      {years.map(({ i, label }) => (
-        <text
-          key={i}
-          x={x(i)}
-          y={H - 14}
-          textAnchor={i === 0 ? "start" : i === 35 ? "end" : "middle"}
-          fontSize={26}
-          fill={colors.muted}
-        >
-          {label}
-        </text>
-      ))}
+      >
+        2 mln
+      </text>
+      <text
+        x={x(last) + 26}
+        y={y(TOTAL[last]) + 12}
+        fontSize={40}
+        fontWeight={700}
+        fill={colors.rose}
+      >
+        4,9 mln
+      </text>
+      <text x={pad.l} y={H - 6} fontSize={25} fill={colors.muted}>
+        luglio 2023
+      </text>
+      <text
+        x={x(last)}
+        y={H - 6}
+        textAnchor="end"
+        fontSize={25}
+        fill={colors.muted}
+      >
+        giugno 2026
+      </text>
     </svg>
   );
 };
 
-const Stat: React.FC<{
+// ---------------------------------------------------------------- pieces
+
+const StatRow: React.FC<{
   value: string;
   label: string;
   note: string;
-  dim?: boolean;
-}> = ({ value, label, note, dim }) => (
-  <div
-    style={{
-      display: "flex",
-      alignItems: "center",
-      gap: 40,
-      marginTop: 44,
-      opacity: dim ? 0.75 : 1,
-    }}
-  >
+  faded?: boolean;
+}> = ({ value, label, note, faded }) => (
+  <>
     <div
       style={{
-        width: 330,
-        flexShrink: 0,
-        background: dim ? "transparent" : colors.plum,
-        border: `4px solid ${colors.plum}`,
-        color: dim ? colors.plum : colors.pink,
-        fontSize: 86,
-        fontWeight: 700,
-        letterSpacing: -3,
-        textAlign: "center",
-        padding: "22px 0",
-        borderRadius: 22,
+        display: "flex",
+        alignItems: "center",
+        gap: 44,
+        padding: "34px 0",
       }}
-    >
-      {value}
-    </div>
-    <div>
-      <div style={{ fontSize: 38, fontWeight: 700, color: colors.plum }}>
-        {label}
-      </div>
-      <div style={{ fontSize: 30, lineHeight: 1.35, marginTop: 6 }}>{note}</div>
-    </div>
-  </div>
-);
-
-const Step: React.FC<{ when: string; text: string; last?: boolean }> = ({
-  when,
-  text,
-  last,
-}) => (
-  <div style={{ display: "flex", gap: 36 }}>
-    <div
-      style={{ display: "flex", flexDirection: "column", alignItems: "center" }}
     >
       <div
         style={{
-          width: 34,
-          height: 34,
-          borderRadius: 17,
-          border: `6px solid ${colors.rose}`,
-          background: colors.pink,
+          width: 400,
           flexShrink: 0,
+          fontFamily: interTight,
+          fontWeight: 300,
+          fontSize: 150,
+          letterSpacing: -7,
+          lineHeight: 1,
+          color: faded ? colors.muted : colors.rose,
         }}
-      />
-      {last ? null : (
-        <div style={{ width: 5, flex: 1, background: colors.grid }} />
-      )}
+      >
+        {value}
+      </div>
+      <div>
+        <div style={{ fontSize: 38, fontWeight: 700, color: colors.plum }}>
+          {label}
+        </div>
+        <div style={{ fontSize: 30, lineHeight: 1.35, marginTop: 6 }}>
+          {note}
+        </div>
+      </div>
     </div>
-    <div style={{ paddingBottom: last ? 0 : 56 }}>
-      <div style={{ fontSize: 36, fontWeight: 700, color: colors.rose }}>
+    <Rule />
+  </>
+);
+
+const YearRow: React.FC<{ when: string; children: React.ReactNode }> = ({
+  when,
+  children,
+}) => (
+  <>
+    <div style={{ display: "flex", gap: 40, padding: "36px 0" }}>
+      <div
+        style={{
+          width: 270,
+          flexShrink: 0,
+          fontFamily: interTight,
+          fontWeight: 700,
+          fontSize: 44,
+          letterSpacing: -1,
+          color: colors.rose,
+          lineHeight: 1.15,
+        }}
+      >
         {when}
       </div>
-      <div style={{ fontSize: 36, lineHeight: 1.35, marginTop: 6 }}>{text}</div>
+      <div style={{ fontSize: 36, lineHeight: 1.4 }}>{children}</div>
     </div>
-  </div>
+    <Rule />
+  </>
 );
 
-const Plus: React.FC<{ children: React.ReactNode }> = ({ children }) => (
-  <div style={{ display: "flex", gap: 28, marginTop: 34, alignItems: "center" }}>
-    <div
-      style={{
-        width: 58,
-        height: 58,
-        borderRadius: 29,
-        background: colors.plum,
-        color: colors.pink,
-        fontSize: 46,
-        fontWeight: 600,
-        lineHeight: "54px",
-        textAlign: "center",
-        flexShrink: 0,
-      }}
-    >
-      +
+const Advice: React.FC<{ lead: string; children: React.ReactNode }> = ({
+  lead,
+  children,
+}) => (
+  <>
+    <div style={{ padding: "30px 0", fontSize: 35, lineHeight: 1.4 }}>
+      <span style={{ fontWeight: 700, color: colors.plum }}>{lead}</span>{" "}
+      {children}
     </div>
-    <div style={{ fontSize: 36, lineHeight: 1.35 }}>{children}</div>
-  </div>
+    <Rule />
+  </>
 );
 
-const SLIDES: SlideDef[] = [
-  {
-    theme: LIGHT,
-    render: (t) => (
-      <>
-        <Kicker color={t.accent}>NUOVO STUDIO JAMA · NOVEMBRE 2026</Kicker>
-        <Title theme={t} size={84}>
-          Terapia ormonale in menopausa: le prescrizioni sono aumentate del
-        </Title>
-        <div
-          style={{
-            fontSize: 250,
-            fontWeight: 700,
-            letterSpacing: -10,
-            lineHeight: 1,
-            color: t.accent,
-            marginTop: 30,
-          }}
-        >
-          +141%
-        </div>
-        <Body size={40}>
-          Dopo anni di paura e confusione, qualcosa sta davvero cambiando.
-        </Body>
-      </>
-    ),
-  },
-  {
-    theme: LIGHT,
-    render: (t) => (
-      <>
-        <Title theme={t} size={70}>
-          Da 2 a quasi <Accent theme={t}>5 milioni</Accent> al mese
-        </Title>
-        <Body size={34}>
-          Negli Stati Uniti, tra luglio 2023 e giugno 2026, le prescrizioni
-          mensili di terapia ormonale sono più che raddoppiate. Dopo anni in
-          calo.
-        </Body>
-        <div
-          style={{
-            marginTop: 40,
-            fontSize: 26,
-            fontWeight: 600,
-            color: colors.muted,
-          }}
-        >
-          Prescrizioni dispensate al mese, in milioni
-        </div>
-        <Chart />
-      </>
-    ),
-  },
-  {
-    theme: LIGHT,
-    render: (t) => (
-      <>
-        <Title theme={t} size={70}>
-          Quali terapie <Accent theme={t}>crescono</Accent> di più
-        </Title>
-        <Stat
+// ---------------------------------------------------------------- slides
+
+const SLIDES: React.FC[] = [
+  Cover,
+  () => (
+    <Slide>
+      <Head>
+        Da 2 a quasi <B>5 milioni</B> di prescrizioni al mese.
+      </Head>
+      <P>
+        Negli Stati Uniti, in tre anni, le prescrizioni di terapia ormonale in
+        menopausa sono <Hi>più che raddoppiate</Hi>. Dopo anni di calo.
+      </P>
+      <Chart />
+    </Slide>
+  ),
+  () => (
+    <Slide>
+      <Head>
+        A crescere sono soprattutto <B>cerotti e gel</B>.
+      </Head>
+      <div style={{ marginTop: 50 }}>
+        <Rule />
+        <StatRow
           value="+306%"
           label="Estrogeni transdermici"
-          note="Cerotti e gel, che passano attraverso la pelle."
+          note="Cerotti e gel, assorbiti attraverso la pelle."
         />
-        <Stat
+        <StatRow
           value="+105%"
           label="Estrogeni vaginali"
-          note="Creme e ovuli per la sindrome genito-urinaria."
+          note="Creme e ovuli per secchezza e disturbi urinari."
         />
-        <Stat
-          dim
-          value="="
-          label="Estrogeni per bocca"
-          note="Le compresse sono rimaste quasi invariate."
+        <StatRow
+          faded
+          value="≈ 0"
+          label="Compresse"
+          note="Gli estrogeni per bocca sono rimasti stabili."
         />
-      </>
-    ),
-  },
-  {
-    theme: LIGHT,
-    render: (t) => (
-      <>
-        <Title theme={t} size={70}>
-          Il cambiamento era <Accent theme={t}>già in corso</Accent>
-        </Title>
-        <div style={{ marginTop: 60 }}>
-          <Step when="Inizio 2024" text="Le prescrizioni iniziano a salire." />
-          <Step
-            when="Novembre 2025"
-            text="La FDA annuncia la modifica delle avvertenze più severe sulla terapia ormonale."
-          />
-          <Step
-            last
-            when="Giugno 2026"
-            text="Si arriva a circa 4,9 milioni di prescrizioni al mese."
-          />
-        </div>
-        <Body size={36}>
-          Le donne avevano iniziato a chiedere informazioni{" "}
-          <b>prima</b> che cambiassero le regole.
-        </Body>
-      </>
-    ),
-  },
-  {
-    theme: PHOTO,
-    render: (t) => (
-      <>
-        <Kicker color={t.accent}>E IN FARMACIA?</Kicker>
-        <Title theme={t} size={80}>
-          Più richieste, <Accent theme={t}>meno farmaci</Accent>
-        </Title>
-        <Body size={38}>
-          La domanda di terapia ormonale cresce in tutto il mondo, molto più in
-          fretta della produzione.
-          <br />
-          <br />
-          È uno dei motivi principali delle <b>carenze</b> di terapie ormonali
-          che tante donne stanno vivendo anche in Italia, soprattutto per{" "}
-          <b>cerotti e gel di estradiolo</b>: proprio le terapie che crescono di
-          più.
-        </Body>
-      </>
-    ),
-  },
-  {
-    theme: LIGHT,
-    render: (t) => (
-      <>
-        <Title theme={t} size={70}>
-          Se non trovi la tua <Accent theme={t}>terapia</Accent>
-        </Title>
-        <Plus>
-          <b>Non sospenderla da sola</b> e non cambiare dose senza parlarne.
-        </Plus>
-        <Plus>
-          Chiedi al farmacista se esiste un <b>equivalente</b> con lo stesso
-          principio attivo e dosaggio.
-        </Plus>
-        <Plus>
-          Confrontati con il tuo medico: spesso esiste una{" "}
-          <b>alternativa</b> altrettanto valida, in un&apos;altra forma.
-        </Plus>
-        <Plus>
-          Non esiste una terapia uguale per tutte: quella giusta è costruita su
-          di te.
-        </Plus>
-      </>
-    ),
-  },
-  {
-    theme: LIGHT,
-    render: (t) => (
-      <>
-        <Title theme={t} size={76}>
-          È un <Accent theme={t}>progresso</Accent>. E deve arrivare a tutte.
-        </Title>
-        <Plus>Più donne seguite da medici che conoscono la menopausa.</Plus>
-        <Plus>Più donne che ricevono la terapia di cui hanno bisogno.</Plus>
-        <Plus>Più donne informate, libere di scegliere per la loro salute.</Plus>
-        <Body size={36}>
-          Hai avuto difficoltà a trovare la tua terapia? Raccontalo nei
-          commenti.
-        </Body>
-        <Source>
+      </div>
+    </Slide>
+  ),
+  () => (
+    <Slide>
+      <Head>
+        Le donne si sono mosse <B>prima delle regole</B>.
+      </Head>
+      <div style={{ marginTop: 50 }}>
+        <Rule />
+        <YearRow when="Inizio 2024">
+          Le prescrizioni cominciano a salire.
+        </YearRow>
+        <YearRow when="Nov 2025">
+          La FDA annuncia che rivedrà le avvertenze più allarmanti sulla
+          terapia ormonale.
+        </YearRow>
+        <YearRow when="Giugno 2026">
+          Si arriva a circa <b>4,9 milioni</b> di prescrizioni al mese.
+        </YearRow>
+      </div>
+    </Slide>
+  ),
+  () => (
+    <Slide tone="dark">
+      <Head tone="dark" size={120}>
+        Più richieste.
+        <br />
+        <B>Meno farmaci.</B>
+      </Head>
+      <P size={38} top={60}>
+        La domanda di terapia ormonale cresce in tutto il mondo, più in fretta
+        della produzione.
+      </P>
+      <P size={38} top={30}>
+        È uno dei motivi principali della <Hi tone="dark">carenza</Hi> che tante
+        donne stanno vivendo anche in Italia, soprattutto per cerotti e gel di
+        estradiolo: proprio le terapie più richieste.
+      </P>
+    </Slide>
+  ),
+  () => (
+    <Slide>
+      <Head size={84}>
+        In farmacia <B>non trovi la tua terapia?</B>
+      </Head>
+      <div style={{ marginTop: 44 }}>
+        <Rule />
+        <Advice lead="Non sospenderla da sola,">
+          e non cambiare dose senza parlarne con il medico.
+        </Advice>
+        <Advice lead="Chiedi al farmacista">
+          se c&apos;è un equivalente con lo stesso principio attivo e dosaggio.
+        </Advice>
+        <Advice lead="Senti il tuo medico:">
+          spesso esiste un&apos;alternativa altrettanto valida, in un&apos;altra
+          forma.
+        </Advice>
+      </div>
+      <P size={36}>
+        Non esiste una terapia uguale per tutte.{" "}
+        <Hi>Quella giusta è costruita su di te.</Hi>
+      </P>
+    </Slide>
+  ),
+  () => (
+    <Slide>
+      <Head size={104}>
+        È un progresso.
+        <br />
+        <B>Ora deve arrivare a tutte.</B>
+      </Head>
+      <P size={38} top={56}>
+        Più donne seguite da chi conosce la menopausa. Più donne che ricevono
+        la cura di cui hanno bisogno. Più donne informate, libere di scegliere.
+      </P>
+      <P size={38} top={44}>
+        <Hi>Hai avuto difficoltà a trovare la tua terapia?</Hi> Raccontalo nei
+        commenti.
+      </P>
+      <div style={{ marginTop: 70 }}>
+        <Small>
           Fonte: Sarnak DO, Shen W, Alexander GC. Trends in Menopause Hormone
-          Therapy. JAMA, 19 novembre 2026.
-        </Source>
-      </>
-    ),
-  },
+          Therapy. JAMA, 2026.
+        </Small>
+      </div>
+    </Slide>
+  ),
 ];
 
 export const TERAPIA_JAMA_SLIDE_COUNT = SLIDES.length;
 
 export const TerapiaOrmonaleJama: React.FC<{ index: number }> = ({ index }) => {
-  const slide = SLIDES[index];
-  return (
-    <Frame theme={slide.theme} photo={slide.photo} bare={slide.bare}>
-      {slide.render(slide.theme)}
-    </Frame>
-  );
+  const S = SLIDES[index];
+  return <S />;
 };
